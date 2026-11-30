@@ -21,7 +21,12 @@ final class CategoryEntity {
     var systemKey: String = ""
 
     var colorHex: String = "CCCCCC"
-    
+    /// SF Symbol name (D40). `nil` until picked; read through `displaySymbol`.
+    /// `emoji` and `colorHex` are still written, because 2.3 devices read them.
+    var symbolName: String? = nil
+    /// A `CategoryTone` raw value. `nil` until picked; read through `displayTone`.
+    var toneRaw: String? = nil
+
     init(name: String, emoji: String, monthlyBudget: Decimal = .zero, colorHex: String = "CCCCCC", isSystemOther: Bool = false) {
         self.stableID = UUID()
         self.name = name

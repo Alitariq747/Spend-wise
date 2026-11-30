@@ -59,6 +59,25 @@ enum Category: String, CaseIterable, Identifiable, Codable {
          }
      }
     
+    /// Seeded symbol and tone (D40); 6.4 writes them when it creates the defaults.
+    var symbolName: String {
+        switch self {
+        case .food: "fork.knife"
+        case .groceries: "cart"
+        case .transport: "car"
+        case .health: "stethoscope"
+        case .bills: "doc.text"
+        case .shopping: "bag"
+        case .entertainment: "film"
+        case .education: "graduationcap"
+        case .utilities: "lightbulb"
+        }
+    }
+
+    var tone: CategoryTone {
+        CategoryLook.tone(forHex: colorHex) ?? .stone
+    }
+
     var emoji: String {
         switch self {
         case .food:          "🍽️"      // meals, dine-out

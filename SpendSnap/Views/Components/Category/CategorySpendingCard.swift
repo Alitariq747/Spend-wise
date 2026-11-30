@@ -39,10 +39,7 @@ struct CategorySpendingCard: View {
                     VStack(alignment: .leading, spacing: 10) {
                         // row 1
                         HStack(alignment: .top) {
-                            ZStack {
-                                Circle().fill(Color(hex: category.colorHex)).frame(width:44,height:44)
-                                Text(category.emoji).font(.system(size:22))
-                            }
+                            CategorySymbol(category, size: 44)
 
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(category.name)

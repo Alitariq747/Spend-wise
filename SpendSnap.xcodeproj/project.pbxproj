@@ -68,6 +68,7 @@
 				Models/Budget.swift,
 				Models/Category.swift,
 				Models/CategoryEntity.swift,
+				Models/CategoryLook.swift,
 				Models/CategoryMonthlyBudget.swift,
 				Models/CreditCard.swift,
 				Models/Expenses.swift,

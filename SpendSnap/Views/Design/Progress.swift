@@ -130,11 +130,7 @@ struct ProgressRing: View {
                     .flipsForRightToLeftLayoutDirection(true)
                     .opacity(drawn(fraction) > 0 ? 1 : 0)
             }
-            Image(systemName: systemImage)
-                .font(.system(size: 19, weight: .medium))
-                .foregroundStyle(tone.ink)
-                .frame(width: 40, height: 40)
-                .background(tone.tint, in: Circle())
+            CategorySymbol(systemImage: systemImage, tone: tone)
         }
         .frame(width: 56, height: 56)
         .animation(growth(reduceMotion), value: fraction)

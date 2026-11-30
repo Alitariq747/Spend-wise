@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct CategoryPill: View {
-    @Environment(\.colorScheme) private var colorScheme
     
     let category: CategoryEntity
     let selected: Bool
@@ -21,11 +20,7 @@ struct CategoryPill: View {
     
     var body: some View {
         HStack(spacing: 20) {
-            Text(category.emoji)
-                .font(.system(size: 24, weight: .semibold))
-                .padding(.horizontal, 8)
-                .padding(.vertical, 8)
-                .background(colorScheme == .dark ? category.color.opacity(0.8) : category.color.opacity(0.7), in: Circle())
+            CategorySymbol(category)
             
             Text(category.name)
                 .font(.subheadline)

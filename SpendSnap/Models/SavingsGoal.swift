@@ -13,6 +13,9 @@ import SwiftData
 final class SavingsGoal {
     var name: String = ""
     var emoji: String = ""
+    /// SF Symbol name and `CategoryTone` raw value (D40); the picker comes in 7.3.
+    var symbolName: String? = nil
+    var toneRaw: String? = nil
     var targetAmount: Decimal = 0
     /// `nil` = no deadline, so no "save X a month" figure.
     var targetDate: Date? = nil

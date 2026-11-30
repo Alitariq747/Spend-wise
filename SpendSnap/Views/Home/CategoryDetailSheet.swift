@@ -64,10 +64,9 @@ struct CategoryDetailSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             
-            // HStack for category emoji, title and buttons to edit and close the sheet
+            // HStack for category symbol, title and buttons to edit and close the sheet
             HStack {
-                Text(category.emoji)
-                    .font(.system(size: 32, weight: .bold, design: .default))
+                CategorySymbol(category)
                 Text(category.name)
                     .font(.system(size: 20, weight: .medium, design: .default))
                 Spacer()

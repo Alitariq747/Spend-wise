@@ -100,3 +100,18 @@ struct TonePair {
     static let rose = TonePair(tint: .toneRoseTint, ink: .toneRoseInk)
     static let stone = TonePair(tint: .toneStoneTint, ink: .toneStoneInk)
 }
+
+extension CategoryTone {
+    var pair: TonePair {
+        switch self {
+        case .sand: .sand
+        case .sage: .sage
+        case .cocoa: .cocoa
+        case .mist: .mist
+        case .lilac: .lilac
+        case .butter: .butter
+        case .rose: .rose
+        case .stone: .stone
+        }
+    }
+}
