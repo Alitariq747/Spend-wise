@@ -88,6 +88,29 @@ struct ComponentsBoard: View {
                 }
             }
             .surfaceStyle()
+
+            // 3.3b
+            HStack(spacing: Space.s8) {
+                Button { } label: { Label { Text(verbatim: "Today") } icon: { Image(systemName: "calendar") } }
+                    .buttonStyle(.chip)
+                Button { } label: {
+                    HStack(spacing: Space.s8) {
+                        RoundedRectangle(cornerRadius: 3).fill(Color(red: 0.17, green: 0.30, blue: 0.49))
+                            .frame(width: 22, height: 14)
+                        Text(verbatim: "Visa ··4821")
+                    }
+                }
+                .buttonStyle(.chip)
+            }
+            HStack(spacing: Space.s8) {
+                Button { } label: { Text(verbatim: "All") }.buttonStyle(.chip(selected: true))
+                Button { } label: { Text(verbatim: "Food") }.buttonStyle(.chip)
+                Button { } label: { Text(verbatim: "Cards") }.buttonStyle(.chip).disabled(true)
+            }
+            EmptyState(key("No expenses this month yet. Add one and it will show up here, with its category."),
+                       systemImage: "tray", actionTitle: key("Add expense"), action: {})
+            EmptyState(key("Noch keine Karten. Füge eine hinzu, um Fälligkeiten zu sehen."),
+                       systemImage: "creditcard", actionTitle: key("Kreditkarte hinzufügen"), action: {})
         }
         .foregroundStyle(Color.ink)
         .padding(.horizontal, Space.margin)

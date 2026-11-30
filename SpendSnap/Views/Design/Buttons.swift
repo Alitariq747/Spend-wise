@@ -3,7 +3,7 @@ import SwiftUI
 // Buttons for D38. Everything pressable shrinks to 97% while held
 // (Appendix D, motion); Reduce Motion swaps the shrink for a slight fade.
 
-private struct PressEffect: ViewModifier {
+struct PressEffect: ViewModifier {
     let isPressed: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
