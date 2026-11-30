@@ -23,20 +23,12 @@ struct CategoryEditSheet: View {
     private var currency: String {
         settingsRows.first?.currencyCode ?? Settings.defaultCurrencyCode
     }
-    @State private var emoji: String
-    @State private var showEmojiPicker = false
+    @State private var pickedSymbol: String
+    @State private var tone: CategoryTone
     @State private var categoryName: String
     @State private var categoryBudget: String
     
    
-    @State private var selectedColorHex: String = "#6366F1"
-    private let colorOptions: [String] = [
-        "#EF4444","#F97316","#F59E0B","#84CC16","#22C55E",
-        "#10B981","#14B8A6","#06B6D4","#0EA5E9","#3B82F6",
-        "#6366F1","#8B5CF6","#A855F7","#D946EF","#EC4899",
-        "#F43F5E","#9CA3AF","#6B7280","#2DD4BF","#FDE047"
-    ]
-    private let colorColumns = Array(repeating: GridItem(.flexible(), spacing: 12), count: 5)
 
     @State private var budgetScope: BudgetScope
     @State private var showDeleteConfirm: Bool = false
@@ -53,9 +45,9 @@ struct CategoryEditSheet: View {
         self.onSaved = onSaved
 
         // 1) basic fields straight from category
-        _emoji = State(initialValue: category.emoji)
+        _pickedSymbol = State(initialValue: category.displaySymbol)
+        _tone = State(initialValue: category.displayTone)
         _categoryName = State(initialValue: category.name)
-        _selectedColorHex = State(initialValue: category.colorHex)
 
         // 2) figure out month-specific vs default budget
         let key = MonthUtil.monthKey(activeMonth)
@@ -113,26 +105,7 @@ struct CategoryEditSheet: View {
                         .buttonStyle(.plain)
                     }
                 }
-                ZStack {
-                    Text(emoji)
-                        .font(.system(size: 44, weight: .bold))
-                        .padding(24)
-                        .background(Color(hex: selectedColorHex).opacity(0.9), in: Circle())
-                }
-                .overlay(alignment: .bottomTrailing) {
-                    Button {
-                        showEmojiPicker = true
-                    } label: {
-                        Image(systemName: "pencil")
-                            .font(.system(size: 20, weight: .semibold))
-                            .foregroundStyle(Color(.systemGray))
-                            .padding(8)
-                            .background(Color(.systemGray6), in: Circle())
-                    }
-                    .accessibilityLabel("Choose emoji")
-                    .offset(x: 4, y: 13)
-                    .buttonStyle(.plain)
-                }
+                CategorySymbol(systemImage: pickedSymbol, tone: tone.pair, size: 88)
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Category name")
                         .font(.system(size: 16, weight: .regular))
@@ -196,41 +169,10 @@ struct CategoryEditSheet: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
 
                 
-                VStack(alignment: .leading, spacing: 8) {
-                Text("Pick a color")
-                    .font(.system(size: 16, weight: .regular))
-                LazyVGrid(columns: colorColumns, spacing: 12) {
-                        ForEach(colorOptions, id: \.self) { hex in
-                            Button {
-                                selectedColorHex = hex
-                            } label: {
-                                Circle()
-                                    .fill(Color(hex: hex))
-                                    .frame(width: 36, height: 36)
-                                    .overlay(
-                                        Circle()
-                                            .stroke(selectedColorHex == hex ? Color(hex: selectedColorHex) : .clear, lineWidth: 2)
-                                    )
-                                    .overlay(
-                                        Image(systemName: "checkmark")
-                                            .font(.caption2.bold())
-                                            .foregroundStyle(.white)
-                                            .opacity(selectedColorHex == hex ? 1 : 0)
-                                    )
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel("Color \((colorOptions.firstIndex(of: hex) ?? 0) + 1)")
-                            .accessibilityAddTraits(selectedColorHex == hex ? .isSelected : [])
-                        }
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
+                SymbolPicker(symbol: $pickedSymbol, tone: $tone)
             }
         }
         .padding(12)
-        .sheet(isPresented: $showEmojiPicker) {
-            EmojiPickerSheet(selection: $emoji)
-        }
         .presentationDetents([.large])
         .sheet(isPresented: $showDeleteConfirm) {
             VStack(spacing: 16) {
@@ -295,8 +237,16 @@ struct CategoryEditSheet: View {
 
      
         category.name = categoryName.trimmingCharacters(in: .whitespacesAndNewlines)
-        category.emoji = emoji
-        category.colorHex = selectedColorHex
+        // Only a changed look is written, so editing the name or budget
+        // leaves a 2.3 category's emoji and colour as they were.
+        if pickedSymbol != category.displaySymbol {
+            category.symbolName = pickedSymbol
+            category.emoji = CategoryLook.emoji(forSymbol: pickedSymbol)
+        }
+        if tone != category.displayTone {
+            category.toneRaw = tone.rawValue
+            category.colorHex = tone.legacyHex
+        }
 
         // 2) month-aware budget
         switch budgetScope {

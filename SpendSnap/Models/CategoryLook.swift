@@ -11,6 +11,21 @@ import Foundation
 /// The eight category tones (D38). Stored in `toneRaw`; the raw values are permanent.
 enum CategoryTone: String, CaseIterable {
     case sand, sage, cocoa, mist, lilac, butter, rose, stone
+
+    /// The colour written beside a picked tone, for 2.3 devices. One of 2.3's
+    /// picker colours, so `CategoryLook.tone(forHex:)` gives this tone back.
+    var legacyHex: String {
+        switch self {
+        case .sand: "F59E0B"
+        case .sage: "22C55E"
+        case .cocoa: "F97316"
+        case .mist: "3B82F6"
+        case .lilac: "8B5CF6"
+        case .butter: "FDE047"
+        case .rose: "EF4444"
+        case .stone: "9CA3AF"
+        }
+    }
 }
 
 /// What a row with no stored symbol or tone shows. Worked out when shown and
@@ -35,6 +50,12 @@ enum CategoryLook {
         if systemKey == "other" { return ("square.grid.2x2", .stone) }
         guard let category = Category(rawValue: systemKey) else { return nil }
         return (category.symbolName, category.tone)
+    }
+
+    /// The emoji written beside a picked symbol, for 2.3 devices: the first one
+    /// the table maps to it, so a 2.4 device reading it back shows that symbol.
+    static func emoji(forSymbol symbol: String) -> String {
+        symbolGroups.first { $0.0 == symbol }?.1.first.map(String.init) ?? "🏷️"
     }
 
     /// Emoji are compared without the variation selector, so "☕" and "☕️" match.

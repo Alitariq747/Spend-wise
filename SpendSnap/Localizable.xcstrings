@@ -56,6 +56,9 @@
     "Adding and tracking expenses requires an active %@ subscription. Here's everything included." : {
 
     },
+    "Airplane" : {
+
+    },
     "All months" : {
 
     },
@@ -74,7 +77,31 @@
     "Applies to" : {
 
     },
+    "Bank" : {
+
+    },
+    "Banknote" : {
+
+    },
+    "Basket" : {
+
+    },
+    "Beach umbrella" : {
+
+    },
+    "Bed" : {
+
+    },
+    "Bicycle" : {
+
+    },
     "Billing Cycle" : {
+
+    },
+    "Book" : {
+
+    },
+    "Briefcase" : {
 
     },
     "Budget (optional)" : {
@@ -86,10 +113,22 @@
     "Budgeted: %@" : {
 
     },
+    "Bus" : {
+
+    },
+    "Butter" : {
+      "comment" : "Category colour tone"
+    },
     "CATEGORIES" : {
 
     },
+    "Cake" : {
+
+    },
     "Cancel" : {
+
+    },
+    "Car" : {
 
     },
     "Card" : {
@@ -110,6 +149,9 @@
     "Cards" : {
 
     },
+    "Carrot" : {
+
+    },
     "Cash" : {
 
     },
@@ -119,17 +161,11 @@
     "Check your internet connection and try again. Prices and subscription terms appear once plans load." : {
 
     },
-    "Choose emoji" : {
-
-    },
-    "Choose one that best matches this category." : {
-
-    },
     "Close" : {
 
     },
-    "Color %lld" : {
-
+    "Cocoa" : {
+      "comment" : "Category colour tone"
     },
     "Confirm Delete" : {
 
@@ -138,6 +174,12 @@
 
     },
     "Create" : {
+
+    },
+    "Credit card" : {
+
+    },
+    "Cup" : {
 
     },
     "Currency" : {
@@ -173,7 +215,13 @@
     "Delete this category?" : {
 
     },
+    "Document" : {
+
+    },
     "Done" : {
+
+    },
+    "Dumbbell" : {
 
     },
     "Edit" : {
@@ -209,7 +257,31 @@
     "Expenses must belong to a category so your totals and insights stay organized." : {
 
     },
+    "Family" : {
+
+    },
+    "Film" : {
+
+    },
+    "First aid kit" : {
+
+    },
+    "Flame" : {
+
+    },
+    "Folder" : {
+
+    },
     "For every month that doesn't have its own budget." : {
+
+    },
+    "Fork and knife" : {
+
+    },
+    "Fuel pump" : {
+
+    },
+    "Game controller" : {
 
     },
     "General" : {
@@ -221,13 +293,34 @@
     "Get started" : {
 
     },
+    "Gift" : {
+
+    },
+    "Graduation cap" : {
+
+    },
+    "Grid" : {
+
+    },
+    "Headphones" : {
+
+    },
+    "Heart" : {
+
+    },
     "Hello, World!" : {
 
     },
     "High" : {
 
     },
+    "House" : {
+
+    },
     "How to add" : {
+
+    },
+    "Laptop" : {
 
     },
     "Left" : {
@@ -236,10 +329,22 @@
     "Lifetime" : {
 
     },
+    "Light bulb" : {
+
+    },
+    "Lightning bolt" : {
+
+    },
+    "Lilac" : {
+      "comment" : "Category colour tone"
+    },
     "Loading plans..." : {
 
     },
     "Low" : {
+
+    },
+    "Map" : {
 
     },
     "Merchant" : {
@@ -251,7 +356,19 @@
     "Missing Information" : {
 
     },
+    "Mist" : {
+      "comment" : "Category colour tone"
+    },
+    "Mobile phone" : {
+
+    },
     "Monthly" : {
+
+    },
+    "Mountains" : {
+
+    },
+    "Music" : {
 
     },
     "Never over-spend!" : {
@@ -287,22 +404,34 @@
     "Only for %@." : {
 
     },
+    "Parking" : {
+
+    },
+    "Paw print" : {
+
+    },
     "Pay with" : {
 
     },
+    "Pencil" : {
+
+    },
+    "Percent" : {
+
+    },
     "Personal Limit" : {
-
-    },
-    "Pick a category emoji" : {
-
-    },
-    "Pick a color" : {
 
     },
     "Pick a currency" : {
 
     },
     "Pick how chatty your expense coach should be — stay quiet, get gentle nudges, or let us really keep you on track." : {
+
+    },
+    "Pie chart" : {
+
+    },
+    "Pills" : {
 
     },
     "Plans couldn't be loaded" : {
@@ -341,16 +470,52 @@
     "Restoring..." : {
 
     },
+    "Rising chart" : {
+
+    },
+    "Rose" : {
+      "comment" : "Category colour tone"
+    },
+    "Runner" : {
+
+    },
+    "Sage" : {
+      "comment" : "Category colour tone"
+    },
+    "Sand" : {
+      "comment" : "Category colour tone"
+    },
     "Save" : {
 
     },
     "Save Budget" : {
 
     },
+    "Scissors" : {
+
+    },
+    "Scooter" : {
+
+    },
     "Settings" : {
 
     },
+    "Shoe" : {
+
+    },
+    "Shopping bag" : {
+
+    },
+    "Shopping cart" : {
+
+    },
     "Sign in to iCloud in Settings to sync your %@ data across devices." : {
+
+    },
+    "Sofa" : {
+
+    },
+    "Sparkles" : {
 
     },
     "Spent: %@" : {
@@ -362,10 +527,37 @@
     "Stay on track at a glance" : {
 
     },
+    "Stethoscope" : {
+
+    },
+    "Stone" : {
+      "comment" : "Category colour tone"
+    },
+    "Stroller" : {
+
+    },
     "Subscription" : {
 
     },
+    "Suitcase" : {
+
+    },
+    "T-shirt" : {
+
+    },
+    "TV" : {
+
+    },
+    "Tag" : {
+
+    },
     "Target Budget" : {
+
+    },
+    "Teddy bear" : {
+
+    },
+    "Telephone" : {
 
     },
     "Terms of Service" : {
@@ -392,7 +584,16 @@
     "This will delete this category and all expenses assigned to it. This action cannot be undone." : {
 
     },
+    "Ticket" : {
+
+    },
     "Tips" : {
+
+    },
+    "Tools" : {
+
+    },
+    "Train" : {
 
     },
     "Try Again" : {
@@ -407,16 +608,25 @@
     "Walmart" : {
 
     },
+    "Water drop" : {
+
+    },
     "We couldn’t open your data" : {
 
     },
     "Weekly Trends" : {
 
     },
+    "Wi-Fi" : {
+
+    },
     "Widgets" : {
 
     },
     "Widgets auto-refresh, but you can tap a card to refresh inside the app after changes." : {
+
+    },
+    "Wine glass" : {
 
     },
     "Your expenses, income, categories, budgets, cards, bills and savings goals have been removed. If iCloud sync is on, your other devices will update the next time they sync." : {
