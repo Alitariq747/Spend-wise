@@ -1,0 +1,188 @@
+import SwiftUI
+import SwiftData
+
+/// The one expense form, for adding (in a month) and editing. Amount first,
+/// the merchant optional, the date and payment as pills. The keypad comes in
+/// 3.5b and the category tiles in 3.6.
+struct ExpenseForm: View {
+    @Environment(\.modelContext) private var ctx
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Query(sort: \CategoryEntity.name) private var categories: [CategoryEntity]
+    @Query(sort: \CreditCard.name) private var cards: [CreditCard]
+    @Query(sort: Settings.oldestFirst) private var settingsRow: [Settings]
+
+    private let expense: Expense?
+    private let onDelete: (() -> Void)?
+    private let allowedDates: ClosedRange<Date>
+
+    @State private var amountText: String
+    @State private var merchant: String
+    @State private var date: Date
+    @State private var method: PaymentMethod
+    @State private var card: CreditCard?
+    @State private var category: CategoryEntity?
+    @State private var showCalendar = false
+    @State private var showDeleteConfirm = false
+    @State private var saveFailed = false
+
+    /// Adding in `month`: its first day up to today, starting on the latest of those.
+    init(month: Date) {
+        let range = monthRange(for: month)
+        let upper = max(range.lowerBound, min(Date(), range.upperBound))
+        self.init(nil, onDelete: nil, dates: range.lowerBound...upper, date: upper)
+    }
+
+    init(editing expense: Expense, onDelete: (() -> Void)? = nil) {
+        self.init(expense, onDelete: onDelete, dates: monthRange(for: expense.date), date: expense.date)
+    }
+
+    private init(_ expense: Expense?, onDelete: (() -> Void)?, dates: ClosedRange<Date>, date: Date) {
+        self.expense = expense
+        self.onDelete = onDelete
+        allowedDates = dates
+        _amountText = State(initialValue: expense.map { AmountParser.editString($0.amount) } ?? "")
+        _merchant = State(initialValue: expense?.merchant ?? "")
+        _date = State(initialValue: date)
+        _method = State(initialValue: expense?.method ?? .cash)
+        _card = State(initialValue: expense?.card)
+        _category = State(initialValue: expense?.category)
+    }
+
+    private var amount: Decimal? { AmountParser.parse(amountText).flatMap { $0 > 0 ? $0 : nil } }
+    private var canSave: Bool { amount != nil && category != nil && (method == .cash || card != nil) }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            SheetHeader(onClose: { dismiss() }) {
+                if expense != nil {
+                    IconButton("Delete expense", systemImage: "trash") { showDeleteConfirm = true }
+                }
+            }
+            .padding(.horizontal, Space.margin)
+            ScrollView {
+                VStack(spacing: Space.s12) {
+                    amountField
+                    TextField("Add a merchant or note", text: $merchant)
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(.ink)
+                        .onChange(of: merchant) { _, new in
+                            if new.count > 40 { merchant = String(new.prefix(40)) } // capped as you type
+                        }
+                    pills
+                    CategorySelector(categories: categories, selected: $category)
+                        .padding(.top, Space.s16)
+                }
+                .padding(.horizontal, Space.margin)
+            }
+            .scrollDismissesKeyboard(.interactively)
+            Button(expense == nil ? "Add expense" : "Save changes", action: save)
+                .buttonStyle(.primary)
+                .disabled(!canSave)
+                .padding(Space.margin)
+        }
+        .padding(.top, Space.s16)
+        .presentationBackground(Color.canvas)
+        .alert("Confirm Delete", isPresented: $showDeleteConfirm) {
+            Button("Delete", role: .destructive) {
+                guard let expense else { return }
+                ctx.delete(expense)
+                try? ctx.save()
+                WidgetRefresh.reloadAll()
+                onDelete?()
+                dismiss()
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("This can't be undone.")
+        }
+        .alert("Couldn't save that expense. Please try again.", isPresented: $saveFailed) {}
+    }
+
+    /// Typed with the system decimal pad until 3.5b's keypad.
+    private var amountField: some View {
+        HStack(alignment: .firstTextBaseline, spacing: Space.s4) {
+            Text(verbatim: CurrencyUtil.symbol(for: settingsRow.first?.currencyCode ?? Settings.defaultCurrencyCode))
+                .amountFont(size: 28)
+                .foregroundStyle(.inkTertiary)
+            TextField(text: $amountText, prompt: Text(verbatim: "0")) { Text("Amount") }
+                .keyboardType(.decimalPad)
+                .amountFont(size: 56)
+                .foregroundStyle(.ink)
+                .fixedSize()
+        }
+        .padding(.top, Space.s24)
+    }
+
+    /// Side by side, stacked at accessibility text sizes so neither truncates.
+    private var pills: some View {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: Space.s8)) : AnyLayout(HStackLayout(spacing: Space.s8))
+        return layout {
+            Button { showCalendar = true } label: {
+                Label {
+                    Calendar.current.isDateInToday(date)
+                        ? Text("Today") : Text(date.formatted(date: .abbreviated, time: .omitted))
+                } icon: { Image(systemName: "calendar") }
+            }
+            .buttonStyle(.chip)
+            .popover(isPresented: $showCalendar) {
+                DatePicker("Date", selection: $date, in: allowedDates, displayedComponents: .date)
+                    .datePickerStyle(.graphical)
+                    .labelsHidden()
+                    .tint(.juniper)
+                    .padding()
+                    .presentationDetents([.medium])
+                    .onChange(of: date) { showCalendar = false }
+            }
+            Menu {
+                Toggle(isOn: paying(nil)) { Label("Cash", systemImage: "banknote") }
+                ForEach(cards) { c in
+                    Toggle(isOn: paying(c)) { Label(c.name, systemImage: "creditcard") }
+                }
+                if cards.isEmpty { Text("Add cards in Bills & Cards.") }
+            } label: {
+                // "Choose a card" when the expense's card was deleted.
+                Label { method == .cash ? Text("Cash") : card.map { Text($0.name) } ?? Text("Choose a card") }
+                    icon: { Image(systemName: method == .cash ? "banknote" : "creditcard") }
+            }
+            .buttonStyle(.chip)
+        }
+    }
+
+    /// A toggle's binding, so tapping the ticked choice still sets it.
+    private func paying(_ choice: CreditCard?) -> Binding<Bool> {
+        Binding(
+            get: { choice == nil ? method == .cash : method == .card && card?.persistentModelID == choice?.persistentModelID },
+            set: { _ in method = choice == nil ? .cash : .card; card = choice }
+        )
+    }
+
+    private func save() {
+        guard canSave, let amount else { return }
+        let target = expense ?? Expense(amount: amount)
+        if expense == nil { ctx.insert(target) }
+        target.amount = amount
+        target.date = date
+        target.monthKey = MonthUtil.monthKey(date)
+        target.merchant = merchant.trimmingCharacters(in: .whitespacesAndNewlines)
+        target.category = category
+        target.method = method
+        target.card = method == .card ? card : nil
+        do {
+            try ctx.save()
+            WidgetRefresh.reloadAll()
+            dismiss()
+        } catch {
+            // Without the rollback the context keeps the half-made change, and
+            // the next unrelated save() commits what the user was told failed.
+            ctx.rollback()
+            saveFailed = true
+        }
+    }
+}
+
+extension Expense {
+    /// What a list shows: the merchant (saved trimmed), else the category's name.
+    var title: String { merchant.isEmpty ? category?.name ?? String(localized: "Uncategorized") : merchant }
+}

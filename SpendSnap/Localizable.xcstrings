@@ -29,9 +29,6 @@
     "Actual VS Target" : {
 
     },
-    "Add" : {
-
-    },
     "Add %@ widgets to quickly see budgets, weekly spend, and card due dates." : {
 
     },
@@ -41,7 +38,13 @@
     "Add a category first" : {
 
     },
+    "Add a merchant or note" : {
+
+    },
     "Add card" : {
+
+    },
+    "Add cards in Bills & Cards." : {
 
     },
     "Add expense" : {
@@ -119,9 +122,6 @@
     "Butter" : {
       "comment" : "Category colour tone"
     },
-    "CATEGORIES" : {
-
-    },
     "Cake" : {
 
     },
@@ -129,9 +129,6 @@
 
     },
     "Car" : {
-
-    },
-    "Card" : {
 
     },
     "Card Color" : {
@@ -161,6 +158,9 @@
     "Check your internet connection and try again. Prices and subscription terms appear once plans load." : {
 
     },
+    "Choose a card" : {
+
+    },
     "Close" : {
 
     },
@@ -171,6 +171,9 @@
 
     },
     "Contact Us" : {
+
+    },
+    "Couldn't save that expense. Please try again." : {
 
     },
     "Create" : {
@@ -347,12 +350,6 @@
     "Map" : {
 
     },
-    "Merchant" : {
-
-    },
-    "Method:" : {
-
-    },
     "Missing Information" : {
 
     },
@@ -408,9 +405,6 @@
 
     },
     "Paw print" : {
-
-    },
-    "Pay with" : {
 
     },
     "Pencil" : {
@@ -491,6 +485,9 @@
     "Save Budget" : {
 
     },
+    "Save changes" : {
+
+    },
     "Scissors" : {
 
     },
@@ -569,7 +566,7 @@
     "This Week" : {
 
     },
-    "This can not be undone.!" : {
+    "This can't be undone." : {
 
     },
     "This month" : {
@@ -590,6 +587,9 @@
     "Tips" : {
 
     },
+    "Today" : {
+
+    },
     "Tools" : {
 
     },
@@ -599,13 +599,13 @@
     "Try Again" : {
 
     },
+    "Uncategorized" : {
+
+    },
     "Update Budget" : {
 
     },
     "Update your budget for %@" : {
-
-    },
-    "Walmart" : {
 
     },
     "Water drop" : {

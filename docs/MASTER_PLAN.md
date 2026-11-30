@@ -280,7 +280,7 @@ The checks for each fix are in [BUILD_ORDER.md](BUILD_ORDER.md), steps 2.1–2.7
 - [x] **The budget carries over (D26).** An "every month" budget applies to new months. On upgrade, the latest month's budget becomes the default.
 - [x] **Reminders stop wiping other alerts.** Changing the reminder level removes only the logging reminders.
 - [ ] **Deleting a category keeps its expenses (D28).**
-- [ ] **Small fixes.**
+- [x] **Small fixes.**
   - A category can be created without a budget.
   - Silver and platinum cards get readable text.
   - A long merchant name is capped as you type instead of silently blocking save.

@@ -144,7 +144,7 @@ struct CategoryDetailSheet: View {
                             HStack {
                                 Circle().fill(exp.category?.color ?? Color(.systemGray5))
                                     .frame(width: 12, height: 12)
-                                Text(exp.merchant)
+                                Text(exp.title)
                                     .font(.system(size: 16, weight: .regular))
                                 Spacer()
                                 MoneyText(exp.amount, code: currencyCode)
@@ -159,7 +159,7 @@ struct CategoryDetailSheet: View {
         }
         .padding()
         .sheet(item: $selectedExpense, content: { expense in
-            ExpenseDetailSheet(expense: expense, onDeleteExpense: { onDataChanged?() })
+            ExpenseForm(editing: expense, onDelete: { onDataChanged?() })
         })
         .presentationDetents([.large])
         .sheet(isPresented: $showCategoryEditSheet) {

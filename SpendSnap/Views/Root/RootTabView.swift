@@ -73,15 +73,7 @@ struct RootTabView: View {
         .sheet(isPresented: $showAddExpense, onDismiss: {
             NotificationCenter.default.post(name: .spendWiseDidCloseAddExpense, object: nil)
         }) {
-            // Today's form, until 3.5a rebuilds it with `SheetHeader`.
-            NavigationStack {
-                AddExpenseSheet(month: $addMonth)
-                    .toolbar {
-                        ToolbarItem(placement: .cancellationAction) {
-                            Button("Close") { showAddExpense = false }
-                        }
-                    }
-            }
+            ExpenseForm(month: addMonth)
         }
         .sheet(isPresented: $showCategoryPrompt, onDismiss: {
             if addCategoryAfterPrompt {

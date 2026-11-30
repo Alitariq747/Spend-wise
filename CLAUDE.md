@@ -125,7 +125,7 @@ Three static widgets in `SpendWiseWidgets/`: Month Overview (medium), Weekly Spe
 
 Widgets never observe the store, so **any mutation in the app must call `WidgetRefresh.reloadAll()` after `context.save()`** — currency changes, expense/budget/category/card edits. Existing call sites are the reference.
 
-Adding an expense has one entry point: `RootTabView` provides `\.addExpense` (a `(Date) -> Void` in the environment), which runs the Pro gate, the add-a-category prompt, then the form in a sheet for that month, and posts `.spendWiseDidCloseAddExpense` when the sheet closes. `FloatingAddButton(month:)` (Home and History) calls it. Deep link: widgets use `SpendWise://addExpense`; `RootTabView.onOpenURL` calls the same flow for the current month, over whichever tab is showing.
+Adding an expense has one entry point: `RootTabView` provides `\.addExpense` (a `(Date) -> Void` in the environment), which runs the Pro gate, the add-a-category prompt, then `ExpenseForm(month:)` (`Views/Expense/`, also the edit form via `ExpenseForm(editing:onDelete:)`) in a sheet for that month, and posts `.spendWiseDidCloseAddExpense` when the sheet closes. `FloatingAddButton(month:)` (Home and History) calls it. Deep link: widgets use `SpendWise://addExpense`; `RootTabView.onOpenURL` calls the same flow for the current month, over whichever tab is showing.
 
 ## Notifications
 
