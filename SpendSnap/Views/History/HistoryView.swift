@@ -10,47 +10,17 @@ import SwiftData
 
 struct HistoryView: View {
     @Environment(\.modelContext) private var ctx
-    @EnvironmentObject private var storeKit: StoreKitManager
-    @Environment(\.colorScheme) private var colorScheme
     @Query(sort: Settings.oldestFirst) private var settingsRow: [Settings]
-    @Query(sort: \CategoryEntity.name) private var categories: [CategoryEntity]
     
     private var currencyCode: String {
         settingsRow.first?.currencyCode ?? Settings.defaultCurrencyCode
     }
     
     @State private var selectedMonth = Date()
-    @State private var showAddExpenseView: Bool = false
-    @State private var showAddCategorySheet: Bool = false
-    @State private var showAddCategoryPrompt = false
-    @State private var pendingCategoryFromPrompt = false
-    @State private var showGoProSheet = false
     
     @State private var monthExpenses: [Expense] = []
     @State private var selectedExpense: Expense? = nil
     @State private var showExpenseDetailSheet: Bool = false
-    
-    // for url link from wiget
-    @Binding var deepLinkMonth: Date?
-    
-    init(deepLinkMonth: Binding<Date?> = .constant(nil)) {
-           _deepLinkMonth = deepLinkMonth
-       
-           _selectedMonth = State(initialValue: deepLinkMonth.wrappedValue ?? Date())
-       }
-
-    private func presentAddExpense() {
-        if categories.isEmpty {
-            showAddCategoryPrompt = true
-        } else {
-            showAddExpenseView = true
-        }
-    }
-
-    @MainActor
-    private func handleAddExpenseTap() async {
-        await storeKit.requirePro(presentAddExpense, otherwise: { showGoProSheet = true })
-    }
     
     var body: some View {
             
@@ -96,38 +66,10 @@ struct HistoryView: View {
                     
                 }
                 .padding(.horizontal)
-            }
-            
-            
-            
-            
-            VStack {
-                Spacer()
-                
-                HStack {
-                    Spacer()
-                    Button {
-                        Task {
-                            await handleAddExpenseTap()
-                        }
-                    } label: {
-                        Image(systemName: "plus")
-                            .font(.system(size: 20, weight: .bold))
-                            .foregroundColor(colorScheme == .dark ? .black : .white)   // icon color
-                            .padding(12)
-                            .background(
-                                Circle()
-                                    .fill(colorScheme == .dark ? Color.white : Color.black) // bg color
-                            )
-                            .shadow(color: .black.opacity(0.08), radius: 12, x: 0, y: 6)
-                    }
-                    .accessibilityLabel("Add expense")
-                    
-                }
-                .padding(.trailing, 25)
-                .padding(.bottom, 20)
+                .clearsFloatingAddButton()
             }
         }
+        .overlay(alignment: .bottomTrailing) { FloatingAddButton(month: selectedMonth) }
             .sheet(item: $selectedExpense, content: { expense in
                 ExpenseDetailSheet(expense: expense, onDeleteExpense: { fetchExpenses() })
             })
@@ -138,7 +80,6 @@ struct HistoryView: View {
         })
         .onAppear(perform: {
             fetchExpenses()
-            handleDeepLinkIfNeeded()
         })
         // These caches hold objects fetched by hand, so they survive a delete
         // that `@Query` would have swept. Drop them before a body can read one.
@@ -147,34 +88,10 @@ struct HistoryView: View {
             selectedExpense = nil
             showExpenseDetailSheet = false
         }
-        .onChange(of: deepLinkMonth) {
-            handleDeepLinkIfNeeded()
-               }
+        .onReceive(NotificationCenter.default.publisher(for: .spendWiseDidCloseAddExpense)) { _ in
+            fetchExpenses()
+        }
         .navigationTitle("")
-        .navigationDestination(isPresented: $showAddExpenseView) {
-            AddExpenseSheet(month: $selectedMonth)
-        }
-        .sheet(isPresented: $showAddCategorySheet) {
-            AddCategorySheet(activeMonth: selectedMonth)
-        }
-        .sheet(isPresented: $showGoProSheet) {
-            GoProSheet()
-                .presentationDetents([.large])
-        }
-        .sheet(isPresented: $showAddCategoryPrompt, onDismiss: {
-            if pendingCategoryFromPrompt {
-                pendingCategoryFromPrompt = false
-                showAddCategorySheet = true
-            }
-        }) {
-            AddCategoryPromptSheet(
-                onAddCategory: {
-                    pendingCategoryFromPrompt = true
-                    showAddCategoryPrompt = false
-                },
-                onDismiss: { showAddCategoryPrompt = false }
-            )
-        }
         .toolbar(.hidden, for: .navigationBar)
     }
     private func fetchExpenses() {
@@ -182,15 +99,6 @@ struct HistoryView: View {
         var desc = FetchDescriptor<Expense>(predicate: #Predicate { $0.monthKey == key })
         desc.sortBy = [.init(\.date, order: .reverse)]
         monthExpenses = (try? ctx.fetch(desc)) ?? []
-    }
-    
-    private func handleDeepLinkIfNeeded() {
-        guard let month = deepLinkMonth else { return }
-        selectedMonth = month
-        Task {
-            await handleAddExpenseTap()
-        }
-        deepLinkMonth = nil    // consume the trigger so it doesn’t re-open
     }
 }
 

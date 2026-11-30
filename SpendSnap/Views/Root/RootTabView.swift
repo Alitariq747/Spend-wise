@@ -8,18 +8,32 @@
 import SwiftUI
 import SwiftData
 
+extension Notification.Name {
+    /// Posted when the add-expense sheet closes, so screens that fetch by hand
+    /// refetch (a sheet doesn't re-run `onAppear` underneath it).
+    static let spendWiseDidCloseAddExpense = Notification.Name("spendWiseDidCloseAddExpense")
+}
+
 enum MainTab: Hashable {
     case home, history, cards, insights
 }
 
 /// The four tabs (D39) on the system tab bar: Liquid Glass on iOS 26, and
 /// VoiceOver, the keyboard, right to left and the large content viewer for free.
-/// Settings opens from Home.
+/// Settings opens from Home. It also owns adding an expense, for the + on Home
+/// and History and the widget link.
 struct RootTabView: View {
     @Bindable var settings: Settings
+    @EnvironmentObject private var storeKit: StoreKitManager
+    @Query(sort: \CategoryEntity.name) private var categories: [CategoryEntity]
     @State private var selection: MainTab = .home
 
-    @State private var deepLinkMonthForHistory: Date? = nil
+    @State private var addMonth = Date()
+    @State private var showAddExpense = false
+    @State private var showCategoryPrompt = false
+    @State private var addCategoryAfterPrompt = false
+    @State private var showAddCategory = false
+    @State private var showGoPro = false
 
     var body: some View {
         TabView(selection: $selection) {
@@ -29,7 +43,7 @@ struct RootTabView: View {
             }
             tab(.history, title: String(localized: "tab.history", defaultValue: "History", comment: "Tab bar label, a quarter of the width: keep it short. The screen keeps its full title."),
                 systemImage: "clock.arrow.circlepath") {
-                HistoryView(deepLinkMonth: $deepLinkMonthForHistory)
+                HistoryView()
             }
             tab(.cards, title: String(localized: "tab.billsAndCards", defaultValue: "Bills & Cards", comment: "Tab bar label, a quarter of the width: keep it short. The screen keeps its full title."),
                 systemImage: "creditcard") {
@@ -49,11 +63,56 @@ struct RootTabView: View {
             case .dark: return .dark
             }
         }())
+        .environment(\.addExpense, startAddExpense)
+        // The widget's +: the form opens over whichever tab is showing.
         .onOpenURL { url in
             guard url.scheme == "SpendWise",
                   url.host == "addExpense" else { return }
-            deepLinkMonthForHistory = Date()
-            selection = .history
+            startAddExpense(in: Date())
+        }
+        .sheet(isPresented: $showAddExpense, onDismiss: {
+            NotificationCenter.default.post(name: .spendWiseDidCloseAddExpense, object: nil)
+        }) {
+            // Today's form, until 3.5a rebuilds it with `SheetHeader`.
+            NavigationStack {
+                AddExpenseSheet(month: $addMonth)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("Close") { showAddExpense = false }
+                        }
+                    }
+            }
+        }
+        .sheet(isPresented: $showCategoryPrompt, onDismiss: {
+            if addCategoryAfterPrompt {
+                addCategoryAfterPrompt = false
+                showAddCategory = true
+            }
+        }) {
+            AddCategoryPromptSheet(
+                onAddCategory: {
+                    addCategoryAfterPrompt = true
+                    showCategoryPrompt = false
+                },
+                onDismiss: { showCategoryPrompt = false }
+            )
+        }
+        .sheet(isPresented: $showAddCategory) {
+            AddCategorySheet(activeMonth: addMonth)
+        }
+        .sheet(isPresented: $showGoPro) {
+            GoProSheet()
+                .presentationDetents([.large])
+        }
+    }
+
+    /// Pro first, then a category, then the form for that month.
+    private func startAddExpense(in month: Date) {
+        addMonth = month
+        Task { @MainActor in
+            await storeKit.requirePro({
+                if categories.isEmpty { showCategoryPrompt = true } else { showAddExpense = true }
+            }, otherwise: { showGoPro = true })
         }
     }
 

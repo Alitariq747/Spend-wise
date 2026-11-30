@@ -10,17 +10,11 @@ import SwiftData
 
 struct HomeView: View {
     @Environment(\.modelContext) private var ctx
-    @EnvironmentObject private var storeKit: StoreKitManager
     @Query(sort: \CategoryEntity.name) private var categories: [CategoryEntity]
-    @Environment(\.colorScheme) private var colorScheme
     
     @State private var selectedMonth = Date()
     @State private var showAddBudget: Bool = false
     @State private var showAddCategorySheet: Bool = false
-    @State private var showAddExpenseSheet = false
-    @State private var showAddCategoryPrompt = false
-    @State private var pendingCategoryFromPrompt = false
-    @State private var showGoProSheet = false
     @State private var showSettings = false
 
   
@@ -76,19 +70,6 @@ struct HomeView: View {
     
     @State private var showCategoryDetailSheet: Bool = false
     
-    private func presentAddExpense() {
-        if categories.isEmpty {
-            showAddCategoryPrompt = true
-        } else {
-            showAddExpenseSheet = true
-        }
-    }
-
-    @MainActor
-    private func handleAddExpenseTap() async {
-        await storeKit.requirePro(presentAddExpense, otherwise: { showGoProSheet = true })
-    }
-
 
     var body: some View {
         
@@ -149,34 +130,9 @@ struct HomeView: View {
             }
             .padding()
         }
-            VStack {
-                Spacer()
-                
-                HStack {
-                    Spacer()
-                    Button {
-                        Task {
-                            await handleAddExpenseTap()
-                        }
-                    } label: {
-                        Image(systemName: "plus")
-                            .font(.system(size: 20, weight: .bold))
-                            .foregroundColor(colorScheme == .dark ? .black : .white)   // icon color
-                            .padding(12)
-                            .background(
-                                Circle()
-                                    .fill(colorScheme == .dark ? Color.white : Color.black) // bg color
-                            )
-                            .shadow(color: .black.opacity(0.08), radius: 12, x: 0, y: 6)
-                    }
-                    .accessibilityLabel("Add expense")
-                    
-                }
-                .padding(.trailing, 25)
-                .padding(.bottom, 20)
-            }
+        .clearsFloatingAddButton()
     }
-        
+        .overlay(alignment: .bottomTrailing) { FloatingAddButton(month: selectedMonth) }
         .onChange(of: selectedMonth) {
             fetchBudget()
             fetchExpenses()
@@ -194,24 +150,6 @@ struct HomeView: View {
         .sheet(isPresented: $showAddCategorySheet, content: {
             AddCategorySheet(activeMonth: selectedMonth)
         })
-        .sheet(isPresented: $showGoProSheet) {
-            GoProSheet()
-                .presentationDetents([.large])
-        }
-        .sheet(isPresented: $showAddCategoryPrompt, onDismiss: {
-            if pendingCategoryFromPrompt {
-                pendingCategoryFromPrompt = false
-                showAddCategorySheet = true
-            }
-        }) {
-            AddCategoryPromptSheet(
-                onAddCategory: {
-                    pendingCategoryFromPrompt = true
-                    showAddCategoryPrompt = false
-                },
-                onDismiss: { showAddCategoryPrompt = false }
-            )
-        }
         .presentationDetents([.large])
         .navigationTitle("")
         .navigationDestination(isPresented: $showSettings) {
@@ -219,9 +157,6 @@ struct HomeView: View {
                 .navigationTitle("Settings")
                 .navigationBarTitleDisplayMode(.inline)
         }
-        .navigationDestination(isPresented: $showAddExpenseSheet, destination: {
-            AddExpenseSheet(month: $selectedMonth)
-        })
         .onAppear {
             fetchBudget()
             fetchExpenses()
@@ -232,6 +167,9 @@ struct HomeView: View {
             monthExpenses = []
             budgetForMonth = 0
             chosenCategory = nil
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .spendWiseDidCloseAddExpense)) { _ in
+            fetchExpenses()
         }
 
     }

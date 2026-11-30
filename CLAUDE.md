@@ -112,7 +112,7 @@ Every amount on screen goes through `Money.format(_:code:)` (`Services/Money.swi
 Two data-access styles coexist, deliberately:
 
 - `@Query` for lists that should track the store live (categories, cards, the settings row).
-- Manual `FetchDescriptor` into `@State` arrays for month-scoped data (`HomeView.monthExpenses`, `HistoryView`, `InsightsView`), refetched on `onAppear` and month change.
+- Manual `FetchDescriptor` into `@State` arrays for month-scoped data (`HomeView.monthExpenses`, `HistoryView`, `InsightsView`), refetched on `onAppear` and month change. A sheet doesn't re-run `onAppear` underneath it, so Home and History also refetch on `.spendWiseDidCloseAddExpense`.
 
 Those hand-fetched caches hold strong references that a delete does not sweep, so **"Delete all data" posts `.spendWiseDidDeleteAllData`** (defined in `SettingsView.swift`) and every screen holding such a cache clears it in an `onReceive`. Any new screen that caches models by hand must do the same, or SwiftUI will render a body against an invalidated object.
 
@@ -124,7 +124,7 @@ Three static widgets in `SpendWiseWidgets/`: Month Overview (medium), Weekly Spe
 
 Widgets never observe the store, so **any mutation in the app must call `WidgetRefresh.reloadAll()` after `context.save()`** — currency changes, expense/budget/category/card edits. Existing call sites are the reference.
 
-Deep link: widgets use `SpendWise://addExpense`; `RootTabView.onOpenURL` handles it by switching to the History tab with a deep-link month binding.
+Adding an expense has one entry point: `RootTabView` provides `\.addExpense` (a `(Date) -> Void` in the environment), which runs the Pro gate, the add-a-category prompt, then the form in a sheet for that month, and posts `.spendWiseDidCloseAddExpense` when the sheet closes. `FloatingAddButton(month:)` (Home and History) calls it. Deep link: widgets use `SpendWise://addExpense`; `RootTabView.onOpenURL` calls the same flow for the current month, over whichever tab is showing.
 
 ## Notifications
 
@@ -134,7 +134,7 @@ Deep link: widgets use `SpendWise://addExpense`; `RootTabView.onOpenURL` handles
 
 `StoreKitManager` (StoreKit 2) is the single source of truth for entitlement. Products `sw1` (monthly), `sw2` (yearly) and `sw_lifetime` (non-consumable), subscription group `21928894`; `SpendWise Pro.storekit` is the local testing configuration.
 
-Pro is **`storeKit.hasPro`**: an active `sw1`/`sw2` or the Lifetime non-consumable `sw_lifetime`. The persisted `Settings.proUnlocked` field exists but is not what gates anything. Every gate goes through `await storeKit.requirePro(action, otherwise: { showGoProSheet = true })`, which loads entitlements first if needed (see `HomeView.handleAddExpenseTap`, `HistoryView`, `CreditCardView`). `hasLifetime`/`hasSubscription` are only for showing what the user owns (Settings). The paywall is also shown once right after onboarding completes.
+Pro is **`storeKit.hasPro`**: an active `sw1`/`sw2` or the Lifetime non-consumable `sw_lifetime`. The persisted `Settings.proUnlocked` field exists but is not what gates anything. Every gate goes through `await storeKit.requirePro(action, otherwise: { showGoProSheet = true })`, which loads entitlements first if needed (see `RootTabView.startAddExpense`, `CreditCardView`). `hasLifetime`/`hasSubscription` are only for showing what the user owns (Settings). The paywall is also shown once right after onboarding completes.
 
 Purchases can only be tested by running from Xcode with `SpendWise Pro.storekit` set as the scheme's StoreKit Configuration (not committed). `simctl launch` never uses it.
 

@@ -246,6 +246,8 @@ struct AddExpenseSheet: View {
                         .disabled(!canSave)
                     }
                 }
+                // Opened for a past month: start on its last day, not today.
+                .onAppear { if !isDateOK { date = upperBound } }
                 .overlay(alignment: .bottom) {
                     if showToast {
                         HStack(spacing: 8) {
