@@ -8,86 +8,60 @@
 import SwiftUI
 import SwiftData
 
+enum MainTab: Hashable {
+    case home, history, cards, insights
+}
+
+/// The four tabs (D39) on the system tab bar: Liquid Glass on iOS 26, and
+/// VoiceOver, the keyboard, right to left and the large content viewer for free.
+/// Settings opens from Home.
 struct RootTabView: View {
-    @Environment(\.modelContext) private var modelContext
     @Bindable var settings: Settings
     @State private var selection: MainTab = .home
-    
-    @State private var isKeyboardVisible = false
-    
-  
-    
+
     @State private var deepLinkMonthForHistory: Date? = nil
-    
+
     var body: some View {
-        let appearance = settings.appearance
-        
-        ZStack(alignment: .bottom) {
-                  TabView(selection: $selection) {
-                      NavigationStack { HomeView() }
-                          .tag(MainTab.home)
-
-                      NavigationStack { HistoryView(deepLinkMonth: $deepLinkMonthForHistory) }
-                          .tag(MainTab.history)
-
-                      NavigationStack { CreditCardView() }
-                          .tag(MainTab.cards)
-
-                      NavigationStack { InsightsView() }
-                          .tag(MainTab.insights)
-                      
-                      NavigationStack { SettingsView() }
-                          .tag(MainTab.settings)
-                  }
-                  // hide the system tab bar
-                  .toolbar(.hidden, for: .tabBar)
-
-                
-            if !isKeyboardVisible {
-                           CustomTabBar(selection: $selection)
-                       }
-              }
+        TabView(selection: $selection) {
+            tab(.home, title: String(localized: "tab.home", defaultValue: "Home", comment: "Tab bar label, a quarter of the width: keep it short. The screen keeps its full title."),
+                systemImage: "house") {
+                HomeView()
+            }
+            tab(.history, title: String(localized: "tab.history", defaultValue: "History", comment: "Tab bar label, a quarter of the width: keep it short. The screen keeps its full title."),
+                systemImage: "clock.arrow.circlepath") {
+                HistoryView(deepLinkMonth: $deepLinkMonthForHistory)
+            }
+            tab(.cards, title: String(localized: "tab.billsAndCards", defaultValue: "Bills & Cards", comment: "Tab bar label, a quarter of the width: keep it short. The screen keeps its full title."),
+                systemImage: "creditcard") {
+                CreditCardView()
+            }
+            tab(.insights, title: String(localized: "tab.insights", defaultValue: "Insights", comment: "Tab bar label, a quarter of the width: keep it short. The screen keeps its full title."),
+                systemImage: "chart.bar") {
+                InsightsView()
+            }
+        }
+        // Juniper marks the selected tab; each tab's content resets it below.
+        .tint(.juniper)
         .preferredColorScheme({
-            switch appearance {
-            case .system:
-                return nil
-            case .light:
-                return .light
-            case .dark:
-                return .dark
+            switch settings.appearance {
+            case .system: return nil
+            case .light: return .light
+            case .dark: return .dark
             }
         }())
-        .ignoresSafeArea(edges:.bottom)
-        .onReceive(NotificationCenter.default.publisher(
-                    for: UIResponder.keyboardWillShowNotification
-                )) { _ in
-                    withAnimation(.easeOut(duration: 0.25)) {
-                        isKeyboardVisible = true
-                    }
-                }
-                .onReceive(NotificationCenter.default.publisher(
-                    for: UIResponder.keyboardWillHideNotification
-                )) { _ in
-                    withAnimation(.easeOut(duration: 0.25)) {
-                        isKeyboardVisible = false
-                    }
-                }
-      
         .onOpenURL { url in
             guard url.scheme == "SpendWise",
                   url.host == "addExpense" else { return }
-
-            // If you passed a date from the widget as a query item, parse it here.
-            // For now, just use today's date – AddExpenseSheet will derive the month.
-            let monthFromWidget = Date()
-
-            deepLinkMonthForHistory = monthFromWidget
+            deepLinkMonthForHistory = Date()
             selection = .history
         }
     }
-    
-}
 
-//#Preview {
-//    RootTabView(settings: Settings())
-//}
+    private func tab<Content: View>(_ tab: MainTab, title: String, systemImage: String,
+                                    @ViewBuilder content: () -> Content) -> some View {
+        NavigationStack { content() }
+            .tint(nil)
+            .tabItem { Label(title, systemImage: systemImage) }
+            .tag(tab)
+    }
+}

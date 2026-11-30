@@ -21,6 +21,7 @@ struct HomeView: View {
     @State private var showAddCategoryPrompt = false
     @State private var pendingCategoryFromPrompt = false
     @State private var showGoProSheet = false
+    @State private var showSettings = false
 
   
     @State private var budgetForMonth: Decimal = 0
@@ -111,7 +112,9 @@ struct HomeView: View {
                     }
                     .accessibilityLabel("Edit budget")
                     .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 8))
-                    
+
+                    // Settings lives here, not in a tab (D39). The header is rebuilt in 3.8.
+                    IconButton("Settings", systemImage: "gearshape") { showSettings = true }
                 }
                 
                 MonthlyOverview(onTapped: {
@@ -211,6 +214,11 @@ struct HomeView: View {
         }
         .presentationDetents([.large])
         .navigationTitle("")
+        .navigationDestination(isPresented: $showSettings) {
+            SettingsView()
+                .navigationTitle("Settings")
+                .navigationBarTitleDisplayMode(.inline)
+        }
         .navigationDestination(isPresented: $showAddExpenseSheet, destination: {
             AddExpenseSheet(month: $selectedMonth)
         })

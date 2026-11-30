@@ -347,6 +347,9 @@
     "Save Budget" : {
 
     },
+    "Settings" : {
+
+    },
     "Sign in to iCloud in Settings to sync your %@ data across devices." : {
 
     },
@@ -427,6 +430,54 @@
     },
     "of %@" : {
 
+    },
+    "tab.billsAndCards" : {
+      "comment" : "Tab bar label, a quarter of the width: keep it short. The screen keeps its full title.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Bills & Cards"
+          }
+        }
+      }
+    },
+    "tab.history" : {
+      "comment" : "Tab bar label, a quarter of the width: keep it short. The screen keeps its full title.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "History"
+          }
+        }
+      }
+    },
+    "tab.home" : {
+      "comment" : "Tab bar label, a quarter of the width: keep it short. The screen keeps its full title.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Home"
+          }
+        }
+      }
+    },
+    "tab.insights" : {
+      "comment" : "Tab bar label, a quarter of the width: keep it short. The screen keeps its full title.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Insights"
+          }
+        }
+      }
     },
     "•" : {
 
