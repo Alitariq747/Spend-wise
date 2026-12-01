@@ -53,14 +53,20 @@ extension ButtonStyle where Self == PressableButtonStyle {
 
 /// A round icon-only button. The title is required: VoiceOver speaks it, and
 /// the large content viewer shows it, so no icon button goes unlabelled.
+/// `prominent` is a sheet's confirm action (the checkmark opposite Close):
+/// Juniper with the icon in canvas, dimmed while disabled.
 struct IconButton: View {
     let title: LocalizedStringKey
     let systemImage: String
+    var prominent = false
     let action: () -> Void
+    @Environment(\.isEnabled) private var isEnabled
 
-    init(_ title: LocalizedStringKey, systemImage: String, action: @escaping () -> Void) {
+    init(_ title: LocalizedStringKey, systemImage: String, prominent: Bool = false,
+         action: @escaping () -> Void) {
         self.title = title
         self.systemImage = systemImage
+        self.prominent = prominent
         self.action = action
     }
 
@@ -69,9 +75,10 @@ struct IconButton: View {
             Label(title, systemImage: systemImage)
                 .labelStyle(.iconOnly)
                 .font(.system(size: 16, weight: .bold))
-                .foregroundStyle(Color.ink)
+                .foregroundStyle(prominent ? Color.canvas : .ink)
                 .frame(width: Space.touchTarget, height: Space.touchTarget)
-                .background(Color.sunken, in: Circle())
+                .background(prominent ? Color.juniper : .sunken, in: Circle())
+                .opacity(isEnabled ? 1 : 0.4)
                 .contentShape(Circle())
         }
         .buttonStyle(.pressable)

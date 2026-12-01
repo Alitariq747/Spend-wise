@@ -2,8 +2,8 @@ import SwiftUI
 import SwiftData
 
 /// The one expense form, for adding (in a month) and editing. Amount first,
-/// the merchant optional, the date and payment as pills. The keypad comes in
-/// 3.5b and the category tiles in 3.6.
+/// on its own keypad, the merchant optional, the date and payment as pills.
+/// The category tiles come in 3.6.
 struct ExpenseForm: View {
     @Environment(\.modelContext) private var ctx
     @Environment(\.dismiss) private var dismiss
@@ -25,6 +25,7 @@ struct ExpenseForm: View {
     @State private var showCalendar = false
     @State private var showDeleteConfirm = false
     @State private var saveFailed = false
+    @FocusState private var typingMerchant: Bool
 
     /// Adding in `month`: its first day up to today, starting on the latest of those.
     init(month: Date) {
@@ -49,37 +50,52 @@ struct ExpenseForm: View {
         _category = State(initialValue: expense?.category)
     }
 
+    private var currencyCode: String { settingsRow.first?.currencyCode ?? Settings.defaultCurrencyCode }
     private var amount: Decimal? { AmountParser.parse(amountText).flatMap { $0 > 0 ? $0 : nil } }
     private var canSave: Bool { amount != nil && category != nil && (method == .cash || card != nil) }
 
     var body: some View {
         VStack(spacing: 0) {
             SheetHeader(onClose: { dismiss() }) {
-                if expense != nil {
-                    IconButton("Delete expense", systemImage: "trash") { showDeleteConfirm = true }
-                }
+                IconButton(expense == nil ? "Add expense" : "Save changes", systemImage: "checkmark",
+                           prominent: true, action: save)
+                    .disabled(!canSave)
             }
             .padding(.horizontal, Space.margin)
             ScrollView {
                 VStack(spacing: Space.s12) {
-                    amountField
+                    AmountDisplay(text: amountText, code: currencyCode)
+                        .padding(.top, Space.s24)
+                        .onTapGesture { typingMerchant = false }
                     TextField("Add a merchant or note", text: $merchant)
                         .multilineTextAlignment(.center)
                         .foregroundStyle(.ink)
+                        .focused($typingMerchant)
                         .onChange(of: merchant) { _, new in
                             if new.count > 40 { merchant = String(new.prefix(40)) } // capped as you type
                         }
                     pills
                     CategorySelector(categories: categories, selected: $category)
                         .padding(.top, Space.s16)
+                    if expense != nil {
+                        Button { showDeleteConfirm = true } label: {
+                            Text("Delete expense")
+                                .font(.headline)
+                                .foregroundStyle(.coralText)
+                                .frame(maxWidth: .infinity, minHeight: Space.touchTarget)
+                        }
+                        .buttonStyle(.pressable)
+                        .padding(.vertical, Space.s16)
+                    }
                 }
                 .padding(.horizontal, Space.margin)
             }
             .scrollDismissesKeyboard(.interactively)
-            Button(expense == nil ? "Add expense" : "Save changes", action: save)
-                .buttonStyle(.primary)
-                .disabled(!canSave)
-                .padding(Space.margin)
+            // The keyboard stands in for the keypad while a merchant is typed.
+            if !typingMerchant {
+                AmountKeypad(text: $amountText, decimals: AmountEntry.maxDecimals(code: currencyCode))
+                    .padding(Space.margin)
+            }
         }
         .padding(.top, Space.s16)
         .presentationBackground(Color.canvas)
@@ -97,21 +113,6 @@ struct ExpenseForm: View {
             Text("This can't be undone.")
         }
         .alert("Couldn't save that expense. Please try again.", isPresented: $saveFailed) {}
-    }
-
-    /// Typed with the system decimal pad until 3.5b's keypad.
-    private var amountField: some View {
-        HStack(alignment: .firstTextBaseline, spacing: Space.s4) {
-            Text(verbatim: CurrencyUtil.symbol(for: settingsRow.first?.currencyCode ?? Settings.defaultCurrencyCode))
-                .amountFont(size: 28)
-                .foregroundStyle(.inkTertiary)
-            TextField(text: $amountText, prompt: Text(verbatim: "0")) { Text("Amount") }
-                .keyboardType(.decimalPad)
-                .amountFont(size: 56)
-                .foregroundStyle(.ink)
-                .fixedSize()
-        }
-        .padding(.top, Space.s24)
     }
 
     /// Side by side, stacked at accessibility text sizes so neither truncates.
