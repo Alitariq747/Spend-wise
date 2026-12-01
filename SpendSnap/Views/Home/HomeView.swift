@@ -173,13 +173,7 @@ struct HomeView: View {
     }
     
     private func fetchEarliestMonth() {
-        var expenses = FetchDescriptor<Expense>(sortBy: [SortDescriptor(\.date)])
-        expenses.fetchLimit = 1
-        var budgets = FetchDescriptor<Budget>(predicate: #Predicate { $0.monthKey != "" },
-                                              sortBy: [SortDescriptor(\.monthKey)])
-        budgets.fetchLimit = 1
-        let firstBudget = (try? ctx.fetch(budgets))?.first.flatMap { MonthUtil.date(fromKey: $0.monthKey) }
-        earliestMonth = [(try? ctx.fetch(expenses))?.first?.date, firstBudget].compactMap { $0 }.min() ?? Date()
+        earliestMonth = ctx.earliestDataMonth()
     }
 
     private func fetchExpenses() {

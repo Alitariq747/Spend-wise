@@ -165,6 +165,9 @@
     "Car" : {
 
     },
+    "Card" : {
+
+    },
     "Card Color" : {
 
     },
@@ -447,6 +450,9 @@
     "No budget was set." : {
 
     },
+    "No expenses in %@." : {
+
+    },
     "No expenses in this cycle" : {
 
     },
@@ -460,6 +466,9 @@
 
     },
     "Only for %@." : {
+
+    },
+    "Opens the expense" : {
 
     },
     "Parking" : {
@@ -697,6 +706,9 @@
 
     },
     "Wine glass" : {
+
+    },
+    "Yesterday" : {
 
     },
     "You stayed within budget." : {
