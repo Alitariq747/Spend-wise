@@ -38,14 +38,15 @@ struct SettingsView: View {
     @State private var showDeleteResultAlert: Bool = false
     @State private var deleteResultTitle: String = ""
     @State private var deleteResultMessage: String = ""
-    
+    @State private var showSaveFailedAlert = false
+
     @StateObject private var iCloudVM = ICloudStatusViewModel()
     @EnvironmentObject private var storeKit: StoreKitManager
     @State private var showICloudToast = false
     @State private var showNotificationToast = false
-    
+
     private static let manageSubscriptionsURL = URL(string: "https://apps.apple.com/account/subscriptions")!
-    
+
     private var hasPro: Bool {
         storeKit.hasPro
     }
@@ -54,303 +55,107 @@ struct SettingsView: View {
     private var isLifetimeOnly: Bool {
         storeKit.hasLifetime && !storeKit.hasSubscription
     }
-    
-    private var subscriptionStatusText: String {
-        guard storeKit.isEntitlementsLoaded else { return "Checking..." }
-        if storeKit.hasLifetime { return String(localized: "Lifetime") }
-        return hasPro ? "Subscription Active" : "No Subscription Active"
+
+    private var subscriptionStatus: Text {
+        guard storeKit.isEntitlementsLoaded else { return Text("Checking…") }
+        if storeKit.hasLifetime { return Text("Lifetime") }
+        return hasPro ? Text("Active") : Text("Not active")
     }
-    
+
     /// "Manage" whenever a subscription is active — even alongside Lifetime, so
     /// the user can cancel a subscription they no longer need.
-    private var subscriptionBadgeText: String? {
-        guard storeKit.isEntitlementsLoaded, !isLifetimeOnly else { return nil }
-        return hasPro ? "Manage" : "Upgrade"
+    private var subscriptionTrailing: SettingsTrailing {
+        guard storeKit.isEntitlementsLoaded, !isLifetimeOnly else { return .none }
+        return .action(hasPro ? "Manage" : "Upgrade")
     }
-    
-    private func labelForStatus(_ status: ICloudStatus) -> String {
-           switch status {
-           case .unknown, .couldNotDetermine:
-               return "Checking…"
-           case .available:
-               return "Enabled"
-           case .noAccount:
-               return "Sign in"
-           case .restricted:
-               return "Restricted"
-           case .temporarilyUnavailable:
-               return "Unavailable temporarily"
-           }
-       }
 
-    
+    private func labelForStatus(_ status: ICloudStatus) -> Text {
+        switch status {
+        case .unknown, .couldNotDetermine: Text("Checking…")
+        case .available: Text("On")
+        case .noAccount: Text("Sign in")
+        case .restricted: Text("Restricted")
+        case .temporarilyUnavailable: Text("Unavailable for now")
+        }
+    }
+
+    private func appearanceName(_ appearance: AppAppearance) -> Text {
+        switch appearance {
+        case .system: Text("System")
+        case .light: Text("Light")
+        case .dark: Text("Dark")
+        }
+    }
+
+    private func reminderName(_ level: ReminderLevel) -> Text {
+        switch level {
+        case .quiet: Text("Quiet")
+        case .subtle: Text("Subtle & gentle")
+        case .aggressive: Text("Aggressive")
+        }
+    }
+
+    // Sections in their final order (3.12). Security (7.2) and Bills & alerts
+    // (5.5) are left out until they have a row: an empty card looks broken.
     var body: some View {
-        
-        
-        let symbol = CurrencyUtil.symbol(for: settings?.currencyCode ?? Settings.defaultCurrencyCode)
-        
-       
-            
-            ScrollView {
-               
-                Text("💸")
-                    .font(.system(size: 24, weight: .bold))
-                    .padding()
-                    .background(Color(.systemGray6), in: Circle())
-                
-             
-                // Parent settings VStack
-                VStack(alignment: .leading) {
-                    Text("Subscription")
-                        .font(.system(size: 16, weight: .medium))
-                        .foregroundStyle(.primary)
-                    
-                    HStack(spacing: 12) {
-                        Image(systemName: storeKit.isEntitlementsLoaded ? (hasPro ? "checkmark.seal.fill" : "crown.fill") : "clock")
-                            .font(.system(size: 18, weight: .semibold))
-                            .foregroundStyle(storeKit.isEntitlementsLoaded ? (hasPro ? Color.green.opacity(0.8) : Color.orange.opacity(0.9)) : Color.secondary)
-                        
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Pro Plan")
-                                .font(.system(size: 15, weight: .semibold))
-                            Text(subscriptionStatusText)
-                                .font(.system(size: 12, weight: .regular))
-                                .foregroundStyle(.secondary)
-                        }
-                        
-                        Spacer()
-                        
-                        if let badgeText = subscriptionBadgeText {
-                            Text(badgeText)
-                                .font(.system(size: 12, weight: .semibold))
-                                .foregroundStyle(hasPro ? .primary : Color.white)
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 6)
-                                .background(hasPro ? Color(.systemGray5) : Color.black, in: Capsule())
-                        }
-                        
-                        if !isLifetimeOnly {
-                            Image(systemName: "chevron.right")
-                                .font(.system(size: 11, weight: .semibold))
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-                    .padding(.horizontal)
-                    .padding(.vertical, 16)
-                    .background(Color(.systemGray6), in: RoundedRectangle(cornerRadius: 12))
-                    .contentShape(Rectangle())
-                    .onTapGesture {
-                        handleSubscriptionTap()
-                    }
-                    .allowsHitTesting(storeKit.isEntitlementsLoaded && !isLifetimeOnly)
-                    
-                    if storeKit.isEntitlementsLoaded && !hasPro {
-                        Button {
-                            Task {
-                                await restorePurchasesFromSettings()
-                            }
-                        } label: {
-                            HStack(spacing: 12) {
-                                Image(systemName: "arrow.clockwise.circle.fill")
-                                    .font(.system(size: 18, weight: .semibold))
-                                    .foregroundStyle(.primary)
-
-                                Text("Restore Purchases")
-                                    .font(.system(size: 15, weight: .semibold))
-                                
-                                Spacer()
-                                
-                                if storeKit.isRestoring {
-                                    ProgressView()
-                                        .tint(.primary)
-                                } else {
-                                    Text("Restore")
-                                        .font(.system(size: 12, weight: .semibold))
-                                        .foregroundStyle(.white)
-                                        .padding(.horizontal, 10)
-                                        .padding(.vertical, 6)
-                                        .background(Color.black, in: Capsule())
-                                }
-
-                                Image(systemName: "chevron.right")
-                                    .font(.system(size: 11, weight: .semibold))
-                                    .foregroundStyle(.secondary)
-                            }
-                            .padding(.horizontal)
-                            .padding(.vertical, 16)
-                            .contentShape(Rectangle())
-                            .background(Color(.systemGray6), in: RoundedRectangle(cornerRadius: 12))
-                        }
-                        .buttonStyle(.plain)
-                        .disabled(storeKit.isRestoring)
-                    }
-                    
-                    // Currency Hstack
-                   Text("App Settings")
-                        .font(.system(size: 16, weight: .medium))
-                        .foregroundStyle(.primary)
-                        .padding(.top, 12)
-
-                    Currency(symbol: symbol) {
-                        showCurrencySheet = true
-                    }
- 
-                    // Appearance HStack
-                  AppearanceRow(settings: settings)
-                    
-                    // Notifications HStack
-                    Reminders(level: settings?.reminderLevel ?? .quiet) {
-                     
-                            showRemindersSheet = true
-                   
-                    }                  
-                    
-                    // HStack for widgets
-                    WidgetRow(onTap: {
-                        showWidgetInfoSheet = true
-                    })
-                    
-                  
-                    Text("iCloud")
-                         .font(.system(size: 16, weight: .medium))
-                         .foregroundStyle(.primary)
-                         .padding(.top, 12)
-                    // ICloud HStack
-                    Button {
-                               if iCloudVM.status != .available {
-                                   withAnimation {
-                                       showICloudToast = true
-                                   }
-                               }
-                           } label: {
-                               HStack {
-                                   Text("iCloud Sync")
-                                       .font(.system(size: 16, weight: .semibold))
-
-                                   Spacer()
-
-                                   Text(labelForStatus(iCloudVM.status))
-                                       .font(.system(size: 14, weight: .light))
-                                       .foregroundStyle(iCloudVM.status == .available ? .green : .secondary)
-                               }
-                               .padding(.horizontal)
-                               .padding(.vertical, 18)
-                               .contentShape(Rectangle())
-                               .background(Color(.systemGray6), in: RoundedRectangle(cornerRadius: 12))
-                           }
-                           .buttonStyle(.plain)
-                    
-                   
-                   
-                    
-                    
-                    Text("General")
-                         .font(.system(size: 16, weight: .medium))
-                         .foregroundStyle(.primary)
-                         .padding(.top, 12)
-                    
-                  
-                    Button {
-                        openUrl(AppInfo.privacyURL)
-                    } label: {
-                        PrivacyPolicyRow()
-                    }
-                    .buttonStyle(.plain)
-                    
-                    Button {
-                        openUrl(AppInfo.termsURL)
-                    } label: {
-                        TermsOfServiceRow()
-                    }
-                    .buttonStyle(.plain)
-                    Button {
-                        openUrl(AppInfo.supportURL)
-                    } label: {
-                        ContactUsRow()
-                    }
-                    .buttonStyle(.plain)
-                    
-                   RateUsRow {
-                       requestReview()
-                   }
-                    
+        ScrollView {
+            VStack(alignment: .leading, spacing: Space.s8) {
+                section("Plan") { planRows }
+                section("Preferences") { preferenceRows }
+                // Security (7.2): the Face ID lock goes here.
+                // Bills & alerts (5.5): card alerts and lead days go here.
+                section("Widgets & Shortcuts") {
+                    // 8.10 adds the Back Tap and Action Button guide here.
+                    SettingsRow(title: Text("Widgets")) { showWidgetInfoSheet = true }
                 }
-                .padding()
-              
-                
-             // Delete Button
-                Button {
-                    showDeleteConfirmation = true
-                } label: {
-                    Text("Delete All Data")
-                        .font(.system(size: 16, weight: .medium))
-                        .foregroundStyle(.white)
-                        .padding(.vertical, 12)
-                        .frame(maxWidth: .infinity)
-                        .background(Color.red, in: RoundedRectangle(cornerRadius: 12))
-                }
-                .buttonStyle(.plain)
-                .padding(.horizontal)
-                .confirmationDialog(
-                    "Delete All Data?",
-                    isPresented: $showDeleteConfirmation,
-                    titleVisibility: .visible
-                ) {
-                    Button("Delete", role: .destructive) { deleteAllSyncedData() }
-                    Button("Cancel", role: .cancel) { }
-                } message: {
-                    Text("This permanently removes your expenses, income, categories, budgets, cards, bills and savings goals from this device — and from your other devices once iCloud finishes syncing. Your currency, appearance, and reminder preferences are kept. This can't be undone.")
-                }
-
+                section("Data") { dataRows }
+                section("General") { generalRows }
             }
-            .padding(.vertical)
-           
-            .task {
-                        await iCloudVM.refresh()
-                        if !storeKit.isEntitlementsLoaded {
-                            await storeKit.refreshEntitlements()
-                        }
-                        if storeKit.products.isEmpty {
-                            await storeKit.loadProducts()
+            .padding(.horizontal, Space.margin)
+            .padding(.bottom, Space.s32)
+        }
+        .background(Color.canvas)
+        .task {
+            await iCloudVM.refresh()
+            if !storeKit.isEntitlementsLoaded {
+                await storeKit.refreshEntitlements()
+            }
+            if storeKit.products.isEmpty {
+                await storeKit.loadProducts()
+            }
+        }
+        .overlay(alignment: .bottom) {
+            if showICloudToast || showNotificationToast {
+                Text(showNotificationToast ? "Notifications are off. Enable them in iPhone Settings to receive reminders." : "Sign in to iCloud in Settings to sync your \(AppInfo.name) data across devices.")
+                    .font(.footnote)
+                    .foregroundStyle(Color.canvas)
+                    .padding(.horizontal, Space.s16)
+                    .padding(.vertical, Space.s12)
+                    .background(Capsule().fill(Color.ink))
+                    .padding(.horizontal, Space.margin)
+                    .padding(.bottom, Space.s20)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .onAppear {
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+                            withAnimation {
+                                showICloudToast = false
+                                showNotificationToast = false
+                            }
                         }
                     }
-            .overlay(alignment: .bottom) {
-                        if showICloudToast || showNotificationToast {
-                            Text(showNotificationToast ? "Notifications are off. Enable them in iPhone Settings to receive reminders." : "Sign in to iCloud in Settings to sync your \(AppInfo.name) data across devices.")
-                                .font(.system(size: 13))
-                                .foregroundColor(.white)
-                                .padding(.horizontal, 16)
-                                .padding(.vertical, 10)
-                                .background(
-                                    Capsule().fill(Color.black.opacity(0.85))
-                                )
-                                .padding(.bottom, 20)
-                                .transition(.move(edge: .bottom).combined(with: .opacity))
-                                .onAppear {
-                                    DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
-                                        withAnimation {
-                                            showICloudToast = false
-                                            showNotificationToast = false
-                                        }
-                                    }
-                                }
-                        }
-                    }
+            }
+        }
         .sheet(isPresented: $showCurrencySheet) {
-            CurrencyPickerSheet(allCurrencies: CurrencyOption.allCurrencies, selectedCode: settings?.currencyCode ?? Settings.defaultCurrencyCode) {
-                newCode in
-                settings?.currencyCode = newCode
-                try? modelContext.save()
-                // Every widget renders this symbol; without this they keep the
-                // old one until their next scheduled timeline refresh.
-                WidgetRefresh.reloadAll()
+            CurrencyPickerSheet(allCurrencies: CurrencyOption.allCurrencies, selectedCode: settings?.currencyCode ?? Settings.defaultCurrencyCode) { newCode in
+                // Every widget renders this symbol; without the reload they keep
+                // the old one until their next scheduled timeline refresh.
+                if saveSetting(\.currencyCode, newCode) { WidgetRefresh.reloadAll() }
             }
-                .presentationDetents([.medium])
+            .presentationDetents([.medium])
         }
         .sheet(isPresented: $showRemindersSheet) {
-            RemindersSelectionView(selectedReminderLevel: settings?.reminderLevel ?? .quiet) {  newLevel in
-                settings?.reminderLevel = newLevel
-                try? modelContext.save()
+            RemindersSelectionView(selectedReminderLevel: settings?.reminderLevel ?? .quiet) { newLevel in
+                guard saveSetting(\.reminderLevel, newLevel) else { return }
                 // Quiet has no times, so this clears the logging reminders only.
                 NotificationScheduler.replaceReminders(times: newLevel.times) {
                     DispatchQueue.main.async {
@@ -365,9 +170,14 @@ struct SettingsView: View {
         .sheet(isPresented: $showGoProSheet) {
             GoProSheet()
         }
-        .presentationDetents([.large])
         .sheet(isPresented: $showWidgetInfoSheet) {
             WidgetInfoSheet()
+        }
+        .confirmationDialog("Delete All Data?", isPresented: $showDeleteConfirmation, titleVisibility: .visible) {
+            Button("Delete", role: .destructive) { deleteAllSyncedData() }
+            Button("Cancel", role: .cancel) { }
+        } message: {
+            Text("This permanently removes your expenses, income, categories, budgets, cards, bills and savings goals from this device — and from your other devices once iCloud finishes syncing. Your currency, appearance, and reminder preferences are kept. This can't be undone.")
         }
         .alert("Restore Purchases", isPresented: $showRestoreAlert) {
             Button("OK", role: .cancel) { }
@@ -379,8 +189,110 @@ struct SettingsView: View {
         } message: {
             Text(deleteResultMessage)
         }
+        .alert("Couldn't Save Setting", isPresented: $showSaveFailedAlert) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            Text("Your change wasn't saved. Make sure your iPhone has free storage, then try again.")
+        }
     }
-    
+
+    /// A section header over one card of rows.
+    private func section(_ title: LocalizedStringKey, @ViewBuilder rows: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: Space.s8) {
+            SectionHeader(title: title)
+                .padding(.horizontal, Space.s16)
+            VStack(spacing: 0) { rows() }
+                .settingsCard()
+        }
+        .padding(.top, Space.s16)
+    }
+
+    @ViewBuilder private var planRows: some View {
+        let title = Text(verbatim: AppInfo.proName)
+        if storeKit.isEntitlementsLoaded && !isLifetimeOnly {
+            SettingsRow(title: title, value: subscriptionStatus, trailing: subscriptionTrailing) {
+                handleSubscriptionTap()
+            }
+        } else {
+            SettingsRowLabel(title: title, value: subscriptionStatus, trailing: .none)
+                .accessibilityElement(children: .combine)
+        }
+        if storeKit.isEntitlementsLoaded && !hasPro {
+            SettingsDivider()
+            SettingsRow(title: Text("Restore Purchases"), trailing: .none, isBusy: storeKit.isRestoring) {
+                Task { await restorePurchasesFromSettings() }
+            }
+            .disabled(storeKit.isRestoring)
+        }
+    }
+
+    @ViewBuilder private var preferenceRows: some View {
+        let code = settings?.currencyCode ?? Settings.defaultCurrencyCode
+        SettingsRow(title: Text("Currency"), value: Text(verbatim: code)) { showCurrencySheet = true }
+        SettingsDivider()
+        // The whole row opens the menu, which ticks the current choice.
+        Menu {
+            Picker(selection: Binding(get: { settings?.appearance ?? .system },
+                                      set: { saveSetting(\.appearance, $0) })) {
+                ForEach(AppAppearance.allCases, id: \.self) { appearanceName($0).tag($0) }
+            } label: {}
+        } label: {
+            SettingsRowLabel(title: Text("Appearance"),
+                             value: appearanceName(settings?.appearance ?? .system), trailing: .menu)
+        }
+        .buttonStyle(.pressable)
+        SettingsDivider()
+        SettingsRow(title: Text("Reminders"), value: reminderName(settings?.reminderLevel ?? .quiet)) {
+            showRemindersSheet = true
+        }
+    }
+
+    @ViewBuilder private var dataRows: some View {
+        // Only a missing or unavailable account has something to explain.
+        if iCloudVM.status == .available {
+            SettingsRowLabel(title: Text("iCloud Sync"), value: labelForStatus(iCloudVM.status), trailing: .none)
+                .accessibilityElement(children: .combine)
+        } else {
+            SettingsRow(title: Text("iCloud Sync"), value: labelForStatus(iCloudVM.status), trailing: .none) {
+                withAnimation { showICloudToast = true }
+            }
+        }
+        // 7.5 adds CSV export here, above the destructive row.
+        SettingsDivider()
+        SettingsRow(title: Text("Delete All Data"), trailing: .none, destructive: true) {
+            showDeleteConfirmation = true
+        }
+    }
+
+    @ViewBuilder private var generalRows: some View {
+        SettingsRow(title: Text("Privacy Policy"), trailing: .external) { openUrl(AppInfo.privacyURL) }
+        SettingsDivider()
+        SettingsRow(title: Text("Terms of Use"), trailing: .external) { openUrl(AppInfo.termsURL) }
+        SettingsDivider()
+        SettingsRow(title: Text("Contact Us"), trailing: .external) { openUrl(AppInfo.supportURL) }
+        SettingsDivider()
+        SettingsRow(title: Text("Rate \(AppInfo.name)")) { requestReview() }
+    }
+
+    /// Saves one change to the settings row. On failure the old value goes back
+    /// through its setter (so views that redrew with the new one redraw back,
+    /// as in `ExpenseForm`), the context rolls back, and an alert explains.
+    @discardableResult
+    private func saveSetting<Value>(_ keyPath: ReferenceWritableKeyPath<Settings, Value>, _ value: Value) -> Bool {
+        guard let settings else { return false }
+        let old = settings[keyPath: keyPath]
+        settings[keyPath: keyPath] = value
+        do {
+            try modelContext.save()
+            return true
+        } catch {
+            settings[keyPath: keyPath] = old
+            modelContext.rollback()
+            showSaveFailedAlert = true
+            return false
+        }
+    }
+
     private func handleSubscriptionTap() {
         guard storeKit.isEntitlementsLoaded, !isLifetimeOnly else { return }
         if hasPro {

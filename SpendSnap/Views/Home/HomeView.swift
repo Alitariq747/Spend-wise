@@ -143,7 +143,7 @@ struct HomeView: View {
         .navigationDestination(isPresented: $showSettings) {
             SettingsView()
                 .navigationTitle("Settings")
-                .navigationBarTitleDisplayMode(.inline)
+                .navigationBarTitleDisplayMode(.large)
         }
         .onAppear {
             fetchBudget()
