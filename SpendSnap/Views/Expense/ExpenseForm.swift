@@ -7,7 +7,6 @@ import SwiftData
 struct ExpenseForm: View {
     @Environment(\.modelContext) private var ctx
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.dynamicTypeSize) private var typeSize
     @Query(sort: \CategoryEntity.name) private var categories: [CategoryEntity]
     @Query(sort: \CreditCard.name) private var cards: [CreditCard]
     @Query(sort: Settings.oldestFirst) private var settingsRow: [Settings]
@@ -65,6 +64,7 @@ struct ExpenseForm: View {
             ScrollView {
                 VStack(spacing: Space.s12) {
                     AmountDisplay(text: amountText, code: currencyCode)
+                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge) // already ~80 points; leaves room for the tiles
                         .padding(.top, Space.s24)
                         .onTapGesture { typingMerchant = false }
                     TextField("Add a merchant or note", text: $merchant)
@@ -75,8 +75,8 @@ struct ExpenseForm: View {
                             if new.count > 40 { merchant = String(new.prefix(40)) } // capped as you type
                         }
                     pills
-                    CategorySelector(categories: categories, selected: $category)
-                        .padding(.top, Space.s16)
+                    CategoryTileRow(categories: categories, selected: $category)
+                        .padding(.top, Space.s8)
                     if expense != nil {
                         Button { showDeleteConfirm = true } label: {
                             Text("Delete expense")
@@ -115,11 +115,10 @@ struct ExpenseForm: View {
         .alert("Couldn't save that expense. Please try again.", isPresented: $saveFailed) {}
     }
 
-    /// Side by side, stacked at accessibility text sizes so neither truncates.
+    /// Side by side, the text capped at the largest standard size with the
+    /// large content viewer, so the category tiles fit above the keypad (3.6).
     private var pills: some View {
-        let layout = typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(spacing: Space.s8)) : AnyLayout(HStackLayout(spacing: Space.s8))
-        return layout {
+        HStack(spacing: Space.s8) {
             Button { showCalendar = true } label: {
                 Label {
                     Calendar.current.isDateInToday(date)
@@ -127,6 +126,8 @@ struct ExpenseForm: View {
                 } icon: { Image(systemName: "calendar") }
             }
             .buttonStyle(.chip)
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge) // before .popover, so the calendar keeps the user's size
+            .accessibilityShowsLargeContentViewer()
             .popover(isPresented: $showCalendar) {
                 DatePicker("Date", selection: $date, in: allowedDates, displayedComponents: .date)
                     .datePickerStyle(.graphical)
@@ -148,6 +149,8 @@ struct ExpenseForm: View {
                     icon: { Image(systemName: method == .cash ? "banknote" : "creditcard") }
             }
             .buttonStyle(.chip)
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+            .accessibilityShowsLargeContentViewer()
         }
     }
 
