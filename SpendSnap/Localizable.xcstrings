@@ -4,6 +4,18 @@
     "" : {
 
     },
+    "%@ left" : {
+
+    },
+    "%@ more assigned than your budget" : {
+
+    },
+    "%@ not assigned" : {
+
+    },
+    "%@ over" : {
+
+    },
     "%@ spent" : {
 
     },
@@ -54,6 +66,9 @@
     "Add a category first" : {
 
     },
+    "Add a category to see where your money goes." : {
+
+    },
     "Add a merchant or note" : {
 
     },
@@ -64,9 +79,6 @@
 
     },
     "Add expense" : {
-
-    },
-    "Add new category" : {
 
     },
     "Add your credit cards here to track cycles, stay under your limit, and never miss a payment." : {
@@ -172,6 +184,9 @@
 
     },
     "Cash" : {
+
+    },
+    "Categories" : {
 
     },
     "Category" : {
@@ -403,6 +418,9 @@
 
     },
     "Never over-spend!" : {
+
+    },
+    "New category" : {
 
     },
     "Next" : {
@@ -699,6 +717,9 @@
     "Your expenses, income, categories, budgets, cards, bills and savings goals have been removed. If iCloud sync is on, your other devices will update the next time they sync." : {
 
     },
+    "Your whole budget is assigned." : {
+
+    },
     "iCloud" : {
 
     },
@@ -718,6 +739,9 @@
 
     },
     "spent this month" : {
+
+    },
+    "spent · no budget" : {
 
     },
     "tab.billsAndCards" : {

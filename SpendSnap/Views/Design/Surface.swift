@@ -41,15 +41,27 @@ struct SectionHeader: View {
     var actionTitle: LocalizedStringKey? = nil
     var action: (() -> Void)? = nil
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// The action goes under the title at accessibility sizes, so neither is crushed.
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: Space.s8) {
+        let stacked = typeSize.isAccessibilitySize
+        let layout = AnyLayout.rowOrColumn(stacked, spacing: stacked ? Space.s12 : Space.s8)
+        return layout {
             Text(title)
                 .font(size == .large ? .sectionHeader : .smallLabel)
                 .foregroundStyle(size == .large ? Color.ink : Color.inkSecondary)
                 .accessibilityAddTraits(.isHeader)
-            Spacer(minLength: 0)
+            if !stacked { Spacer(minLength: 0) }
             if let actionTitle, let action {
-                Button(actionTitle, action: action)
+                // A 44-point hit area that takes no extra room, so the header's
+                // height (above the expense form's keypad) doesn't change.
+                Button(action: action) {
+                    Text(actionTitle)
+                        .padding(.vertical, Space.s12)
+                        .contentShape(Rectangle())
+                        .padding(.vertical, -Space.s12)
+                }
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(Color.juniper)
                     .buttonStyle(.pressable)

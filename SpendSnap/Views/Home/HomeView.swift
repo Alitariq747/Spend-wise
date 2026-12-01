@@ -64,15 +64,55 @@ struct HomeView: View {
         monthExpenses.filter { $0.category?.persistentModelID == category.persistentModelID }
     }
     
-    private func resolveBudget(for category: CategoryEntity) -> Decimal {
-        if let override = category.monthlyBudgets?.first(where: {$0.monthKey == monthKey}) {
-            return override.amount
-        } else {
-            return category.monthlyBudget
+    private var currencyCode: String {
+        settingsRow.first?.currencyCode ?? Settings.defaultCurrencyCode
+    }
+
+    /// The month's budget less what its categories are given (3.9). `nil` hides the
+    /// line: with no month budget or no category budget there's nothing to compare.
+    private var unassigned: Decimal? {
+        let assigned = categories.reduce(0 as Decimal) { $0 + $1.budget(for: monthKey) }
+        guard budgetForMonth > 0, assigned > 0 else { return nil }
+        return budgetForMonth - assigned
+    }
+
+    /// Words only, no colour: over-assigning spends nothing, and amber and coral
+    /// already mean close and over budget (D38).
+    private func assignmentLine(_ left: Decimal) -> Text {
+        if left > 0 { return Text("\(Money.format(left, code: currencyCode)) not assigned") }
+        if left < 0 { return Text("\(Money.format(-left, code: currencyCode)) more assigned than your budget") }
+        return Text("Your whole budget is assigned.")
+    }
+
+    /// The header's trailing slot is the action, as everywhere else; the
+    /// assignment line sits under the title. One column at accessibility sizes.
+    private var categoriesSection: some View {
+        VStack(alignment: .leading, spacing: Space.s12) {
+            VStack(alignment: .leading, spacing: 2) {
+                SectionHeader(title: "Categories", size: .large,
+                              actionTitle: categories.isEmpty ? nil : "New category",
+                              action: { showAddCategorySheet = true })
+                if let unassigned {
+                    assignmentLine(unassigned).font(.footnote).foregroundStyle(Color.inkSecondary)
+                }
+            }
+            if categories.isEmpty {
+                EmptyState("Add a category to see where your money goes.", systemImage: "square.grid.2x2",
+                           actionTitle: "New category") { showAddCategorySheet = true }
+            } else {
+                let columns = Array(repeating: GridItem(.flexible(), spacing: Space.s12, alignment: .top),
+                                    count: typeSize.isAccessibilitySize ? 1 : 2)
+                LazyVGrid(columns: columns, spacing: Space.s12) {
+                    ForEach(categories, id: \.self) { cat in
+                        HomeCategoryTile(category: cat, spent: categoryTotals[cat] ?? 0,
+                                         budget: cat.budget(for: monthKey), code: currencyCode) {
+                            chosenCategory = cat
+                        }
+                    }
+                }
+            }
         }
     }
-    
-    @State private var showCategoryDetailSheet: Bool = false
     
 
     var body: some View {
@@ -94,30 +134,7 @@ struct HomeView: View {
                              onEditBudget: { showAddBudget = true })
                     .padding(.bottom, Space.s8)
 
-                LazyVStack(spacing: 12) {
-                    ForEach(categories, id: \.self) { cat in
-                        let spent = categoryTotals[cat] ?? 0
-                        let budget = resolveBudget(for: cat)
-                        CategorySpendingCard(category: cat, spent: spent, budget: budget) {
-                            // open detail sheet
-                            chosenCategory = cat
-                            showCategoryDetailSheet = true
-                        }
-                    }
-                }
-                Button {
-                    showAddCategorySheet = true
-                } label: {
-                    Text( "Add new category")
-                        .font(.system(size: 14, weight: .regular))
-                        .foregroundStyle(Color(.systemGray2))
-                        .frame(maxWidth:.infinity, alignment: .center)
-                        .padding(.vertical, 12)
-                        .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: 12))
-                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color(.systemGray5)))
-                }
-                .padding(.top, categories.count == 0 ? -18 : -6)
-                .padding(.horizontal, 2)
+                categoriesSection
             }
             .padding()
         }

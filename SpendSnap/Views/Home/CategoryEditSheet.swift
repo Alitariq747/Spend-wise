@@ -51,7 +51,7 @@ struct CategoryEditSheet: View {
 
         // 2) figure out month-specific vs default budget
         let key = MonthUtil.monthKey(activeMonth)
-        if let override = category.monthlyBudgets?.first(where: { $0.monthKey == key }) {
+        if let override = CategoryMonthlyBudget.preferred(category.budgetRows(for: key)) {
             // this month has its own override
             _categoryBudget = State(initialValue: AmountParser.editString(override.amount))
             _budgetScope = State(initialValue: .thisMonth)
@@ -248,21 +248,19 @@ struct CategoryEditSheet: View {
             category.colorHex = tone.legacyHex
         }
 
-        // 2) month-aware budget
+        // 2) month-aware budget. Sync can leave a month more than one row (3.9):
+        // either scope leaves it with at most one.
+        let monthRows = category.budgetRows(for: activeMonthKey)
+        let kept = CategoryMonthlyBudget.preferred(monthRows)
         switch budgetScope {
         case .everyMonth:
-            // behave like AddCategorySheet: this value becomes the default
+            // This value becomes the default, so the month drops its own rows.
             category.monthlyBudget = newBudget
-
-            // for the active month, we want that same default,
-            // so remove any specific override for this month if it exists
-            if let override = category.monthlyBudgets?.first(where: { $0.monthKey == activeMonthKey }) {
-                modelContext.delete(override)
-            }
+            monthRows.forEach { modelContext.delete($0) }
 
         case .thisMonth:
-           
-            if let override = category.monthlyBudgets?.first(where: { $0.monthKey == activeMonthKey }) {
+            monthRows.filter { $0 !== kept }.forEach { modelContext.delete($0) }
+            if let override = kept {
                 override.amount = newBudget
                 override.updatedAt = Date()
             } else {
