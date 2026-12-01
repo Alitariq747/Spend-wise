@@ -4,6 +4,9 @@
     "" : {
 
     },
+    "%@ spent" : {
+
+    },
     "%@ • %lld expenses" : {
       "localizations" : {
         "en" : {
@@ -19,6 +22,19 @@
     },
     "%@, over budget" : {
 
+    },
+    "%lld days left" : {
+
+    },
+    "%lld days left · about %@ a day" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld days left · about %2$@ a day"
+          }
+        }
+      }
     },
     "0.00" : {
 
@@ -113,7 +129,10 @@
     "Budget (optional)" : {
 
     },
-    "Budgeted" : {
+    "Budget used" : {
+
+    },
+    "Budget used. Even pace today: %@" : {
 
     },
     "Budgeted: %@" : {
@@ -266,6 +285,9 @@
     "Enter your card name" : {
 
     },
+    "Even pace today" : {
+
+    },
     "Every month" : {
 
     },
@@ -341,7 +363,7 @@
     "Laptop" : {
 
     },
-    "Left" : {
+    "Last day of the month" : {
 
     },
     "Lifetime" : {
@@ -374,9 +396,6 @@
     "Mobile phone" : {
 
     },
-    "Monthly" : {
-
-    },
     "Mountains" : {
 
     },
@@ -399,6 +418,12 @@
 
     },
     "No budget" : {
+
+    },
+    "No budget set." : {
+
+    },
+    "No budget was set." : {
 
     },
     "No expenses in this cycle" : {
@@ -509,6 +534,9 @@
     "Scooter" : {
 
     },
+    "Set a budget" : {
+
+    },
     "Settings" : {
 
     },
@@ -519,6 +547,9 @@
 
     },
     "Shopping cart" : {
+
+    },
+    "Shows another month" : {
 
     },
     "Sign in to iCloud in Settings to sync your %@ data across devices." : {
@@ -581,9 +612,6 @@
     "The expense wasn't deleted. Make sure your iPhone has free storage, then try again." : {
 
     },
-    "This Week" : {
-
-    },
     "This can't be undone." : {
 
     },
@@ -594,6 +622,9 @@
 
     },
     "This removes the card. Existing expenses will stay, but their payment method/card link will be cleared." : {
+
+    },
+    "This week" : {
 
     },
     "This will delete this category and all expenses assigned to it. This action cannot be undone." : {
@@ -647,6 +678,21 @@
     "Wine glass" : {
 
     },
+    "You stayed within budget." : {
+
+    },
+    "You went over budget." : {
+
+    },
+    "You're on track." : {
+
+    },
+    "You're spending a little fast." : {
+
+    },
+    "You've gone over this month." : {
+
+    },
     "Your changes weren't saved. Make sure your iPhone has free storage, then try again." : {
 
     },
@@ -659,7 +705,19 @@
     "iCloud Sync" : {
 
     },
+    "left of %@" : {
+
+    },
     "of %@" : {
+
+    },
+    "over your %@ budget" : {
+
+    },
+    "spent in %@" : {
+
+    },
+    "spent this month" : {
 
     },
     "tab.billsAndCards" : {

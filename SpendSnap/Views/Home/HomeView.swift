@@ -11,6 +11,8 @@ import SwiftData
 struct HomeView: View {
     @Environment(\.modelContext) private var ctx
     @Query(sort: \CategoryEntity.name) private var categories: [CategoryEntity]
+    @Query(sort: Settings.oldestFirst) private var settingsRow: [Settings]
+    @Environment(\.dynamicTypeSize) private var typeSize
     
     @State private var selectedMonth = Date()
     @State private var showAddBudget: Bool = false
@@ -20,6 +22,8 @@ struct HomeView: View {
   
     @State private var budgetForMonth: Decimal = 0
     @State private var monthExpenses: [Expense] = []
+    /// The earliest month with an expense or a budget, for the month menu.
+    @State private var earliestMonth = Date()
     
     @State private var chosenCategory: CategoryEntity? = nil
     
@@ -76,33 +80,20 @@ struct HomeView: View {
         ZStack {
         ScrollView(.vertical, showsIndicators: false) {
             LazyVStack(alignment: .leading, spacing: 18) {
-                HStack {
-                    Text("💸")
-                        .font(.system(size: 20, weight: .bold))
-                    Spacer()
-                    MonthPicker(month: $selectedMonth, limitToCurrentMonth: true)
-                    Spacer()
-                    Button {
-                        showAddBudget = true
-                    } label: {
-                        Image(systemName: "pencil")
-                            .font(.system(size: 12, weight: .medium))
-                            .tint(Color(.systemGray))
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 6)
-                    }
-                    .accessibilityLabel("Edit budget")
-                    .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 8))
-
-                    // Settings lives here, not in a tab (D39). The header is rebuilt in 3.8.
+                // Settings lives here, not in a tab (D39). Stacked at accessibility sizes (3.4.1).
+                let header = AnyLayout.rowOrColumn(typeSize.isAccessibilitySize, spacing: Space.s8, alignment: .center)
+                header {
+                    MonthTitleMenu(month: $selectedMonth, earliest: earliestMonth)
+                    if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
                     IconButton("Settings", systemImage: "gearshape") { showSettings = true }
                 }
-                
-                MonthlyOverview(onTapped: {
-                    showAddBudget = true
-                }, budget: budgetForMonth, spent: spentThisMonth, todaySpent: todayTotal, weekSpent: weekToDateTotal, currentMonth: isViewingCurrentMonth, daysRemaining: daysRemaining(in: selectedMonth))
-                
-                
+
+                HomeHeadline(budget: budgetForMonth, spent: spentThisMonth, month: selectedMonth,
+                             todaySpent: todayTotal, weekSpent: weekToDateTotal,
+                             code: settingsRow.first?.currencyCode ?? Settings.defaultCurrencyCode,
+                             onEditBudget: { showAddBudget = true })
+                    .padding(.bottom, Space.s8)
+
                 LazyVStack(spacing: 12) {
                     ForEach(categories, id: \.self) { cat in
                         let spent = categoryTotals[cat] ?? 0
@@ -160,6 +151,7 @@ struct HomeView: View {
         .onAppear {
             fetchBudget()
             fetchExpenses()
+            fetchEarliestMonth()
         }
         // These caches hold objects fetched by hand, so they survive a delete
         // that `@Query` would have swept. Drop them before a body can read one.
@@ -167,9 +159,12 @@ struct HomeView: View {
             monthExpenses = []
             budgetForMonth = 0
             chosenCategory = nil
+            selectedMonth = Date()
+            earliestMonth = Date()
         }
         .onReceive(NotificationCenter.default.publisher(for: .spendWiseDidCloseAddExpense)) { _ in
             fetchExpenses()
+            fetchEarliestMonth()
         }
 
     }
@@ -180,6 +175,16 @@ struct HomeView: View {
        
     }
     
+    private func fetchEarliestMonth() {
+        var expenses = FetchDescriptor<Expense>(sortBy: [SortDescriptor(\.date)])
+        expenses.fetchLimit = 1
+        var budgets = FetchDescriptor<Budget>(predicate: #Predicate { $0.monthKey != "" },
+                                              sortBy: [SortDescriptor(\.monthKey)])
+        budgets.fetchLimit = 1
+        let firstBudget = (try? ctx.fetch(budgets))?.first.flatMap { MonthUtil.date(fromKey: $0.monthKey) }
+        earliestMonth = [(try? ctx.fetch(expenses))?.first?.date, firstBudget].compactMap { $0 }.min() ?? Date()
+    }
+
     private func fetchExpenses() {
         let key = MonthUtil.monthKey(selectedMonth)
         var desc = FetchDescriptor<Expense>(predicate: #Predicate { $0.monthKey == key })

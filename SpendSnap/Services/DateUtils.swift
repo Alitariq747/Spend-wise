@@ -37,6 +37,8 @@ enum MonthUtil {
   static let fmt: DateFormatter = { let f = DateFormatter(); f.dateFormat = "LLLL yyyy"; return f }()
   static func addMonths(_ date: Date, _ n: Int) -> Date { gregorian.date(byAdding: .month, value: n, to: date) ?? date }
   static func monthKey(_ d: Date) -> String { keyFormatter.string(from: d) }
+  /// The first moment of a `monthKey`'s month; nil for a malformed key.
+  static func date(fromKey key: String) -> Date? { keyFormatter.date(from: key) }
 }
 
 func daysRemaining(in month: Date) -> Int {
