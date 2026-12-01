@@ -173,13 +173,13 @@
     "Cocoa" : {
       "comment" : "Category colour tone"
     },
-    "Confirm Delete" : {
-
-    },
     "Contact Us" : {
 
     },
-    "Couldn't save that expense. Please try again." : {
+    "Couldn't Delete Expense" : {
+
+    },
+    "Couldn't Save Expense" : {
 
     },
     "Create" : {
@@ -215,6 +215,9 @@
     "Delete All Data?" : {
 
     },
+    "Delete Expense" : {
+
+    },
     "Delete card" : {
 
     },
@@ -225,6 +228,9 @@
 
     },
     "Delete this category?" : {
+
+    },
+    "Delete this expense?" : {
 
     },
     "Document" : {
@@ -572,6 +578,9 @@
     "Terms of service" : {
 
     },
+    "The expense wasn't deleted. Make sure your iPhone has free storage, then try again." : {
+
+    },
     "This Week" : {
 
     },
@@ -636,6 +645,9 @@
 
     },
     "Wine glass" : {
+
+    },
+    "Your changes weren't saved. Make sure your iPhone has free storage, then try again." : {
 
     },
     "Your expenses, income, categories, budgets, cards, bills and savings goals have been removed. If iCloud sync is on, your other devices will update the next time they sync." : {

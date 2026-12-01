@@ -23,7 +23,7 @@ struct ExpenseForm: View {
     @State private var category: CategoryEntity?
     @State private var showCalendar = false
     @State private var showDeleteConfirm = false
-    @State private var saveFailed = false
+    @State private var failure: Failure?
     @FocusState private var typingMerchant: Bool
 
     /// Adding in `month`: its first day up to today, starting on the latest of those.
@@ -86,6 +86,14 @@ struct ExpenseForm: View {
                         }
                         .buttonStyle(.pressable)
                         .padding(.vertical, Space.s16)
+                        // An action sheet, as Calendar and Contacts confirm a delete the user chose.
+                        .confirmationDialog("Delete this expense?", isPresented: $showDeleteConfirm,
+                                            titleVisibility: .visible) {
+                            Button("Delete Expense", role: .destructive, action: delete)
+                            Button("Cancel", role: .cancel) {}
+                        } message: {
+                            Text("This can't be undone.")
+                        }
                     }
                 }
                 .padding(.horizontal, Space.margin)
@@ -99,20 +107,15 @@ struct ExpenseForm: View {
         }
         .padding(.top, Space.s16)
         .presentationBackground(Color.canvas)
-        .alert("Confirm Delete", isPresented: $showDeleteConfirm) {
-            Button("Delete", role: .destructive) {
-                guard let expense else { return }
-                ctx.delete(expense)
-                try? ctx.save()
-                WidgetRefresh.reloadAll()
-                onDelete?()
-                dismiss()
-            }
-            Button("Cancel", role: .cancel) {}
+        // A full disk is the realistic cause; the error's own text means nothing to a user.
+        .alert(failure == .delete ? Text("Couldn't Delete Expense") : Text("Couldn't Save Expense"),
+               isPresented: Binding(get: { failure != nil }, set: { if !$0 { failure = nil } })) {
+            Button("OK", role: .cancel) {}
         } message: {
-            Text("This can't be undone.")
+            failure == .delete
+                ? Text("The expense wasn't deleted. Make sure your iPhone has free storage, then try again.")
+                : Text("Your changes weren't saved. Make sure your iPhone has free storage, then try again.")
         }
-        .alert("Couldn't save that expense. Please try again.", isPresented: $saveFailed) {}
     }
 
     /// Side by side, the text capped at the largest standard size with the
@@ -166,6 +169,7 @@ struct ExpenseForm: View {
         guard canSave, let amount else { return }
         let target = expense ?? Expense(amount: amount)
         if expense == nil { ctx.insert(target) }
+        let undo = expense.map(Self.restorer)
         target.amount = amount
         target.date = date
         target.monthKey = MonthUtil.monthKey(date)
@@ -173,15 +177,45 @@ struct ExpenseForm: View {
         target.category = category
         target.method = method
         target.card = method == .card ? card : nil
+        if commit(or: .save, undo: undo) { dismiss() }
+    }
+
+    private func delete() {
+        guard let expense else { return }
+        ctx.delete(expense)
+        if commit(or: .delete) {
+            onDelete?()
+            dismiss()
+        }
+    }
+
+    private enum Failure { case save, delete }
+
+    /// Saves, or rolls back and shows the alert, leaving the form open with
+    /// what was entered. Without the rollback the context keeps the half-made
+    /// change, and the next unrelated save commits what the user was told failed.
+    private func commit(or failed: Failure, undo: (() -> Void)? = nil) -> Bool {
         do {
             try ctx.save()
             WidgetRefresh.reloadAll()
-            dismiss()
+            return true
         } catch {
-            // Without the rollback the context keeps the half-made change, and
-            // the next unrelated save() commits what the user was told failed.
+            undo?()
             ctx.rollback()
-            saveFailed = true
+            failure = failed
+            return false
+        }
+    }
+
+    /// Puts an edited expense's fields back through their setters. Rollback
+    /// restores the stored values without telling the views that showed the
+    /// unsaved ones, so Home would go on showing an edit that never saved.
+    private static func restorer(_ e: Expense) -> () -> Void {
+        let (amount, date, key, merchant) = (e.amount, e.date, e.monthKey, e.merchant)
+        let (category, method, card) = (e.category, e.method, e.card)
+        return {
+            (e.amount, e.date, e.monthKey, e.merchant) = (amount, date, key, merchant)
+            (e.category, e.method, e.card) = (category, method, card)
         }
     }
 }

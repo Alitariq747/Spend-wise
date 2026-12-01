@@ -117,6 +117,8 @@ Two data-access styles coexist, deliberately:
 
 Those hand-fetched caches hold strong references that a delete does not sweep, so **"Delete all data" posts `.spendWiseDidDeleteAllData`** (defined in `SettingsView.swift`) and every screen holding such a cache clears it in an `onReceive`. Any new screen that caches models by hand must do the same, or SwiftUI will render a body against an invalidated object.
 
+A failed `context.save()` must be rolled back (`ctx.rollback()`), or the next unrelated save commits what the user was told failed. Rollback restores stored values without notifying the views that already showed the unsaved ones, so a form that edits a model puts the old values back through its setters before rolling back (`ExpenseForm`'s `commit(or:undo:)` and `restorer(_:)` are the reference).
+
 "Delete all data" runs `DataWipe.deleteAll(in:)` (`Services/DataWipe.swift`), which deletes every model except `Settings`, children before parents. **A new model must be added to it**, as well as to the two schema lists.
 
 ## Widgets

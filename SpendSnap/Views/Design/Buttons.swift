@@ -83,5 +83,7 @@ struct IconButton: View {
         }
         .buttonStyle(.pressable)
         .accessibilityShowsLargeContentViewer()
+        // SwiftUI marks a `checkmark` symbol as selected; an icon button is an action, never a state.
+        .accessibilityRemoveTraits(.isSelected)
     }
 }
