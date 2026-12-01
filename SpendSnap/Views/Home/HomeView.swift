@@ -18,6 +18,7 @@ struct HomeView: View {
     @State private var showAddBudget: Bool = false
     @State private var showAddCategorySheet: Bool = false
     @State private var showSettings = false
+    @State private var showAllCategories = false
 
   
     @State private var budgetForMonth: Decimal = 0
@@ -68,52 +69,28 @@ struct HomeView: View {
         settingsRow.first?.currencyCode ?? Settings.defaultCurrencyCode
     }
 
-    /// The month's budget less what its categories are given (3.9). `nil` hides the
-    /// line: with no month budget or no category budget there's nothing to compare.
-    private var unassigned: Decimal? {
-        let assigned = categories.reduce(0 as Decimal) { $0 + $1.budget(for: monthKey) }
-        guard budgetForMonth > 0, assigned > 0 else { return nil }
-        return budgetForMonth - assigned
-    }
-
-    /// Words only, no colour: over-assigning spends nothing, and amber and coral
-    /// already mean close and over budget (D38).
-    private func assignmentLine(_ left: Decimal) -> Text {
-        if left > 0 { return Text("\(Money.format(left, code: currencyCode)) not assigned") }
-        if left < 0 { return Text("\(Money.format(-left, code: currencyCode)) more assigned than your budget") }
-        return Text("Your whole budget is assigned.")
-    }
-
     /// The header's trailing slot is the action, as everywhere else; the
-    /// assignment line sits under the title. One column at accessibility sizes.
+    /// assignment line sits under the title. Home shows the six categories that
+    /// most need attention; "All categories" pushes the rest (3.9a).
     private var categoriesSection: some View {
         VStack(alignment: .leading, spacing: Space.s12) {
             VStack(alignment: .leading, spacing: 2) {
                 SectionHeader(title: "Categories", size: .large,
-                              actionTitle: categories.isEmpty ? nil : "New category",
-                              action: { showAddCategorySheet = true })
-                if let unassigned {
-                    assignmentLine(unassigned).font(.footnote).foregroundStyle(Color.inkSecondary)
-                }
+                              actionTitle: categories.isEmpty ? nil : "All categories",
+                              action: { showAllCategories = true })
+                CategoryAssignmentLine(budget: budgetForMonth, categories: categories,
+                                       monthKey: monthKey, code: currencyCode)
             }
             if categories.isEmpty {
                 EmptyState("Add a category to see where your money goes.", systemImage: "square.grid.2x2",
                            actionTitle: "New category") { showAddCategorySheet = true }
             } else {
-                let columns = Array(repeating: GridItem(.flexible(), spacing: Space.s12, alignment: .top),
-                                    count: typeSize.isAccessibilitySize ? 1 : 2)
-                LazyVGrid(columns: columns, spacing: Space.s12) {
-                    ForEach(categories, id: \.self) { cat in
-                        HomeCategoryTile(category: cat, spent: categoryTotals[cat] ?? 0,
-                                         budget: cat.budget(for: monthKey), code: currencyCode) {
-                            chosenCategory = cat
-                        }
-                    }
-                }
+                let first = CategoryGrid.attentionFirst(categories, totals: categoryTotals, monthKey: monthKey)
+                CategoryGrid(categories: Array(first.prefix(6)), totals: categoryTotals,
+                             monthKey: monthKey, code: currencyCode) { chosenCategory = $0 }
             }
         }
     }
-    
 
     var body: some View {
         
@@ -160,6 +137,9 @@ struct HomeView: View {
         })
         .presentationDetents([.large])
         .navigationTitle("")
+        .navigationDestination(isPresented: $showAllCategories) {
+            CategoriesView(month: selectedMonth, budget: budgetForMonth)
+        }
         .navigationDestination(isPresented: $showSettings) {
             SettingsView()
                 .navigationTitle("Settings")
