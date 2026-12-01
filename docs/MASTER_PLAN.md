@@ -63,7 +63,7 @@ Initial targets for **2027-01-31**. Reset them after two weeks of 2.4 data.
 | D14 | 2026-10-24 | **AppTweak quota.** OK to clear Claude's older AppTweak keyword lists to make room for the final metadata check (data is preserved in Appendix A). |
 | D15 | 2026-11-10 | **Subscriptions view in 2.4** (Pro), built on recurring bills. "Subscription tracker" is high volume and near-zero difficulty in the US and UK (Appendix A), and the word is already in the keyword fields. |
 | D16 | 2026-11-10 | **Face ID app lock in 2.4** (free). It gives the privacy pillar something the user can see. |
-| D17 | 2026-11-10 | **Search in History in 2.4** (free). |
+| D17 | 2026-11-10 | **Search in History in 2.4** (free). Amended 2026-12-01: it searches every month, not only the selected one, because "when did I last pay X?" is the question search answers. |
 | D18 | 2026-11-10 | **Income tracking in 2.4** (free). "Money manager" is the top term in the UK, India, Pakistan and the UAE, and we expect those searchers to want income as well as spending (our inference, not measured). |
 | D19 | 2026-11-10 | **Savings goals in 2.4**, moved up from §16. Free vs Pro split: D24. |
 | D20 | 2026-11-10 | **Card payoff helper in 2.4** (Pro), moved up from §16. It backs the US "debt" and "payoff" keywords. |
@@ -260,7 +260,7 @@ Dropped from 2.4 on 2026-11-22; the reasons are in D37. The section number stays
   - Free: one goal. Pro: unlimited (D24). A free user who tries to create a second goal sees `GoProSheet`.
   - A lapsed subscriber keeps every existing goal and can still add money to them, but can't create another.
   - *Done when:* a user can create a goal, add and remove money, and see progress and the monthly amount needed; two devices that add money offline show both contributions after sync.
-- [ ] **Search in History (D17, free).** `.searchable` over the selected month, matching merchant, category and amount.
+- [x] **Search in History (D17, free).** `.searchable` over every month, matching merchant, category and amount.
   - *Done when:* typing filters the list and clearing restores it; the screen still clears its cache on `.spendWiseDidDeleteAllData`.
 - [ ] **Face ID app lock (D16, free).**
   - `LocalAuthentication` with `.deviceOwnerAuthentication`: Face ID or Touch ID, falling back to the device passcode.

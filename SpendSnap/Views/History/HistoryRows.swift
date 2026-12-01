@@ -5,19 +5,35 @@
 
 import SwiftUI
 
-/// A day's header in History: the day, and its total at the trailing end.
-/// Pinned while its rows scroll, so it carries the canvas behind it.
-struct HistoryDayHeader: View {
-    let day: Date
+/// A section header in History: a day (or, in search results, a month) and
+/// its total at the trailing end. Pinned while its rows scroll, so it carries
+/// the canvas behind it.
+struct HistorySectionHeader: View {
+    let title: String
+    /// What VoiceOver reads for the title ("Monday, 24 November").
+    let spokenTitle: String
     let total: Decimal
     let code: String
     @Environment(\.dynamicTypeSize) private var typeSize
+
+    init(day: Date, total: Decimal, code: String) {
+        title = Self.label(day, template: "EEEMMMd")
+        spokenTitle = Self.label(day, template: "EEEEMMMMd")
+        (self.total, self.code) = (total, code)
+    }
+
+    /// "November", or "November 2025" when it isn't this year.
+    init(month: Date, total: Decimal, code: String) {
+        title = MonthTitleMenu.title(month)
+        spokenTitle = title
+        (self.total, self.code) = (total, code)
+    }
 
     var body: some View {
         // Stacked at accessibility sizes, where side by side breaks both words.
         let layout = AnyLayout.rowOrColumn(typeSize.isAccessibilitySize, spacing: Space.s4)
         layout {
-            Text(verbatim: Self.label(day, template: "EEEMMMd"))
+            Text(verbatim: title)
             if !typeSize.isAccessibilitySize { Spacer(minLength: Space.s8) }
             MoneyText(total, code: code)
         }
@@ -26,7 +42,7 @@ struct HistoryDayHeader: View {
         .foregroundStyle(Color.inkSecondary)
         .padding(.vertical, Space.s8)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(verbatim: "\(Self.label(day, template: "EEEEMMMMd")), \(Money.format(total, code: code))"))
+        .accessibilityLabel(Text(verbatim: "\(spokenTitle), \(Money.format(total, code: code))"))
         .accessibilityAddTraits(.isHeader)
     }
 
@@ -46,6 +62,8 @@ struct HistoryDayHeader: View {
 struct HistoryRow: View {
     let expense: Expense
     let code: String
+    /// Search results span months, so their rows say which day.
+    var showsDate = false
     let onOpen: () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -89,12 +107,22 @@ struct HistoryRow: View {
         }
     }
 
-    /// "Groceries · Cash"; just how it was paid when the title is already the category.
+    /// "Groceries · Cash"; just how it was paid when the title is already the
+    /// category; "24 Nov · " first in search results.
     private var detail: String {
-        let paid = expense.method == .cash ? String(localized: "Cash")
-            : expense.card?.name ?? String(localized: "Card")
-        guard !expense.merchant.isEmpty else { return paid }
-        let category = expense.category?.name ?? String(localized: "Uncategorized")
-        return "\(category) · \(paid)"
+        var parts = [expense.method == .cash ? String(localized: "Cash")
+            : expense.card?.name ?? String(localized: "Card")]
+        if !expense.merchant.isEmpty {
+            parts.insert(expense.category?.name ?? String(localized: "Uncategorized"), at: 0)
+        }
+        if showsDate { parts.insert(Self.shortDate.string(from: expense.date), at: 0) }
+        return parts.joined(separator: " · ")
     }
+
+    private static let shortDate: DateFormatter = {
+        let f = DateFormatter()
+        f.calendar = MonthUtil.gregorian
+        f.setLocalizedDateFormatFromTemplate("MMMd")
+        return f
+    }()
 }
