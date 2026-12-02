@@ -46,37 +46,11 @@ struct CCView: View {
     }
 
     private func rangeLabel(_ s: CardStatementSummary) -> Text {
-        guard s.showsStatement else { return Text("This cycle so far") }
-        let day = Date.FormatStyle.dateTime.day().month(.abbreviated)
-        return Text("Statement \(s.statement.start, format: day) – \(s.statement.end, format: day)")
+        s.showsStatement ? s.statement.label(isOpen: false) : s.open.label(isOpen: true)
     }
 
-    private struct Pill {
-        let text: Text
-        let ink: Color
-        let fill: Color
-    }
-
-    /// Words first: the colour only repeats what the text says (D38).
-    private func pill(_ s: CardStatementSummary) -> Pill {
-        let day = Date.FormatStyle.dateTime.day().month(.abbreviated)
-        switch s.status.state {
-        case .overdue:
-            return Pill(text: Text("Overdue · \(Money.format(s.status.remaining, code: code))"),
-                        ink: .coralText, fill: Color.coralFill.opacity(0.14))
-        case .dueIn(let days) where days <= 3:
-            let text = days == 0 ? Text("Due today") : days == 1 ? Text("Due tomorrow") : Text("Due in \(days) days")
-            return Pill(text: text, ink: .amberText, fill: Color.amberFill.opacity(0.18))
-        case .dueIn:
-            return Pill(text: Text("Due \(s.statement.due, format: day)"), ink: .inkSecondary, fill: .sunken)
-        case .paid where s.showsStatement:
-            return Pill(text: Text("Paid"), ink: .juniper, fill: Color.juniper.opacity(0.12))
-        case .nothingDue where s.showsStatement:
-            return Pill(text: Text("Nothing due"), ink: .inkSecondary, fill: .sunken)
-        default:
-            // Past the due date and settled: the tile shows the open cycle.
-            return Pill(text: Text("Closes \(s.open.end, format: day)"), ink: .inkSecondary, fill: .sunken)
-        }
+    private func pill(_ s: CardStatementSummary) -> StatementPill {
+        StatementPill(kind: StatementPill.forTile(s), code: code)
     }
 
     private var chip: some View {
@@ -110,13 +84,7 @@ struct CCView: View {
                     }
                 }
                 if !stacked { Spacer(minLength: 0) }
-                status.text
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(status.ink)
-                    .padding(.horizontal, Space.s12)
-                    .padding(.vertical, 6)
-                    // A capsule turns into a blob once the text wraps.
-                    .background(status.fill, in: stacked ? AnyShape(.controlRect) : AnyShape(Capsule()))
+                status
             }
 
             VStack(alignment: .leading, spacing: Space.s4) {

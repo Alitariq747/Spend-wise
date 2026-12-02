@@ -8,183 +8,152 @@
 import SwiftUI
 import SwiftData
 
+/// One card's statements (5.2b): the statement the tile showed, arrows to
+/// step back through older ones, its total, status and limit, and its
+/// expenses by day, drawn as History draws them.
 struct CardDetailSheet: View {
     @Environment(\.dismiss) private var dismiss
-    
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     @Query(sort: Settings.oldestFirst) private var settingsRow: [Settings]
     @State private var showEditSheet = false
     /// Set by the arrows; nil shows the statement the tile showed.
     @State private var cycleReference: Date? = nil
-    
+    @State private var selectedExpense: Expense? = nil
+
     let snapshot: CardSnapShot
-  
     var onClose: (() -> Void)? = nil
     var onExpensesChanged: (() -> Void)? = nil
-    
-    private var currencyCode: String {
+
+    private var code: String {
         settingsRow.first?.currencyCode ?? Settings.defaultCurrencyCode
     }
-    @State private var selectedExpense: Expense? = nil
+
+    private var card: CreditCard { snapshot.card }
 
     private var selectedCycle: CardCycle {
         guard let cycleReference else { return snapshot.cycle }
-        return cardCycleAndDue(
-            statementDay: snapshot.card.statementDay,
-            dueDay: snapshot.card.dueDay,
-            reference: cycleReference
-        )
+        return cardCycleAndDue(statementDay: card.statementDay, dueDay: card.dueDay, reference: cycleReference)
     }
 
-    private var currentCycle: CardCycle {
-        cardCycleAndDue(
-            statementDay: snapshot.card.statementDay,
-            dueDay: snapshot.card.dueDay
-        )
+    private var openCycle: CardCycle {
+        cardCycleAndDue(statementDay: card.statementDay, dueDay: card.dueDay)
     }
 
-    private var canMoveToNextCycle: Bool {
-        selectedCycle.start < currentCycle.start
+    private func step(_ months: Int) {
+        cycleReference = cardCycleReference(from: selectedCycle, offsetByMonths: months)
     }
 
     var body: some View {
-       
-        
-        // parent view
-        VStack {
-            // HStack for card icon name and cycle limit plus button to edit / delete card
-            HStack {
-                // Inner HStack for icon and name + limit
-                HStack {
-                    Image(systemName: "creditcard")
-                        .font(.system(size: 20, weight: .semibold))
-                        .foregroundStyle(snapshot.card.color.onCardText)
-                        .padding(10)
-                        .background(snapshot.card.color.gradient, in: RoundedRectangle(cornerRadius: 12))
-                    
-                    VStack(alignment: .leading) {
-                        Text(snapshot.card.name)
-                            .font(.system(size: 18, weight: .medium))
-                            .foregroundColor(.primary)
-                        
-                        MoneyText(snapshot.card.cycleLimit, code: currencyCode)
-                            .font(.system(size: 14, weight: .regular))
-                            .foregroundColor(.primary)
-                    }
-                }
-                Spacer()
-                
-                Button {
-                   showEditSheet = true
-                } label: {
-                    Image(systemName: "ellipsis.circle")
-                        .font(.system(size: 20, weight: .medium))
-                        .foregroundColor(.primary)
-                }
-                .accessibilityLabel("Edit card")
-
+        let cycle = selectedCycle
+        VStack(spacing: Space.s16) {
+            SheetHeader(verbatim: card.name, onClose: { dismiss() }) {
+                IconButton("Edit card", systemImage: "pencil") { showEditSheet = true }
             }
-            Divider()
-            CardCycleExpenses(card: snapshot.card, cycle: selectedCycle) { displayedExpenses in
-            Group {
-            HStack {
-                Button {
-                    cycleReference = cardCycleReference(from: selectedCycle, offsetByMonths: -1)
-                } label: {
-                    Image(systemName: "chevron.left")
-                        .font(.system(size: 13, weight: .semibold))
-                        .frame(width: 32, height: 32)
-                        .background(Color(.secondarySystemBackground), in: Circle())
-                }
-                .accessibilityLabel("Previous statement")
-                .buttonStyle(.plain)
-
-                VStack(spacing: 3) {
-                    Text("Billing Cycle")
-                        .font(.system(size: 11, weight: .medium))
-                        .foregroundStyle(.secondary)
-                    Text(verbatim: "\(selectedCycle.start.formatted(date: .abbreviated, time: .omitted)) - \(selectedCycle.end.formatted(date: .abbreviated, time: .omitted))")
-                        .font(.system(size: 13, weight: .medium))
-                    Text("\(Money.format(displayedExpenses.reduce(Decimal.zero) { $0 + $1.amount }, code: currencyCode)) • \(displayedExpenses.count) expenses")
-                        .font(.system(size: 12, weight: .regular))
-                        .foregroundStyle(.secondary)
-                }
-                .frame(maxWidth: .infinity)
-
-                Button {
-                    cycleReference = cardCycleReference(from: selectedCycle, offsetByMonths: 1)
-                } label: {
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 13, weight: .semibold))
-                        .frame(width: 32, height: 32)
-                        .background(Color(.secondarySystemBackground), in: Circle())
-                }
-                .accessibilityLabel("Next statement")
-                .buttonStyle(.plain)
-                .disabled(!canMoveToNextCycle)
-                .opacity(canMoveToNextCycle ? 1 : 0.3)
-            }
-            .padding(.vertical, 8)
-
-            ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading) {
-                    if displayedExpenses.isEmpty {
-                        VStack(spacing: 8) {
-                            Image(systemName: "creditcard.trianglebadge.exclamationmark")
-                                .font(.system(size: 24, weight: .semibold))
-                                .foregroundStyle(.secondary)
-                            Text("No expenses in this cycle")
-                                .font(.system(size: 14, weight: .medium))
-                            Text("Card purchases linked to this billing cycle will appear here.")
-                                .font(.system(size: 12, weight: .regular))
-                                .foregroundStyle(.secondary)
-                                .multilineTextAlignment(.center)
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 40)
-                    } else {
-                        ForEach(displayedExpenses, id: \.id) { exp in
-                        VStack(alignment: .leading, spacing: 12) {
-                            HStack {
-                                Text(exp.date, style: .date)
-                                    .font(.system(size: 14, weight: .light))
-                                Spacer()
-                              
-                              
-                            }
-                            HStack {
-                                Circle().fill(exp.category?.color ?? Color(.systemGray5))
-                                    .frame(width: 12, height: 12)
-                                Text(exp.title)
-                                    .font(.system(size: 16, weight: .regular))
-                                Spacer()
-                                MoneyText(exp.amount, code: currencyCode)
-                            }
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 12)
-                        .contentShape(Rectangle())
-                        .onTapGesture {
-                            selectedExpense = exp
-                        }
+            .padding(.horizontal)
+            CardCycleExpenses(card: card, cycle: cycle) { expenses in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: Space.s16) {
+                        statementCard(cycle, expenses: expenses)
+                        if expenses.isEmpty {
+                            EmptyState("No card spending in this statement.", systemImage: "creditcard")
+                        } else {
+                            rows(expenses)
                         }
                     }
+                    // Inside the scroll view, so it doesn't clip the card's shadow.
+                    .padding([.horizontal, .bottom])
                 }
-              
             }
-            }
-            }
-
         }
-        .padding()
+        .padding(.top)
+        .background(Color.canvas)
         .sheet(isPresented: $showEditSheet) {
-            CardEditSheet(card: snapshot.card, onDelete: {
-                onClose?()
-            })
+            CardEditSheet(card: card, onDelete: { onClose?() })
         }
-        .presentationDetents([.large])
-        .sheet(item: $selectedExpense, content: { expense in
+        .sheet(item: $selectedExpense) { expense in
             ExpenseForm(editing: expense, onDelete: { onExpensesChanged?() })
-        })
+        }
+    }
+
+    // MARK: - Statement
+
+    private func statementCard(_ cycle: CardCycle, expenses: [Expense]) -> some View {
+        let total = expenses.reduce(Decimal.zero) { $0 + $1.amount }
+        let isOpen = cycle.start == openCycle.start
+        let previous = IconButton("Previous statement", systemImage: "chevron.backward") { step(-1) }
+        let next = IconButton("Next statement", systemImage: "chevron.forward") { step(1) }
+            .disabled(cycle.start >= openCycle.start)
+        return VStack(spacing: Space.s16) {
+            if typeSize.isAccessibilitySize {
+                summary(cycle, isOpen: isOpen, total: total, count: expenses.count)
+                HStack { previous; Spacer(); next }
+            } else {
+                HStack(spacing: Space.s8) {
+                    previous
+                    summary(cycle, isOpen: isOpen, total: total, count: expenses.count)
+                    next
+                }
+            }
+            CardStatementReader(card: card) { s in
+                if cycle.start == s.statement.start {
+                    StatementPill(kind: .statement(s.status, due: s.statement.due), code: code)
+                } else if isOpen {
+                    StatementPill(kind: .closes(cycle.end), code: code)
+                }
+            }
+            if card.cycleLimit > 0 {
+                VStack(alignment: .leading, spacing: Space.s8) {
+                    ProgressBar(fraction: NSDecimalNumber(decimal: total / card.cycleLimit).doubleValue,
+                                size: .row, insideSurface: true)
+                        .accessibilityLabel(Text("Share of the limit"))
+                    Text("of \(Money.format(card.cycleLimit, code: code))")
+                        .font(.footnote)
+                        .foregroundStyle(Color.inkSecondary)
+                }
+            }
+        }
+        .surfaceStyle()
+    }
+
+    private func summary(_ cycle: CardCycle, isOpen: Bool, total: Decimal, count: Int) -> some View {
+        VStack(spacing: Space.s4) {
+            cycle.label(isOpen: isOpen)
+                .font(.subheadline)
+                .foregroundStyle(Color.inkSecondary)
+            MoneyText(total, code: code, style: .title)
+            Text("^[\(count) expense](inflect: true)")
+                .font(.footnote)
+                .foregroundStyle(Color.inkSecondary)
+        }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
+    }
+
+    // MARK: - Expenses
+
+    /// By day, newest first, with each day's total, as in History.
+    private func rows(_ expenses: [Expense]) -> some View {
+        let cal = MonthUtil.gregorian
+        let days = Dictionary(grouping: expenses) { cal.startOfDay(for: $0.date) }
+            .sorted { $0.key > $1.key }
+        return VStack(alignment: .leading, spacing: Space.s8) {
+            ForEach(days, id: \.key) { day, list in
+                VStack(alignment: .leading, spacing: 0) {
+                    HistorySectionHeader(day: day, total: list.reduce(Decimal.zero) { $0 + $1.amount }, code: code)
+                    ForEach(list, id: \.persistentModelID) { expense in
+                        HistoryRow(entry: .expense(expense), code: code) { selectedExpense = expense }
+                            .buttonStyle(.pressable)
+                            .padding(.vertical, Space.s4)
+                        if expense.persistentModelID != list.last?.persistentModelID {
+                            Rectangle().fill(Color.hairline).frame(height: 1)
+                                .padding(.leading, 40 + Space.s12)
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 

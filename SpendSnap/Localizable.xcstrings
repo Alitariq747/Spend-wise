@@ -25,16 +25,6 @@
     "%@ spent" : {
 
     },
-    "%@ • %lld expenses" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ • %2$lld expenses"
-          }
-        }
-      }
-    },
     "%@, close to the limit" : {
 
     },
@@ -160,9 +150,6 @@
     "Bicycle" : {
 
     },
-    "Billing Cycle" : {
-
-    },
     "Bills & Cards" : {
 
     },
@@ -215,9 +202,6 @@
 
     },
     "Card Name" : {
-
-    },
-    "Card purchases linked to this billing cycle will appear here." : {
 
     },
     "Carrot" : {
@@ -570,10 +554,10 @@
     "No budget was set." : {
 
     },
-    "No expenses in %@." : {
+    "No card spending in this statement." : {
 
     },
-    "No expenses in this cycle" : {
+    "No expenses in %@." : {
 
     },
     "No spending in %@." : {
@@ -721,6 +705,9 @@
 
     },
     "Settings" : {
+
+    },
+    "Share of the limit" : {
 
     },
     "Shoe" : {
@@ -935,6 +922,9 @@
 
     },
     "Your whole budget is assigned." : {
+
+    },
+    "^[%lld expense](inflect: true)" : {
 
     },
     "iCloud Sync" : {
