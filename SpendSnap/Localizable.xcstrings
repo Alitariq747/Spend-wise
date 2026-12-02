@@ -57,6 +57,9 @@
     "200" : {
 
     },
+    "<%@" : {
+      "comment" : "Insights legend: a category with under 1% of the month's spending."
+    },
     "Active" : {
 
     },
@@ -505,9 +508,6 @@
     "Next" : {
 
     },
-    "Next month" : {
-
-    },
     "Next statement" : {
 
     },
@@ -527,6 +527,9 @@
 
     },
     "No expenses in this cycle" : {
+
+    },
+    "No spending in %@." : {
 
     },
     "Not active" : {
@@ -596,9 +599,6 @@
 
     },
     "Preparing your data…" : {
-
-    },
-    "Previous month" : {
 
     },
     "Previous statement" : {
@@ -692,6 +692,9 @@
 
     },
     "Sparkles" : {
+
+    },
+    "Spending by category" : {
 
     },
     "Spent" : {
@@ -866,6 +869,9 @@
 
     },
     "over your %@ budget" : {
+
+    },
+    "spent" : {
 
     },
     "spent in %@" : {
