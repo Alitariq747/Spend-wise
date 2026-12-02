@@ -140,12 +140,24 @@ func cardStatementToShow(
     calendar cal: Calendar = MonthUtil.gregorian
 ) -> (cycle: CardCycle, isClosed: Bool) {
     let open = cardCycleAndDue(statementDay: statementDay, dueDay: dueDay, reference: today, calendar: cal)
-    let dayBeforeOpen = cal.date(byAdding: .day, value: -1, to: open.start) ?? open.start
-    let closed = cardCycleAndDue(statementDay: statementDay, dueDay: dueDay, reference: dayBeforeOpen, calendar: cal)
+    let closed = cardLastStatement(statementDay: statementDay, dueDay: dueDay, reference: today, calendar: cal)
     if cal.startOfDay(for: today) <= cal.startOfDay(for: closed.due) {
         return (closed, true)
     }
     return (open, false)
+}
+
+/// The last closed statement: the cycle just before the open one, whether or
+/// not its due date has passed (statement status, 5.1, needs it after that).
+func cardLastStatement(
+    statementDay: Int,
+    dueDay: Int,
+    reference today: Date = Date(),
+    calendar cal: Calendar = MonthUtil.gregorian
+) -> CardCycle {
+    let open = cardCycleAndDue(statementDay: statementDay, dueDay: dueDay, reference: today, calendar: cal)
+    let dayBeforeOpen = cal.date(byAdding: .day, value: -1, to: open.start) ?? open.start
+    return cardCycleAndDue(statementDay: statementDay, dueDay: dueDay, reference: dayBeforeOpen, calendar: cal)
 }
 
 func cardCycleReference(

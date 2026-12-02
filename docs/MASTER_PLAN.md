@@ -202,7 +202,7 @@ Each item has a **Done when** line. Tick the boxes as items land.
 - [ ] **Mark statement as paid.**
   - Stored as **one record per card per cycle**, so two devices merge cleanly.
   - Reminders skip paid cycles.
-  - The card shows *Paid / Due in N days / Overdue*.
+  - The card shows *Nothing due / Paid / Due in N days / Overdue* (*Nothing due* when the statement had no spending, decided 2026-12-02).
   - The record stores the **amount paid**: in full, or a partial amount. An unpaid remainder is added to the card's amount owed for the payoff helper below.
 - [ ] **Recurring expenses & bill reminders.**
   - New model with frequency (weekly / every 2 weeks / monthly / yearly), next due date, optional card, reminder lead time, an **is-subscription** flag, and whether it creates an expense or income (e.g. salary).

@@ -153,6 +153,8 @@ Purchases can only be tested by running from Xcode with `SpendWise Pro.storekit`
 
 What a card *shows* comes from `cardStatementToShow(statementDay:dueDay:)`. It returns the last closed statement until the end of its due date, then the open cycle (D25), and `isClosed` says which. The card tile, the card list's snapshot (where the detail sheet opens) and the Credit Cards widget all use it. Card views get their expenses through `CardCycleExpenses(card:cycle:)`, a live `@Query` filtered to one card and one cycle, and never query every expense in the store.
 
+A card's statement status (5.1) is about its **last closed** statement, `cardLastStatement(statementDay:dueDay:)`, whether or not its due date has passed, so it can be overdue. `StatementStatus` (`Services/`, Foundation only) gives *Nothing due* (no spending on it), *Paid*, *Due in N days* (0 is today) or *Overdue*, with paid and remaining. A paid-in-full flag or payments covering the total count as paid, and duplicates from two devices count once (the larger amount, not the sum). Payments are matched by `StatementStatus.key(for:calendar:)`, the statement's closing date (`cycle.end`) as Gregorian `yyyy-MM-dd`. Views get all of it, plus the open cycle's spending, from `CardStatementReader(card:)` (`Views/Components/CreditCard/`), two `CardCycleExpenses` queries that stay live as expenses and payments change.
+
 ## Growth plan
 
 The v2.4 relaunch (rename, freemium, Siri, bills & cards, income and savings goals, Arabic and German, ASO) is planned in `docs/MASTER_PLAN.md`. Read it before product or App Store work, and keep its decision log and checklists current.

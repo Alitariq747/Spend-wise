@@ -35,7 +35,7 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 2 Fixes and shared building blocks | 9 | Nov 21 | 9 |
 | 3 Design kit and core screens | 17 | Nov 24 | 17 |
 | 4 Income | 6 | Nov 25 | 6 |
-| 5 Bills & Cards | 14 | Nov 28 | 0 |
+| 5 Bills & Cards | 14 | Nov 28 | 1 |
 | 6 Free tier and first run | 11 | Nov 30 | 0 |
 | 7 Everyday tools | 6 | Dec 1 | 0 |
 | 8 Fast logging | 11 | Dec 3 | 0 |
@@ -43,7 +43,7 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 10 Polish | 4 | Dec 4 | 0 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **96** | Freeze Dec 4, submit Dec 7 | **39** |
+| **Total** | **96** | Freeze Dec 4, submit Dec 7 | **40** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -389,9 +389,11 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
 
 ## Phase 5 — Bills & Cards
 
-- [ ] **5.1 Statement status** · ~100 lines · ⇄ needs 1.2, 2.4
+- [x] **5.1 Statement status** · ~100 lines · ⇄ needs 1.2, 2.4
   - For each card: the open cycle's spending, the last statement's total and due date, and a status of *Paid*, *Due in N days* or *Overdue*, read from `StatementPayment` rows.
+  - Decided 2026-12-02: a statement with no spending is *Nothing due*, a fourth status, rather than *Paid*.
   - *Done when:* a harness covers paid, partly paid, due today, overdue, and a statement day of 31 in February.
+  - Built in 5.1 (153 lines; over the estimate for the reader view, so 5.2 only draws): `cardLastStatement` in `DateUtils.swift` is always the cycle before the open one, overdue or not (`cardStatementToShow` now calls it, unchanged in behaviour). `Services/StatementStatus.swift` (Foundation only) gives *Nothing due*, *Paid*, *Due in N days* (0 is today) or *Overdue* by calendar days, with paid, remaining and partly paid; paid-in-full or payments covering the total count as paid; duplicate rows from two devices count once, the larger amount, matching 5.3's reconciler; negative totals and payments count as 0. `StatementStatus.key(for:calendar:)` is `cycle.end` as Gregorian `yyyy-MM-dd` in ASCII digits, whatever calendar is passed. `Views/Components/CreditCard/CardStatementReader.swift` adds `CreditCard.payments(for:)`/`statementStatus(for:total:)` and `CardStatementReader`, which gives a view the open cycle and its spending, the statement and its status from two `CardCycleExpenses` queries. No user-facing strings yet; 5.2 words them. Checked: a `swiftc` harness passes 56 checks (paid in full by flag with amount 0, exact, overpaid, partly paid before and after due, a paisa short, duplicate partials and a duplicate in full, nothing due with and without a payment, negative values, due today at 00:00 and 23:59, overdue from 00:00 the day after, 40 days either way, statement day 31 in February 2026 and leap 2028 including on the 28th itself and the day before, statement 31 / due 31, statement 25 / due 5 over the year end, DST spring and fall in New York, the key in 8 time zones from UTC−11 to UTC+14 and with an Islamic calendar), plus 951,328 comparisons over every day and two hours of 2026–2028 in Karachi and New York, statement days 1–31 against 7 due days: the refactored `cardStatementToShow` matched the old one exactly, the last statement always ended where the open cycle began, the due date fell on or after its close and within two months, and the key always equalled the close date. Three planted bugs (due today as overdue, summing duplicates, keying by the start date) each failed it. In a scratch build (iPhone 17 Pro, iOS 26.5, in-memory store) five seeded cards gave the expected summaries for 2 December 2026: overdue 7 days at ₨1,570 with boundaries right (5 Oct 00:00 in, 5 Nov 00:00 in the open cycle, a cash expense and one the evening before left out); partly paid ₨600 of ₨1,570 with a payment keyed to another statement ignored; paid in full; due today with duplicate ₨30 and ₨40 payments counting ₨40; and nothing due with another card's spending in the window not counted. A payment, an added expense and a delete each updated the reader live (paid; overdue ₨120; nothing due). The real build was reinstalled after.
 - [ ] **5.2 Card tiles and card detail on the kit** · ~120 lines
   - The tile shows the 5.1 status: neutral, warning within 3 days, red when overdue. Today the due pill is always red.
   - The card list uses each card's own identity (`ForEach(cards)`). Today it is keyed by name, so two cards with the same name clash.
