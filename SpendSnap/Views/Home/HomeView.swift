@@ -23,6 +23,8 @@ struct HomeView: View {
   
     @State private var budgetForMonth: Decimal = 0
     @State private var monthExpenses: [Expense] = []
+    /// A sum, not rows, so "Delete all data" leaves nothing stale behind.
+    @State private var incomeThisMonth: Decimal = 0
     /// The earliest month with an expense or a budget, for the month menu.
     @State private var earliestMonth = Date()
     
@@ -106,7 +108,7 @@ struct HomeView: View {
                 }
 
                 HomeHeadline(budget: budgetForMonth, spent: spentThisMonth, month: selectedMonth,
-                             todaySpent: todayTotal, weekSpent: weekToDateTotal,
+                             todaySpent: todayTotal, weekSpent: weekToDateTotal, income: incomeThisMonth,
                              code: settingsRow.first?.currencyCode ?? Settings.defaultCurrencyCode,
                              onEditBudget: { showAddBudget = true })
                     .padding(.bottom, Space.s8)
@@ -121,6 +123,7 @@ struct HomeView: View {
         .onChange(of: selectedMonth) {
             fetchBudget()
             fetchExpenses()
+            fetchIncome()
         }
         .sheet(isPresented: $showAddBudget, onDismiss: { fetchBudget() }) {
             AddBudgetSheet(month: $selectedMonth, onSave: {
@@ -148,12 +151,14 @@ struct HomeView: View {
         .onAppear {
             fetchBudget()
             fetchExpenses()
+            fetchIncome()
             fetchEarliestMonth()
         }
         // These caches hold objects fetched by hand, so they survive a delete
         // that `@Query` would have swept. Drop them before a body can read one.
         .onReceive(NotificationCenter.default.publisher(for: .spendWiseDidDeleteAllData)) { _ in
             monthExpenses = []
+            incomeThisMonth = 0
             budgetForMonth = 0
             chosenCategory = nil
             selectedMonth = Date()
@@ -161,6 +166,7 @@ struct HomeView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: .spendWiseDidCloseAddExpense)) { _ in
             fetchExpenses()
+            fetchIncome()
             fetchEarliestMonth()
         }
 
@@ -181,6 +187,10 @@ struct HomeView: View {
         var desc = FetchDescriptor<Expense>(predicate: #Predicate { $0.monthKey == key })
         desc.sortBy = [.init(\.date, order: .reverse)]
         monthExpenses = (try? ctx.fetch(desc)) ?? []
+    }
+
+    private func fetchIncome() {
+        incomeThisMonth = Income.total(for: MonthUtil.monthKey(selectedMonth), in: ctx)
     }
 }
 

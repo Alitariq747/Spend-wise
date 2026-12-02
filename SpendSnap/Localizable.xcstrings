@@ -49,7 +49,7 @@
       }
     },
     "+%@" : {
-      "comment" : "Income in History: money in, so a plus sign before the amount."
+      "comment" : "Money in (income, or a positive net): a plus sign before the amount."
     },
     "0.00" : {
 
@@ -429,6 +429,16 @@
     "Income" : {
 
     },
+    "Income in %@: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Income in %1$@: %2$@"
+          }
+        }
+      }
+    },
     "Laptop" : {
 
     },
@@ -478,6 +488,9 @@
 
     },
     "Music" : {
+
+    },
+    "Net" : {
 
     },
     "Never over-spend!" : {
@@ -679,6 +692,9 @@
 
     },
     "Sparkles" : {
+
+    },
+    "Spent" : {
 
     },
     "Spent: %@" : {

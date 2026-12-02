@@ -39,3 +39,11 @@ final class Income {
         set { sourceRaw = newValue.rawValue }
     }
 }
+
+extension Income {
+    /// The month's money in, for Home's in/out/net row and the budget sheet's hint.
+    static func total(for monthKey: String, in context: ModelContext) -> Decimal {
+        let rows = (try? context.fetch(FetchDescriptor<Income>(predicate: #Predicate { $0.monthKey == monthKey }))) ?? []
+        return rows.reduce(0) { $0 + $1.amount }
+    }
+}

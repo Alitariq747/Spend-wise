@@ -27,6 +27,8 @@ struct AddBudgetSheet: View {
     @State private var scope: Scope = .everyMonth
     /// True when the month already has its own budget or an "every month" one is set.
     @State private var hasBudget = false
+    /// The month's income, shown as a hint to budget against (4.3).
+    @State private var income: Decimal = 0
     
    
     @FocusState private var focused: Bool
@@ -92,6 +94,13 @@ struct AddBudgetSheet: View {
                 .background(Color(.systemGray6), in: RoundedRectangle(cornerRadius: 10))
                 .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.gray.opacity(0.25), lineWidth: 1))
                 .shadow(color: Color.black.opacity(0.08), radius: 12, x: 0, y: 6)
+
+                if income > 0 {
+                    Text("Income in \(MonthUtil.fmt.string(from: month)): \(Money.format(income, code: currency))")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
 
                 // HStack for two buttons
             
@@ -159,6 +168,7 @@ struct AddBudgetSheet: View {
                        amountText = everyMonth > 0 ? AmountParser.editString(everyMonth) : ""
                    }
                    hasBudget = !amountText.isEmpty
+                   income = Income.total(for: monthKey, in: modelContext)
                    DispatchQueue.main.async { focused = true }
                }
     }

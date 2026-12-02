@@ -15,6 +15,8 @@ struct HomeHeadline: View {
     let month: Date
     let todaySpent: Decimal
     let weekSpent: Decimal
+    /// The month's income; 0 hides the money-flow row (4.3).
+    let income: Decimal
     let code: String
     let onEditBudget: () -> Void
 
@@ -56,7 +58,12 @@ struct HomeHeadline: View {
                 }
             }
             if pace.status != .noBudget { bar(pace) }
-            if !pace.isPast { todayAndWeek }
+            if !pace.isPast || income > 0 {
+                VStack(spacing: 0) {
+                    if !pace.isPast { todayAndWeek }
+                    if income > 0 { HomeMoneyFlow(income: income, spent: spent, code: code, topRule: pace.isPast) }
+                }
+            }
         }
     }
 
@@ -109,27 +116,12 @@ struct HomeHeadline: View {
     /// Two columns between hairlines, no boxes; stacked at accessibility sizes.
     private var todayAndWeek: some View {
         let stacked = typeSize.isAccessibilitySize
-        let layout = AnyLayout.rowOrColumn(stacked, spacing: 0, alignment: .top)
-        return layout {
-            figure("Today", todaySpent)
-            Rectangle().fill(Color.hairline)
-                .frame(width: stacked ? nil : 1, height: stacked ? 1 : nil)
-            figure("This week", weekSpent)
+        return HomeFigureStrip(stacked: stacked) {
+            HomeFigure("Today", Money.format(todaySpent, code: code))
+            HomeFigureDivider(stacked: stacked)
+            HomeFigure("This week", Money.format(weekSpent, code: code))
                 .padding(.leading, stacked ? 0 : Space.s16)
         }
-        .fixedSize(horizontal: false, vertical: true)
-        .overlay(alignment: .top) { Rectangle().fill(Color.hairline).frame(height: 1) }
-        .overlay(alignment: .bottom) { Rectangle().fill(Color.hairline).frame(height: 1) }
-    }
-
-    private func figure(_ label: LocalizedStringKey, _ amount: Decimal) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(label).font(.footnote).foregroundStyle(Color.inkSecondary)
-            MoneyText(amount, code: code).font(.amount(.headline)).foregroundStyle(Color.ink)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.vertical, 14)
-        .accessibilityElement(children: .combine)
     }
 }
 

@@ -156,9 +156,7 @@ struct HistoryRow: View {
     private var amount: String {
         switch entry {
         case .expense(let expense): Money.format(expense.amount, code: code)
-        case .income(let income):
-            String(localized: "+\(Money.format(income.amount, code: code))",
-                   comment: "Income in History: money in, so a plus sign before the amount.")
+        case .income(let income): Money.signed(income.amount, code: code)
         }
     }
 
