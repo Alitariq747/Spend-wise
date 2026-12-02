@@ -67,7 +67,7 @@ struct SpendingBreakdownCard: View {
 
     private func row(_ share: Share) -> some View {
         let stacked = typeSize.isAccessibilitySize
-        let percent = percentText(share)
+        let percent = Self.percentText(share.percent)
         let layout = AnyLayout.rowOrColumn(stacked, spacing: Space.s4)
         let figures = AnyLayout.rowOrColumn(stacked, spacing: stacked ? 2 : Space.s8)
         return HStack(alignment: stacked ? .top : .center, spacing: Space.s12) {
@@ -90,12 +90,12 @@ struct SpendingBreakdownCard: View {
         .accessibilityLabel(Text(verbatim: "\(name(share.key)), \(Money.format(share.amount, code: code)), \(percent)"))
     }
 
-    /// "<1%" for a share that rounds to nothing, so no slice reads as 0%.
-    private func percentText(_ share: Share) -> String {
+    /// A whole percent; "<1%" for one that rounds to nothing, so no share reads as 0%.
+    static func percentText(_ percent: Int) -> String {
         let format = FloatingPointFormatStyle<Double>.Percent().precision(.fractionLength(0))
-        guard share.percent == 0 else { return (Double(share.percent) / 100).formatted(format) }
+        guard percent == 0 else { return (Double(percent) / 100).formatted(format) }
         return String(localized: "<\(0.01.formatted(format))",
-                      comment: "Insights legend: a category with under 1% of the month's spending.")
+                      comment: "Insights: a share under 1% (of the month's spending, or of income kept).")
     }
 
     @ViewBuilder private func symbol(_ slice: Slice) -> some View {

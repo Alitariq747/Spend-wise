@@ -58,7 +58,7 @@
 
     },
     "<%@" : {
-      "comment" : "Insights legend: a category with under 1% of the month's spending."
+      "comment" : "Insights: a share under 1% (of the month's spending, or of income kept)."
     },
     "Active" : {
 
@@ -430,6 +430,9 @@
 
     },
     "Income" : {
+
+    },
+    "Income and spending" : {
 
     },
     "Income in %@: %@" : {
@@ -845,6 +848,15 @@
 
     },
     "You've gone over this month." : {
+
+    },
+    "You've kept %@ of your income." : {
+
+    },
+    "You've spent %@ more than came in." : {
+
+    },
+    "You've spent exactly what came in." : {
 
     },
     "Your change wasn't saved. Make sure your iPhone has free storage, then try again." : {

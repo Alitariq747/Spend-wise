@@ -8,8 +8,8 @@
 import SwiftUI
 import SwiftData
 
-/// The month in cards on the canvas (4.4): spending by category, then the
-/// trends, which move onto the kit in 4.4c.
+/// The month in cards on the canvas (4.4): income and spending (only with
+/// income), spending by category, then the trends, which move onto the kit in 4.4c.
 struct InsightsView: View {
     @Environment(\.modelContext) private var ctx
     @Environment(\.addExpense) private var addExpense
@@ -20,6 +20,8 @@ struct InsightsView: View {
     @State private var earliestMonth = Date()
     @State private var budgetForMonth: Decimal = 0
     @State private var monthExpenses: [Expense] = []
+    /// A sum, not rows, as on Home.
+    @State private var incomeThisMonth: Decimal = 0
 
     private var currencyCode: String {
         settingsRow.first?.currencyCode ?? Settings.defaultCurrencyCode
@@ -29,10 +31,18 @@ struct InsightsView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.s24) {
                 MonthTitleMenu(month: $selectedMonth, earliest: earliestMonth)
-                if monthExpenses.isEmpty {
+                if monthExpenses.isEmpty && incomeThisMonth == 0 {
                     EmptyState("No spending in \(MonthTitleMenu.title(selectedMonth)).", systemImage: "chart.pie",
                                actionTitle: "Add expense") { addExpense(selectedMonth) }
-                } else {
+                }
+                if incomeThisMonth > 0 {
+                    VStack(alignment: .leading, spacing: Space.s12) {
+                        SectionHeader(title: "Income and spending", size: .large)
+                        IncomeSpendingCard(income: incomeThisMonth,
+                                           spent: monthExpenses.reduce(0) { $0 + $1.amount }, code: currencyCode)
+                    }
+                }
+                if !monthExpenses.isEmpty {
                     VStack(alignment: .leading, spacing: Space.s12) {
                         SectionHeader(title: "Spending by category", size: .large)
                         SpendingBreakdownCard(expenses: monthExpenses, code: currencyCode)
@@ -46,12 +56,14 @@ struct InsightsView: View {
         .onAppear {
             fetchBudget()
             fetchExpenses()
+            fetchIncome()
             earliestMonth = ctx.earliestDataMonth()
         }
         // These caches hold objects fetched by hand, so they survive a delete
         // that `@Query` would have swept. Drop them before a body can read one.
         .onReceive(NotificationCenter.default.publisher(for: .spendWiseDidDeleteAllData)) { _ in
             monthExpenses = []
+            incomeThisMonth = 0
             budgetForMonth = 0
             selectedMonth = Date()
             earliestMonth = Date()
@@ -59,11 +71,13 @@ struct InsightsView: View {
         // The empty state's button and the widget's link add over this tab.
         .onReceive(NotificationCenter.default.publisher(for: .spendWiseDidCloseAddExpense)) { _ in
             fetchExpenses()
+            fetchIncome()
             earliestMonth = ctx.earliestDataMonth()
         }
         .onChange(of: selectedMonth) {
             fetchBudget()
             fetchExpenses()
+            fetchIncome()
         }
     }
 
@@ -76,6 +90,10 @@ struct InsightsView: View {
         var desc = FetchDescriptor<Expense>(predicate: #Predicate { $0.monthKey == key })
         desc.sortBy = [.init(\.date, order: .reverse)]
         monthExpenses = (try? ctx.fetch(desc)) ?? []
+    }
+
+    private func fetchIncome() {
+        incomeThisMonth = Income.total(for: MonthUtil.monthKey(selectedMonth), in: ctx)
     }
 }
 
