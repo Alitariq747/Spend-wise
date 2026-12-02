@@ -16,6 +16,8 @@ struct CardStatementSummary {
     /// The last closed statement (`cardLastStatement`), its total and status.
     let statement: CardCycle
     let status: StatementStatus
+    /// D25: the statement until the end of its due date, then the open cycle.
+    let showsStatement: Bool
 }
 
 extension CreditCard {
@@ -53,6 +55,7 @@ struct CardStatementReader<Content: View>: View {
         let cal = MonthUtil.gregorian
         let open = cardCycleAndDue(statementDay: card.statementDay, dueDay: card.dueDay, reference: now, calendar: cal)
         let statement = cardLastStatement(statementDay: card.statementDay, dueDay: card.dueDay, reference: now, calendar: cal)
+        let showsStatement = cardStatementToShow(statementDay: card.statementDay, dueDay: card.dueDay, reference: now, calendar: cal).isClosed
         CardCycleExpenses(card: card, cycle: open) { openExpenses in
             CardCycleExpenses(card: card, cycle: statement) { statementExpenses in
                 let total = statementExpenses.reduce(Decimal.zero) { $0 + $1.amount }
@@ -60,7 +63,8 @@ struct CardStatementReader<Content: View>: View {
                     open: open,
                     openSpent: openExpenses.reduce(Decimal.zero) { $0 + $1.amount },
                     statement: statement,
-                    status: card.statementStatus(for: statement, total: total, now: now, calendar: cal)
+                    status: card.statementStatus(for: statement, total: total, now: now, calendar: cal),
+                    showsStatement: showsStatement
                 ))
             }
         }

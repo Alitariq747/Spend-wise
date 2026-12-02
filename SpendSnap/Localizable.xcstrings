@@ -13,7 +13,13 @@
     "%@ not assigned" : {
 
     },
+    "%@ of the limit" : {
+
+    },
     "%@ over" : {
+
+    },
+    "%@ over the limit" : {
 
     },
     "%@ spent" : {
@@ -79,6 +85,9 @@
     "Add Category" : {
 
     },
+    "Add a card to see its statement and due date." : {
+
+    },
     "Add a category first" : {
 
     },
@@ -104,9 +113,6 @@
 
     },
     "Add income" : {
-
-    },
-    "Add your credit cards here to track cycles, stay under your limit, and never miss a payment." : {
 
     },
     "Adding and tracking expenses requires an active %@ subscription. Here's everything included." : {
@@ -155,6 +161,9 @@
 
     },
     "Billing Cycle" : {
+
+    },
+    "Bills & Cards" : {
 
     },
     "Book" : {
@@ -208,13 +217,7 @@
     "Card Name" : {
 
     },
-    "Card details" : {
-
-    },
     "Card purchases linked to this billing cycle will appear here." : {
-
-    },
-    "Cards" : {
 
     },
     "Carrot" : {
@@ -242,6 +245,9 @@
 
     },
     "Close" : {
+
+    },
+    "Closes %@" : {
 
     },
     "Cocoa" : {
@@ -351,6 +357,18 @@
 
     },
     "Done" : {
+
+    },
+    "Due %@" : {
+
+    },
+    "Due in %lld days" : {
+
+    },
+    "Due today" : {
+
+    },
+    "Due tomorrow" : {
 
     },
     "Dumbbell" : {
@@ -543,9 +561,6 @@
     "Next statement" : {
 
     },
-    "No Cards Yet" : {
-
-    },
     "No budget" : {
 
     },
@@ -570,6 +585,9 @@
     "Not now" : {
 
     },
+    "Nothing due" : {
+
+    },
     "Notifications are off. Enable them in iPhone Settings to receive reminders." : {
 
     },
@@ -590,6 +608,12 @@
     },
     "Other" : {
       "comment" : "An income source: money from anywhere else."
+    },
+    "Overdue · %@" : {
+
+    },
+    "Paid" : {
+
     },
     "Parking" : {
 
@@ -741,6 +765,16 @@
     "Spent: %@" : {
 
     },
+    "Statement %@ – %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Statement %1$@ – %2$@"
+          }
+        }
+      }
+    },
     "Stay on track at a glance" : {
 
     },
@@ -790,6 +824,9 @@
 
     },
     "This can't be undone." : {
+
+    },
+    "This cycle so far" : {
 
     },
     "This month" : {

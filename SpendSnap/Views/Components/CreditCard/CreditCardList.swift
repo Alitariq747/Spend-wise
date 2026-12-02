@@ -7,26 +7,17 @@
 
 import SwiftUI
 
+/// The card tiles, keyed by each card's own identity, so two cards with the
+/// same name both show.
 struct CreditCardList: View {
-    
     let creditCards: [CreditCard]
-    var onSelect: ((CreditCard) -> Void)? = nil
-    
+    let onSelect: (CreditCard) -> Void
+
     var body: some View {
-        ScrollView {
-            VStack {
-                ForEach(creditCards, id: \.name) { card in
-                    CCView(card: card, onSelect: { onSelect?(card)})
-                        .contentShape(Rectangle())
-                        .onTapGesture {
-                            onSelect?(card)
-                        }
-                }
+        VStack(spacing: Space.s12) {
+            ForEach(creditCards) { card in
+                CCView(card: card) { onSelect(card) }
             }
         }
     }
-}
-
-#Preview {
-    CreditCardList(creditCards: [CreditCard(name: "Alfalah", cycleLimit: 1000, statementDay: 6, dueDay: 16)])
 }

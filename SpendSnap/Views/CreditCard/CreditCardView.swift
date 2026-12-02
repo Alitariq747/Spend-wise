@@ -18,6 +18,7 @@ struct CardSnapShot: Identifiable {
 struct CreditCardView: View {
     @Environment(\.modelContext) private var modelContext
     @EnvironmentObject private var storeKit: StoreKitManager
+    @Environment(\.dynamicTypeSize) private var typeSize
     
     @Query(sort: \CreditCard.name) private var cards: [CreditCard]
     
@@ -36,44 +37,30 @@ struct CreditCardView: View {
     }
     
     var body: some View {
-        ZStack(alignment: .topLeading) {
-            Color(.systemBackground).ignoresSafeArea()
-            VStack(alignment: .leading) {
-                
-                HStack {
-                    Text("Cards")
-                        .font(.system(size: 26, weight: .semibold))
-                        .foregroundColor(.primary)
-                    Spacer()
-                    // Button to open add card sheet
-                    Button {
-                        Task {
-                            await handleAddCardTap()
-                        }
-                    } label: {
-                        Image(systemName: "plus")
-                            .symbolRenderingMode(.monochrome)
-                            .font(.system(size: 12, weight: .semibold))
-                            .tint(Color(.systemGray))
-                            .padding(8)
-                            .background(Color(.secondarySystemBackground), in: Circle())
-                    }
-                    .accessibilityLabel("Add card")
-
+        ScrollView {
+            VStack(alignment: .leading, spacing: Space.s24) {
+                let header = AnyLayout.rowOrColumn(typeSize.isAccessibilitySize, spacing: Space.s8, alignment: .center)
+                header {
+                    Text("Bills & Cards")
+                        .font(.screenTitle)
+                        .foregroundStyle(Color.ink)
+                        .accessibilityAddTraits(.isHeader)
+                    if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
+                    IconButton("Add card", systemImage: "plus") { Task { await handleAddCardTap() } }
                 }
-                
-                if cards.count == 0 {
-                    NoCardView()
+
+                if cards.isEmpty {
+                    EmptyState("Add a card to see its statement and due date.", systemImage: "creditcard",
+                               actionTitle: "Add card") { Task { await handleAddCardTap() } }
                 } else {
                     CreditCardList(creditCards: cards) { card in
                         selected = makeSnapshot(for: card)
                     }
                 }
-                    
             }
-            .padding(.horizontal)
-            .padding(.top, 12)
+            .padding()
         }
+        .background(Color.canvas)
         .sheet(isPresented: $showAddCardSheet) {
             AddCardSheet()
         }

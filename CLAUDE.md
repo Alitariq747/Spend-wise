@@ -155,8 +155,10 @@ What a card *shows* comes from `cardStatementToShow(statementDay:dueDay:)`. It r
 
 A card's statement status (5.1) is about its **last closed** statement, `cardLastStatement(statementDay:dueDay:)`, whether or not its due date has passed, so it can be overdue. `StatementStatus` (`Services/`, Foundation only) gives *Nothing due* (no spending on it), *Paid*, *Due in N days* (0 is today) or *Overdue*, with paid and remaining. A paid-in-full flag or payments covering the total count as paid, and duplicates from two devices count once (the larger amount, not the sum). Payments are matched by `StatementStatus.key(for:calendar:)`, the statement's closing date (`cycle.end`) as Gregorian `yyyy-MM-dd`. Views get all of it, plus the open cycle's spending, from `CardStatementReader(card:)` (`Views/Components/CreditCard/`), two `CardCycleExpenses` queries that stay live as expenses and payments change.
 
+A card's tile on Bills & Cards is `CCView` (5.2a): a surface tile with the card's colour as a small chip, never a full-colour card, so status colours read on every card colour. Its status pill always has words (D38): Overdue in coral, due within 3 days in amber, Paid in Juniper, everything else neutral.
+
 ## Growth plan
 
 The v2.4 relaunch (rename, freemium, Siri, bills & cards, income and savings goals, Arabic and German, ASO) is planned in `docs/MASTER_PLAN.md`. Read it before product or App Store work, and keep its decision log and checklists current.
 
-The order of work is `docs/BUILD_ORDER.md`: 94 numbered steps in phases 0–12 (Phase 9 was dropped), plus Ahmad's non-code tasks and the slip order. Take the first unticked step unless Ahmad names another.
+The order of work is `docs/BUILD_ORDER.md`: 97 numbered steps in phases 0–12 (Phase 9 was dropped), plus Ahmad's non-code tasks and the slip order. Take the first unticked step unless Ahmad names another.
