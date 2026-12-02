@@ -115,7 +115,7 @@ Two data-access styles coexist, deliberately:
 - `@Query` for lists that should track the store live (categories, cards, the settings row).
 - Manual `FetchDescriptor` into `@State` arrays for month-scoped data (`HomeView.monthExpenses`, `CategoriesView`, `HistoryView`, `InsightsView`), refetched on `onAppear` and month change. A sheet doesn't re-run `onAppear` underneath it, so Home and History also refetch on `.spendWiseDidCloseAddExpense`, and `CategoriesView` when its detail sheet closes. Don't build a month-filtered `@Query` in a pushed screen's `init`: in `CategoriesView` (3.9a) it re-rendered the screen without end at 100% CPU.
 
-History's search (3.11) also loads every expense into `@State` while its field is open, filtered in memory by `HistorySearch` (`Services/`, Foundation only), and refetches after any delete in its edit form.
+History (4.2) shows expenses and income together as `HistoryEntry` values (`Views/History/HistoryRows.swift`); an entry's `spent` is nil for income, so its day and month totals stay spending only. Its search (3.11) also loads every expense and income into `@State` while its field is open, filtered in memory by `HistorySearch` (`Services/`, Foundation only), and refetches after any delete in its edit form, which is `ExpenseForm(editing:)` for either kind.
 
 Those hand-fetched caches hold strong references that a delete does not sweep, so **"Delete all data" posts `.spendWiseDidDeleteAllData`** (defined in `SettingsView.swift`) and every screen holding such a cache clears it in an `onReceive`. Any new screen that caches models by hand must do the same, or SwiftUI will render a body against an invalidated object.
 

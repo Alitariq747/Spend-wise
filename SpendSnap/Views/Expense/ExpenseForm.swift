@@ -5,6 +5,7 @@ import SwiftData
 /// on its own keypad, the merchant optional, the date and payment as pills,
 /// then the category tiles. Adding, a switch at the top turns it into the
 /// income form (4.1, D43): note, date and source tiles, the same keypad.
+/// It edits income too (4.2).
 struct ExpenseForm: View {
     @Environment(\.modelContext) private var ctx
     @Environment(\.dismiss) private var dismiss
@@ -13,6 +14,7 @@ struct ExpenseForm: View {
     @Query(sort: Settings.oldestFirst) private var settingsRow: [Settings]
 
     private let expense: Expense?
+    private let income: Income?
     private let onDelete: (() -> Void)?
     private let allowedDates: ClosedRange<Date>
 
@@ -29,19 +31,30 @@ struct ExpenseForm: View {
     @State private var failure: Failure?
     @FocusState private var typingMerchant: Bool
 
-    /// Adding in `month`: its first day up to today, starting on the latest of those.
+    /// Adding in `month`, starting on the last day it allows.
     init(month: Date) {
-        let range = monthRange(for: month)
-        let upper = max(range.lowerBound, min(Date(), range.upperBound))
-        self.init(nil, onDelete: nil, dates: range.lowerBound...upper, date: upper)
+        let dates = Self.dates(in: month)
+        self.init(nil, nil, onDelete: nil, dates: dates, date: dates.upperBound)
     }
 
     init(editing expense: Expense, onDelete: (() -> Void)? = nil) {
-        self.init(expense, onDelete: onDelete, dates: monthRange(for: expense.date), date: expense.date)
+        self.init(expense, nil, onDelete: onDelete, dates: Self.dates(in: expense.date, keeping: expense.date),
+                  date: expense.date)
     }
 
-    private init(_ expense: Expense?, onDelete: (() -> Void)?, dates: ClosedRange<Date>, date: Date) {
+    init(editing income: Income, onDelete: (() -> Void)? = nil) {
+        self.init(nil, income, onDelete: onDelete, dates: Self.dates(in: income.date, keeping: income.date),
+                  date: income.date)
+        _amountText = State(initialValue: AmountParser.editString(income.amount))
+        _merchant = State(initialValue: income.note)
+        _kind = State(initialValue: .income)
+        _source = State(initialValue: income.source)
+    }
+
+    private init(_ expense: Expense?, _ income: Income?, onDelete: (() -> Void)?,
+                 dates: ClosedRange<Date>, date: Date) {
         self.expense = expense
+        self.income = income
         self.onDelete = onDelete
         allowedDates = dates
         _amountText = State(initialValue: expense.map { AmountParser.editString($0.amount) } ?? "")
@@ -52,6 +65,16 @@ struct ExpenseForm: View {
         _category = State(initialValue: expense?.category)
     }
 
+    /// The month's first day up to today, never a day still to come. An entry
+    /// already dated later (saved before this rule) keeps its date and can
+    /// only move back, so opening it never changes it.
+    private static func dates(in month: Date, keeping existing: Date? = nil) -> ClosedRange<Date> {
+        let range = monthRange(for: month)
+        let upper = max(range.lowerBound, min(Date(), range.upperBound), existing ?? .distantPast)
+        return range.lowerBound...upper
+    }
+
+    private var isAdding: Bool { expense == nil && income == nil }
     private var currencyCode: String { settingsRow.first?.currencyCode ?? Settings.defaultCurrencyCode }
     private var amount: Decimal? { AmountParser.parse(amountText).flatMap { $0 > 0 ? $0 : nil } }
     private var canSave: Bool {
@@ -61,13 +84,13 @@ struct ExpenseForm: View {
     var body: some View {
         VStack(spacing: 0) {
             SheetHeader(onClose: { dismiss() }) {
-                IconButton(expense != nil ? "Save changes" : kind == .income ? "Add income" : "Add expense",
+                IconButton(!isAdding ? "Save changes" : kind == .income ? "Add income" : "Add expense",
                            systemImage: "checkmark",
                            prominent: true, action: save)
                     .disabled(!canSave)
             }
             .padding(.horizontal, Space.margin)
-            if expense == nil { // an expense can't become income: they're different models (D27)
+            if isAdding { // an expense can't become income: they're different models (D27)
                 Picker("Entry type", selection: $kind) {
                     Text("Expense").tag(Kind.expense)
                     Text("Income").tag(Kind.income)
@@ -81,7 +104,7 @@ struct ExpenseForm: View {
                 VStack(spacing: Space.s12) {
                     AmountDisplay(text: amountText, code: currencyCode)
                         .dynamicTypeSize(...DynamicTypeSize.xxxLarge) // already ~80 points; leaves room for the tiles
-                        .padding(.top, expense == nil ? Space.s8 : Space.s24) // the switch takes the rest
+                        .padding(.top, isAdding ? Space.s8 : Space.s24) // the switch takes the rest
                         .onTapGesture { typingMerchant = false }
                     TextField(text: $merchant) {
                         kind == .income ? Text("Add a note") : Text("Add a merchant or note")
@@ -101,9 +124,9 @@ struct ExpenseForm: View {
                         }
                     }
                     .padding(.top, Space.s8)
-                    if expense != nil {
+                    if !isAdding {
                         Button { showDeleteConfirm = true } label: {
-                            Text("Delete expense")
+                            (kind == .income ? Text("Delete income") : Text("Delete expense"))
                                 .font(.headline)
                                 .foregroundStyle(.coralText)
                                 .frame(maxWidth: .infinity, minHeight: Space.touchTarget)
@@ -111,9 +134,11 @@ struct ExpenseForm: View {
                         .buttonStyle(.pressable)
                         .padding(.vertical, Space.s16)
                         // An action sheet, as Calendar and Contacts confirm a delete the user chose.
-                        .confirmationDialog("Delete this expense?", isPresented: $showDeleteConfirm,
-                                            titleVisibility: .visible) {
-                            Button("Delete Expense", role: .destructive, action: delete)
+                        .confirmationDialog(kind == .income ? Text("Delete this income?") : Text("Delete this expense?"),
+                                            isPresented: $showDeleteConfirm, titleVisibility: .visible) {
+                            Button(role: .destructive, action: delete) {
+                                kind == .income ? Text("Delete Income") : Text("Delete Expense")
+                            }
                             Button("Cancel", role: .cancel) {}
                         } message: {
                             Text("This can't be undone.")
@@ -132,7 +157,7 @@ struct ExpenseForm: View {
         .padding(.top, Space.s16)
         .presentationBackground(Color.canvas)
         // A full disk is the realistic cause; the error's own text means nothing to a user.
-        .alert(failure == .delete ? Text("Couldn't Delete Expense")
+        .alert(failure == .delete ? (kind == .income ? Text("Couldn't Delete Income") : Text("Couldn't Delete Expense"))
                    : kind == .income ? Text("Couldn't Save Income") : Text("Couldn't Save Expense"),
                isPresented: Binding(get: { failure != nil }, set: { if !$0 { failure = nil } })) {
             Button("OK", role: .cancel) {}
@@ -212,14 +237,19 @@ struct ExpenseForm: View {
 
     /// Money in: its own model (D27), so no spending total, budget or card cycle reads it.
     private func saveIncome(_ amount: Decimal) {
-        let note = merchant.trimmingCharacters(in: .whitespacesAndNewlines)
-        ctx.insert(Income(amount: amount, date: date, source: source, note: note))
-        if commit(or: .save) { dismiss() }
+        let target = income ?? Income(amount: amount)
+        if income == nil { ctx.insert(target) }
+        let undo = income.map(Self.restorer)
+        target.amount = amount
+        target.date = date
+        target.monthKey = MonthUtil.monthKey(date)
+        target.note = merchant.trimmingCharacters(in: .whitespacesAndNewlines)
+        target.source = source
+        if commit(or: .save, undo: undo) { dismiss() }
     }
 
     private func delete() {
-        guard let expense else { return }
-        ctx.delete(expense)
+        if let expense { ctx.delete(expense) } else if let income { ctx.delete(income) } else { return }
         if commit(or: .delete) {
             onDelete?()
             dismiss()
@@ -255,6 +285,11 @@ struct ExpenseForm: View {
             (e.amount, e.date, e.monthKey, e.merchant) = (amount, date, key, merchant)
             (e.category, e.method, e.card) = (category, method, card)
         }
+    }
+
+    private static func restorer(_ i: Income) -> () -> Void {
+        let (amount, date, key, note, source) = (i.amount, i.date, i.monthKey, i.note, i.sourceRaw)
+        return { (i.amount, i.date, i.monthKey, i.note, i.sourceRaw) = (amount, date, key, note, source) }
     }
 }
 

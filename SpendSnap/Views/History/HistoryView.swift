@@ -8,8 +8,8 @@
 import SwiftUI
 import SwiftData
 
-/// The month's expenses as days, newest first, each with its total (3.10),
-/// and a search over every month (3.11).
+/// The month's expenses and income as days, newest first, each with its
+/// spending (3.10, 4.2), and a search over every month (3.11).
 struct HistoryView: View {
     @Environment(\.modelContext) private var ctx
     @Environment(\.addExpense) private var addExpense
@@ -24,17 +24,19 @@ struct HistoryView: View {
     /// The earliest month with an expense or a budget, for the month menu.
     @State private var earliestMonth = Date()
     @State private var monthExpenses: [Expense] = []
-    @State private var selectedExpense: Expense? = nil
+    @State private var monthIncome: [Income] = []
+    @State private var selectedEntry: HistoryEntry? = nil
     @State private var isSearching = false
     @State private var searchText = ""
-    /// Every expense, newest first, loaded while the search is open.
+    /// Every expense and income, newest first, loaded while the search is open.
     @State private var allExpenses: [Expense] = []
+    @State private var allIncome: [Income] = []
 
-    /// The month's expenses by day on the Gregorian calendar, so a day never
+    /// The month's entries by day on the Gregorian calendar, so a day never
     /// straddles two `monthKey`s; newest day first, newest first within it.
-    private var days: [(day: Date, expenses: [Expense])] {
+    private var days: [(day: Date, entries: [HistoryEntry])] {
         let cal = MonthUtil.gregorian
-        let grouped = Dictionary(grouping: monthExpenses) { cal.startOfDay(for: $0.date) }
+        let grouped = Dictionary(grouping: entries(monthExpenses, monthIncome)) { cal.startOfDay(for: $0.date) }
         return grouped.keys.sorted(by: >).map { ($0, grouped[$0] ?? []) }
     }
 
@@ -43,10 +45,8 @@ struct HistoryView: View {
     private var showsResults: Bool { isSearching && !query.isEmpty }
 
     /// The matches from every month, by month, newest first.
-    private var resultMonths: [(month: Date, expenses: [Expense])] {
-        let matches = allExpenses.filter {
-            HistorySearch.matches(query, merchant: $0.merchant, category: $0.category?.name, amount: $0.amount)
-        }
+    private var resultMonths: [(month: Date, entries: [HistoryEntry])] {
+        let matches = entries(allExpenses, allIncome).filter(matches)
         let grouped = Dictionary(grouping: matches, by: \.monthKey)
         return grouped.keys.sorted(by: >).compactMap { key in
             MonthUtil.date(fromKey: key).map { ($0, grouped[key] ?? []) }
@@ -77,19 +77,19 @@ struct HistoryView: View {
                         .listRowBackground(Color.canvas)
                 }
                 ForEach(months, id: \.month) { month in
-                    section(HistorySectionHeader(month: month.month, total: total(month.expenses), code: currencyCode),
-                            month.expenses, showsDate: true)
+                    section(HistorySectionHeader(month: month.month, total: total(month.entries), code: currencyCode),
+                            month.entries, showsDate: true)
                 }
             } else {
-                if monthExpenses.isEmpty {
+                if monthExpenses.isEmpty && monthIncome.isEmpty {
                     EmptyState("No expenses in \(MonthTitleMenu.title(selectedMonth)).", systemImage: "list.bullet",
                                actionTitle: "Add expense") { addExpense(selectedMonth) }
                         .listRowSeparator(.hidden)
                         .listRowBackground(Color.canvas)
                 }
                 ForEach(days, id: \.day) { day in
-                    section(HistorySectionHeader(day: day.day, total: total(day.expenses), code: currencyCode),
-                            day.expenses, showsDate: false)
+                    section(HistorySectionHeader(day: day.day, total: total(day.entries), code: currencyCode),
+                            day.entries, showsDate: false)
                 }
             }
         }
@@ -102,29 +102,34 @@ struct HistoryView: View {
         .overlay(alignment: .bottomTrailing) { if !isSearching { FloatingAddButton(month: selectedMonth) } }
         // Refetch on close: an edit may have moved the expense to another month.
         // A delete refetches at once, so no list keeps the deleted row.
-        .sheet(item: $selectedExpense, onDismiss: { refresh() }) { expense in
-            ExpenseForm(editing: expense, onDelete: { refresh() })
+        .sheet(item: $selectedEntry, onDismiss: { refresh() }) { entry in
+            switch entry {
+            case .expense(let expense): ExpenseForm(editing: expense, onDelete: { refresh() })
+            case .income(let income): ExpenseForm(editing: income, onDelete: { refresh() })
+            }
         }
         // The field lives in the navigation bar, shown only while searching.
         .searchable(text: $searchText, isPresented: $isSearching,
                     placement: .navigationBarDrawer(displayMode: .always),
                     prompt: Text("Merchant, category or amount"))
         .onChange(of: isSearching) {
-            if isSearching { fetchAll() } else { allExpenses = []; searchText = "" }
+            if isSearching { fetchAll() } else { allExpenses = []; allIncome = []; searchText = "" }
         }
-        .onChange(of: selectedMonth) { fetchExpenses() }
+        .onChange(of: selectedMonth) { fetchMonth() }
         .onAppear {
-            fetchExpenses()
+            fetchMonth()
             earliestMonth = ctx.earliestDataMonth()
         }
         // These caches hold objects fetched by hand, so they survive a delete
         // that `@Query` would have swept. Drop them before a body can read one.
         .onReceive(NotificationCenter.default.publisher(for: .spendWiseDidDeleteAllData)) { _ in
             monthExpenses = []
+            monthIncome = []
             allExpenses = []
+            allIncome = []
             searchText = ""
             isSearching = false
-            selectedExpense = nil
+            selectedEntry = nil
             selectedMonth = Date()
             earliestMonth = Date()
         }
@@ -136,10 +141,10 @@ struct HistoryView: View {
         .toolbar(isSearching ? .visible : .hidden, for: .navigationBar)
     }
 
-    private func section(_ header: HistorySectionHeader, _ expenses: [Expense], showsDate: Bool) -> some View {
+    private func section(_ header: HistorySectionHeader, _ entries: [HistoryEntry], showsDate: Bool) -> some View {
         Section {
-            ForEach(expenses, id: \.id) { exp in
-                HistoryRow(expense: exp, code: currencyCode, showsDate: showsDate) { selectedExpense = exp }
+            ForEach(entries) { entry in
+                HistoryRow(entry: entry, code: currencyCode, showsDate: showsDate) { selectedEntry = entry }
                     .listRowBackground(Color.canvas)
                     .listRowSeparatorTint(Color.hairline)
             }
@@ -151,24 +156,44 @@ struct HistoryView: View {
         }
     }
 
-    private func total(_ expenses: [Expense]) -> Decimal {
-        expenses.reduce(0) { $0 + $1.amount }
+    /// Spending only; nil when there's none to add up, so the header shows no total.
+    private func total(_ entries: [HistoryEntry]) -> Decimal? {
+        let spent = entries.compactMap(\.spent)
+        return spent.isEmpty ? nil : spent.reduce(0, +)
+    }
+
+    /// Both kinds, newest first.
+    private func entries(_ expenses: [Expense], _ income: [Income]) -> [HistoryEntry] {
+        (expenses.map(HistoryEntry.expense) + income.map(HistoryEntry.income)).sorted { $0.date > $1.date }
+    }
+
+    private func matches(_ entry: HistoryEntry) -> Bool {
+        switch entry {
+        case .expense(let e):
+            HistorySearch.matches(query, merchant: e.merchant, category: e.category?.name, amount: e.amount)
+        case .income(let i):
+            HistorySearch.matches(query, merchant: i.note, category: String(localized: i.source.name), amount: i.amount)
+        }
     }
 
     private func refresh() {
-        fetchExpenses()
+        fetchMonth()
         if isSearching { fetchAll() }
     }
 
     private func fetchAll() {
         allExpenses = (try? ctx.fetch(FetchDescriptor<Expense>(sortBy: [SortDescriptor(\.date, order: .reverse)]))) ?? []
+        allIncome = (try? ctx.fetch(FetchDescriptor<Income>(sortBy: [SortDescriptor(\.date, order: .reverse)]))) ?? []
     }
 
-    private func fetchExpenses() {
+    private func fetchMonth() {
         let key = MonthUtil.monthKey(selectedMonth)
         var desc = FetchDescriptor<Expense>(predicate: #Predicate { $0.monthKey == key })
         desc.sortBy = [.init(\.date, order: .reverse)]
         monthExpenses = (try? ctx.fetch(desc)) ?? []
+        var income = FetchDescriptor<Income>(predicate: #Predicate { $0.monthKey == key })
+        income.sortBy = [.init(\.date, order: .reverse)]
+        monthIncome = (try? ctx.fetch(income)) ?? []
     }
 }
 

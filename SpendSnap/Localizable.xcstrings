@@ -48,6 +48,9 @@
         }
       }
     },
+    "+%@" : {
+      "comment" : "Income in History: money in, so a plus sign before the amount."
+    },
     "0.00" : {
 
     },
@@ -234,6 +237,9 @@
     "Couldn't Delete Expense" : {
 
     },
+    "Couldn't Delete Income" : {
+
+    },
     "Couldn't Save Expense" : {
 
     },
@@ -285,6 +291,9 @@
     "Delete Expense" : {
 
     },
+    "Delete Income" : {
+
+    },
     "Delete card" : {
 
     },
@@ -294,10 +303,16 @@
     "Delete expense" : {
 
     },
+    "Delete income" : {
+
+    },
     "Delete this category?" : {
 
     },
     "Delete this expense?" : {
+
+    },
+    "Delete this income?" : {
 
     },
     "Document" : {
@@ -520,6 +535,9 @@
 
     },
     "Opens the expense" : {
+
+    },
+    "Opens the income" : {
 
     },
     "Other" : {

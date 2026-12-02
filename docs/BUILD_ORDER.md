@@ -34,7 +34,7 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 1 Data model | 4 | Nov 19 | 4 |
 | 2 Fixes and shared building blocks | 9 | Nov 21 | 9 |
 | 3 Design kit and core screens | 17 | Nov 24 | 17 |
-| 4 Income | 4 | Nov 25 | 1 |
+| 4 Income | 4 | Nov 25 | 2 |
 | 5 Bills & Cards | 14 | Nov 28 | 0 |
 | 6 Free tier and first run | 11 | Nov 30 | 0 |
 | 7 Everyday tools | 6 | Dec 1 | 0 |
@@ -43,7 +43,7 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 10 Polish | 4 | Dec 4 | 0 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **94** | Freeze Dec 4, submit Dec 7 | **34** |
+| **Total** | **94** | Freeze Dec 4, submit Dec 7 | **35** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -359,10 +359,11 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
   - The + stays one button and opens the form on Expense (D43, replacing the menu D29 planned).
   - *Done when:* income saves as an `Income` row and no spending number anywhere changes.
   - Built in 4.1 (134 lines): one form, `ExpenseForm`, with a `kind` switch shown only when adding; income mode swaps the payment pill for nothing and the category row for `IncomeSourceRow` (Salary preselected, Sage tiles), and saves through the same `commit(or:)`. `CategoryTile`'s body became `PickTile(symbol:title:tone:selected:action:)` so source tiles match. The switch costs a row, so the amount's top padding drops from 24 to 8 when adding, which keeps the tile names above the keypad at the largest text size. Checked in the iPhone 17 Pro simulator with Pro forced on: amount and note carried across the switch, a freelance income saved with the right `monthKey`, expense count and total unchanged, Home and History counted only the test expense, and the edit form has no switch. One QA income row (Rs 5,000, Freelance, 2026-12-02) is left in the simulator for 4.2.
-- [ ] **4.2 Income in History** · ~90 lines
+- [x] **4.2 Income in History** · ~90 lines
   - Income rows sit among each day's expenses, marked as money in. Tap one to edit or delete it, and search finds them too.
   - Day totals stay spending only.
   - *Done when:* income appears on the right day, edits and deletes, and leaves the day totals unchanged.
+  - Built in 4.2 (192 lines, kept as one step at Ahmad's request though over the ~150 target): History lists `HistoryEntry` values (`Views/History/HistoryRows.swift`), an expense or an income, newest first by time within each day. `spent` is nil for income, so day and search-month headers add spending only and show no total when a section holds only income. An income row shows the source's symbol on Sage, the note or else the source name, "Source · Income" or "Income", and the amount as a localized `+%@` in Juniper. `ExpenseForm(editing: Income)` edits and deletes income, with its own `restorer` for a failed save. Search matches income by note, source name and amount through the unchanged `HistorySearch`. `earliestDataMonth()` counts income too. Checked in the iPhone 17 Pro simulator (Pro forced on): the income sat beside a Rs 12 expense under a Rs 12 day total; an edit to Rs 6,000 / Gift and a move to 1 December landed under Yesterday with no total; search found it by "gift", "bonus" and "6000"; a forced failed save kept Rs 6,000 / Gift on screen and in the store, also after a later save; delete removed it; the expense count and total matched before and after; the row stacks at the largest text size. The test rows were deleted. Also fixed in 4.2: editing could move an expense (and now income) to a day after today within its month; edits now stop at today like adding does (`ExpenseForm.dates(in:keeping:)`), and an entry already dated later keeps its date and can only move back. Checked: a November edit still allows the whole month, a December edit only up to today.
 - [ ] **4.3 Income on Home** · ~80 lines
   - A line under the headline shows money in, money out and net for the month. "Left to spend" stays budget minus spending.
   - The budget sheet shows this month's income as a hint.

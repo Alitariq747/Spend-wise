@@ -4,26 +4,59 @@
 //
 
 import SwiftUI
+import SwiftData
+
+/// A row in History: an expense, or income (4.2), which no total counts (D27).
+enum HistoryEntry: Identifiable {
+    case expense(Expense)
+    case income(Income)
+
+    var id: PersistentIdentifier {
+        switch self {
+        case .expense(let e): e.persistentModelID
+        case .income(let i): i.persistentModelID
+        }
+    }
+
+    var date: Date {
+        switch self {
+        case .expense(let e): e.date
+        case .income(let i): i.date
+        }
+    }
+
+    var monthKey: String {
+        switch self {
+        case .expense(let e): e.monthKey
+        case .income(let i): i.monthKey
+        }
+    }
+
+    /// What it adds to a day's or month's total: nothing for income.
+    var spent: Decimal? {
+        if case .expense(let e) = self { e.amount } else { nil }
+    }
+}
 
 /// A section header in History: a day (or, in search results, a month) and
-/// its total at the trailing end. Pinned while its rows scroll, so it carries
+/// its spending at the trailing end; none when it holds only income. Pinned while its rows scroll, so it carries
 /// the canvas behind it.
 struct HistorySectionHeader: View {
     let title: String
     /// What VoiceOver reads for the title ("Monday, 24 November").
     let spokenTitle: String
-    let total: Decimal
+    let total: Decimal?
     let code: String
     @Environment(\.dynamicTypeSize) private var typeSize
 
-    init(day: Date, total: Decimal, code: String) {
+    init(day: Date, total: Decimal?, code: String) {
         title = Self.label(day, template: "EEEMMMd")
         spokenTitle = Self.label(day, template: "EEEEMMMMd")
         (self.total, self.code) = (total, code)
     }
 
     /// "November", or "November 2025" when it isn't this year.
-    init(month: Date, total: Decimal, code: String) {
+    init(month: Date, total: Decimal?, code: String) {
         title = MonthTitleMenu.title(month)
         spokenTitle = title
         (self.total, self.code) = (total, code)
@@ -35,14 +68,14 @@ struct HistorySectionHeader: View {
         layout {
             Text(verbatim: title)
             if !typeSize.isAccessibilitySize { Spacer(minLength: Space.s8) }
-            MoneyText(total, code: code)
+            if let total { MoneyText(total, code: code) }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .font(.smallLabel)
         .foregroundStyle(Color.inkSecondary)
         .padding(.vertical, Space.s8)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(verbatim: "\(spokenTitle), \(Money.format(total, code: code))"))
+        .accessibilityLabel(Text(verbatim: total.map { "\(spokenTitle), \(Money.format($0, code: code))" } ?? spokenTitle))
         .accessibilityAddTraits(.isHeader)
     }
 
@@ -58,9 +91,10 @@ struct HistorySectionHeader: View {
     }
 }
 
-/// One expense in History. The whole row is the button that opens it.
+/// One expense or income in History. The whole row is the button that opens
+/// it. Income is marked as money in by a plus sign, in Juniper (Appendix D).
 struct HistoryRow: View {
-    let expense: Expense
+    let entry: HistoryEntry
     let code: String
     /// Search results span months, so their rows say which day.
     var showsDate = false
@@ -74,7 +108,7 @@ struct HistoryRow: View {
                 let layout = AnyLayout.rowOrColumn(typeSize.isAccessibilitySize, spacing: Space.s4)
                 layout {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(verbatim: expense.title)
+                        Text(verbatim: title)
                             .font(.body)
                             .foregroundStyle(Color.ink)
                             .lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
@@ -84,38 +118,67 @@ struct HistoryRow: View {
                             .lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
                     }
                     if !typeSize.isAccessibilitySize { Spacer(minLength: Space.s8) }
-                    MoneyText(expense.amount, code: code)
+                    Text(verbatim: amount)
                         .font(.body.weight(.medium))
-                        .foregroundStyle(Color.ink)
+                        .foregroundStyle(entry.spent == nil ? Color.juniper : Color.ink)
                 }
             }
             .padding(.vertical, Space.s4)
             .contentShape(Rectangle())
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(verbatim: "\(expense.title), \(Money.format(expense.amount, code: code)), \(detail)"))
-        .accessibilityHint("Opens the expense")
+        .accessibilityLabel(Text(verbatim: "\(title), \(amount), \(detail)"))
+        .accessibilityHint(entry.spent == nil ? Text("Opens the income") : Text("Opens the expense"))
         // Combining the children inside a List row drops the button trait.
         .accessibilityAddTraits(.isButton)
     }
 
     @ViewBuilder private var symbol: some View {
-        if let category = expense.category {
-            CategorySymbol(category)
-        } else {
-            CategorySymbol(systemImage: CategoryLook.fallbackSymbol, tone: .stone)
+        switch entry {
+        case .expense(let expense):
+            if let category = expense.category {
+                CategorySymbol(category)
+            } else {
+                CategorySymbol(systemImage: CategoryLook.fallbackSymbol, tone: .stone)
+            }
+        case .income(let income):
+            CategorySymbol(systemImage: income.source.symbol, tone: .sage)
+        }
+    }
+
+    private var title: String {
+        switch entry {
+        case .expense(let expense): expense.title
+        case .income(let income): income.title
+        }
+    }
+
+    private var amount: String {
+        switch entry {
+        case .expense(let expense): Money.format(expense.amount, code: code)
+        case .income(let income):
+            String(localized: "+\(Money.format(income.amount, code: code))",
+                   comment: "Income in History: money in, so a plus sign before the amount.")
         }
     }
 
     /// "Groceries · Cash"; just how it was paid when the title is already the
-    /// category; "24 Nov · " first in search results.
+    /// category; "Freelance · Income", or just "Income" when the title is the
+    /// source; "24 Nov · " first in search results.
     private var detail: String {
-        var parts = [expense.method == .cash ? String(localized: "Cash")
-            : expense.card?.name ?? String(localized: "Card")]
-        if !expense.merchant.isEmpty {
-            parts.insert(expense.category?.name ?? String(localized: "Uncategorized"), at: 0)
+        var parts: [String]
+        switch entry {
+        case .expense(let expense):
+            parts = [expense.method == .cash ? String(localized: "Cash")
+                : expense.card?.name ?? String(localized: "Card")]
+            if !expense.merchant.isEmpty {
+                parts.insert(expense.category?.name ?? String(localized: "Uncategorized"), at: 0)
+            }
+        case .income(let income):
+            parts = [String(localized: "Income")]
+            if !income.note.isEmpty { parts.insert(String(localized: income.source.name), at: 0) }
         }
-        if showsDate { parts.insert(Self.shortDate.string(from: expense.date), at: 0) }
+        if showsDate { parts.insert(Self.shortDate.string(from: entry.date), at: 0) }
         return parts.joined(separator: " · ")
     }
 
@@ -125,4 +188,9 @@ struct HistoryRow: View {
         f.setLocalizedDateFormatFromTemplate("MMMd")
         return f
     }()
+}
+
+extension Income {
+    /// What a list shows: the note, else the source's name.
+    var title: String { note.isEmpty ? String(localized: source.name) : note }
 }
