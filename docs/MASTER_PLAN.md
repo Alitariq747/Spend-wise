@@ -235,7 +235,7 @@ Dropped from 2.4 on 2026-11-22; the reasons are in D37. The section number stays
 ### 6.6 Localization (Arabic, German)
 - [ ] **String Catalog** for the app and widget targets, **set up first** so every new string is localizable from day one.
 - [ ] Convert the 56 computed/enum strings to `String(localized:)` / `LocalizedStringResource`. Replace `Text(verbatim:)` interpolations with formatted values.
-- [ ] **Right-to-left QA in Arabic:** CustomTabBar, PieChart, PaceBandChart, DailyBurn, WeeklyBarRow, progress bars, card visuals and onboarding.
+- [ ] **Right-to-left QA in Arabic:** the tab bar, the Insights charts (donut, day bars, pace line; a first look in 4.4a–c found them mirrored), progress bars, card visuals and onboarding.
 - [ ] **Onboarding images have baked-in English text** (`problem1–3`, `solution`). Replace them with text-free art and native text.
 - [ ] AI draft translations, then **native-speaker review** for AR and DE (who reviews is open question Q4).
 - *Done when:* the app runs fully in each language with no truncation, and Arabic mirrors correctly.
@@ -247,7 +247,7 @@ Dropped from 2.4 on 2026-11-22; the reasons are in D37. The section number stays
 - [ ] Internal identifiers **don't change**: bundle IDs, the `SpendWise://` URL scheme, the CloudKit container and the App Group.
 
 ### 6.8 Income, savings goals & everyday tools (added 2026-11-10)
-- [ ] **Income tracking (D18, free).**
+- [x] **Income tracking (D18, free).** Done 2026-12-02 in steps 1.2 (model and upgrade test), 4.1 (log), 4.2 (History), 4.3 (Home) and 4.4a–c (Insights).
   - The add form gets an Expense / Income switch. Income has an amount, a date and a source from a fixed list (D32): Salary, Business, Freelance, Gift, Other.
   - Home shows income, spent and net for the month. "Left to spend" stays budget-based.
   - History lists income alongside expenses. Budgets, card cycles, the Insights spending charts, widgets and Siri's "how much have I spent" keep counting **spending only**.

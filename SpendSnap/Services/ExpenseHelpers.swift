@@ -17,33 +17,3 @@ func totalsByCategory(_expenses: [Expense]) -> [CategoryEntity: Decimal] {
     }
     return dict
 }
-
-
-struct WeekTotal {
-    let title: String
-    let amount: Decimal
-}
-
-
-func fourWeekTotals(monthExpenses: [Expense], month: Date) -> [WeekTotal] {
-    var totals: [Decimal] = [0, 0, 0, 0]
-    let cal = MonthUtil.gregorian
-
-  
-    for e in monthExpenses {
-        let day = cal.component(.day, from: e.date)
-        let idx: Int =
-            (1...7).contains(day)   ? 0 :
-            (8...14).contains(day)  ? 1 :
-            (15...21).contains(day) ? 2 : 3
-        totals[idx] += e.amount
-    }
-
-    return [
-        WeekTotal(title: "Week 1", amount: totals[0]),
-        WeekTotal(title: "Week 2", amount: totals[1]),
-        WeekTotal(title: "Week 3", amount: totals[2]),
-        WeekTotal(title: "Week 4", amount: totals[3]),
-    ]
-}
-

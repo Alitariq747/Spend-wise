@@ -9,7 +9,7 @@ import SwiftUI
 import SwiftData
 
 /// The month in cards on the canvas (4.4): income and spending (only with
-/// income), spending by category, then the trends, which move onto the kit in 4.4c.
+/// income), spending by category, then the trends by week, by day and the pace.
 struct InsightsView: View {
     @Environment(\.modelContext) private var ctx
     @Environment(\.addExpense) private var addExpense
@@ -47,7 +47,7 @@ struct InsightsView: View {
                         SectionHeader(title: "Spending by category", size: .large)
                         SpendingBreakdownCard(expenses: monthExpenses, code: currencyCode)
                     }
-                    TrendsView(selectedMonth: $selectedMonth, expenses: monthExpenses, budget: budgetForMonth)
+                    TrendSections(expenses: monthExpenses, month: selectedMonth, budget: budgetForMonth, code: currencyCode)
                 }
             }
             .padding()

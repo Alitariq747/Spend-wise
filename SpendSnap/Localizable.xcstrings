@@ -48,6 +48,16 @@
         }
       }
     },
+    "%lld–%lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld–%2$lld"
+          }
+        }
+      }
+    },
     "+%@" : {
       "comment" : "Money in (income, or a positive net): a plus sign before the amount."
     },
@@ -61,9 +71,6 @@
       "comment" : "Insights: a share under 1% (of the month's spending, or of income kept)."
     },
     "Active" : {
-
-    },
-    "Actual VS Target" : {
 
     },
     "Add %@ widgets to quickly see budgets, weekly spend, and card due dates." : {
@@ -177,6 +184,12 @@
     "Butter" : {
       "comment" : "Category colour tone"
     },
+    "By day" : {
+
+    },
+    "By week" : {
+
+    },
     "Cake" : {
 
     },
@@ -264,7 +277,10 @@
     "Currency" : {
 
     },
-    "Daily Burn" : {
+    "Daily share" : {
+
+    },
+    "Daily share of your budget" : {
 
     },
     "Dark" : {
@@ -278,6 +294,19 @@
     },
     "Day" : {
 
+    },
+    "Day %lld" : {
+
+    },
+    "Days %lld to %lld, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Days %1$lld to %2$lld, %3$@"
+          }
+        }
+      }
     },
     "Decimal point" : {
 
@@ -354,6 +383,9 @@
     "Entry type" : {
 
     },
+    "Even pace" : {
+
+    },
     "Even pace today" : {
 
     },
@@ -420,9 +452,6 @@
     "Heart" : {
 
     },
-    "High" : {
-
-    },
     "House" : {
 
     },
@@ -466,10 +495,10 @@
     "Lilac" : {
       "comment" : "Category colour tone"
     },
-    "Loading plans..." : {
+    "Line" : {
 
     },
-    "Low" : {
+    "Loading plans..." : {
 
     },
     "Manage" : {
@@ -700,13 +729,16 @@
     "Spending by category" : {
 
     },
+    "Spending pace" : {
+
+    },
     "Spent" : {
 
     },
-    "Spent: %@" : {
+    "Spent so far" : {
 
     },
-    "State" : {
+    "Spent: %@" : {
 
     },
     "Stay on track at a glance" : {
@@ -812,9 +844,6 @@
 
     },
     "We couldn’t open your data" : {
-
-    },
-    "Weekly Trends" : {
 
     },
     "Wi-Fi" : {
