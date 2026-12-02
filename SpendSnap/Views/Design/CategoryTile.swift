@@ -16,15 +16,29 @@ struct CategoryTile: View {
     let action: () -> Void
 
     var body: some View {
-        let tone = category.displayTone.pair
+        PickTile(symbol: category.displaySymbol, title: category.name,
+                 tone: category.displayTone.pair, selected: selected, action: action)
+    }
+}
+
+/// The tile itself, for anything picked the same way: categories, and an
+/// income's source (4.1).
+struct PickTile: View {
+    let symbol: String
+    let title: String
+    let tone: TonePair
+    let selected: Bool
+    let action: () -> Void
+
+    var body: some View {
         Button(action: action) {
             VStack(spacing: 6) {
-                Image(systemName: category.displaySymbol)
+                Image(systemName: symbol)
                     .font(.system(size: 24, weight: .medium))
                     .foregroundStyle(selected ? Color.canvas : tone.ink)
                     .frame(width: 58, height: 58)
                     .background(selected ? tone.ink : tone.tint, in: .controlRect)
-                Text(category.name)
+                Text(title)
                     .font(.caption.weight(selected ? .semibold : .regular))
                     .foregroundStyle(selected ? Color.ink : .inkSecondary)
                     .lineLimit(1)
@@ -36,10 +50,10 @@ struct CategoryTile: View {
         }
         .buttonStyle(.pressable)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(category.name)
+        .accessibilityLabel(title)
         .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
         .accessibilityShowsLargeContentViewer {
-            Label(category.name, systemImage: category.displaySymbol)
+            Label(title, systemImage: symbol)
         }
     }
 }

@@ -7,7 +7,8 @@ extension EnvironmentValues {
 }
 
 /// The one + (D29, D39): a 56-point ink circle, bottom-trailing above the tab
-/// bar on Home and History. It becomes an Expense / Income menu with 4.1.
+/// bar on Home and History. It opens the form on Expense; income is a switch
+/// in the form (D43), so the everyday case stays one tap.
 struct FloatingAddButton: View {
     /// The month the screen shows; the new expense's date stays inside it.
     let month: Date
@@ -17,7 +18,7 @@ struct FloatingAddButton: View {
 
     var body: some View {
         Button { addExpense(month) } label: {
-            Label("Add expense", systemImage: "plus")
+            Label("Add expense or income", systemImage: "plus")
                 .labelStyle(.iconOnly)
                 .font(.system(size: 24, weight: .semibold))
                 .foregroundStyle(Color.canvas)

@@ -34,7 +34,7 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 1 Data model | 4 | Nov 19 | 4 |
 | 2 Fixes and shared building blocks | 9 | Nov 21 | 9 |
 | 3 Design kit and core screens | 17 | Nov 24 | 17 |
-| 4 Income | 4 | Nov 25 | 0 |
+| 4 Income | 4 | Nov 25 | 1 |
 | 5 Bills & Cards | 14 | Nov 28 | 0 |
 | 6 Free tier and first run | 11 | Nov 30 | 0 |
 | 7 Everyday tools | 6 | Dec 1 | 0 |
@@ -43,7 +43,7 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 10 Polish | 4 | Dec 4 | 0 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **94** | Freeze Dec 4, submit Dec 7 | **33** |
+| **Total** | **94** | Freeze Dec 4, submit Dec 7 | **34** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -69,6 +69,7 @@ All of these are recorded in MASTER_PLAN §3. The ones added for this build:
 - **D40** SF Symbols replace emoji for categories and goals, through new `symbolName` and `toneRaw` fields.
 - **D41** The expense form has its own keypad.
 - **D42** An eye button on Home hides every amount, per device.
+- **D43** One + opens the form on Expense; Expense / Income is a switch at the top of the form, not a menu on the +.
 
 **Still open:** **Q9**, whether the free card widgets show due dates to free users (MASTER_PLAN §15). It is needed before step 6.1.
 
@@ -353,10 +354,11 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
 
 ## Phase 4 — Income (D27, D18, free)
 
-- [ ] **4.1 Log income** · ~120 lines
-  - The form gets an Expense / Income switch. Income has an amount, a date, source chips (D32) and an optional note.
-  - The + button becomes a menu with Expense and Income.
+- [x] **4.1 Log income** · ~120 lines
+  - The form gets an Expense / Income switch, shown only when adding. Income has an amount, a date, source tiles (D32, Salary preselected) and an optional note. The amount, date and note carry across the switch.
+  - The + stays one button and opens the form on Expense (D43, replacing the menu D29 planned).
   - *Done when:* income saves as an `Income` row and no spending number anywhere changes.
+  - Built in 4.1 (134 lines): one form, `ExpenseForm`, with a `kind` switch shown only when adding; income mode swaps the payment pill for nothing and the category row for `IncomeSourceRow` (Salary preselected, Sage tiles), and saves through the same `commit(or:)`. `CategoryTile`'s body became `PickTile(symbol:title:tone:selected:action:)` so source tiles match. The switch costs a row, so the amount's top padding drops from 24 to 8 when adding, which keeps the tile names above the keypad at the largest text size. Checked in the iPhone 17 Pro simulator with Pro forced on: amount and note carried across the switch, a freelance income saved with the right `monthKey`, expense count and total unchanged, Home and History counted only the test expense, and the edit form has no switch. One QA income row (Rs 5,000, Freelance, 2026-12-02) is left in the simulator for 4.2.
 - [ ] **4.2 Income in History** · ~90 lines
   - Income rows sit among each day's expenses, marked as money in. Tap one to edit or delete it, and search finds them too.
   - Day totals stay spending only.
@@ -453,6 +455,7 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
   - *Done when:* nothing on the paywall presents a free feature as Pro.
 - [ ] **6.4 Default categories** · ~110 lines
   - On first run, create the `Category` enum's categories plus "Other", each with its `systemKey`, guarded by `hasSeededDefaultCategories`. Existing users who already have categories get only "Other".
+  - Also closes a gap from 4.1: with no categories the + shows the add-a-category prompt, so income can't be logged either.
   - *Done when:* a fresh install can log its first expense with zero setup.
 - [ ] **6.5 Category duplicate cleanup** · ~90 lines
   - Two devices can both create the defaults. A reconciler merges categories with the same `systemKey` into one, moving their expenses and budgets, and runs the same way `SettingsReconciler` does.

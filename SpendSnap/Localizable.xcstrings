@@ -75,6 +75,9 @@
     "Add a merchant or note" : {
 
     },
+    "Add a note" : {
+
+    },
     "Add card" : {
 
     },
@@ -82,6 +85,12 @@
 
     },
     "Add expense" : {
+
+    },
+    "Add expense or income" : {
+
+    },
+    "Add income" : {
 
     },
     "Add your credit cards here to track cycles, stay under your limit, and never miss a payment." : {
@@ -156,6 +165,9 @@
     "Bus" : {
 
     },
+    "Business" : {
+
+    },
     "Butter" : {
       "comment" : "Category colour tone"
     },
@@ -223,6 +235,9 @@
 
     },
     "Couldn't Save Expense" : {
+
+    },
+    "Couldn't Save Income" : {
 
     },
     "Couldn't Save Setting" : {
@@ -318,10 +333,16 @@
     "Enter your card name" : {
 
     },
+    "Entry type" : {
+
+    },
     "Even pace today" : {
 
     },
     "Every month" : {
+
+    },
+    "Expense" : {
 
     },
     "Expense details" : {
@@ -349,6 +370,9 @@
 
     },
     "Fork and knife" : {
+
+    },
+    "Freelance" : {
 
     },
     "Fuel pump" : {
@@ -385,6 +409,9 @@
 
     },
     "How to add" : {
+
+    },
+    "Income" : {
 
     },
     "Laptop" : {
@@ -495,6 +522,9 @@
     "Opens the expense" : {
 
     },
+    "Other" : {
+      "comment" : "An income source: money from anywhere else."
+    },
     "Parking" : {
 
     },
@@ -576,6 +606,9 @@
     "Sage" : {
       "comment" : "Category colour tone"
     },
+    "Salary" : {
+
+    },
     "Sand" : {
       "comment" : "Category colour tone"
     },
@@ -622,6 +655,9 @@
 
     },
     "Sofa" : {
+
+    },
+    "Source" : {
 
     },
     "Sparkles" : {

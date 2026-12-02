@@ -2,8 +2,9 @@ import SwiftUI
 import SwiftData
 
 /// The one expense form, for adding (in a month) and editing. Amount first,
-/// on its own keypad, the merchant optional, the date and payment as pills.
-/// The category tiles come in 3.6.
+/// on its own keypad, the merchant optional, the date and payment as pills,
+/// then the category tiles. Adding, a switch at the top turns it into the
+/// income form (4.1, D43): note, date and source tiles, the same keypad.
 struct ExpenseForm: View {
     @Environment(\.modelContext) private var ctx
     @Environment(\.dismiss) private var dismiss
@@ -21,6 +22,8 @@ struct ExpenseForm: View {
     @State private var method: PaymentMethod
     @State private var card: CreditCard?
     @State private var category: CategoryEntity?
+    @State private var kind = Kind.expense
+    @State private var source = IncomeSource.salary
     @State private var showCalendar = false
     @State private var showDeleteConfirm = false
     @State private var failure: Failure?
@@ -51,23 +54,38 @@ struct ExpenseForm: View {
 
     private var currencyCode: String { settingsRow.first?.currencyCode ?? Settings.defaultCurrencyCode }
     private var amount: Decimal? { AmountParser.parse(amountText).flatMap { $0 > 0 ? $0 : nil } }
-    private var canSave: Bool { amount != nil && category != nil && (method == .cash || card != nil) }
+    private var canSave: Bool {
+        kind == .income ? amount != nil : amount != nil && category != nil && (method == .cash || card != nil)
+    }
 
     var body: some View {
         VStack(spacing: 0) {
             SheetHeader(onClose: { dismiss() }) {
-                IconButton(expense == nil ? "Add expense" : "Save changes", systemImage: "checkmark",
+                IconButton(expense != nil ? "Save changes" : kind == .income ? "Add income" : "Add expense",
+                           systemImage: "checkmark",
                            prominent: true, action: save)
                     .disabled(!canSave)
             }
             .padding(.horizontal, Space.margin)
+            if expense == nil { // an expense can't become income: they're different models (D27)
+                Picker("Entry type", selection: $kind) {
+                    Text("Expense").tag(Kind.expense)
+                    Text("Income").tag(Kind.income)
+                }
+                .pickerStyle(.segmented)
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge) // the system shows the large content viewer
+                .padding(.horizontal, Space.margin)
+                .padding(.top, Space.s8)
+            }
             ScrollView {
                 VStack(spacing: Space.s12) {
                     AmountDisplay(text: amountText, code: currencyCode)
                         .dynamicTypeSize(...DynamicTypeSize.xxxLarge) // already ~80 points; leaves room for the tiles
-                        .padding(.top, Space.s24)
+                        .padding(.top, expense == nil ? Space.s8 : Space.s24) // the switch takes the rest
                         .onTapGesture { typingMerchant = false }
-                    TextField("Add a merchant or note", text: $merchant)
+                    TextField(text: $merchant) {
+                        kind == .income ? Text("Add a note") : Text("Add a merchant or note")
+                    }
                         .multilineTextAlignment(.center)
                         .foregroundStyle(.ink)
                         .focused($typingMerchant)
@@ -75,8 +93,14 @@ struct ExpenseForm: View {
                             if new.count > 40 { merchant = String(new.prefix(40)) } // capped as you type
                         }
                     pills
-                    CategoryTileRow(categories: categories, selected: $category)
-                        .padding(.top, Space.s8)
+                    Group {
+                        if kind == .income {
+                            IncomeSourceRow(selected: $source)
+                        } else {
+                            CategoryTileRow(categories: categories, selected: $category)
+                        }
+                    }
+                    .padding(.top, Space.s8)
                     if expense != nil {
                         Button { showDeleteConfirm = true } label: {
                             Text("Delete expense")
@@ -108,7 +132,8 @@ struct ExpenseForm: View {
         .padding(.top, Space.s16)
         .presentationBackground(Color.canvas)
         // A full disk is the realistic cause; the error's own text means nothing to a user.
-        .alert(failure == .delete ? Text("Couldn't Delete Expense") : Text("Couldn't Save Expense"),
+        .alert(failure == .delete ? Text("Couldn't Delete Expense")
+                   : kind == .income ? Text("Couldn't Save Income") : Text("Couldn't Save Expense"),
                isPresented: Binding(get: { failure != nil }, set: { if !$0 { failure = nil } })) {
             Button("OK", role: .cancel) {}
         } message: {
@@ -140,21 +165,25 @@ struct ExpenseForm: View {
                     .presentationDetents([.medium])
                     .onChange(of: date) { showCalendar = false }
             }
-            Menu {
-                Toggle(isOn: paying(nil)) { Label("Cash", systemImage: "banknote") }
-                ForEach(cards) { c in
-                    Toggle(isOn: paying(c)) { Label(c.name, systemImage: "creditcard") }
-                }
-                if cards.isEmpty { Text("Add cards in Bills & Cards.") }
-            } label: {
-                // "Choose a card" when the expense's card was deleted.
-                Label { method == .cash ? Text("Cash") : card.map { Text($0.name) } ?? Text("Choose a card") }
-                    icon: { Image(systemName: method == .cash ? "banknote" : "creditcard") }
-            }
-            .buttonStyle(.chip)
-            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-            .accessibilityShowsLargeContentViewer()
+            if kind == .expense { paymentMenu }
         }
+    }
+
+    private var paymentMenu: some View {
+        Menu {
+            Toggle(isOn: paying(nil)) { Label("Cash", systemImage: "banknote") }
+            ForEach(cards) { c in
+                Toggle(isOn: paying(c)) { Label(c.name, systemImage: "creditcard") }
+            }
+            if cards.isEmpty { Text("Add cards in Bills & Cards.") }
+        } label: {
+            // "Choose a card" when the expense's card was deleted.
+            Label { method == .cash ? Text("Cash") : card.map { Text($0.name) } ?? Text("Choose a card") }
+                icon: { Image(systemName: method == .cash ? "banknote" : "creditcard") }
+        }
+        .buttonStyle(.chip)
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        .accessibilityShowsLargeContentViewer()
     }
 
     /// A toggle's binding, so tapping the ticked choice still sets it.
@@ -167,6 +196,7 @@ struct ExpenseForm: View {
 
     private func save() {
         guard canSave, let amount else { return }
+        if kind == .income { return saveIncome(amount) }
         let target = expense ?? Expense(amount: amount)
         if expense == nil { ctx.insert(target) }
         let undo = expense.map(Self.restorer)
@@ -180,6 +210,13 @@ struct ExpenseForm: View {
         if commit(or: .save, undo: undo) { dismiss() }
     }
 
+    /// Money in: its own model (D27), so no spending total, budget or card cycle reads it.
+    private func saveIncome(_ amount: Decimal) {
+        let note = merchant.trimmingCharacters(in: .whitespacesAndNewlines)
+        ctx.insert(Income(amount: amount, date: date, source: source, note: note))
+        if commit(or: .save) { dismiss() }
+    }
+
     private func delete() {
         guard let expense else { return }
         ctx.delete(expense)
@@ -190,6 +227,7 @@ struct ExpenseForm: View {
     }
 
     private enum Failure { case save, delete }
+    private enum Kind { case expense, income }
 
     /// Saves, or rolls back and shows the alert, leaving the form open with
     /// what was entered. Without the rollback the context keeps the half-made
