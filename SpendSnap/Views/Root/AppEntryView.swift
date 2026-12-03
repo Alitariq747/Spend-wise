@@ -39,6 +39,7 @@ struct AppEntryView: View {
             BudgetReconciler.reconcile(in: modelContext)
             StatementPaymentReconciler.reconcile(in: modelContext)
             Budget.carryOverLatest(in: modelContext)
+            RecurringEntries.generate(in: modelContext) // after the cleanups, so it reads settled rows
         }
         // Rows created on a device still running 2.3 sync in without a
         // `stableID` at any time; foregrounding is the cheap catch-up point.
@@ -47,6 +48,7 @@ struct AppEntryView: View {
             IdentityBackfill.run(in: modelContext)
             BudgetReconciler.reconcile(in: modelContext)
             StatementPaymentReconciler.reconcile(in: modelContext)
+            RecurringEntries.generate(in: modelContext)
         }
         // The duplicate is inserted at launch on a second device, but only
         // becomes visible once CloudKit's first sync merges into this context —

@@ -96,6 +96,7 @@ struct RecurringRuleForm: View {
                         .focused($typingName)
                         .onChange(of: name) { _, new in if new.count > 40 { name = String(new.prefix(40)) } }
                     chips
+                    backfillHint
                     Group {
                         if isExpense {
                             CategoryTileRow(categories: categories, selected: $category)
@@ -172,6 +173,33 @@ struct RecurringRuleForm: View {
                 }
             }
         }
+    }
+
+    /// When adding with a past start, what saving will log (5.8): every
+    /// occurrence from the start to today.
+    @ViewBuilder private var backfillHint: some View {
+        let cal = MonthUtil.gregorian
+        if rule == nil, start < cal.startOfDay(for: .now) {
+            let dates = RecurrenceSchedule.occurrences(after: nil, through: .now, from: start, every: frequency, calendar: cal)
+            if let first = dates.first, let last = dates.last {
+                Group {
+                    if dates.count == 1 {
+                        Text("Logs 1 entry, for \(Self.day(first)).")
+                    } else {
+                        Text("Logs \(dates.count) entries, from \(Self.day(first)) to \(Self.day(last)).")
+                    }
+                }
+                .font(.footnote)
+                .foregroundStyle(.inkSecondary)
+                .multilineTextAlignment(.center)
+            }
+        }
+    }
+
+    /// "31 Aug", with the year when it isn't this one.
+    private static func day(_ date: Date) -> String {
+        let cal = MonthUtil.gregorian, style = Date.FormatStyle(calendar: cal).day().month()
+        return date.formatted(cal.isDate(date, equalTo: .now, toGranularity: .year) ? style : style.year())
     }
 
     private var startChip: some View {

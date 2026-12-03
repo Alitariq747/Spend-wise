@@ -164,7 +164,9 @@ struct HomeView: View {
             selectedMonth = Date()
             earliestMonth = Date()
         }
-        .onReceive(NotificationCenter.default.publisher(for: .spendWiseDidCloseAddExpense)) { _ in
+        // Any save too: bills logged on foreground (5.8) arrive while this screen shows.
+        .onReceive(NotificationCenter.default.publisher(for: .spendWiseDidCloseAddExpense)
+            .merge(with: NotificationCenter.default.publisher(for: .spendWiseDataDidChange))) { _ in
             fetchExpenses()
             fetchIncome()
             fetchEarliestMonth()

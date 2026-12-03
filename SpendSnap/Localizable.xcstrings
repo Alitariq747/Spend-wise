@@ -618,6 +618,19 @@
     "Loading plans..." : {
 
     },
+    "Logs %lld entries, from %@ to %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Logs %1$lld entries, from %2$@ to %3$@."
+          }
+        }
+      }
+    },
+    "Logs 1 entry, for %@." : {
+
+    },
     "Manage" : {
 
     },

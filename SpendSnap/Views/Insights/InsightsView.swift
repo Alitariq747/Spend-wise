@@ -69,7 +69,9 @@ struct InsightsView: View {
             earliestMonth = Date()
         }
         // The empty state's button and the widget's link add over this tab.
-        .onReceive(NotificationCenter.default.publisher(for: .spendWiseDidCloseAddExpense)) { _ in
+        // Any save too: bills logged on foreground (5.8) arrive while this screen shows.
+        .onReceive(NotificationCenter.default.publisher(for: .spendWiseDidCloseAddExpense)
+            .merge(with: NotificationCenter.default.publisher(for: .spendWiseDataDidChange))) { _ in
             fetchExpenses()
             fetchIncome()
             earliestMonth = ctx.earliestDataMonth()

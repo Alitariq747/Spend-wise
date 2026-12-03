@@ -35,7 +35,7 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 2 Fixes and shared building blocks | 9 | Nov 21 | 9 |
 | 3 Design kit and core screens | 17 | Nov 24 | 17 |
 | 4 Income | 6 | Nov 25 | 6 |
-| 5 Bills & Cards | 15 | Nov 28 | 8 |
+| 5 Bills & Cards | 15 | Nov 28 | 9 |
 | 6 Free tier and first run | 11 | Nov 30 | 0 |
 | 7 Everyday tools | 6 | Dec 1 | 0 |
 | 8 Fast logging | 11 | Dec 3 | 0 |
@@ -43,7 +43,7 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 10 Polish | 4 | Dec 4 | 0 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **97** | Freeze Dec 4, submit Dec 7 | **47** |
+| **Total** | **97** | Freeze Dec 4, submit Dec 7 | **48** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -486,11 +486,19 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
     - The header's + becomes "Add card" in words, since bills share the screen.
   - Built in 5.7 (315 lines, over the 175 estimated and the 200 hard limit: the shared delete dialog, the row's accessibility-size layout and `occurrences(after:through:)` for 5.8 took more than planned). `Services/RecurrenceSchedule.swift` has `occurrence`, `next(onOrAfter:)` and `occurrences(after:through:)`. `Views/Bills/BillsList.swift` has `RecurringRule.nextDate(today:)` and `setActive(_:in:)`, `BillDeleteDialog`, `BillsList` (rows on a `.settingsCard()`) and `BillRow`. `RecurringRuleForm` gains Pause/Resume and Delete under the fields; deleting closes the form. Checked with a scratch harness (15 cases, run in Karachi, New York, Santiago and Beirut time): monthly from 31 Jan 2028 gives 29 Feb, 31 Mar, 30 Apr; yearly from 29 Feb 2028 gives 28 Feb until 29 Feb 2032; every 2 weeks and weekly across a year end and a DST change; a future start returns the start; already-logged dates are skipped. In a scratch build (in-memory store, Pro forced) on 3 Dec, six rules sorted Netflix (Today), Insurance (Next 10 Dec), Salary (+250,000 in Juniper), Rent on the 31st (Next 31 Dec), Internet logged today (Next 3 Jan), paused Gym last and grey. Pausing Netflix in its form flipped the button to Resume and moved it to the end; resuming Gym from the context menu set `generatedThrough` to today and showed it as Tomorrow; deleting Internet from the context menu kept its logged expense; deleting Rent from its form closed the form. A free user's tap on a row opened the paywall. Checked in light, dark and the largest accessibility size, where rows stack (and now start at the leading edge instead of centring). The real build was reinstalled after.
   - Not checked: VoiceOver reading the rows aloud (the label is built as `HistoryRow`'s is). The delete confirmation's popover points at the top of the list, not the row, because one dialog serves the whole list.
-- [ ] **5.8 Create recurring entries** · ~100 lines · needs 5.7
+- [x] **5.8 Create recurring entries** · ~100 lines · needs 5.7
   - On launch and on every foreground, each active rule creates an expense or income for every occurrence after `generatedThrough` up to today, then moves `generatedThrough` forward. `recurrenceKey` is the rule's `stableID` plus the occurrence date. Because of `generatedThrough`, an entry the user deleted is not created again. Resuming a paused rule sets `generatedThrough` to today, so the paused months are skipped.
   - The dates come from `RecurrenceSchedule.occurrences(after:through:…)` (built and checked in 5.7, on `MonthUtil.gregorian`): a day-31 rule falls on the last day of shorter months, and a 29 Feb rule falls on 28 Feb in other years.
   - *Done when:*
     - a rule that started months ago creates one entry per past occurrence, and none on the next launch
+  - Decided 2026-12-03:
+    - Rules keep logging without Pro. Pro gates adding and editing rules, not ones already running: a lapsed subscription must never make rent disappear from spending.
+    - Entries are dated at noon on the day, so a time-zone change can't move one to the day before. An expense takes the rule's name as merchant; income takes it as its note. A card rule whose card was deleted logs cash.
+    - An occurrence whose `recurrenceKey` already exists is skipped (a second device can have the entries before the rule's `generatedThrough` syncs); 5.9 still cleans up real duplicates.
+    - Home, History and Insights also refetch on `.spendWiseDataDidChange`, so entries logged on foreground show at once.
+    - When adding a rule with a past start, the form says what saving will log ("Logs 4 entries, from 31 Aug to 30 Nov").
+  - Built in 5.8 (125 lines). `Services/RecurringEntries.swift`: `generate(in:today:)` logs every due occurrence, sets `generatedThrough` to today, saves once and refreshes widgets (restoring `generatedThrough` and rolling back on failure); `recurrenceKey(_:_:calendar:)` is the rule's `stableID` plus `-yyyy-MM-dd`. `AppEntryView` runs it at launch after the cleanups and on every foreground. Home, History and Insights refetch on `.spendWiseDataDidChange` as well as on closing the add sheet. `RecurringRuleForm` shows the hint under the chips when adding with a start before today. Checked in a scratch build running the real launch path on an in-memory store, on 3 Dec: rent on the 31st from 31 Aug logged 31 Aug, 30 Sep, 31 Oct and 30 Nov; a weekly gym on a card from 5 Nov logged 5 entries on the card (the card's statement picked them up); salary from 25 Sep logged 3 income rows with "Salary" as the note; a card rule whose card was gone logged cash; an occurrence whose key already existed was skipped; paused and future rules logged nothing. All dated 12:00 with the right `monthKey`. The launch's second pass, and every foreground after, logged nothing. A rule added while the app was open was logged on the next foreground, and Home went from 2,000 to 2,999 without a tab switch. A generated expense deleted in History stayed deleted after the next foreground. Bills & Cards' next dates moved past the logged ones. The hint read "Logs 4 entries, from 31 Aug to 30 Nov.", "Logs 12 entries, from 15 Dec 2025 to 15 Nov.", "Logs 1 entry, for 20 Nov.", "Logs 5 entries, from 5 Nov to 3 Dec." (weekly), and was absent for a start of today. The real build was reinstalled after.
+  - Not checked: a failed save (only read in code: it restores `generatedThrough` and rolls back). At accessibility sizes the hint sits under the keypad until the form is scrolled, as the lower half of the form does. The hint's plural needs Arabic forms at 11.4.
 - [ ] **5.9 Recurring duplicate cleanup** · ~80 lines
   - Two devices offline at once can create the same occurrence. A reconciler removes entries that share a `recurrenceKey`, keeping the oldest. It runs on appear and whenever counts change.
   - *Done when:* a duplicate inserted in a debug build is removed on the next launch, and two simulators that both create an occurrence end up with one after sync.
