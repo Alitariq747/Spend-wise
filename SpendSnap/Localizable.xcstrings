@@ -296,6 +296,9 @@
     "Cocoa" : {
       "comment" : "Category colour tone"
     },
+    "Coming up" : {
+
+    },
     "Contact Us" : {
 
     },
@@ -727,6 +730,9 @@
     "Nothing due" : {
 
     },
+    "Nothing due in the next 2 weeks." : {
+
+    },
     "Notifications are off, so card alerts can't arrive. Turn them on in iPhone Settings." : {
 
     },
@@ -899,6 +905,9 @@
 
     },
     "Search" : {
+
+    },
+    "See all" : {
 
     },
     "Set a budget" : {
@@ -1158,6 +1167,9 @@
 
     },
     "iCloud Sync" : {
+
+    },
+    "in %lld days" : {
 
     },
     "left of %@" : {

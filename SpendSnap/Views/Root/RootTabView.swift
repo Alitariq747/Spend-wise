@@ -14,6 +14,11 @@ extension Notification.Name {
     static let spendWiseDidCloseAddExpense = Notification.Name("spendWiseDidCloseAddExpense")
 }
 
+extension EnvironmentValues {
+    /// Switches tabs, for a link to another tab's screen (Home's "See all", 5.11).
+    @Entry var selectTab: (MainTab) -> Void = { _ in }
+}
+
 enum MainTab: Hashable {
     case home, history, cards, insights
 }
@@ -72,6 +77,7 @@ struct RootTabView: View {
             }
         }())
         .environment(\.addExpense, startAddExpense)
+        .environment(\.selectTab) { selection = $0 }
         // Notifications (5.4, 5.5, 5.10): rescheduled a second after the last change, so a burst of saves runs it once.
         .task(id: alertsTick) {
             guard (try? await Task.sleep(for: .seconds(1))) != nil else { return }

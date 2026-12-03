@@ -53,12 +53,7 @@ struct CCView: View {
         StatementPill(kind: StatementPill.forTile(s), code: code)
     }
 
-    private var chip: some View {
-        let shape = RoundedRectangle(cornerRadius: 5, style: .continuous)
-        return shape.fill(card.color.gradient)
-            .overlay(shape.strokeBorder(Color.ink.opacity(0.14), lineWidth: 1))
-            .frame(width: 36, height: 24)
-    }
+    private var chip: some View { CardChip(card: card) }
 
     // MARK: - Tile
 
@@ -123,5 +118,19 @@ struct CCView: View {
             text = text + comma + Text("\(fraction, format: percent) of the limit")
         }
         return text + comma + pill(s).text
+    }
+}
+
+/// A card's colour as a small chip (5.2a), never a full-colour card. Home's
+/// "Coming up" uses it too (5.11).
+struct CardChip: View {
+    let card: CreditCard
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 5, style: .continuous)
+        shape.fill(card.color.gradient)
+            .overlay(shape.strokeBorder(Color.ink.opacity(0.14), lineWidth: 1))
+            .frame(width: 36, height: 24)
+            .accessibilityHidden(true)
     }
 }

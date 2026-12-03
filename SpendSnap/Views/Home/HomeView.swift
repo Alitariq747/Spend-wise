@@ -13,6 +13,9 @@ struct HomeView: View {
     @Query(sort: \CategoryEntity.name) private var categories: [CategoryEntity]
     @Query(sort: Settings.oldestFirst) private var settingsRow: [Settings]
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.selectTab) private var selectTab
+    @EnvironmentObject private var storeKit: StoreKitManager
     
     @State private var selectedMonth = Date()
     @State private var showAddBudget: Bool = false
@@ -29,6 +32,11 @@ struct HomeView: View {
     @State private var earliestMonth = Date()
     
     @State private var chosenCategory: CategoryEntity? = nil
+    /// "Coming up" (5.11); nil hides it (no card and no active bill).
+    @State private var upcoming: [UpcomingEntry]? = nil
+    @State private var openedCard: CardSnapShot? = nil
+    @State private var editingRule: RecurringRule? = nil
+    @State private var showGoProSheet = false
     
     private var categoryTotals:[CategoryEntity: Decimal] {
         totalsByCategory(_expenses: monthExpenses)
@@ -113,6 +121,12 @@ struct HomeView: View {
                              onEditBudget: { showAddBudget = true })
                     .padding(.bottom, Space.s8)
 
+                // About today, so only on the current month.
+                if isViewingCurrentMonth, let upcoming {
+                    UpcomingSection(entries: upcoming, code: currencyCode,
+                                    onSeeAll: { selectTab(.cards) }, onOpen: open)
+                }
+
                 categoriesSection
             }
             .padding()
@@ -140,6 +154,11 @@ struct HomeView: View {
         })
         .presentationDetents([.large])
         .navigationTitle("")
+        .sheet(item: $openedCard) { snap in
+            CardDetailSheet(snapshot: snap, onClose: { openedCard = nil })
+        }
+        .sheet(item: $editingRule) { RecurringRuleForm(rule: $0) }
+        .sheet(isPresented: $showGoProSheet) { GoProSheet() }
         .navigationDestination(isPresented: $showAllCategories) {
             CategoriesView(month: selectedMonth, budget: budgetForMonth)
         }
@@ -153,7 +172,10 @@ struct HomeView: View {
             fetchExpenses()
             fetchIncome()
             fetchEarliestMonth()
+            fetchUpcoming()
         }
+        // "in 2 days" moves on overnight without a save.
+        .onChange(of: scenePhase) { _, phase in if phase == .active { fetchUpcoming() } }
         // These caches hold objects fetched by hand, so they survive a delete
         // that `@Query` would have swept. Drop them before a body can read one.
         .onReceive(NotificationCenter.default.publisher(for: .spendWiseDidDeleteAllData)) { _ in
@@ -161,6 +183,9 @@ struct HomeView: View {
             incomeThisMonth = 0
             budgetForMonth = 0
             chosenCategory = nil
+            upcoming = nil
+            openedCard = nil
+            editingRule = nil
             selectedMonth = Date()
             earliestMonth = Date()
         }
@@ -170,6 +195,7 @@ struct HomeView: View {
             fetchExpenses()
             fetchIncome()
             fetchEarliestMonth()
+            fetchUpcoming()
         }
 
     }
@@ -189,6 +215,19 @@ struct HomeView: View {
         var desc = FetchDescriptor<Expense>(predicate: #Predicate { $0.monthKey == key })
         desc.sortBy = [.init(\.date, order: .reverse)]
         monthExpenses = (try? ctx.fetch(desc)) ?? []
+    }
+
+    private func fetchUpcoming() {
+        upcoming = ctx.upcomingEntries()
+    }
+
+    /// A card due opens its statement; a bill opens its form, behind Pro as in the Bills list.
+    private func open(_ entry: UpcomingEntry) {
+        if let card = entry.card, let cycle = entry.cycle {
+            openedCard = CardSnapShot(card: card, cycle: cycle)
+        } else if let rule = entry.rule {
+            Task { await storeKit.requirePro({ editingRule = rule }, otherwise: { showGoProSheet = true }) }
+        }
     }
 
     private func fetchIncome() {

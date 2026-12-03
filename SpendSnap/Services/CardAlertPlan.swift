@@ -57,17 +57,11 @@ enum CardAlertPlan {
         }
         var alerts: [Alert] = []
 
-        // The next statement still to pay: the last one until it's due, else the open cycle's.
-        let next: (amount: Decimal, due: Date)?
-        if case .dueIn = last.state {
-            next = (last.remaining, lastDue)
-        } else {
-            next = openSpent > 0 ? (openSpent, open.due) : nil
-        }
-        if let next {
+        // The next statement still to pay, as Home's "Coming up" shows it (5.11).
+        if let next = UpcomingDues.cardDue(last: last, lastDue: lastDue, openDue: open.due, openSpent: openSpent) {
             for days in lead.days {
-                guard let fire = at(days, before: next.due), fire > now else { continue }
-                alerts.append(Alert(kind: .due, daysBefore: days, fireDate: fire, amount: next.amount, date: next.due))
+                guard let fire = at(days, before: next.date), fire > now else { continue }
+                alerts.append(Alert(kind: .due, daysBefore: days, fireDate: fire, amount: next.amount, date: next.date))
             }
         }
 

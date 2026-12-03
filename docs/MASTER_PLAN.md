@@ -206,10 +206,11 @@ Each item has a **Done when** line. Tick the boxes as items land.
   - The card shows *Nothing due / Paid / Due in N days / Overdue* (*Nothing due* when the statement had no spending, decided 2026-12-02).
   - The record stores the **amount paid so far**: in full, or a partial amount. When two devices each save one, the latest save wins (2026-12-03). The unpaid remainder is not stored: the payoff helper below works it out when shown.
   - Built in BUILD_ORDER 5.3, and paid statements get no due alerts since 5.4 (2026-12-03).
-- [ ] **Recurring expenses & bill reminders.**
+- [x] **Recurring expenses & bill reminders.**
   - New model with frequency (weekly / every 2 weeks / monthly / yearly), next due date, optional card, reminder lead time, an **is-subscription** flag, and whether it creates an expense or income (e.g. salary).
   - Expenses are created automatically on launch or foreground for every occurrence up to today.
   - An "Upcoming bills" section appears on Home.
+  - Built in BUILD_ORDER 5.6–5.11 (2026-12-03). Reminders are 1 to 7 days before, never on the day (5.10). Home's section is "Coming up" (5.11): bills and card dues in the next 14 days as date cards, on the current month only.
 - [x] **Duplicate safety for recurring.** Each generated `Expense` carries a deterministic `recurrenceKey` (rule ID + occurrence date). A reconciler, modeled on `SettingsReconciler`, removes duplicates after iCloud sync.
   - *Done when:* two devices offline at the same time and then synced end with exactly one expense per occurrence.
   - Built in BUILD_ORDER 5.9 (2026-12-03). Which copy is kept comes from new `createdAt` and `editedAt` fields on `Expense` and `Income`: an edited copy wins (newest edit), otherwise the oldest, so every device keeps the same one. The two-device check is on the TestFlight 1 list.
