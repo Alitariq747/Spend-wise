@@ -37,6 +37,7 @@ struct AppEntryView: View {
             SettingsReconciler.reconcile(in: modelContext)
             IdentityBackfill.run(in: modelContext)
             BudgetReconciler.reconcile(in: modelContext)
+            StatementPaymentReconciler.reconcile(in: modelContext)
             Budget.carryOverLatest(in: modelContext)
         }
         // Rows created on a device still running 2.3 sync in without a
@@ -45,6 +46,7 @@ struct AppEntryView: View {
             guard newPhase == .active else { return }
             IdentityBackfill.run(in: modelContext)
             BudgetReconciler.reconcile(in: modelContext)
+            StatementPaymentReconciler.reconcile(in: modelContext)
         }
         // The duplicate is inserted at launch on a second device, but only
         // becomes visible once CloudKit's first sync merges into this context —

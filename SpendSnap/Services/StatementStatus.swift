@@ -23,6 +23,21 @@ struct StatementStatus: Equatable {
     struct Payment: Equatable {
         let amount: Decimal
         let inFull: Bool
+        /// When the row was last saved (`StatementPayment.paidAt`).
+        let savedAt: Date
+
+        /// The row that counts when a statement has more than one: two devices
+        /// each saved before syncing, and the later save is the user's last
+        /// word (5.3). Same time: paid in full, then the larger amount; rows
+        /// equal on all three say the same thing. The reconciler keeps it too.
+        static func latestIndex(_ payments: [Payment]) -> Int? {
+            payments.indices.max { a, b in
+                let (x, y) = (payments[a], payments[b])
+                if x.savedAt != y.savedAt { return x.savedAt < y.savedAt }
+                if x.inFull != y.inFull { return !x.inFull }
+                return x.amount < y.amount
+            }
+        }
     }
 
     let state: State
@@ -33,14 +48,13 @@ struct StatementStatus: Equatable {
     var remaining: Decimal { max(total - paid, 0) }
     var isPartlyPaid: Bool { paid > 0 && remaining > 0 }
 
-    /// `payments` are the rows for this statement's key. Two devices can each
-    /// save one before they sync; they record the same payment, so the larger
-    /// amount counts, not the sum (5.3's reconciler keeps that one too).
+    /// `payments` are the rows for this statement's key. Each holds the total
+    /// paid so far, so only the latest counts, never the sum.
     init(total: Decimal, payments: [Payment], due: Date, now: Date, calendar: Calendar) {
         let total = max(total, 0)
-        let largest = payments.map(\.amount).max() ?? 0
-        let inFull = payments.contains { $0.inFull }
-        let paid = inFull ? max(largest, total) : max(largest, 0)
+        let latest = Payment.latestIndex(payments).map { payments[$0] }
+        let amount = max(latest?.amount ?? 0, 0)
+        let paid = latest?.inFull == true ? max(amount, total) : amount
         self.total = total
         self.paid = paid
 

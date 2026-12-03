@@ -203,7 +203,8 @@ Each item has a **Done when** line. Tick the boxes as items land.
   - Stored as **one record per card per cycle**, so two devices merge cleanly.
   - Reminders skip paid cycles.
   - The card shows *Nothing due / Paid / Due in N days / Overdue* (*Nothing due* when the statement had no spending, decided 2026-12-02).
-  - The record stores the **amount paid**: in full, or a partial amount. An unpaid remainder is added to the card's amount owed for the payoff helper below.
+  - The record stores the **amount paid so far**: in full, or a partial amount. When two devices each save one, the latest save wins (2026-12-03). The unpaid remainder is not stored: the payoff helper below works it out when shown.
+  - Built in BUILD_ORDER 5.3 (2026-12-03); the box waits for "reminders skip paid cycles", which comes with the card alerts (5.4).
 - [ ] **Recurring expenses & bill reminders.**
   - New model with frequency (weekly / every 2 weeks / monthly / yearly), next due date, optional card, reminder lead time, an **is-subscription** flag, and whether it creates an expense or income (e.g. salary).
   - Expenses are created automatically on launch or foreground for every occurrence up to today.
@@ -223,7 +224,7 @@ Each item has a **Done when** line. Tick the boxes as items land.
   - `CreditCard` gains amount owed, yearly rate (optional; 0 for Islamic and 0% cards) and planned monthly payment, all with defaults.
   - One pure function walks month by month (add a month's interest, subtract the payment). It returns the number of payments, the payoff date and the total interest, or "never" when the payment doesn't exceed one month's interest.
   - A "Payoff plan" section in `CardDetailSheet`: enter what's owed, adjust the monthly payment, and see the date and interest update.
-  - Marking a statement as partly paid adds the remainder to the amount owed.
+  - The plan starts from the amount owed plus the unpaid rest of any partly paid statement, worked out when shown, never stored (so changing or undoing a payment can't count twice; BUILD_ORDER 5.3, 2026-12-03).
   - *Done when:* 200,000 owed at 36% a year with 20,000 a month gives 13 payments and about 41,350 interest; a payment of 6,000 or less shows a "never clears" warning; a zero rate gives 10 payments and no interest.
 
 ### 6.4 Receipt scanning: dropped (D37)

@@ -34,13 +34,28 @@ struct StatementPill: View {
         case .statement(let status, let due):
             switch status.state {
             case .overdue: return Text("Overdue · \(Money.format(status.remaining, code: code))")
-            case .dueIn(0): return Text("Due today")
-            case .dueIn(1): return Text("Due tomorrow")
-            case .dueIn(let days) where days <= 3: return Text("Due in \(days) days")
-            case .dueIn: return Text("Due \(due, format: day)")
+            case .dueIn(let days):
+                // Part paid: what is still to pay, as overdue shows it.
+                guard status.isPartlyPaid else { return Self.due(days, due, day) }
+                let left = Money.format(status.remaining, code: code)
+                switch days {
+                case 0: return Text("Due today · \(left)")
+                case 1: return Text("Due tomorrow · \(left)")
+                case ...3: return Text("Due in \(days) days · \(left)")
+                default: return Text("Due \(due, format: day) · \(left)")
+                }
             case .paid: return Text("Paid")
             case .nothingDue: return Text("Nothing due")
             }
+        }
+    }
+
+    private static func due(_ days: Int, _ due: Date, _ day: Date.FormatStyle) -> Text {
+        switch days {
+        case 0: Text("Due today")
+        case 1: Text("Due tomorrow")
+        case ...3: Text("Due in \(days) days")
+        default: Text("Due \(due, format: day)")
         }
     }
 

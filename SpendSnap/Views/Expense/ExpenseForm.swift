@@ -130,6 +130,7 @@ struct ExpenseForm: View {
                                 .font(.headline)
                                 .foregroundStyle(.coralText)
                                 .frame(maxWidth: .infinity, minHeight: Space.touchTarget)
+                                .contentShape(.rect) // the whole row, not just the words
                         }
                         .buttonStyle(.pressable)
                         .padding(.vertical, Space.s16)

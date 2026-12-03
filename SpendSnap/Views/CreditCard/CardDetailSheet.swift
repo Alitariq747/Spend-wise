@@ -10,9 +10,18 @@ import SwiftData
 
 /// One card's statements (5.2b): the statement the tile showed, arrows to
 /// step back through older ones, its total, status and limit, and its
-/// expenses by day, drawn as History draws them.
+/// expenses by day, drawn as History draws them. A closed statement can be
+/// marked paid (5.3b, Pro).
 struct CardDetailSheet: View {
+    /// The statement the payment sheet is open for.
+    private struct Paying: Identifiable {
+        let cycle: CardCycle
+        let total: Decimal
+        var id: Date { cycle.start }
+    }
+
     @Environment(\.dismiss) private var dismiss
+    @EnvironmentObject private var storeKit: StoreKitManager
     @Environment(\.dynamicTypeSize) private var typeSize
 
     @Query(sort: Settings.oldestFirst) private var settingsRow: [Settings]
@@ -20,6 +29,8 @@ struct CardDetailSheet: View {
     /// Set by the arrows; nil shows the statement the tile showed.
     @State private var cycleReference: Date? = nil
     @State private var selectedExpense: Expense? = nil
+    @State private var paying: Paying? = nil
+    @State private var showGoProSheet = false
 
     let snapshot: CardSnapShot
     var onClose: (() -> Void)? = nil
@@ -74,6 +85,12 @@ struct CardDetailSheet: View {
         .sheet(item: $selectedExpense) { expense in
             ExpenseForm(editing: expense, onDelete: { onExpensesChanged?() })
         }
+        .sheet(item: $paying) { p in
+            StatementPaymentSheet(card: card, statement: p.cycle, total: p.total, code: code)
+        }
+        .sheet(isPresented: $showGoProSheet) {
+            GoProSheet()
+        }
     }
 
     // MARK: - Statement
@@ -102,6 +119,7 @@ struct CardDetailSheet: View {
                     StatementPill(kind: .closes(cycle.end), code: code)
                 }
             }
+            if !isOpen { payment(cycle, total: total) }
             if card.cycleLimit > 0 {
                 VStack(alignment: .leading, spacing: Space.s8) {
                     ProgressBar(fraction: NSDecimalNumber(decimal: total / card.cycleLimit).doubleValue,
@@ -114,6 +132,35 @@ struct CardDetailSheet: View {
             }
         }
         .surfaceStyle()
+    }
+
+    /// A closed statement's payment: what's paid when part paid ("Paid" for an
+    /// older one, which has no pill), and the button that opens the sheet.
+    @ViewBuilder
+    private func payment(_ cycle: CardCycle, total: Decimal) -> some View {
+        let status = card.statementStatus(for: cycle, total: total)
+        let recorded = !card.payments(for: cycle).isEmpty
+        let isLast = cycle.start == cardLastStatement(statementDay: card.statementDay, dueDay: card.dueDay).start
+        if total > 0 || recorded {
+            if status.isPartlyPaid {
+                Text("\(Money.format(status.paid, code: code)) paid of \(Money.format(status.total, code: code))")
+                    .font(.footnote)
+                    .foregroundStyle(Color.inkSecondary)
+            } else if status.state == .paid && !isLast {
+                Text("Paid")
+                    .font(.smallLabel)
+                    .foregroundStyle(Color.juniper)
+            }
+            Button {
+                Task {
+                    await storeKit.requirePro({ paying = Paying(cycle: cycle, total: total) },
+                                              otherwise: { showGoProSheet = true })
+                }
+            } label: {
+                recorded ? Text("Change payment") : Text("Mark as paid")
+            }
+            .buttonStyle(.secondary)
+        }
     }
 
     private func summary(_ cycle: CardCycle, isOpen: Bool, total: Decimal, count: Int) -> some View {
@@ -159,4 +206,5 @@ struct CardDetailSheet: View {
 
 #Preview {
     CardDetailSheet(snapshot: CardSnapShot(card: CreditCard(name: "Alfalah", cycleLimit: 20000, statementDay: 5, dueDay: 25), cycle: cardCycleAndDue(statementDay: 5, dueDay: 25)))
+        .environmentObject(StoreKitManager())
 }

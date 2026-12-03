@@ -36,7 +36,7 @@ extension CreditCard {
         StatementStatus(
             total: total,
             payments: payments(for: statement, calendar: calendar)
-                .map { .init(amount: $0.amountPaid, inFull: $0.paidInFull) },
+                .map(\.statusPayment),
             due: statement.due,
             now: now,
             calendar: calendar

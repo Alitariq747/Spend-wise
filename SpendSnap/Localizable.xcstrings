@@ -22,6 +22,16 @@
     "%@ over the limit" : {
 
     },
+    "%@ paid of %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ paid of %2$@"
+          }
+        }
+      }
+    },
     "%@ spent" : {
 
     },
@@ -219,6 +229,9 @@
     "Category name" : {
 
     },
+    "Change payment" : {
+
+    },
     "Check your internet connection and try again. Prices and subscription terms appear once plans load." : {
 
     },
@@ -250,6 +263,9 @@
 
     },
     "Couldn't Save Income" : {
+
+    },
+    "Couldn't Save Payment" : {
 
     },
     "Couldn't Save Setting" : {
@@ -346,13 +362,39 @@
     "Due %@" : {
 
     },
+    "Due %@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Due %1$@ · %2$@"
+          }
+        }
+      }
+    },
     "Due in %lld days" : {
 
+    },
+    "Due in %lld days · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Due in %1$lld days · %2$@"
+          }
+        }
+      }
     },
     "Due today" : {
 
     },
+    "Due today · %@" : {
+
+    },
     "Due tomorrow" : {
+
+    },
+    "Due tomorrow · %@" : {
 
     },
     "Dumbbell" : {
@@ -509,6 +551,18 @@
     "Map" : {
 
     },
+    "Mark as Unpaid" : {
+
+    },
+    "Mark as paid" : {
+
+    },
+    "Mark as unpaid" : {
+
+    },
+    "Mark this statement as unpaid?" : {
+
+    },
     "Merchant, category or amount" : {
 
     },
@@ -597,6 +651,9 @@
 
     },
     "Paid" : {
+
+    },
+    "Paid in full" : {
 
     },
     "Parking" : {
@@ -692,6 +749,9 @@
     "Save changes" : {
 
     },
+    "Save payment" : {
+
+    },
     "Scissors" : {
 
     },
@@ -762,6 +822,9 @@
         }
       }
     },
+    "Statement payment" : {
+
+    },
     "Stay on track at a glance" : {
 
     },
@@ -807,6 +870,9 @@
     "Terms of Use" : {
 
     },
+    "The %@ recorded for it will be removed." : {
+
+    },
     "The expense wasn't deleted. Make sure your iPhone has free storage, then try again." : {
 
     },
@@ -841,6 +907,12 @@
 
     },
     "Tools" : {
+
+    },
+    "Total %@" : {
+
+    },
+    "Total paid on this statement so far" : {
 
     },
     "Train" : {
