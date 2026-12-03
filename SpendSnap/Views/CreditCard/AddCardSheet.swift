@@ -147,6 +147,10 @@ struct AddCardSheet: View {
         modelContext.insert(newCard)
         try? modelContext.save()
         WidgetRefresh.reloadAll()
+        // Card alerts (5.4) need permission: asked here, where the reason is plain.
+        NotificationScheduler.requestAuthorizationIfNeeded(onDenied: nil) {
+            DispatchQueue.main.async { NotificationCenter.default.post(name: .spendWiseDataDidChange, object: nil) }
+        }
         dismiss()
     }
 }

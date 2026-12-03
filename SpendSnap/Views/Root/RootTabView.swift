@@ -25,7 +25,11 @@ enum MainTab: Hashable {
 struct RootTabView: View {
     @Bindable var settings: Settings
     @EnvironmentObject private var storeKit: StoreKitManager
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.scenePhase) private var scenePhase
     @Query(sort: \CategoryEntity.name) private var categories: [CategoryEntity]
+    /// Bumped by launch, foreground and every save; card alerts follow it.
+    @State private var alertsTick = 0
     @State private var selection: MainTab = .home
 
     @State private var addMonth = Date()
@@ -64,6 +68,16 @@ struct RootTabView: View {
             }
         }())
         .environment(\.addExpense, startAddExpense)
+        // Card alerts (5.4): rescheduled a second after the last change, so a burst of saves runs it once.
+        .task(id: alertsTick) {
+            guard (try? await Task.sleep(for: .seconds(1))) != nil else { return }
+            await storeKit.requirePro({ NotificationScheduler.replaceCardAlerts(in: modelContext, enabled: true) },
+                                      otherwise: { NotificationScheduler.replaceCardAlerts(in: modelContext, enabled: false) })
+        }
+        .onChange(of: scenePhase) { _, phase in if phase == .active { alertsTick += 1 } }
+        .onReceive(NotificationCenter.default.publisher(for: .spendWiseDataDidChange).receive(on: RunLoop.main)) { _ in
+            alertsTick += 1
+        }
         // The widget's +: the form opens over whichever tab is showing.
         .onOpenURL { url in
             guard url.scheme == "SpendWise",

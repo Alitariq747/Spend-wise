@@ -4,6 +4,19 @@
     "" : {
 
     },
+    "%@ due in %lld days, on %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ due in %2$lld days, on %3$@."
+          }
+        }
+      }
+    },
+    "%@ due tomorrow." : {
+
+    },
     "%@ left" : {
 
     },
@@ -821,6 +834,9 @@
           }
         }
       }
+    },
+    "Statement closes tomorrow: %@ this cycle." : {
+
     },
     "Statement payment" : {
 

@@ -199,12 +199,13 @@ Each item has a **Done when** line. Tick the boxes as items land.
 
 ### 6.3 Bills & Cards
 - [ ] **Card due-date alerts:** 3 days and 1 day before the due date (lead days set per device, D33), plus a statement-close alert ("Statement closes tomorrow: Rs X this cycle"). Alerts follow the statement that is actually due (D25).
-- [ ] **Mark statement as paid.**
+  - Built in BUILD_ORDER 5.4 (2026-12-03) with the lead days fixed at 3 and 1; the box waits for the per-device lead-day setting (5.5).
+- [x] **Mark statement as paid.**
   - Stored as **one record per card per cycle**, so two devices merge cleanly.
   - Reminders skip paid cycles.
   - The card shows *Nothing due / Paid / Due in N days / Overdue* (*Nothing due* when the statement had no spending, decided 2026-12-02).
   - The record stores the **amount paid so far**: in full, or a partial amount. When two devices each save one, the latest save wins (2026-12-03). The unpaid remainder is not stored: the payoff helper below works it out when shown.
-  - Built in BUILD_ORDER 5.3 (2026-12-03); the box waits for "reminders skip paid cycles", which comes with the card alerts (5.4).
+  - Built in BUILD_ORDER 5.3, and paid statements get no due alerts since 5.4 (2026-12-03).
 - [ ] **Recurring expenses & bill reminders.**
   - New model with frequency (weekly / every 2 weeks / monthly / yearly), next due date, optional card, reminder lead time, an **is-subscription** flag, and whether it creates an expense or income (e.g. salary).
   - Expenses are created automatically on launch or foreground for every occurrence up to today.
