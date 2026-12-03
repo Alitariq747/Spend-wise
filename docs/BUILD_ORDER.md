@@ -35,7 +35,7 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 2 Fixes and shared building blocks | 9 | Nov 21 | 9 |
 | 3 Design kit and core screens | 17 | Nov 24 | 17 |
 | 4 Income | 6 | Nov 25 | 6 |
-| 5 Bills & Cards | 15 | Nov 28 | 6 |
+| 5 Bills & Cards | 15 | Nov 28 | 7 |
 | 6 Free tier and first run | 11 | Nov 30 | 0 |
 | 7 Everyday tools | 6 | Dec 1 | 0 |
 | 8 Fast logging | 11 | Dec 3 | 0 |
@@ -43,7 +43,7 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 10 Polish | 4 | Dec 4 | 0 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **97** | Freeze Dec 4, submit Dec 7 | **45** |
+| **Total** | **97** | Freeze Dec 4, submit Dec 7 | **46** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -457,7 +457,7 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
     - Free users see the section as one "Card Alerts · Pro" row that opens the paywall through `requirePro`, not a switch that does nothing.
     - One pass replaces the card alerts and the logging reminders together, so it can count them: card dues (soonest first), card closes, bills (5.10), then reminders.
   - Built in 5.5 (190 lines). `Services/NotificationBudget.swift` (Foundation only) keeps at most 64 across groups in priority order. `NotificationScheduler.reschedule(in:cardAlerts:lead:)` replaces `replaceCardAlerts` and also rebuilds the logging reminders from `Settings.reminderLevel`; the reminders sheet now only asks for permission and requests a reschedule (`reminderLevelChanged`). `CardAlertPlan.Lead` holds the presets and their `UserDefaults` keys. Settings → Bills & alerts: a Juniper `Toggle` "Card Alerts", a "Remind Me" menu row (shown while on), and while notifications are denied a row explaining it that opens the app's notification settings; turning alerts on asks for permission if it was never asked. Checked: a `swiftc` harness passes 13 checks (21 cards' 63 alerts keep 1 of 4 reminders; 30 cards keep every due alert and 4 closes; bills above reminders; never more than 64; each preset's dates, a week-before alert already past skipped); planting a budget that never runs out failed 4. In a scratch build (in-memory store, Pro forced, Aggressive reminders, 3 December 2026): 20 cards left 64 pending with all 4 reminders, 21 cards 63 card alerts and 1 reminder, 22 cards every due alert, 20 of 22 closes and no reminder (the Done when); without Pro or with the switch off only the 4 reminders; a decoy request with another identifier survived. In the running app, the switch off removed every card alert and kept the reminders, on brought them back, picking "1 week and 1 day before" moved the due alerts to 7 and 1 days, and choosing Quiet removed the reminders and kept the card alerts, each about a second later with no relaunch. Screens checked: Pro, free (the row opened the paywall), switch off, the denied row (forced in the scratch build, as the simulator's permission is granted) and the section at the largest accessibility size. Found on the way: iOS's own 64 counts every pending request, so a notification of another kind added later must join the pass, not be scheduled beside it. A behaviour change: the reminders now follow the synced reminder level on every device where notifications are allowed, where before only the device that picked the level scheduled them. The real build was reinstalled and the test settings removed after.
-- [ ] **5.6 Recurring rules: the form** · ~140 lines · Pro
+- [x] **5.6 Recurring rules: the form** · ~140 lines · Pro
   - Create and edit a rule with:
     - name and amount
     - expense or income
@@ -466,6 +466,14 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
     - cash or card
     - the subscription flag and reminder days
   - *Done when:* a rule saves and edits, and invalid input can't be saved.
+  - Decided 2026-12-03 (one step, Ahmad's call, kept whole at 341 lines, over the 200 hard limit, when the split was offered):
+    - A kit sheet built from the expense form's parts (amount, keypad, chips, tiles), so a bill feels like logging an expense.
+    - Expense / Income switch only when adding: past entries would stay the other kind.
+    - Reminder and subscription flag for expense rules only: a reminder that money is arriving asks nothing of the user. Reminder choices: none, on the day, 1, 2, 3 or 7 days before; a new bill starts with none.
+    - Start date from a year back to a year ahead (a typo years back would make 5.8 create every entry since); an edited rule keeps a start outside that.
+    - Can't save without an amount above 0, a name (trimmed, up to 40 characters), and for an expense a category and, when paid by card, a card, as the expense form asks.
+  - Built in 5.6 (341 lines, 71 of them the date and payment chips moved out of `ExpenseForm` into `Views/Expense/FormChips.swift` as `DateChip` and `PaymentChip`). `Views/Bills/RecurringRuleForm.swift` adds and edits (`RecurringRuleForm(rule:)`); editing shows "Changes apply from the next entry." Saving rolls back and restores on failure, as the expense form does, and income rules keep no category, card, subscription flag or reminder. Bills & Cards gains a Bills section under the cards: an `EmptyState` with "Add bill" until there's a rule, then the header's "Add bill"; both go through `requirePro`. Checked in a scratch build (in-memory store, Pro forced): with no name, a name of spaces, no amount, or no category the checkmark stayed grey and pressing it saved nothing; "  Rent " at 1,500, monthly, Housing, Visa Gold, 2 days before saved as "Rent" with every field and a stable id; switching a half-filled bill (Groceries, Subscription) to Income and saving "Retainer" 85,000 Freelance kept no category, flag or reminder; editing a seeded Netflix rule opened with every field filled and no switch, and saving 99 with Subscription off changed that row (still one rule, start unchanged); a free user's "Add bill" opened the paywall. Screens checked in light, dark and the largest accessibility size, where the first chip row now stacks instead of truncating the start date. Not checked: the date picker's year limits, by eye only in code. The real build was reinstalled after.
+  - Left for 5.7: the header's + only adds a card, which reads less clearly with bills on the same screen.
 - [ ] **5.7 Bills list** · ~100 lines · Pro
   - A Bills section in Bills & Cards lists rules by next due date, each with pause and delete.
   - *Done when:* each rule shows its next date and amount, and a paused rule drops out of Upcoming.

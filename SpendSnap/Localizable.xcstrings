@@ -54,6 +54,9 @@
     "%@, over budget" : {
 
     },
+    "%lld days before" : {
+
+    },
     "%lld days left" : {
 
     },
@@ -122,6 +125,9 @@
     "Add a note" : {
 
     },
+    "Add bill" : {
+
+    },
     "Add card" : {
 
     },
@@ -135,6 +141,12 @@
 
     },
     "Add income" : {
+
+    },
+    "Add regular income" : {
+
+    },
+    "Add your rent, subscriptions or salary once, and they're logged when due." : {
 
     },
     "Adding and tracking expenses requires an active %@ subscription. Here's everything included." : {
@@ -180,6 +192,9 @@
 
     },
     "Bicycle" : {
+
+    },
+    "Bills" : {
 
     },
     "Bills & Cards" : {
@@ -260,6 +275,9 @@
     "Change payment" : {
 
     },
+    "Changes apply from the next entry." : {
+
+    },
     "Check your internet connection and try again. Prices and subscription terms appear once plans load." : {
 
     },
@@ -285,6 +303,9 @@
 
     },
     "Couldn't Delete Income" : {
+
+    },
+    "Couldn't Save Bill" : {
 
     },
     "Couldn't Save Expense" : {
@@ -461,6 +482,9 @@
     "Even pace today" : {
 
     },
+    "Every 2 weeks" : {
+
+    },
     "Every month" : {
 
     },
@@ -525,6 +549,9 @@
 
     },
     "House" : {
+
+    },
+    "How often" : {
 
     },
     "How to add" : {
@@ -603,10 +630,19 @@
     "Mobile phone" : {
 
     },
+    "Monthly" : {
+
+    },
     "Mountains" : {
 
     },
     "Music" : {
+
+    },
+    "Name, like Rent or Netflix" : {
+
+    },
+    "Name, like Salary" : {
 
     },
     "Net" : {
@@ -642,6 +678,9 @@
     "No expenses in %@." : {
 
     },
+    "No reminder" : {
+
+    },
     "No spending in %@." : {
 
     },
@@ -664,6 +703,9 @@
 
     },
     "On" : {
+
+    },
+    "On the day" : {
 
     },
     "Only for %@." : {
@@ -745,6 +787,9 @@
 
     },
     "Remind Me" : {
+
+    },
+    "Reminder" : {
 
     },
     "Reminders" : {
@@ -849,6 +894,9 @@
     "Spent: %@" : {
 
     },
+    "Starts %@" : {
+
+    },
     "Statement %@ – %@" : {
       "localizations" : {
         "en" : {
@@ -875,6 +923,9 @@
       "comment" : "Category colour tone"
     },
     "Stroller" : {
+
+    },
+    "Subscription" : {
 
     },
     "Subtle & gentle" : {
@@ -982,6 +1033,9 @@
     "We couldn’t open your data" : {
 
     },
+    "Weekly" : {
+
+    },
     "Wi-Fi" : {
 
     },
@@ -995,6 +1049,9 @@
 
     },
     "Wine glass" : {
+
+    },
+    "Yearly" : {
 
     },
     "Yesterday" : {

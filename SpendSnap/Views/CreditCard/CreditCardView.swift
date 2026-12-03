@@ -21,8 +21,10 @@ struct CreditCardView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     
     @Query(sort: \CreditCard.name) private var cards: [CreditCard]
+    @Query(sort: \RecurringRule.createdAt) private var rules: [RecurringRule]
     
     @State private var showAddCardSheet = false
+    @State private var showAddBill = false
     @State private var showGoProSheet = false
     @State private var selectedCard: CreditCard? = nil
     @State private var selected: CardSnapShot? = nil
@@ -36,6 +38,12 @@ struct CreditCardView: View {
         await storeKit.requirePro({ showAddCardSheet = true }, otherwise: { showGoProSheet = true })
     }
     
+    /// Recurring rules are Pro (5.6).
+    @MainActor
+    private func handleAddBillTap() async {
+        await storeKit.requirePro({ showAddBill = true }, otherwise: { showGoProSheet = true })
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.s24) {
@@ -57,12 +65,27 @@ struct CreditCardView: View {
                         selected = makeSnapshot(for: card)
                     }
                 }
+
+                VStack(alignment: .leading, spacing: Space.s8) {
+                    SectionHeader(title: "Bills", actionTitle: rules.isEmpty ? nil : "Add bill",
+                                  action: { Task { await handleAddBillTap() } })
+                    if rules.isEmpty {
+                        EmptyState("Add your rent, subscriptions or salary once, and they're logged when due.",
+                                   systemImage: "calendar.badge.clock", actionTitle: "Add bill") {
+                            Task { await handleAddBillTap() }
+                        }
+                    }
+                    // 5.7 lists the rules here, each opening `RecurringRuleForm(rule:)`.
+                }
             }
             .padding()
         }
         .background(Color.canvas)
         .sheet(isPresented: $showAddCardSheet) {
             AddCardSheet()
+        }
+        .sheet(isPresented: $showAddBill) {
+            RecurringRuleForm()
         }
         .presentationDetents([.large])
         .sheet(isPresented: $showGoProSheet) {

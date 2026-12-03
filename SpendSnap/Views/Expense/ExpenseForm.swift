@@ -26,7 +26,6 @@ struct ExpenseForm: View {
     @State private var category: CategoryEntity?
     @State private var kind = Kind.expense
     @State private var source = IncomeSource.salary
-    @State private var showCalendar = false
     @State private var showDeleteConfirm = false
     @State private var failure: Failure?
     @FocusState private var typingMerchant: Bool
@@ -173,51 +172,9 @@ struct ExpenseForm: View {
     /// large content viewer, so the category tiles fit above the keypad (3.6).
     private var pills: some View {
         HStack(spacing: Space.s8) {
-            Button { showCalendar = true } label: {
-                Label {
-                    Calendar.current.isDateInToday(date)
-                        ? Text("Today") : Text(date.formatted(date: .abbreviated, time: .omitted))
-                } icon: { Image(systemName: "calendar") }
-            }
-            .buttonStyle(.chip)
-            .dynamicTypeSize(...DynamicTypeSize.xxxLarge) // before .popover, so the calendar keeps the user's size
-            .accessibilityShowsLargeContentViewer()
-            .popover(isPresented: $showCalendar) {
-                DatePicker("Date", selection: $date, in: allowedDates, displayedComponents: .date)
-                    .datePickerStyle(.graphical)
-                    .labelsHidden()
-                    .tint(.juniper)
-                    .padding()
-                    .presentationDetents([.medium])
-                    .onChange(of: date) { showCalendar = false }
-            }
-            if kind == .expense { paymentMenu }
+            DateChip(date: $date, range: allowedDates)
+            if kind == .expense { PaymentChip(method: $method, card: $card, cards: cards) }
         }
-    }
-
-    private var paymentMenu: some View {
-        Menu {
-            Toggle(isOn: paying(nil)) { Label("Cash", systemImage: "banknote") }
-            ForEach(cards) { c in
-                Toggle(isOn: paying(c)) { Label(c.name, systemImage: "creditcard") }
-            }
-            if cards.isEmpty { Text("Add cards in Bills & Cards.") }
-        } label: {
-            // "Choose a card" when the expense's card was deleted.
-            Label { method == .cash ? Text("Cash") : card.map { Text($0.name) } ?? Text("Choose a card") }
-                icon: { Image(systemName: method == .cash ? "banknote" : "creditcard") }
-        }
-        .buttonStyle(.chip)
-        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-        .accessibilityShowsLargeContentViewer()
-    }
-
-    /// A toggle's binding, so tapping the ticked choice still sets it.
-    private func paying(_ choice: CreditCard?) -> Binding<Bool> {
-        Binding(
-            get: { choice == nil ? method == .cash : method == .card && card?.persistentModelID == choice?.persistentModelID },
-            set: { _ in method = choice == nil ? .cash : .card; card = choice }
-        )
     }
 
     private func save() {
