@@ -9,6 +9,7 @@ import SwiftUI
 import SwiftData
 import StoreKit
 import UIKit
+import UserNotifications
 
 extension Notification.Name {
     /// Posted synchronously after `DataWipe.deleteAll(in:)` commits,
@@ -21,6 +22,7 @@ struct SettingsView: View {
     @Environment(\.openURL) private var openUrl
     @Environment(\.requestReview) private var requestReview
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.scenePhase) private var scenePhase
     @Query(sort: Settings.oldestFirst) private var settingsRow: [Settings]
     
     private var settings: Settings? {
@@ -44,6 +46,10 @@ struct SettingsView: View {
     @EnvironmentObject private var storeKit: StoreKitManager
     @State private var showICloudToast = false
     @State private var showNotificationToast = false
+    /// This device's card-alert settings (5.5, D33); `RootTabView` reschedules on a change.
+    @AppStorage(CardAlertPlan.Lead.enabledKey) private var cardAlertsOn = true
+    @AppStorage(CardAlertPlan.Lead.storageKey) private var cardAlertLead = CardAlertPlan.Lead.default
+    @State private var notificationsDenied = false
 
     private static let manageSubscriptionsURL = URL(string: "https://apps.apple.com/account/subscriptions")!
 
@@ -95,15 +101,23 @@ struct SettingsView: View {
         }
     }
 
-    // Sections in their final order (3.12). Security (7.2) and Bills & alerts
-    // (5.5) are left out until they have a row: an empty card looks broken.
+    private func leadName(_ lead: CardAlertPlan.Lead) -> Text {
+        switch lead {
+        case .oneDay: Text("1 day before")
+        case .threeDays: Text("3 days and 1 day before")
+        case .oneWeek: Text("1 week and 1 day before")
+        }
+    }
+
+    // Sections in their final order (3.12). Security (7.2) is left out until
+    // it has a row: an empty card looks broken.
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.s8) {
                 section("Plan") { planRows }
                 section("Preferences") { preferenceRows }
                 // Security (7.2): the Face ID lock goes here.
-                // Bills & alerts (5.5): card alerts and lead days go here.
+                section("Bills & alerts") { alertRows }
                 section("Widgets & Shortcuts") {
                     // 8.10 adds the Back Tap and Action Button guide here.
                     SettingsRow(title: Text("Widgets")) { showWidgetInfoSheet = true }
@@ -115,7 +129,12 @@ struct SettingsView: View {
             .padding(.bottom, Space.s32)
         }
         .background(Color.canvas)
+        // Back from iPhone Settings, where notifications may have been turned on.
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await refreshNotificationStatus() } }
+        }
         .task {
+            await refreshNotificationStatus()
             await iCloudVM.refresh()
             if !storeKit.isEntitlementsLoaded {
                 await storeKit.refreshEntitlements()
@@ -156,8 +175,7 @@ struct SettingsView: View {
         .sheet(isPresented: $showRemindersSheet) {
             RemindersSelectionView(selectedReminderLevel: settings?.reminderLevel ?? .quiet) { newLevel in
                 guard saveSetting(\.reminderLevel, newLevel) else { return }
-                // Quiet has no times, so this clears the logging reminders only.
-                NotificationScheduler.replaceReminders(times: newLevel.times) {
+                NotificationScheduler.reminderLevelChanged(newLevel) {
                     DispatchQueue.main.async {
                         withAnimation {
                             showNotificationToast = true
@@ -245,6 +263,53 @@ struct SettingsView: View {
         SettingsRow(title: Text("Reminders"), value: reminderName(settings?.reminderLevel ?? .quiet)) {
             showRemindersSheet = true
         }
+    }
+
+    /// Bills & alerts (5.5). Card alerts are Pro (D35): without it, one row that opens the paywall.
+    @ViewBuilder private var alertRows: some View {
+        if hasPro {
+            Toggle(isOn: $cardAlertsOn) {
+                Text("Card Alerts").font(.body).foregroundStyle(Color.ink)
+            }
+            .tint(.juniper)
+            .padding(.vertical, Space.s12)
+            .frame(minHeight: Space.touchTarget)
+            .onChange(of: cardAlertsOn) { _, on in if on { askForNotifications() } }
+            if cardAlertsOn {
+                SettingsDivider()
+                Menu {
+                    Picker(selection: $cardAlertLead) {
+                        ForEach(CardAlertPlan.Lead.allCases, id: \.self) { leadName($0).tag($0) }
+                    } label: {}
+                } label: {
+                    SettingsRowLabel(title: Text("Remind Me"), value: leadName(cardAlertLead), trailing: .menu)
+                }
+                .buttonStyle(.pressable)
+                if notificationsDenied {
+                    SettingsDivider()
+                    SettingsRow(title: Text("Notifications are off, so card alerts can't arrive. Turn them on in iPhone Settings."),
+                                trailing: .external) {
+                        if let url = URL(string: UIApplication.openNotificationSettingsURLString) { openUrl(url) }
+                    }
+                }
+            }
+        } else {
+            SettingsRow(title: Text("Card Alerts"), value: Text("Pro")) {
+                Task { await storeKit.requirePro({}, otherwise: { showGoProSheet = true }) }
+            }
+        }
+    }
+
+    /// Asks the first time alerts are turned on; then reschedules, or shows why it can't.
+    private func askForNotifications() {
+        NotificationScheduler.requestAuthorizationIfNeeded(onDenied: {
+            Task { @MainActor in await refreshNotificationStatus() }
+        }, then: NotificationScheduler.requestReschedule)
+    }
+
+    private func refreshNotificationStatus() async {
+        let status = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+        notificationsDenied = status == .denied
     }
 
     @ViewBuilder private var dataRows: some View {

@@ -83,7 +83,16 @@
     "0.00" : {
 
     },
+    "1 day before" : {
+
+    },
+    "1 week and 1 day before" : {
+
+    },
     "200" : {
+
+    },
+    "3 days and 1 day before" : {
 
     },
     "<%@" : {
@@ -176,6 +185,9 @@
     "Bills & Cards" : {
 
     },
+    "Bills & alerts" : {
+
+    },
     "Book" : {
 
     },
@@ -219,6 +231,9 @@
 
     },
     "Card" : {
+
+    },
+    "Card Alerts" : {
 
     },
     "Card Color" : {
@@ -639,6 +654,9 @@
     "Nothing due" : {
 
     },
+    "Notifications are off, so card alerts can't arrive. Turn them on in iPhone Settings." : {
+
+    },
     "Notifications are off. Enable them in iPhone Settings to receive reminders." : {
 
     },
@@ -717,10 +735,16 @@
     "Privacy Policy" : {
 
     },
+    "Pro" : {
+
+    },
     "Quiet" : {
 
     },
     "Rate %@" : {
+
+    },
+    "Remind Me" : {
 
     },
     "Reminders" : {

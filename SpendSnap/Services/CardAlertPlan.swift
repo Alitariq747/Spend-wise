@@ -24,15 +24,33 @@ enum CardAlertPlan {
         let date: Date
     }
 
-    /// Fixed until 5.5 sets them per device (D33).
-    static let dueLeadDays = [3, 1]
+    /// When due alerts fire, chosen per device in Settings (5.5, D33). The raw
+    /// values are stored in this device's `UserDefaults`, so they never change.
+    enum Lead: String, CaseIterable {
+        case oneDay, threeDays, oneWeek
+
+        static let `default` = Lead.threeDays
+        static let storageKey = "cardAlerts.lead"
+        /// Whether card alerts are on, per device. On unless turned off.
+        static let enabledKey = "cardAlerts.enabled"
+
+        /// Days before the due date, at most two, so a card has at most 3 alerts.
+        var days: [Int] {
+            switch self {
+            case .oneDay: [1]
+            case .threeDays: [3, 1]
+            case .oneWeek: [7, 1]
+            }
+        }
+    }
+
     static let hour = 9
 
     /// `last` is the last closed statement's status (built with the same `now`)
     /// and `lastDue` its due date; `open` is the open cycle and `openSpent` its
     /// spending so far. Only alerts still ahead of `now` are returned.
     static func alerts(last: StatementStatus, lastDue: Date, open: CardCycle, openSpent: Decimal,
-                       now: Date, calendar: Calendar) -> [Alert] {
+                       lead: Lead = .default, now: Date, calendar: Calendar) -> [Alert] {
         func at(_ days: Int, before date: Date) -> Date? {
             calendar.date(byAdding: .day, value: -days, to: calendar.startOfDay(for: date))
                 .flatMap { calendar.date(bySettingHour: hour, minute: 0, second: 0, of: $0) }
@@ -47,7 +65,7 @@ enum CardAlertPlan {
             next = openSpent > 0 ? (openSpent, open.due) : nil
         }
         if let next {
-            for days in dueLeadDays {
+            for days in lead.days {
                 guard let fire = at(days, before: next.due), fire > now else { continue }
                 alerts.append(Alert(kind: .due, daysBefore: days, fireDate: fire, amount: next.amount, date: next.due))
             }

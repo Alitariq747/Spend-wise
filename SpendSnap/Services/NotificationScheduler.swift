@@ -14,6 +14,10 @@ import UserNotifications
 /// Each kind of notification owns its own identifiers and only ever removes
 /// those, so changing one kind never wipes another (2.6). Card alerts (5.4) use
 /// `card-alert-`; bill alerts (5.10) add their own kind and prefix here.
+///
+/// One pass, `reschedule(in:cardAlerts:lead:)`, replaces every kind together,
+/// so it can keep the total within iOS's 64 (5.5): card dues first, then
+/// card closes, bills, and logging reminders last.
 enum NotificationScheduler {
 
     // MARK: Logging reminders
@@ -35,50 +39,75 @@ enum NotificationScheduler {
         .init(title: "Daily money moment", body: "Open \(AppInfo.name) and drop today’s expenses. Future you will thank you.")
     ]
 
-    /// Removes the logging reminders only. Other notifications stay.
-    static func clearReminders() {
-        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: reminderIDs)
+    /// After the user picks a reminder level: asks for permission when it has
+    /// reminders, then reschedules. `onDenied` runs (off the main thread) when
+    /// notifications are turned off.
+    static func reminderLevelChanged(_ level: ReminderLevel, onDenied: (() -> Void)?) {
+        if level.times.isEmpty { return requestReschedule() }
+        requestAuthorizationIfNeeded(onDenied: onDenied, then: requestReschedule)
     }
 
-    /// Replaces the logging reminders with one daily reminder per time.
-    /// `onDenied` runs (off the main thread) when notifications are turned off.
-    static func replaceReminders(times: [DateComponents], onDenied: (() -> Void)? = nil) {
-        clearReminders()
-        guard !times.isEmpty else { return }
-        requestAuthorizationIfNeeded(onDenied: onDenied) {
-            addReminders(times: times)
-        }
-    }
-
-    private static func addReminders(times: [DateComponents]) {
+    /// One daily reminder per time, each with a different message.
+    private static func reminderRequests(times: [DateComponents]) -> [UNNotificationRequest] {
         let messages = reminderMessages.shuffled()
-        for (index, (id, time)) in zip(reminderIDs, times).enumerated() {
+        return zip(reminderIDs, times).enumerated().map { index, pair in
             let message = messages[index % messages.count]
             let content = UNMutableNotificationContent()
             content.title = message.title
             content.body = message.body
             content.sound = .default
+            let trigger = UNCalendarNotificationTrigger(dateMatching: pair.1, repeats: true)
+            return UNNotificationRequest(identifier: pair.0, content: content, trigger: trigger)
+        }
+    }
 
-            let trigger = UNCalendarNotificationTrigger(dateMatching: time, repeats: true)
-            UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
+    // MARK: Every kind (5.5)
+
+    private static let cardAlertPrefix = "card-alert-"
+
+    /// Has `RootTabView` run `reschedule(in:cardAlerts:lead:)`, a second later.
+    static func requestReschedule() {
+        DispatchQueue.main.async { NotificationCenter.default.post(name: .spendWiseDataDidChange, object: nil) }
+    }
+
+    /// Replaces the card alerts and the logging reminders, keeping at most
+    /// `NotificationBudget.limit` in priority order. `cardAlerts` is false without
+    /// Pro or when this device turned them off; then only reminders are left.
+    /// Never asks for permission: it only schedules when already allowed.
+    @MainActor
+    static func reschedule(in context: ModelContext, cardAlerts: Bool, lead: CardAlertPlan.Lead) {
+        let settings = (try? context.fetch(FetchDescriptor<Settings>(sortBy: Settings.oldestFirst)))?.first
+        let cards = cardAlerts ? (try? context.fetch(FetchDescriptor<CreditCard>())) ?? [] : []
+        let alerts = cardAlertRequests(cards, lead: lead, code: settings?.currencyCode ?? Settings.defaultCurrencyCode)
+        let soonest = { (kind: CardAlertPlan.Kind) in
+            alerts.filter { $0.kind == kind }.sorted { $0.fire < $1.fire }.map(\.request)
+        }
+        let requests = NotificationBudget.keep([
+            soonest(.due),
+            soonest(.close),
+            reminderRequests(times: settings?.reminderLevel.times ?? [])
+        ]).flatMap { $0 }
+
+        let center = UNUserNotificationCenter.current()
+        center.getPendingNotificationRequests { pending in
+            center.removePendingNotificationRequests(
+                withIdentifiers: pending.map(\.identifier).filter { $0.hasPrefix(cardAlertPrefix) } + reminderIDs)
+            center.getNotificationSettings { settings in
+                guard [.authorized, .provisional, .ephemeral].contains(settings.authorizationStatus) else { return }
+                requests.forEach { center.add($0) }
+            }
         }
     }
 
     // MARK: Card alerts (5.4)
 
-    private static let cardAlertPrefix = "card-alert-"
-
-    /// Replaces every card alert with each card's `CardAlertPlan`, or with none
-    /// when `enabled` is false (no Pro). Never asks for permission: it only
-    /// schedules when notifications are already allowed.
+    /// Each card's `CardAlertPlan`, titled with the card's name.
     @MainActor
-    static func replaceCardAlerts(in context: ModelContext, enabled: Bool) {
+    private static func cardAlertRequests(_ cards: [CreditCard], lead: CardAlertPlan.Lead, code: String)
+        -> [(kind: CardAlertPlan.Kind, fire: Date, request: UNNotificationRequest)] {
         let cal = MonthUtil.gregorian
         let now = Date()
-        let code = (try? context.fetch(FetchDescriptor<Settings>(sortBy: Settings.oldestFirst)))?.first?.currencyCode
-            ?? Settings.defaultCurrencyCode
-        let cards = enabled ? (try? context.fetch(FetchDescriptor<CreditCard>())) ?? [] : []
-        var requests: [UNNotificationRequest] = []
+        var requests: [(kind: CardAlertPlan.Kind, fire: Date, request: UNNotificationRequest)] = []
         for card in cards {
             guard let id = card.stableID else { continue } // filled by IdentityBackfill
             let spent = { (c: CardCycle) in
@@ -89,27 +118,19 @@ enum NotificationScheduler {
             let open = cardCycleAndDue(statementDay: card.statementDay, dueDay: card.dueDay, reference: now, calendar: cal)
             let status = card.statementStatus(for: last, total: spent(last), now: now, calendar: cal)
             for alert in CardAlertPlan.alerts(last: status, lastDue: last.due, open: open, openSpent: spent(open),
-                                              now: now, calendar: cal) {
+                                              lead: lead, now: now, calendar: cal) {
                 let content = UNMutableNotificationContent()
                 content.title = card.name
                 content.body = cardAlertBody(alert, code: code)
                 content.sound = .default
                 content.threadIdentifier = cardAlertPrefix + id.uuidString
                 let when = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: alert.fireDate)
-                requests.append(UNNotificationRequest(
+                requests.append((alert.kind, alert.fireDate, UNNotificationRequest(
                     identifier: "\(cardAlertPrefix)\(id.uuidString)-\(alert.kind.rawValue)-\(alert.daysBefore)",
-                    content: content, trigger: UNCalendarNotificationTrigger(dateMatching: when, repeats: false)))
+                    content: content, trigger: UNCalendarNotificationTrigger(dateMatching: when, repeats: false))))
             }
         }
-        let center = UNUserNotificationCenter.current()
-        center.getPendingNotificationRequests { pending in
-            center.removePendingNotificationRequests(
-                withIdentifiers: pending.map(\.identifier).filter { $0.hasPrefix(cardAlertPrefix) })
-            center.getNotificationSettings { settings in
-                guard [.authorized, .provisional, .ephemeral].contains(settings.authorizationStatus) else { return }
-                requests.forEach { center.add($0) }
-            }
-        }
+        return requests
     }
 
     private static func cardAlertBody(_ alert: CardAlertPlan.Alert, code: String) -> String {

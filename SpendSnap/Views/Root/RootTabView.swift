@@ -28,8 +28,12 @@ struct RootTabView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
     @Query(sort: \CategoryEntity.name) private var categories: [CategoryEntity]
-    /// Bumped by launch, foreground and every save; card alerts follow it.
+    /// Bumped by launch, foreground, every save and the alert settings; every
+    /// notification is rescheduled after it.
     @State private var alertsTick = 0
+    /// This device's card-alert settings (5.5, D33), set in Settings.
+    @AppStorage(CardAlertPlan.Lead.enabledKey) private var cardAlertsOn = true
+    @AppStorage(CardAlertPlan.Lead.storageKey) private var cardAlertLead = CardAlertPlan.Lead.default
     @State private var selection: MainTab = .home
 
     @State private var addMonth = Date()
@@ -68,13 +72,17 @@ struct RootTabView: View {
             }
         }())
         .environment(\.addExpense, startAddExpense)
-        // Card alerts (5.4): rescheduled a second after the last change, so a burst of saves runs it once.
+        // Notifications (5.4, 5.5): rescheduled a second after the last change, so a burst of saves runs it once.
         .task(id: alertsTick) {
             guard (try? await Task.sleep(for: .seconds(1))) != nil else { return }
-            await storeKit.requirePro({ NotificationScheduler.replaceCardAlerts(in: modelContext, enabled: true) },
-                                      otherwise: { NotificationScheduler.replaceCardAlerts(in: modelContext, enabled: false) })
+            let reschedule = { (cards: Bool) in
+                NotificationScheduler.reschedule(in: modelContext, cardAlerts: cards && cardAlertsOn, lead: cardAlertLead)
+            }
+            await storeKit.requirePro({ reschedule(true) }, otherwise: { reschedule(false) })
         }
         .onChange(of: scenePhase) { _, phase in if phase == .active { alertsTick += 1 } }
+        .onChange(of: cardAlertsOn) { alertsTick += 1 }
+        .onChange(of: cardAlertLead) { alertsTick += 1 }
         .onReceive(NotificationCenter.default.publisher(for: .spendWiseDataDidChange).receive(on: RunLoop.main)) { _ in
             alertsTick += 1
         }

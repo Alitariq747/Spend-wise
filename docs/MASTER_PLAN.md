@@ -198,8 +198,8 @@ Each item has a **Done when** line. Tick the boxes as items land.
 - *iOS 27:* reports say the new Siri can fill App Intent parameters from one sentence (English first, not in the EU at launch). We support it through the structured parameters and verify on device. It's not a release blocker.
 
 ### 6.3 Bills & Cards
-- [ ] **Card due-date alerts:** 3 days and 1 day before the due date (lead days set per device, D33), plus a statement-close alert ("Statement closes tomorrow: Rs X this cycle"). Alerts follow the statement that is actually due (D25).
-  - Built in BUILD_ORDER 5.4 (2026-12-03) with the lead days fixed at 3 and 1; the box waits for the per-device lead-day setting (5.5).
+- [x] **Card due-date alerts:** 3 days and 1 day before the due date (lead days set per device, D33), plus a statement-close alert ("Statement closes tomorrow: Rs X this cycle"). Alerts follow the statement that is actually due (D25).
+  - Built in BUILD_ORDER 5.4 (2026-12-03). Since 5.5 (the same day) Settings → Bills & alerts turns them on or off and picks the lead days per device: 1 day, 3 days and 1 day (the default), or 1 week and 1 day before. Free users see a Pro row there.
 - [x] **Mark statement as paid.**
   - Stored as **one record per card per cycle**, so two devices merge cleanly.
   - Reminders skip paid cycles.
@@ -216,6 +216,7 @@ Each item has a **Done when** line. Tick the boxes as items land.
   - Schedule only the next occurrence per card and bill.
   - Reschedule on foreground and after edits.
   - Priority: card due, then bills, then logging reminders.
+  - Built in BUILD_ORDER 5.5 (2026-12-03) for card alerts and logging reminders, which one pass now schedules together within 64; bills join that pass in 5.10, and the box waits for them.
 - [ ] **Subscriptions view (D15, Pro).**
   - A recurring rule can be flagged as a subscription.
   - A Subscriptions screen lists them with the next charge date and shows a monthly and a yearly total.

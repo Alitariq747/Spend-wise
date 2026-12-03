@@ -35,7 +35,7 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 2 Fixes and shared building blocks | 9 | Nov 21 | 9 |
 | 3 Design kit and core screens | 17 | Nov 24 | 17 |
 | 4 Income | 6 | Nov 25 | 6 |
-| 5 Bills & Cards | 15 | Nov 28 | 3 |
+| 5 Bills & Cards | 15 | Nov 28 | 6 |
 | 6 Free tier and first run | 11 | Nov 30 | 0 |
 | 7 Everyday tools | 6 | Dec 1 | 0 |
 | 8 Fast logging | 11 | Dec 3 | 0 |
@@ -43,7 +43,7 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 10 Polish | 4 | Dec 4 | 0 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **97** | Freeze Dec 4, submit Dec 7 | **42** |
+| **Total** | **97** | Freeze Dec 4, submit Dec 7 | **45** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -447,10 +447,16 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
     - Permission is asked right after a card is added, never by the rescheduling, which only schedules when already allowed.
     - Rescheduled at launch, on foreground and after any save: `WidgetRefresh.reloadAll()` (called after every save) posts `.spendWiseDataDidChange`, which `RootTabView` debounces. Behind `storeKit.requirePro`; without Pro the card alerts are removed. Identifiers start `card-alert-`, and only those are ever removed.
   - Built in 5.4 (150 lines). `Services/CardAlertPlan.swift` (Foundation only) returns each card's alerts; `NotificationScheduler.replaceCardAlerts(in:enabled:)` builds them from the store (a card's spending from `card.expenses`, its status through `statementStatus(for:total:)`), titled with the card's name: "$1,570 due tomorrow.", "$970 due in 3 days, on 7 Dec.", "Statement closes tomorrow: $750 this cycle." Triggers are calendar dates in `Calendar.current`, so 9:00 stays 9:00 after a time-zone change. Checked: a `swiftc` harness passes 20 checks (due in 3 before and after 9:00, in 2, tomorrow at exactly 9:00, today; paid and part paid; nothing due; overdue moving to the open cycle; the close alert with and without spending and once past; statement day 31 in February 2026 and 2028; the New York spring change keeping 9:00; over the year end); planting "always the open cycle" failed 9. In a scratch build (iPhone 17 Pro, iOS 26.5, in-memory store, 3 December 2026 at 13:52, statement day 26) five cards gave: due 6 Dec only "due tomorrow" on 5 Dec (the 3-day alert at 9:00 that morning had passed) plus the close alert on 25 Dec for $750; due 7 Dec alerts on 4 and 6 Dec; a paid card the open cycle's alerts on 3 and 5 Jan for $300; a part-paid one $970; a card with no spending none. Marking the first card paid in full in the app replaced its 5 Dec alert with 3 and 5 Jan for $750 a second later, with no relaunch (the Done when). A relaunch removed the previous run's alerts for cards no longer in the store; with Pro off every card alert went; a decoy request with another identifier survived every reschedule and was removed after. Not checked live: the permission prompt after adding a card, as the simulator's permission was already granted and resetting it means deleting the app's data. The real build was reinstalled after.
-- [ ] **5.5 Alert settings and the 64-alert limit** · ~80 lines
+- [x] **5.5 Alert settings and the 64-alert limit** · ~80 lines
   - Under Settings → Bills & alerts: alerts on or off, and the lead days. If notification permission is refused, the app explains how to turn it on.
   - The scheduler keeps fewer than 64 pending notifications (the iOS limit), in priority order: card dues, then bills, then logging reminders.
   - *Done when:* with enough cards and bills to pass 64, card alerts are kept and logging reminders are dropped first.
+  - Decided 2026-12-03 (one step, Ahmad's call, not split; about 175 lines estimated):
+    - Lead days are three presets, so a card never has more than 3 alerts: "1 day before", "3 days and 1 day before" (the default, as 5.4 shipped) and "1 week and 1 day before". The close alert stays the day before the close; the switch covers both.
+    - Both settings are per device (D33): `@AppStorage`, never synced, and kept by "Delete all data", as its warning promises for preferences.
+    - Free users see the section as one "Card Alerts · Pro" row that opens the paywall through `requirePro`, not a switch that does nothing.
+    - One pass replaces the card alerts and the logging reminders together, so it can count them: card dues (soonest first), card closes, bills (5.10), then reminders.
+  - Built in 5.5 (190 lines). `Services/NotificationBudget.swift` (Foundation only) keeps at most 64 across groups in priority order. `NotificationScheduler.reschedule(in:cardAlerts:lead:)` replaces `replaceCardAlerts` and also rebuilds the logging reminders from `Settings.reminderLevel`; the reminders sheet now only asks for permission and requests a reschedule (`reminderLevelChanged`). `CardAlertPlan.Lead` holds the presets and their `UserDefaults` keys. Settings → Bills & alerts: a Juniper `Toggle` "Card Alerts", a "Remind Me" menu row (shown while on), and while notifications are denied a row explaining it that opens the app's notification settings; turning alerts on asks for permission if it was never asked. Checked: a `swiftc` harness passes 13 checks (21 cards' 63 alerts keep 1 of 4 reminders; 30 cards keep every due alert and 4 closes; bills above reminders; never more than 64; each preset's dates, a week-before alert already past skipped); planting a budget that never runs out failed 4. In a scratch build (in-memory store, Pro forced, Aggressive reminders, 3 December 2026): 20 cards left 64 pending with all 4 reminders, 21 cards 63 card alerts and 1 reminder, 22 cards every due alert, 20 of 22 closes and no reminder (the Done when); without Pro or with the switch off only the 4 reminders; a decoy request with another identifier survived. In the running app, the switch off removed every card alert and kept the reminders, on brought them back, picking "1 week and 1 day before" moved the due alerts to 7 and 1 days, and choosing Quiet removed the reminders and kept the card alerts, each about a second later with no relaunch. Screens checked: Pro, free (the row opened the paywall), switch off, the denied row (forced in the scratch build, as the simulator's permission is granted) and the section at the largest accessibility size. Found on the way: iOS's own 64 counts every pending request, so a notification of another kind added later must join the pass, not be scheduled beside it. A behaviour change: the reminders now follow the synced reminder level on every device where notifications are allowed, where before only the device that picked the level scheduled them. The real build was reinstalled and the test settings removed after.
 - [ ] **5.6 Recurring rules: the form** · ~140 lines · Pro
   - Create and edit a rule with:
     - name and amount
