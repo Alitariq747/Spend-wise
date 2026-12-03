@@ -30,6 +30,7 @@ struct RecurringRuleForm: View {
     @State private var isSubscription: Bool
     @State private var reminderDays: Int?
     @State private var saveFailed = false
+    @State private var deleting: RecurringRule?
     @FocusState private var typingName: Bool
 
     /// Adds a rule, or edits `rule`.
@@ -109,6 +110,7 @@ struct RecurringRuleForm: View {
                             .foregroundStyle(.inkSecondary)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
+                    if let rule { actions(rule) }
                 }
                 .padding(.horizontal, Space.margin)
             }
@@ -125,6 +127,31 @@ struct RecurringRuleForm: View {
         } message: {
             Text("Your changes weren't saved. Make sure your iPhone has free storage, then try again.")
         }
+        .modifier(BillDeleteDialog(rule: $deleting, onDeleted: { dismiss() }))
+    }
+
+    /// Pause or resume, and delete (5.7). Both save at once, as the expense
+    /// form's delete does; edits not yet saved stay in the form.
+    private func actions(_ rule: RecurringRule) -> some View {
+        VStack(spacing: 0) {
+            actionButton(rule.isActive ? (isExpense ? Text("Pause bill") : Text("Pause income"))
+                         : (isExpense ? Text("Resume bill") : Text("Resume income")), color: .ink) {
+                saveFailed = !rule.setActive(!rule.isActive, in: ctx)
+            }
+            actionButton(isExpense ? Text("Delete bill") : Text("Delete income"), color: .coralText) { deleting = rule }
+        }
+        .padding(.vertical, Space.s8)
+    }
+
+    private func actionButton(_ title: Text, color: Color, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            title
+                .font(.headline)
+                .foregroundStyle(color)
+                .frame(maxWidth: .infinity, minHeight: Space.touchTarget)
+                .contentShape(.rect)
+        }
+        .buttonStyle(.pressable)
     }
 
     /// When it starts and repeats; for a bill also how it's paid, the

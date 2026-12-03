@@ -25,6 +25,7 @@ struct CreditCardView: View {
     
     @State private var showAddCardSheet = false
     @State private var showAddBill = false
+    @State private var editingRule: RecurringRule?
     @State private var showGoProSheet = false
     @State private var selectedCard: CreditCard? = nil
     @State private var selected: CardSnapShot? = nil
@@ -44,6 +45,11 @@ struct CreditCardView: View {
         await storeKit.requirePro({ showAddBill = true }, otherwise: { showGoProSheet = true })
     }
 
+    @MainActor
+    private func handleOpenRule(_ rule: RecurringRule) async {
+        await storeKit.requirePro({ editingRule = rule }, otherwise: { showGoProSheet = true })
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.s24) {
@@ -54,7 +60,11 @@ struct CreditCardView: View {
                         .foregroundStyle(Color.ink)
                         .accessibilityAddTraits(.isHeader)
                     if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
-                    IconButton("Add card", systemImage: "plus") { Task { await handleAddCardTap() } }
+                    // In words: the + alone could mean a bill too.
+                    Button { Task { await handleAddCardTap() } } label: { Label("Add card", systemImage: "plus") }
+                        .buttonStyle(.chip)
+                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                        .accessibilityShowsLargeContentViewer()
                 }
 
                 if cards.isEmpty {
@@ -74,8 +84,9 @@ struct CreditCardView: View {
                                    systemImage: "calendar.badge.clock", actionTitle: "Add bill") {
                             Task { await handleAddBillTap() }
                         }
+                    } else {
+                        BillsList(rules: rules) { rule in Task { await handleOpenRule(rule) } }
                     }
-                    // 5.7 lists the rules here, each opening `RecurringRuleForm(rule:)`.
                 }
             }
             .padding()
@@ -86,6 +97,9 @@ struct CreditCardView: View {
         }
         .sheet(isPresented: $showAddBill) {
             RecurringRuleForm()
+        }
+        .sheet(item: $editingRule) { rule in
+            RecurringRuleForm(rule: rule)
         }
         .presentationDetents([.large])
         .sheet(isPresented: $showGoProSheet) {
@@ -101,6 +115,7 @@ struct CreditCardView: View {
         .onReceive(NotificationCenter.default.publisher(for: .spendWiseDidDeleteAllData)) { _ in
             selected = nil
             selectedCard = nil
+            editingRule = nil
         }
     }
 }

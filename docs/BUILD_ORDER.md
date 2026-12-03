@@ -35,7 +35,7 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 2 Fixes and shared building blocks | 9 | Nov 21 | 9 |
 | 3 Design kit and core screens | 17 | Nov 24 | 17 |
 | 4 Income | 6 | Nov 25 | 6 |
-| 5 Bills & Cards | 15 | Nov 28 | 7 |
+| 5 Bills & Cards | 15 | Nov 28 | 8 |
 | 6 Free tier and first run | 11 | Nov 30 | 0 |
 | 7 Everyday tools | 6 | Dec 1 | 0 |
 | 8 Fast logging | 11 | Dec 3 | 0 |
@@ -43,7 +43,7 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 10 Polish | 4 | Dec 4 | 0 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **97** | Freeze Dec 4, submit Dec 7 | **46** |
+| **Total** | **97** | Freeze Dec 4, submit Dec 7 | **47** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -474,14 +474,22 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
     - Can't save without an amount above 0, a name (trimmed, up to 40 characters), and for an expense a category and, when paid by card, a card, as the expense form asks.
   - Built in 5.6 (341 lines, 71 of them the date and payment chips moved out of `ExpenseForm` into `Views/Expense/FormChips.swift` as `DateChip` and `PaymentChip`). `Views/Bills/RecurringRuleForm.swift` adds and edits (`RecurringRuleForm(rule:)`); editing shows "Changes apply from the next entry." Saving rolls back and restores on failure, as the expense form does, and income rules keep no category, card, subscription flag or reminder. Bills & Cards gains a Bills section under the cards: an `EmptyState` with "Add bill" until there's a rule, then the header's "Add bill"; both go through `requirePro`. Checked in a scratch build (in-memory store, Pro forced): with no name, a name of spaces, no amount, or no category the checkmark stayed grey and pressing it saved nothing; "  Rent " at 1,500, monthly, Housing, Visa Gold, 2 days before saved as "Rent" with every field and a stable id; switching a half-filled bill (Groceries, Subscription) to Income and saving "Retainer" 85,000 Freelance kept no category, flag or reminder; editing a seeded Netflix rule opened with every field filled and no switch, and saving 99 with Subscription off changed that row (still one rule, start unchanged); a free user's "Add bill" opened the paywall. Screens checked in light, dark and the largest accessibility size, where the first chip row now stacks instead of truncating the start date. Not checked: the date picker's year limits, by eye only in code. The real build was reinstalled after.
   - Left for 5.7: the header's + only adds a card, which reads less clearly with bills on the same screen.
-- [ ] **5.7 Bills list** · ~100 lines · Pro
+- [x] **5.7 Bills list** · ~100 lines · Pro
   - A Bills section in Bills & Cards lists rules by next due date, each with pause and delete.
   - *Done when:* each rule shows its next date and amount, and a paused rule drops out of Upcoming.
-- [ ] **5.8 Create recurring entries** · ~120 lines · date maths ⇄ needs 1.2
+  - Decided 2026-12-03 (one step, about 175 lines, Ahmad's call):
+    - The date maths moves here from 5.8, as `Services/RecurrenceSchedule.swift` (Foundation only): the next date can't be shown without it. 5.8 reuses it.
+    - Every occurrence is counted from the start date, never from the one before, so a day-31 rule comes back to the 31st after February.
+    - The next date is the first occurrence on or after today and after `generatedThrough`, so once 5.8 logs today's entry the row moves on. A paused rule has none and sorts last; Upcoming (5.11) only takes active rules.
+    - Pause, resume and delete are in the edit form, as the expense form's delete is, and on a context menu on each row (the HIG asks that a context menu never be the only way to an action). They save at once. Resuming sets `generatedThrough` to today. Deleting keeps the entries already logged.
+    - Editing goes through `requirePro`; pausing and deleting from the context menu don't, so someone whose Pro lapsed can still stop a bill.
+    - The header's + becomes "Add card" in words, since bills share the screen.
+  - Built in 5.7 (315 lines, over the 175 estimated and the 200 hard limit: the shared delete dialog, the row's accessibility-size layout and `occurrences(after:through:)` for 5.8 took more than planned). `Services/RecurrenceSchedule.swift` has `occurrence`, `next(onOrAfter:)` and `occurrences(after:through:)`. `Views/Bills/BillsList.swift` has `RecurringRule.nextDate(today:)` and `setActive(_:in:)`, `BillDeleteDialog`, `BillsList` (rows on a `.settingsCard()`) and `BillRow`. `RecurringRuleForm` gains Pause/Resume and Delete under the fields; deleting closes the form. Checked with a scratch harness (15 cases, run in Karachi, New York, Santiago and Beirut time): monthly from 31 Jan 2028 gives 29 Feb, 31 Mar, 30 Apr; yearly from 29 Feb 2028 gives 28 Feb until 29 Feb 2032; every 2 weeks and weekly across a year end and a DST change; a future start returns the start; already-logged dates are skipped. In a scratch build (in-memory store, Pro forced) on 3 Dec, six rules sorted Netflix (Today), Insurance (Next 10 Dec), Salary (+250,000 in Juniper), Rent on the 31st (Next 31 Dec), Internet logged today (Next 3 Jan), paused Gym last and grey. Pausing Netflix in its form flipped the button to Resume and moved it to the end; resuming Gym from the context menu set `generatedThrough` to today and showed it as Tomorrow; deleting Internet from the context menu kept its logged expense; deleting Rent from its form closed the form. A free user's tap on a row opened the paywall. Checked in light, dark and the largest accessibility size, where rows stack (and now start at the leading edge instead of centring). The real build was reinstalled after.
+  - Not checked: VoiceOver reading the rows aloud (the label is built as `HistoryRow`'s is). The delete confirmation's popover points at the top of the list, not the row, because one dialog serves the whole list.
+- [ ] **5.8 Create recurring entries** · ~100 lines · needs 5.7
   - On launch and on every foreground, each active rule creates an expense or income for every occurrence after `generatedThrough` up to today, then moves `generatedThrough` forward. `recurrenceKey` is the rule's `stableID` plus the occurrence date. Because of `generatedThrough`, an entry the user deleted is not created again. Resuming a paused rule sets `generatedThrough` to today, so the paused months are skipped.
-  - Date maths uses `MonthUtil.gregorian`. A day-31 rule falls on the last day of shorter months, and a 29 Feb rule falls on 28 Feb in other years.
+  - The dates come from `RecurrenceSchedule.occurrences(after:through:…)` (built and checked in 5.7, on `MonthUtil.gregorian`): a day-31 rule falls on the last day of shorter months, and a 29 Feb rule falls on 28 Feb in other years.
   - *Done when:*
-    - a harness covers monthly on the 31st, yearly on 29 Feb, and every 2 weeks
     - a rule that started months ago creates one entry per past occurrence, and none on the next launch
 - [ ] **5.9 Recurring duplicate cleanup** · ~80 lines
   - Two devices offline at once can create the same occurrence. A reconciler removes entries that share a `recurrenceKey`, keeping the oldest. It runs on appear and whenever counts change.

@@ -299,6 +299,9 @@
     "Contact Us" : {
 
     },
+    "Couldn't Delete" : {
+
+    },
     "Couldn't Delete Expense" : {
 
     },
@@ -375,10 +378,16 @@
     "Delete All Data?" : {
 
     },
+    "Delete Bill" : {
+
+    },
     "Delete Expense" : {
 
     },
     "Delete Income" : {
+
+    },
+    "Delete bill" : {
 
     },
     "Delete card" : {
@@ -393,6 +402,9 @@
     "Delete income" : {
 
     },
+    "Delete this bill?" : {
+
+    },
     "Delete this category?" : {
 
     },
@@ -400,6 +412,9 @@
 
     },
     "Delete this income?" : {
+
+    },
+    "Delete this regular income?" : {
 
     },
     "Document" : {
@@ -471,6 +486,9 @@
 
     },
     "Enter your card name" : {
+
+    },
+    "Entries already logged stay in History." : {
 
     },
     "Entry type" : {
@@ -660,6 +678,9 @@
     "Next" : {
 
     },
+    "Next %@" : {
+      "comment" : "A bill's next date, such as Next 5 Dec"
+    },
     "Next statement" : {
 
     },
@@ -711,10 +732,16 @@
     "Only for %@." : {
 
     },
+    "Opens the bill" : {
+
+    },
     "Opens the expense" : {
 
     },
     "Opens the income" : {
+
+    },
+    "Opens the regular income" : {
 
     },
     "Other" : {
@@ -730,6 +757,18 @@
 
     },
     "Parking" : {
+
+    },
+    "Pause" : {
+
+    },
+    "Pause bill" : {
+
+    },
+    "Pause income" : {
+
+    },
+    "Paused" : {
 
     },
     "Paw print" : {
@@ -802,6 +841,15 @@
 
     },
     "Restricted" : {
+
+    },
+    "Resume" : {
+
+    },
+    "Resume bill" : {
+
+    },
+    "Resume income" : {
 
     },
     "Rising chart" : {
@@ -995,6 +1043,9 @@
 
     },
     "Today" : {
+
+    },
+    "Tomorrow" : {
 
     },
     "Tools" : {
