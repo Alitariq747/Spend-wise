@@ -41,7 +41,8 @@ final class RecurringRule {
     var incomeSourceRaw: String = ""
 
     var isSubscription: Bool = false
-    /// `nil` = no reminder, `0` = on the day, `n` = n days before.
+    /// `nil` = no reminder, `n` = n days before (`BillAlertPlan.choices`). 5.6
+    /// offered `0`, on the day; 5.10 dropped it, and it now means none.
     var reminderDays: Int? = nil
     var isActive: Bool = true
     var createdAt: Date = Date()

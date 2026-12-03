@@ -72,11 +72,12 @@ struct RootTabView: View {
             }
         }())
         .environment(\.addExpense, startAddExpense)
-        // Notifications (5.4, 5.5): rescheduled a second after the last change, so a burst of saves runs it once.
+        // Notifications (5.4, 5.5, 5.10): rescheduled a second after the last change, so a burst of saves runs it once.
         .task(id: alertsTick) {
             guard (try? await Task.sleep(for: .seconds(1))) != nil else { return }
-            let reschedule = { (cards: Bool) in
-                NotificationScheduler.reschedule(in: modelContext, cardAlerts: cards && cardAlertsOn, lead: cardAlertLead)
+            let reschedule = { (pro: Bool) in
+                NotificationScheduler.reschedule(in: modelContext, cardAlerts: pro && cardAlertsOn,
+                                                 billAlerts: pro, lead: cardAlertLead)
             }
             await storeKit.requirePro({ reschedule(true) }, otherwise: { reschedule(false) })
         }

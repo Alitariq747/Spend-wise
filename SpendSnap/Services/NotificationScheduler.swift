@@ -13,9 +13,9 @@ import UserNotifications
 ///
 /// Each kind of notification owns its own identifiers and only ever removes
 /// those, so changing one kind never wipes another (2.6). Card alerts (5.4) use
-/// `card-alert-`; bill alerts (5.10) add their own kind and prefix here.
+/// `card-alert-`, bill reminders (5.10) `bill-alert-`.
 ///
-/// One pass, `reschedule(in:cardAlerts:lead:)`, replaces every kind together,
+/// One pass, `reschedule(in:cardAlerts:billAlerts:lead:)`, replaces every kind together,
 /// so it can keep the total within iOS's 64 (5.5): card dues first, then
 /// card closes, bills, and logging reminders last.
 enum NotificationScheduler {
@@ -64,34 +64,39 @@ enum NotificationScheduler {
     // MARK: Every kind (5.5)
 
     private static let cardAlertPrefix = "card-alert-"
+    private static let billAlertPrefix = "bill-alert-"
 
-    /// Has `RootTabView` run `reschedule(in:cardAlerts:lead:)`, a second later.
+    /// Has `RootTabView` run `reschedule(in:cardAlerts:billAlerts:lead:)`, a second later.
     static func requestReschedule() {
         DispatchQueue.main.async { NotificationCenter.default.post(name: .spendWiseDataDidChange, object: nil) }
     }
 
-    /// Replaces the card alerts and the logging reminders, keeping at most
-    /// `NotificationBudget.limit` in priority order. `cardAlerts` is false without
-    /// Pro or when this device turned them off; then only reminders are left.
-    /// Never asks for permission: it only schedules when already allowed.
+    /// Replaces the card alerts, bill reminders and logging reminders, keeping at
+    /// most `NotificationBudget.limit` in priority order. `cardAlerts` is false
+    /// without Pro or when this device turned them off; `billAlerts` is false
+    /// without Pro. Never asks for permission: it only schedules when already allowed.
     @MainActor
-    static func reschedule(in context: ModelContext, cardAlerts: Bool, lead: CardAlertPlan.Lead) {
+    static func reschedule(in context: ModelContext, cardAlerts: Bool, billAlerts: Bool, lead: CardAlertPlan.Lead) {
         let settings = (try? context.fetch(FetchDescriptor<Settings>(sortBy: Settings.oldestFirst)))?.first
+        let code = settings?.currencyCode ?? Settings.defaultCurrencyCode
         let cards = cardAlerts ? (try? context.fetch(FetchDescriptor<CreditCard>())) ?? [] : []
-        let alerts = cardAlertRequests(cards, lead: lead, code: settings?.currencyCode ?? Settings.defaultCurrencyCode)
+        let rules = billAlerts ? (try? context.fetch(FetchDescriptor<RecurringRule>())) ?? [] : []
+        let alerts = cardAlertRequests(cards, lead: lead, code: code)
         let soonest = { (kind: CardAlertPlan.Kind) in
             alerts.filter { $0.kind == kind }.sorted { $0.fire < $1.fire }.map(\.request)
         }
         let requests = NotificationBudget.keep([
             soonest(.due),
             soonest(.close),
+            billAlertRequests(rules, code: code).sorted { $0.fire < $1.fire }.map(\.request),
             reminderRequests(times: settings?.reminderLevel.times ?? [])
         ]).flatMap { $0 }
 
         let center = UNUserNotificationCenter.current()
         center.getPendingNotificationRequests { pending in
             center.removePendingNotificationRequests(
-                withIdentifiers: pending.map(\.identifier).filter { $0.hasPrefix(cardAlertPrefix) } + reminderIDs)
+                withIdentifiers: pending.map(\.identifier).filter { $0.hasPrefix(cardAlertPrefix) || $0.hasPrefix(billAlertPrefix) }
+                    + reminderIDs)
             center.getNotificationSettings { settings in
                 guard [.authorized, .provisional, .ephemeral].contains(settings.authorizationStatus) else { return }
                 requests.forEach { center.add($0) }
@@ -124,22 +129,55 @@ enum NotificationScheduler {
                 content.body = cardAlertBody(alert, code: code)
                 content.sound = .default
                 content.threadIdentifier = cardAlertPrefix + id.uuidString
-                let when = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: alert.fireDate)
-                requests.append((alert.kind, alert.fireDate, UNNotificationRequest(
-                    identifier: "\(cardAlertPrefix)\(id.uuidString)-\(alert.kind.rawValue)-\(alert.daysBefore)",
-                    content: content, trigger: UNCalendarNotificationTrigger(dateMatching: when, repeats: false))))
+                requests.append((alert.kind, alert.fireDate, oneOff(
+                    "\(cardAlertPrefix)\(id.uuidString)-\(alert.kind.rawValue)-\(alert.daysBefore)",
+                    content, at: alert.fireDate)))
             }
         }
         return requests
     }
 
     private static func cardAlertBody(_ alert: CardAlertPlan.Alert, code: String) -> String {
-        let amount = Money.format(alert.amount, code: code)
-        let day = alert.date.formatted(.dateTime.day().month(.abbreviated))
-        switch (alert.kind, alert.daysBefore) {
-        case (.close, _): return String(localized: "Statement closes tomorrow: \(amount) this cycle.")
-        case (.due, 1): return String(localized: "\(amount) due tomorrow.")
-        case (.due, let days): return String(localized: "\(amount) due in \(days) days, on \(day).")
+        guard alert.kind == .due else {
+            return String(localized: "Statement closes tomorrow: \(Money.format(alert.amount, code: code)) this cycle.")
+        }
+        return dueBody(alert.amount, daysBefore: alert.daysBefore, on: alert.date, code: code)
+    }
+
+    /// "Rs970 due tomorrow." or "Rs970 due in 3 days, on 7 Dec.", for cards and bills.
+    private static func dueBody(_ amount: Decimal, daysBefore: Int, on date: Date, code: String) -> String {
+        let amount = Money.format(amount, code: code)
+        if daysBefore == 1 { return String(localized: "\(amount) due tomorrow.") }
+        let day = date.formatted(.dateTime.day().month(.abbreviated))
+        return String(localized: "\(amount) due in \(daysBefore) days, on \(day).")
+    }
+
+    /// A request that fires once at `date`. The trigger is a calendar date in the
+    /// user's calendar, so 9:00 stays 9:00 after a time-zone change.
+    private static func oneOff(_ id: String, _ content: UNNotificationContent, at date: Date) -> UNNotificationRequest {
+        let when = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date)
+        return UNNotificationRequest(identifier: id, content: content,
+                                     trigger: UNCalendarNotificationTrigger(dateMatching: when, repeats: false))
+    }
+
+    // MARK: Bill reminders (5.10)
+
+    /// One reminder per active expense rule that has one, titled with its name.
+    /// Income rules keep no reminder (5.6); a rule without an id is skipped.
+    @MainActor
+    private static func billAlertRequests(_ rules: [RecurringRule], code: String)
+        -> [(fire: Date, request: UNNotificationRequest)] {
+        let now = Date()
+        return rules.compactMap { rule in
+            guard rule.isActive, rule.kind == .expense, let id = rule.stableID,
+                  let alert = BillAlertPlan.alert(start: rule.startDate, every: rule.frequency,
+                                                  daysBefore: rule.reminderDays, now: now) else { return nil }
+            let content = UNMutableNotificationContent()
+            content.title = rule.name
+            content.body = dueBody(rule.amount, daysBefore: alert.daysBefore, on: alert.date, code: code)
+            content.sound = .default
+            content.threadIdentifier = billAlertPrefix + id.uuidString
+            return (alert.fireDate, oneOff(billAlertPrefix + id.uuidString, content, at: alert.fireDate))
         }
     }
 

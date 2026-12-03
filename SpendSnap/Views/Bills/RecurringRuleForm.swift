@@ -46,7 +46,8 @@ struct RecurringRuleForm: View {
         _category = State(initialValue: rule?.category)
         _source = State(initialValue: rule.flatMap { IncomeSource(rawValue: $0.incomeSourceRaw) } ?? .salary)
         _isSubscription = State(initialValue: rule?.isSubscription ?? false)
-        _reminderDays = State(initialValue: rule?.reminderDays)
+        // "On the day" (0) is no longer offered (5.10); a rule saved with it shows none.
+        _reminderDays = State(initialValue: rule?.reminderDays.flatMap { BillAlertPlan.choices.contains($0) ? $0 : nil })
     }
 
     private var isExpense: Bool { kind == .expense }
@@ -228,7 +229,7 @@ struct RecurringRuleForm: View {
     private var reminder: some View {
         menuChip("Reminder", value: reminderName(reminderDays), systemImage: reminderDays == nil ? "bell.slash" : "bell") {
             Picker(selection: $reminderDays) {
-                ForEach([nil, 0, 1, 2, 3, 7] as [Int?], id: \.self) { reminderName($0).tag($0) }
+                ForEach([nil] + BillAlertPlan.choices.map(Optional.some), id: \.self) { reminderName($0).tag($0) }
             } label: {}
         }
     }
@@ -256,7 +257,6 @@ struct RecurringRuleForm: View {
     private func reminderName(_ days: Int?) -> Text {
         switch days {
         case nil: Text("No reminder")
-        case 0: Text("On the day")
         case 1: Text("1 day before")
         case let days?: Text("\(days) days before")
         }
@@ -279,6 +279,9 @@ struct RecurringRuleForm: View {
         do {
             try ctx.save()
             WidgetRefresh.reloadAll()
+            if target.reminderDays != nil { // asks the first time; the save above already reschedules
+                NotificationScheduler.requestAuthorizationIfNeeded(onDenied: nil, then: NotificationScheduler.requestReschedule)
+            }
             dismiss()
         } catch {
             undo?() // rollback alone doesn't redraw views that showed the unsaved values
