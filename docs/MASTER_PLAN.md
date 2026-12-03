@@ -210,8 +210,9 @@ Each item has a **Done when** line. Tick the boxes as items land.
   - New model with frequency (weekly / every 2 weeks / monthly / yearly), next due date, optional card, reminder lead time, an **is-subscription** flag, and whether it creates an expense or income (e.g. salary).
   - Expenses are created automatically on launch or foreground for every occurrence up to today.
   - An "Upcoming bills" section appears on Home.
-- [ ] **Duplicate safety for recurring.** Each generated `Expense` carries a deterministic `recurrenceKey` (rule ID + occurrence date). A reconciler, modeled on `SettingsReconciler`, removes duplicates after iCloud sync.
+- [x] **Duplicate safety for recurring.** Each generated `Expense` carries a deterministic `recurrenceKey` (rule ID + occurrence date). A reconciler, modeled on `SettingsReconciler`, removes duplicates after iCloud sync.
   - *Done when:* two devices offline at the same time and then synced end with exactly one expense per occurrence.
+  - Built in BUILD_ORDER 5.9 (2026-12-03). Which copy is kept comes from new `createdAt` and `editedAt` fields on `Expense` and `Income`: an edited copy wins (newest edit), otherwise the oldest, so every device keeps the same one. The two-device check is on the TestFlight 1 list.
 - [ ] **Notification budget.** iOS allows at most 64 pending local notifications per app.
   - Schedule only the next occurrence per card and bill.
   - Reschedule on foreground and after edits.

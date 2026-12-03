@@ -33,12 +33,14 @@ struct AppEntryView: View {
                 }
             }
         }
+        .background { RecurringDuplicateWatch() } // duplicates a sync brings mid-session (5.9)
         .task {
             SettingsReconciler.reconcile(in: modelContext)
             IdentityBackfill.run(in: modelContext)
             BudgetReconciler.reconcile(in: modelContext)
             StatementPaymentReconciler.reconcile(in: modelContext)
             Budget.carryOverLatest(in: modelContext)
+            RecurringEntryReconciler.reconcile(in: modelContext)
             RecurringEntries.generate(in: modelContext) // after the cleanups, so it reads settled rows
         }
         // Rows created on a device still running 2.3 sync in without a
@@ -48,6 +50,7 @@ struct AppEntryView: View {
             IdentityBackfill.run(in: modelContext)
             BudgetReconciler.reconcile(in: modelContext)
             StatementPaymentReconciler.reconcile(in: modelContext)
+            RecurringEntryReconciler.reconcile(in: modelContext)
             RecurringEntries.generate(in: modelContext)
         }
         // The duplicate is inserted at launch on a second device, but only

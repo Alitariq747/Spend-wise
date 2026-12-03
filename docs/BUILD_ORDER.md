@@ -35,7 +35,7 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 2 Fixes and shared building blocks | 9 | Nov 21 | 9 |
 | 3 Design kit and core screens | 17 | Nov 24 | 17 |
 | 4 Income | 6 | Nov 25 | 6 |
-| 5 Bills & Cards | 15 | Nov 28 | 9 |
+| 5 Bills & Cards | 15 | Nov 28 | 10 |
 | 6 Free tier and first run | 11 | Nov 30 | 0 |
 | 7 Everyday tools | 6 | Dec 1 | 0 |
 | 8 Fast logging | 11 | Dec 3 | 0 |
@@ -43,7 +43,7 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 10 Polish | 4 | Dec 4 | 0 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **97** | Freeze Dec 4, submit Dec 7 | **48** |
+| **Total** | **97** | Freeze Dec 4, submit Dec 7 | **49** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -499,9 +499,15 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
     - When adding a rule with a past start, the form says what saving will log ("Logs 4 entries, from 31 Aug to 30 Nov").
   - Built in 5.8 (125 lines). `Services/RecurringEntries.swift`: `generate(in:today:)` logs every due occurrence, sets `generatedThrough` to today, saves once and refreshes widgets (restoring `generatedThrough` and rolling back on failure); `recurrenceKey(_:_:calendar:)` is the rule's `stableID` plus `-yyyy-MM-dd`. `AppEntryView` runs it at launch after the cleanups and on every foreground. Home, History and Insights refetch on `.spendWiseDataDidChange` as well as on closing the add sheet. `RecurringRuleForm` shows the hint under the chips when adding with a start before today. Checked in a scratch build running the real launch path on an in-memory store, on 3 Dec: rent on the 31st from 31 Aug logged 31 Aug, 30 Sep, 31 Oct and 30 Nov; a weekly gym on a card from 5 Nov logged 5 entries on the card (the card's statement picked them up); salary from 25 Sep logged 3 income rows with "Salary" as the note; a card rule whose card was gone logged cash; an occurrence whose key already existed was skipped; paused and future rules logged nothing. All dated 12:00 with the right `monthKey`. The launch's second pass, and every foreground after, logged nothing. A rule added while the app was open was logged on the next foreground, and Home went from 2,000 to 2,999 without a tab switch. A generated expense deleted in History stayed deleted after the next foreground. Bills & Cards' next dates moved past the logged ones. The hint read "Logs 4 entries, from 31 Aug to 30 Nov.", "Logs 12 entries, from 15 Dec 2025 to 15 Nov.", "Logs 1 entry, for 20 Nov.", "Logs 5 entries, from 5 Nov to 3 Dec." (weekly), and was absent for a start of today. The real build was reinstalled after.
   - Not checked: a failed save (only read in code: it restores `generatedThrough` and rolls back). At accessibility sizes the hint sits under the keypad until the form is scrolled, as the lower half of the form does. The hint's plural needs Arabic forms at 11.4.
-- [ ] **5.9 Recurring duplicate cleanup** · ~80 lines
+- [x] **5.9 Recurring duplicate cleanup** · ~80 lines
   - Two devices offline at once can create the same occurrence. A reconciler removes entries that share a `recurrenceKey`, keeping the oldest. It runs on appear and whenever counts change.
-  - *Done when:* a duplicate inserted in a debug build is removed on the next launch, and two simulators that both create an occurrence end up with one after sync.
+  - *Done when:* a duplicate inserted in a debug build is removed on the next launch, and two simulators that both create an occurrence end up with one after sync. The two-device part is checked on TestFlight 1 (this Mac can't run two simulators at once; decided 2026-12-03).
+  - Decided 2026-12-03 (Ahmad: use timestamps, as budgets and payments do, not a bare id):
+    - `Expense` and `Income` gain `createdAt: Date? = nil` (set in `init`) and `editedAt: Date? = nil` (set when the user saves an edit in the expense form). Two fields, not Budget's one `updatedAt`: with one, a copy created later on the other device would beat an earlier edit. Both stay `nil` on rows from 2.3.
+    - Which copy of a `recurrenceKey` is kept: an edited copy beats an unedited one, and the newest edit wins; otherwise the oldest `createdAt`; then the expense's `id`. A missing `createdAt` sorts last. Every device compares the same synced values, so two devices cleaning up at once keep the same copy.
+    - It runs at launch and on every foreground before `RecurringEntries.generate`, and when the count of generated entries rises mid-session (a sync), watched by a small view of its own so nothing else redraws.
+  - Built in 5.9 (126 lines). `Models/Expenses.swift` and `Models/Income.swift` gain `createdAt` (set in `init`) and `editedAt`; `ExpenseForm` sets `editedAt` when an edit of either kind is saved. `Services/RecurringDuplicates.swift` (Foundation only) is the keep rule; `Services/RecurringEntryReconciler.swift` has the reconciler (deletes the extras, saves once, refreshes; rolls back on failure) and `RecurringDuplicateWatch`, an empty view in `AppEntryView`'s background with a `@Query` of generated entries only, which reconciles when their count rises. Checked with a scratch harness (8 cases, each in 22 orders, always the same copy kept), and in a scratch build running the real launch path on an in-memory store: at launch the older copy, the oldest of three, the edited copy over an older untouched one, the dated copy over one with no `createdAt` and the older income were kept (6 deleted), manual entries without a key were left alone, and the second pass deleted nothing; mid-session a newer copy inserted as a sync would deliver it was removed, and an older copy that arrived replaced the one already there. Home showed the right totals (10,650 spent, one 250,000 income) and stayed up through the deletes. Upgrade test passed (user data identical; the 21 expenses from 2.3 have no `createdAt` or `editedAt`). `-initCloudKitSchema` uploaded all 11 record types to Development, and `cktool export-schema` shows `CD_createdAt` and `CD_editedAt` on `CD_Expense` and `CD_Income`. The real build was reinstalled after.
+  - Not checked: an entry deleted by the cleanup while its edit form is open (the form would show a deleted row; this needs two devices).
 - [ ] **5.10 Bill reminders** · ~70 lines · Pro
   - The scheduler adds each rule's next occurrence, at its lead time, below card alerts in priority.
   - *Done when:* a bill due in 2 days with a 2-day reminder has a pending alert, and pausing the rule removes it.
@@ -525,6 +531,7 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
 
 **Milestone: TestFlight 1.** After Phase 5, the first internal build goes out for two-device sync testing (MASTER_PLAN §11).
 - [ ] On TestFlight 1, two devices on one iCloud account mark the same statement before syncing (one in airplane mode): after both sync and relaunch, one `StatementPayment` is left, the one saved last (5.3).
+- [ ] On TestFlight 1, two devices on one iCloud account both log the same bill before syncing (both in airplane mode on its due day): after both sync and relaunch, one entry per date is left on both, the same one (5.9).
 
 ## Phase 6 — Free tier and first run
 

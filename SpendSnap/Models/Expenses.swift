@@ -21,6 +21,11 @@ final class Expense {
         var monthKey: String = ""
         /// Rule id plus occurrence date for expenses a recurring rule made; `""` otherwise.
         var recurrenceKey: String = ""
+        /// When this row was made, and when the user last saved an edit to it
+        /// (5.9). They decide which copy of a duplicated recurring entry is
+        /// kept. `nil` on rows from 2.3, which never set them.
+        var createdAt: Date? = nil
+        var editedAt: Date? = nil
 
         var category: CategoryEntity?
         var card: CreditCard?
@@ -34,6 +39,7 @@ final class Expense {
            )
         {
             self.id = UUID()
+            self.createdAt = Date()
             self.amount = amount
             self.date = date
             self.merchant = merchant

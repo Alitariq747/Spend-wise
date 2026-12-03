@@ -25,6 +25,9 @@ final class Income {
     var note: String = ""
     /// Rule id plus occurrence date for income a recurring rule made; `""` otherwise.
     var recurrenceKey: String = ""
+    /// When this row was made, and when the user last saved an edit to it (5.9).
+    var createdAt: Date? = nil
+    var editedAt: Date? = nil
 
     init(amount: Decimal, date: Date = .now, source: IncomeSource = .other, note: String = "") {
         self.amount = amount
@@ -32,6 +35,7 @@ final class Income {
         self.monthKey = MonthUtil.monthKey(date)
         self.sourceRaw = source.rawValue
         self.note = note
+        self.createdAt = Date()
     }
 
     var source: IncomeSource {

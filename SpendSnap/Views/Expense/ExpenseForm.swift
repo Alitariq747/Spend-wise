@@ -190,6 +190,7 @@ struct ExpenseForm: View {
         target.category = category
         target.method = method
         target.card = method == .card ? card : nil
+        if expense != nil { target.editedAt = .now } // an edit beats an untouched copy (5.9)
         if commit(or: .save, undo: undo) { dismiss() }
     }
 
@@ -203,6 +204,7 @@ struct ExpenseForm: View {
         target.monthKey = MonthUtil.monthKey(date)
         target.note = merchant.trimmingCharacters(in: .whitespacesAndNewlines)
         target.source = source
+        if income != nil { target.editedAt = .now }
         if commit(or: .save, undo: undo) { dismiss() }
     }
 
