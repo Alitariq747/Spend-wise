@@ -35,7 +35,7 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 2 Fixes and shared building blocks | 9 | Nov 21 | 9 |
 | 3 Design kit and core screens | 17 | Nov 24 | 17 |
 | 4 Income | 6 | Nov 25 | 6 |
-| 5 Bills & Cards | 15 | Nov 28 | 10 |
+| 5 Bills & Cards | 15 | Nov 28 | 11 |
 | 6 Free tier and first run | 11 | Nov 30 | 0 |
 | 7 Everyday tools | 6 | Dec 1 | 0 |
 | 8 Fast logging | 11 | Dec 3 | 0 |
@@ -43,7 +43,7 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 10 Polish | 4 | Dec 4 | 0 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **97** | Freeze Dec 4, submit Dec 7 | **49** |
+| **Total** | **97** | Freeze Dec 4, submit Dec 7 | **50** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -531,10 +531,17 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
     - At accessibility sizes the cards stack at full width, as the category grid does.
   - Built in 5.11 (290 lines, over the 190 estimated and the 200 hard limit: the section, date card and fetch took more than planned). `Services/UpcomingDues.swift` (Foundation only) filters to today through 14 days ahead, sorts by date then name, marks amber at 3 days or fewer, and holds `cardDue`, which `CardAlertPlan` now calls. `Views/Home/UpcomingSection.swift` has `ModelContext.upcomingEntries(now:)` (each card's two cycles fetched by date range, never every expense), `UpcomingSection` and `UpcomingCard` (a category's `CategorySymbol`, or a card's `CardChip`, moved out of `CCView`). Home refetches it with its other data, on every save and on foreground (so "in 2 days" moves on overnight), and clears it on "Delete all data". `RootTabView` provides `\.selectTab`. Checked with a `swiftc` harness (17 cases: the Done when, a bill and a card this week in date order; today and day 14 in, 15 and yesterday out; amber at 3, not 4; same day by name; just before midnight; Santiago's DST change; over the year end; unpaid, part-paid, paid, nothing-due, overdue and due-today cards; the card alerts unchanged through the shared rule); planting "today left out", "amber under 3" and "latest first" failed 2, 1 and 3. In a scratch build (in-memory store, Pro forced, 3 Dec): Electricity (5 Dec, amber), Streaming (6 Dec, amber), Everyday Visa's statement (9 Dec, Rs18,240), Rent on the 13th, and Overdue Rose's open cycle (14 Dec, Rs2,000), in that order; a bill 20 days out, a paused bill, Salary and a paid card left out. VoiceOver reads each card as one button: "9 December, Everyday Visa, ₨18,240, in 6 days". Paying Visa in full and pausing Electricity each took that card off the row with no relaunch. Tapping Visa opened its detail sheet on 26 Oct – 26 Nov, due 9 Dec; Electricity opened its form; a free user's tap on a bill opened the paywall; "See all" switched to Bills & Cards. Hidden with no cards or bills and on November; the one line with only a bill 20 days out. Checked in light, dark, right to left (the row and badges mirror) and the largest accessibility size (stacked, names wrap). The real build was reinstalled after.
   - Not checked: the row scrolled by hand (background scrolling doesn't move it; the cards past the screen's edge were read from the accessibility tree).
-- [ ] **5.12 Subscriptions view** · ~100 lines · Pro, D15 · totals ⇄
+- [x] **5.12 Subscriptions view** · ~100 lines · Pro, D15 · totals ⇄
   - Lists the rules flagged as subscriptions, with each one's next charge date.
   - Shows a monthly and a yearly total: weekly × 52 ÷ 12, every 2 weeks × 26 ÷ 12, yearly ÷ 12.
   - *Done when:* subscriptions of 5 a week, 10 a month and 120 a year show 41.67 a month and 500 a year.
+  - Decided 2026-12-04:
+    - A pushed screen, opened from a "Subscriptions" row under the Bills header on Bills & Cards, through `requirePro`. The row shows only when an expense bill is flagged as a subscription, with how many and the monthly total.
+    - The yearly total is each amount × times a year (weekly 52, every 2 weeks 26, monthly 12, yearly 1), and the monthly total is that ÷ 12, rounded only when shown, so the two always agree.
+    - Paused subscriptions are listed last and left out of the totals, with a line saying so. Income rules are never subscriptions.
+    - The list is the Bills list's rows (next date, Edit / Pause / Delete). An "Add subscription" button in the navigation bar opens the bill form with Subscription ticked. Opening or adding goes through `requirePro`, as on Bills & Cards.
+  - Built in 5.12 (158 lines). `Services/SubscriptionTotals.swift` (Foundation only) gives the yearly and monthly totals. `Views/Bills/SubscriptionsView.swift` has the screen (the totals on a surface, `MoneyText(.hero)` for the month, then `BillsList` with only subscriptions, and an `EmptyState`), plus `RecurringRule.isSubscriptionBill` and `subscriptionCosts`. `CreditCardView` shows the row ("4 · $41.67 a month", counting paused ones, as the screen lists them) and pushes the screen; `RecurringRuleForm(subscription:)` ticks the flag. Checked with a `swiftc` harness (7 cases: the Done when, every 2 weeks, empty, amounts with cents, one yearly, a whole monthly total, and the year not being 12 × the rounded month); planting weekly × 48 and every 2 weeks × 24 failed 3 and 1. In a scratch build (in-memory store, Pro forced, 4 Dec): Streaming $10 monthly, Coffee club $5 weekly, Cloud storage $120 yearly, paused Music $15 and a Salary income flagged as a subscription showed $41.67 every month and $500 a year, Music last and not counted, Salary left out; pausing Streaming 5 seconds in changed them to $31.67 and $380 with no relaunch. + opened the bill form with Subscription ticked. Home's Coming up showed Streaming (6 Dec) and Coffee club (8 Dec). Without Pro the row opened the paywall. The empty state, dark, right to left and the largest accessibility size were checked. The real build was reinstalled after.
+  - Not checked: the row on Bills & Cards at accessibility sizes (below the fold; it is a `SettingsRow`, which stacks). At the largest size the system large title shortens to "Subscriptio…", as long navigation titles do.
 - [ ] **5.13 Payoff maths** · ~60 lines · ⇄ needs nothing · ✂
   - A pure function that works month by month: add a month's interest, then subtract the payment. It returns the number of payments, the payoff date and the total interest, or "never" when the payment doesn't cover a month's interest.
   - *Done when:* a harness gives:

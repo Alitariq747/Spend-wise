@@ -33,8 +33,9 @@ struct RecurringRuleForm: View {
     @State private var deleting: RecurringRule?
     @FocusState private var typingName: Bool
 
-    /// Adds a rule, or edits `rule`.
-    init(rule: RecurringRule? = nil) {
+    /// Adds a rule, or edits `rule`. `subscription` ticks the flag on a new
+    /// rule (the Subscriptions screen's add, 5.12).
+    init(rule: RecurringRule? = nil, subscription: Bool = false) {
         self.rule = rule
         _amountText = State(initialValue: rule.map { AmountParser.editString($0.amount) } ?? "")
         _name = State(initialValue: rule?.name ?? "")
@@ -45,7 +46,7 @@ struct RecurringRuleForm: View {
         _card = State(initialValue: rule?.card)
         _category = State(initialValue: rule?.category)
         _source = State(initialValue: rule.flatMap { IncomeSource(rawValue: $0.incomeSourceRaw) } ?? .salary)
-        _isSubscription = State(initialValue: rule?.isSubscription ?? false)
+        _isSubscription = State(initialValue: rule?.isSubscription ?? subscription)
         // "On the day" (0) is no longer offered (5.10); a rule saved with it shows none.
         _reminderDays = State(initialValue: rule?.reminderDays.flatMap { BillAlertPlan.choices.contains($0) ? $0 : nil })
     }

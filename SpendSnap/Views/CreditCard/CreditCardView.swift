@@ -22,11 +22,13 @@ struct CreditCardView: View {
     
     @Query(sort: \CreditCard.name) private var cards: [CreditCard]
     @Query(sort: \RecurringRule.createdAt) private var rules: [RecurringRule]
+    @Query(sort: Settings.oldestFirst) private var settingsRow: [Settings]
     
     @State private var showAddCardSheet = false
     @State private var showAddBill = false
     @State private var editingRule: RecurringRule?
     @State private var showGoProSheet = false
+    @State private var showSubscriptions = false
     @State private var selectedCard: CreditCard? = nil
     @State private var selected: CardSnapShot? = nil
     
@@ -48,6 +50,12 @@ struct CreditCardView: View {
     @MainActor
     private func handleOpenRule(_ rule: RecurringRule) async {
         await storeKit.requirePro({ editingRule = rule }, otherwise: { showGoProSheet = true })
+    }
+
+    /// Subscriptions are Pro (5.12, D15).
+    @MainActor
+    private func handleSubscriptionsTap() async {
+        await storeKit.requirePro({ showSubscriptions = true }, otherwise: { showGoProSheet = true })
     }
 
     var body: some View {
@@ -85,6 +93,7 @@ struct CreditCardView: View {
                             Task { await handleAddBillTap() }
                         }
                     } else {
+                        subscriptionsRow
                         BillsList(rules: rules) { rule in Task { await handleOpenRule(rule) } }
                     }
                 }
@@ -92,6 +101,7 @@ struct CreditCardView: View {
             .padding()
         }
         .background(Color.canvas)
+        .navigationDestination(isPresented: $showSubscriptions) { SubscriptionsView() }
         .sheet(isPresented: $showAddCardSheet) {
             AddCardSheet()
         }
@@ -116,6 +126,21 @@ struct CreditCardView: View {
             selected = nil
             selectedCard = nil
             editingRule = nil
+        }
+    }
+
+    /// How many subscriptions and what they cost a month; only when there are any.
+    @ViewBuilder private var subscriptionsRow: some View {
+        let count = rules.filter(\.isSubscriptionBill).count
+        if count > 0 {
+            let code = settingsRow.first?.currencyCode ?? Settings.defaultCurrencyCode
+            let monthly = Money.format(SubscriptionTotals.monthly(rules.subscriptionCosts), code: code)
+            SettingsRow(title: Text("Subscriptions"),
+                        value: Text("\(count) · \(monthly) a month",
+                                    comment: "How many subscriptions and their monthly total, such as 3 · Rs4,170 a month")) {
+                Task { await handleSubscriptionsTap() }
+            }
+            .settingsCard()
         }
     }
 }

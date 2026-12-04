@@ -4,6 +4,9 @@
     "" : {
 
     },
+    "%@ a year" : {
+      "comment" : "Subscriptions' yearly total, such as Rs6,000 a year"
+    },
     "%@ due in %lld days, on %@." : {
       "localizations" : {
         "en" : {
@@ -66,6 +69,17 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$lld days left · about %2$@ a day"
+          }
+        }
+      }
+    },
+    "%lld · %@ a month" : {
+      "comment" : "How many subscriptions and their monthly total, such as 3 · Rs4,170 a month",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld · %2$@ a month"
           }
         }
       }
@@ -144,6 +158,9 @@
 
     },
     "Add regular income" : {
+
+    },
+    "Add subscription" : {
 
     },
     "Add your rent, subscriptions or salary once, and they're logged when due." : {
@@ -640,6 +657,9 @@
     "Map" : {
 
     },
+    "Mark a bill as a subscription to see what they cost together." : {
+
+    },
     "Mark as Unpaid" : {
 
     },
@@ -785,6 +805,9 @@
 
     },
     "Paused" : {
+
+    },
+    "Paused subscriptions aren't counted." : {
 
     },
     "Paw print" : {
@@ -994,6 +1017,19 @@
     },
     "Subscription" : {
 
+    },
+    "Subscriptions" : {
+
+    },
+    "Subscriptions cost %@ a month, %@ a year" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Subscriptions cost %1$@ a month, %2$@ a year"
+          }
+        }
+      }
     },
     "Subtle & gentle" : {
 

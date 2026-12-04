@@ -219,11 +219,12 @@ Each item has a **Done when** line. Tick the boxes as items land.
   - Reschedule on foreground and after edits.
   - Priority: card due, then bills, then logging reminders.
   - Built in BUILD_ORDER 5.5 (2026-12-03) for card alerts and logging reminders, which one pass schedules together within 64; bill reminders joined that pass in 5.10 (the same day), one per bill, 1 to 7 days before, never "on the day".
-- [ ] **Subscriptions view (D15, Pro).**
+- [x] **Subscriptions view (D15, Pro).**
   - A recurring rule can be flagged as a subscription.
   - A Subscriptions screen lists them with the next charge date and shows a monthly and a yearly total.
   - Totals normalise by frequency: weekly × 52 ÷ 12, every 2 weeks × 26 ÷ 12, yearly ÷ 12.
   - *Done when:* subscriptions of 5 a week, 10 a month and 120 a year show 41.67 a month and 500 a year, and each appears in "Upcoming bills".
+  - Built in BUILD_ORDER 5.12 (2026-12-04): a screen pushed from a row under Bills on Bills & Cards; paused subscriptions are listed but not counted.
 - [ ] **Card payoff helper (D20, Pro).**
   - `CreditCard` gains amount owed, yearly rate (optional; 0 for Islamic and 0% cards) and planned monthly payment, all with defaults.
   - One pure function walks month by month (add a month's interest, subtract the payment). It returns the number of payments, the payoff date and the total interest, or "never" when the payment doesn't exceed one month's interest.
