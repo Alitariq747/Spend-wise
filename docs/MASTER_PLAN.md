@@ -225,12 +225,13 @@ Each item has a **Done when** line. Tick the boxes as items land.
   - Totals normalise by frequency: weekly × 52 ÷ 12, every 2 weeks × 26 ÷ 12, yearly ÷ 12.
   - *Done when:* subscriptions of 5 a week, 10 a month and 120 a year show 41.67 a month and 500 a year, and each appears in "Upcoming bills".
   - Built in BUILD_ORDER 5.12 (2026-12-04): a screen pushed from a row under Bills on Bills & Cards; paused subscriptions are listed but not counted.
-- [ ] **Card payoff helper (D20, Pro).**
+- [x] **Card payoff helper (D20, Pro).**
   - `CreditCard` gains amount owed, yearly rate (optional; 0 for Islamic and 0% cards) and planned monthly payment, all with defaults.
   - One pure function walks month by month (add a month's interest, subtract the payment). It returns the number of payments, the payoff date and the total interest, or "never" when the payment doesn't exceed one month's interest.
   - A "Payoff plan" section in `CardDetailSheet`: enter what's owed, adjust the monthly payment, and see the date and interest update.
   - The plan starts from the amount owed plus the unpaid rest of any partly paid statement, worked out when shown, never stored (so changing or undoing a payment can't count twice; BUILD_ORDER 5.3, 2026-12-03).
   - *Done when:* 200,000 owed at 36% a year with 20,000 a month gives 13 payments and about 41,350 interest; a payment of 6,000 or less shows a "never clears" warning; a zero rate gives 10 payments and no interest.
+  - Built in BUILD_ORDER 5.13 and 5.14 (2026-12-04): the values are entered in a kit sheet opened from the card detail's Payoff plan section, not the card edit sheet, with the result updating as they're typed.
 
 ### 6.4 Receipt scanning: dropped (D37)
 Dropped from 2.4 on 2026-11-22; the reasons are in D37. The section number stays so later references don't change. The app needs no camera permission.

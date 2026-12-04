@@ -11,13 +11,20 @@ import SwiftData
 /// One card's statements (5.2b): the statement the tile showed, arrows to
 /// step back through older ones, its total, status and limit, and its
 /// expenses by day, drawn as History draws them. A closed statement can be
-/// marked paid (5.3b, Pro).
+/// marked paid (5.3b, Pro). Below it, the card's payoff plan (5.14, Pro).
 struct CardDetailSheet: View {
     /// The statement the payment sheet is open for.
     private struct Paying: Identifiable {
         let cycle: CardCycle
         let total: Decimal
         var id: Date { cycle.start }
+    }
+
+    /// What the payoff plan sheet starts from.
+    private struct Planning: Identifiable {
+        let rest: Decimal
+        let firstPayment: Date
+        var id: Date { firstPayment }
     }
 
     @Environment(\.dismiss) private var dismiss
@@ -30,6 +37,7 @@ struct CardDetailSheet: View {
     @State private var cycleReference: Date? = nil
     @State private var selectedExpense: Expense? = nil
     @State private var paying: Paying? = nil
+    @State private var planning: Planning? = nil
     @State private var showGoProSheet = false
 
     let snapshot: CardSnapShot
@@ -66,6 +74,7 @@ struct CardDetailSheet: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: Space.s16) {
                         statementCard(cycle, expenses: expenses)
+                        payoffSection
                         if expenses.isEmpty {
                             EmptyState("No card spending in this statement.", systemImage: "creditcard")
                         } else {
@@ -88,9 +97,65 @@ struct CardDetailSheet: View {
         .sheet(item: $paying) { p in
             StatementPaymentSheet(card: card, statement: p.cycle, total: p.total, code: code)
         }
+        .sheet(item: $planning) { p in
+            PayoffPlanSheet(card: card, rest: p.rest, firstPayment: p.firstPayment, code: code)
+        }
         .sheet(isPresented: $showGoProSheet) {
             GoProSheet()
         }
+    }
+
+    // MARK: - Payoff plan
+
+    /// The balance, payment and when it clears; until a plan is set, a
+    /// sentence and "Set up plan". Live, as payments and expenses change.
+    private var payoffSection: some View {
+        CardStatementReader(card: card) { s in
+            let rest = card.partPaidRest
+            let first = PayoffBalance.firstPayment(last: s.status, lastDue: s.statement.due, openDue: s.open.due)
+            let open = { openPlan(Planning(rest: rest, firstPayment: first)) }
+            VStack(alignment: .leading, spacing: Space.s8) {
+                SectionHeader(title: "Payoff plan", actionTitle: card.plannedPayment > 0 ? "Edit" : nil, action: open)
+                VStack(alignment: .leading, spacing: Space.s12) {
+                    if card.plannedPayment > 0 {
+                        VStack(spacing: 0) {
+                            planRow("Owed", Money.format(card.amountOwed + rest, code: code))
+                            SettingsDivider()
+                            planRow("Each month", Money.format(card.plannedPayment, code: code))
+                            if card.yearlyRate > 0 {
+                                SettingsDivider()
+                                planRow("Yearly rate", (card.yearlyRate / 100).formatted(.percent))
+                            }
+                        }
+                        if rest > 0 {
+                            Text("Includes \(Money.format(rest, code: code)) left on part-paid statements.")
+                                .font(.footnote)
+                                .foregroundStyle(Color.inkSecondary)
+                        }
+                        PayoffSummary(result: PayoffPlan.plan(owed: card.amountOwed + rest, yearlyRate: card.yearlyRate,
+                                                              payment: card.plannedPayment, firstPayment: first,
+                                                              fractionDigits: AmountEntry.maxDecimals(code: code)),
+                                      code: code)
+                    } else {
+                        Text("See when this card will be paid off, and what it costs in interest.")
+                            .foregroundStyle(Color.inkSecondary)
+                        Button("Set up plan", action: open)
+                            .buttonStyle(.secondary)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .surfaceStyle()
+            }
+        }
+    }
+
+    private func planRow(_ title: LocalizedStringKey, _ value: String) -> some View {
+        SettingsRowLabel(title: Text(title), value: Text(verbatim: value), trailing: .none)
+    }
+
+    /// The payoff plan is Pro (D20).
+    private func openPlan(_ p: Planning) {
+        Task { await storeKit.requirePro({ planning = p }, otherwise: { showGoProSheet = true }) }
     }
 
     // MARK: - Statement

@@ -52,21 +52,32 @@ struct AmountKeypad: View {
 }
 
 /// The amount as it is typed: the user's digits, grouped, the symbol at half
-/// size and a Juniper caret. VoiceOver reads it as one amount.
+/// size and a Juniper caret. VoiceOver reads it as one amount. `percent`
+/// shows a rate instead (the payoff plan's, 5.14): no symbol, a percent sign after.
 struct AmountDisplay: View {
     let text: String
     let code: String
+    var percent = false
+    var label: LocalizedStringKey = "Amount"
 
     var body: some View {
+        let value = AmountParser.parse(text) ?? 0
         HStack(alignment: .firstTextBaseline, spacing: Space.s4) {
-            Text(verbatim: CurrencyUtil.symbol(for: code))
-                .amountFont(size: 34)
-                .foregroundStyle(.inkTertiary)
+            if !percent {
+                Text(verbatim: CurrencyUtil.symbol(for: code))
+                    .amountFont(size: 34)
+                    .foregroundStyle(.inkTertiary)
+            }
             Text(verbatim: text.isEmpty ? AmountEntry.glyphs().digits[0] : AmountEntry.grouped(text))
                 .amountFont(size: 68)
                 .foregroundStyle(text.isEmpty ? Color.inkTertiary : .ink)
                 .contentTransition(.identity)
                 .layoutPriority(1)
+            if percent {
+                Text(verbatim: NumberFormatter().percentSymbol)
+                    .amountFont(size: 34)
+                    .foregroundStyle(.inkTertiary)
+            }
             Capsule()
                 .fill(Color.juniper)
                 .frame(width: 2, height: 52)
@@ -74,7 +85,7 @@ struct AmountDisplay: View {
         .lineLimit(1)
         .minimumScaleFactor(0.4)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Amount")
-        .accessibilityValue(Money.format(AmountParser.parse(text) ?? 0, code: code))
+        .accessibilityLabel(label)
+        .accessibilityValue(percent ? (value / 100).formatted(.percent) : Money.format(value, code: code))
     }
 }

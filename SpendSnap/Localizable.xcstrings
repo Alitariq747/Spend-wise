@@ -193,6 +193,9 @@
     "Applies to" : {
 
     },
+    "At this payment it never clears. Pay more each month." : {
+
+    },
     "Bank" : {
 
     },
@@ -340,6 +343,9 @@
     "Couldn't Save Payment" : {
 
     },
+    "Couldn't Save Plan" : {
+
+    },
     "Couldn't Save Setting" : {
 
     },
@@ -484,6 +490,9 @@
     "Dumbbell" : {
 
     },
+    "Each month" : {
+
+    },
     "Edit" : {
 
     },
@@ -593,6 +602,9 @@
 
     },
     "How to add" : {
+
+    },
+    "Includes %@ left on part-paid statements." : {
 
     },
     "Income" : {
@@ -753,6 +765,9 @@
     "Nothing due in the next 2 weeks." : {
 
     },
+    "Nothing owed on this card." : {
+
+    },
     "Notifications are off, so card alerts can't arrive. Turn them on in iPhone Settings." : {
 
     },
@@ -786,11 +801,29 @@
     "Overdue · %@" : {
 
     },
+    "Owed" : {
+
+    },
+    "Owed from before" : {
+
+    },
+    "Owed from before. %@ left on part-paid statements is added for you." : {
+
+    },
     "Paid" : {
 
     },
+    "Paid each month" : {
+
+    },
+    "Paid each month, from %@" : {
+      "comment" : "When the plan's payments start, such as from 9 Dec"
+    },
     "Paid in full" : {
 
+    },
+    "Paid off by %@" : {
+      "comment" : "The month a card's last planned payment falls in"
     },
     "Parking" : {
 
@@ -811,6 +844,9 @@
 
     },
     "Paw print" : {
+
+    },
+    "Payoff plan" : {
 
     },
     "Pencil" : {
@@ -873,6 +909,15 @@
     "Reminders" : {
 
     },
+    "Remove Plan" : {
+
+    },
+    "Remove plan" : {
+
+    },
+    "Remove this payoff plan?" : {
+
+    },
     "Restore Purchases" : {
 
     },
@@ -921,6 +966,9 @@
     "Save payment" : {
 
     },
+    "Save plan" : {
+
+    },
     "Scissors" : {
 
     },
@@ -933,7 +981,13 @@
     "See all" : {
 
     },
+    "See when this card will be paid off, and what it costs in interest." : {
+
+    },
     "Set a budget" : {
+
+    },
+    "Set up plan" : {
 
     },
     "Settings" : {
@@ -1142,6 +1196,9 @@
     "Weekly" : {
 
     },
+    "What you owed before your statements in the app. Part-paid statements are added for you." : {
+
+    },
     "Wi-Fi" : {
 
     },
@@ -1158,6 +1215,12 @@
 
     },
     "Yearly" : {
+
+    },
+    "Yearly interest rate. Leave it at 0 if the card charges none." : {
+
+    },
+    "Yearly rate" : {
 
     },
     "Yesterday" : {
@@ -1200,6 +1263,19 @@
 
     },
     "^[%lld expense](inflect: true)" : {
+
+    },
+    "^[%lld payment](inflect: true) · %@ interest" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "^[%1$lld payment](inflect: true) · %2$@ interest"
+          }
+        }
+      }
+    },
+    "^[%lld payment](inflect: true) · no interest" : {
 
     },
     "iCloud Sync" : {
