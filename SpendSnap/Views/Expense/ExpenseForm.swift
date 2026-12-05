@@ -156,6 +156,7 @@ struct ExpenseForm: View {
         }
         .padding(.top, Space.s16)
         .presentationBackground(Color.canvas)
+        .followsCategoryMerge($category) // a sync can merge it away mid-edit (6.5)
         // A full disk is the realistic cause; the error's own text means nothing to a user.
         .alert(failure == .delete ? (kind == .income ? Text("Couldn't Delete Income") : Text("Couldn't Delete Expense"))
                    : kind == .income ? Text("Couldn't Save Income") : Text("Couldn't Save Expense"),

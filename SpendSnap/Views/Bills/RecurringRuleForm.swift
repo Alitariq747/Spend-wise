@@ -125,6 +125,7 @@ struct RecurringRuleForm: View {
         }
         .padding(.top, Space.s16)
         .presentationBackground(Color.canvas)
+        .followsCategoryMerge($category)
         .alert(isExpense ? "Couldn't Save Bill" : "Couldn't Save Income", isPresented: $saveFailed) {
             Button("OK", role: .cancel) {}
         } message: {

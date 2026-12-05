@@ -145,6 +145,7 @@ struct HomeView: View {
             })
             .presentationDetents([ .medium])
         }
+        .followsCategoryMerge($chosenCategory)
         .sheet(item: $chosenCategory, content: { cat in
             let spent = categoryTotals[cat] ?? 0
             CategoryDetailSheet(category: cat, spent: spent, expenses: filteredExpenses(for: cat), onDataChanged: { fetchExpenses() }, activeMonth: selectedMonth)

@@ -62,6 +62,7 @@ struct CategoriesView: View {
             expenses = []
             chosenCategory = nil
         }
+        .followsCategoryMerge($chosenCategory)
         .sheet(item: $chosenCategory, onDismiss: { fetchExpenses() }) { cat in
             CategoryDetailSheet(category: cat, spent: totals[cat] ?? 0,
                                 expenses: expenses.filter { $0.category?.persistentModelID == cat.persistentModelID },

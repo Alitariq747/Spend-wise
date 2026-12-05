@@ -33,11 +33,15 @@ struct AppEntryView: View {
                 }
             }
         }
-        .background { RecurringDuplicateWatch() } // duplicates a sync brings mid-session (5.9)
+        .background { // duplicates a sync brings mid-session
+            RecurringDuplicateWatch() // 5.9
+            CategoryDuplicateWatch() // 6.5
+        }
         .task {
             SettingsReconciler.reconcile(in: modelContext)
             IdentityBackfill.run(in: modelContext)
             DefaultCategories.seedIfNeeded(in: modelContext) // after onboarding only (6.4)
+            CategoryReconciler.reconcile(in: modelContext) // after the ids are filled (6.5)
             BudgetReconciler.reconcile(in: modelContext)
             StatementPaymentReconciler.reconcile(in: modelContext)
             Budget.carryOverLatest(in: modelContext)
@@ -49,6 +53,7 @@ struct AppEntryView: View {
         .onChange(of: scenePhase) { _, newPhase in
             guard newPhase == .active else { return }
             IdentityBackfill.run(in: modelContext)
+            CategoryReconciler.reconcile(in: modelContext)
             BudgetReconciler.reconcile(in: modelContext)
             StatementPaymentReconciler.reconcile(in: modelContext)
             RecurringEntryReconciler.reconcile(in: modelContext)

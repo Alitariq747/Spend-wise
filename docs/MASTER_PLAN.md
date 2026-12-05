@@ -163,7 +163,7 @@ Each item has a **Done when** line. Tick the boxes as items land.
 - [ ] **Entitlement model.** `StoreKitManager` grants Pro for an active `sw1`/`sw2` **or** the lifetime non-consumable. Rename `hasActiveSubscription` to `hasPro`.
   - *Done when:* sandbox tests pass for monthly, yearly, lifetime, restore, and a lapsed subscription.
 - [x] **Paywall rework** per §5. Done 2026-12-05 in BUILD_ORDER 6.2 (plans and the yearly saving) and 6.3 (Pro list, free-forever line, trial timeline).
-- [ ] **Default categories on first run.** Seed from the existing `Category` enum plus "Other", using the `hasSeededDefaultCategories` flag (currently unused). It must be idempotent across synced devices.
+- [x] **Default categories on first run.** Seed from the existing `Category` enum plus "Other", using the `hasSeededDefaultCategories` flag. Done 2026-12-05 in BUILD_ORDER 6.4 (seeding after onboarding) and 6.5 (duplicate merge). It must be idempotent across synced devices.
   - *Done when:* a new user can log their first expense with zero setup, and two devices don't produce duplicate categories.
 - [ ] **Onboarding setup.** Ask for currency (default from `Locale.current.currency` if supported), monthly budget, default payment method, and optionally the first card (statement and due day). Then show "Your plan is ready" and the paywall.
   - *Done when:* the steps can be skipped, and values persist to `Settings` and the models.

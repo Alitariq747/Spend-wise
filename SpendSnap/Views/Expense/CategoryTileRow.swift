@@ -39,6 +39,7 @@ struct CategoryTileRow: View {
             .padding(.horizontal, -Space.margin) // scrolls to the sheet's edges
         }
         .sensoryFeedback(.selection, trigger: selected)
+        .followsCategoryMerge($pinned)
         .onAppear {
             countUses()
             pinned = selected
