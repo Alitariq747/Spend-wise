@@ -577,6 +577,9 @@
     "General" : {
 
     },
+    "Get Pro" : {
+
+    },
     "Get started" : {
 
     },
@@ -622,6 +625,9 @@
           }
         }
       }
+    },
+    "Insights" : {
+
     },
     "Laptop" : {
 
@@ -982,6 +988,9 @@
 
     },
     "See when this card will be paid off, and what it costs in interest." : {
+
+    },
+    "See where your money goes, by category, week and day, with Pro." : {
 
     },
     "Set a budget" : {

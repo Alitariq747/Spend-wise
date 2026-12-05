@@ -10,9 +10,11 @@ import SwiftData
 
 /// The month in cards on the canvas (4.4): income and spending (only with
 /// income), spending by category, then the trends by week, by day and the pace.
+/// Pro (D44): without it, one sentence and the paywall.
 struct InsightsView: View {
     @Environment(\.modelContext) private var ctx
     @Environment(\.addExpense) private var addExpense
+    @EnvironmentObject private var storeKit: StoreKitManager
     @Query(sort: Settings.oldestFirst) private var settingsRow: [Settings]
 
     @State private var selectedMonth: Date = Date()
@@ -22,6 +24,7 @@ struct InsightsView: View {
     @State private var monthExpenses: [Expense] = []
     /// A sum, not rows, as on Home.
     @State private var incomeThisMonth: Decimal = 0
+    @State private var showGoPro = false
 
     private var currencyCode: String {
         settingsRow.first?.currencyCode ?? Settings.defaultCurrencyCode
@@ -29,30 +32,24 @@ struct InsightsView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Space.s24) {
-                MonthTitleMenu(month: $selectedMonth, earliest: earliestMonth)
-                if monthExpenses.isEmpty && incomeThisMonth == 0 {
-                    EmptyState("No spending in \(MonthTitleMenu.title(selectedMonth)).", systemImage: "chart.pie",
-                               actionTitle: "Add expense") { addExpense(selectedMonth) }
-                }
-                if incomeThisMonth > 0 {
-                    VStack(alignment: .leading, spacing: Space.s12) {
-                        SectionHeader(title: "Income and spending", size: .large)
-                        IncomeSpendingCard(income: incomeThisMonth,
-                                           spent: monthExpenses.reduce(0) { $0 + $1.amount }, code: currencyCode)
-                    }
-                }
-                if !monthExpenses.isEmpty {
-                    VStack(alignment: .leading, spacing: Space.s12) {
-                        SectionHeader(title: "Spending by category", size: .large)
-                        SpendingBreakdownCard(expenses: monthExpenses, code: currencyCode)
-                    }
-                    TrendSections(expenses: monthExpenses, month: selectedMonth, budget: budgetForMonth, code: currencyCode)
-                }
+            // Pro (D44). Nothing until entitlements load, so a free user never
+            // sees the charts flash; buying swaps them in without a relaunch.
+            if !storeKit.isEntitlementsLoaded {
+                Color.clear
+            } else if storeKit.hasPro {
+                insights
+            } else {
+                proState
             }
-            .padding()
         }
         .background(Color.canvas)
+        .task {
+            if !storeKit.isEntitlementsLoaded { await storeKit.refreshEntitlements() }
+        }
+        .sheet(isPresented: $showGoPro) {
+            GoProSheet()
+                .presentationDetents([.large])
+        }
         .onAppear {
             fetchBudget()
             fetchExpenses()
@@ -83,6 +80,46 @@ struct InsightsView: View {
         }
     }
 
+    private var insights: some View {
+        VStack(alignment: .leading, spacing: Space.s24) {
+            MonthTitleMenu(month: $selectedMonth, earliest: earliestMonth)
+            if monthExpenses.isEmpty && incomeThisMonth == 0 {
+                EmptyState("No spending in \(MonthTitleMenu.title(selectedMonth)).", systemImage: "chart.pie",
+                           actionTitle: "Add expense") { addExpense(selectedMonth) }
+            }
+            if incomeThisMonth > 0 {
+                VStack(alignment: .leading, spacing: Space.s12) {
+                    SectionHeader(title: "Income and spending", size: .large)
+                    IncomeSpendingCard(income: incomeThisMonth,
+                                       spent: monthExpenses.reduce(0) { $0 + $1.amount }, code: currencyCode)
+                }
+            }
+            if !monthExpenses.isEmpty {
+                VStack(alignment: .leading, spacing: Space.s12) {
+                    SectionHeader(title: "Spending by category", size: .large)
+                    SpendingBreakdownCard(expenses: monthExpenses, code: currencyCode)
+                }
+                TrendSections(expenses: monthExpenses, month: selectedMonth, budget: budgetForMonth, code: currencyCode)
+            }
+        }
+        .padding()
+    }
+
+    /// Without Pro: the screen's name, then one sentence and the paywall.
+    private var proState: some View {
+        VStack(alignment: .leading, spacing: Space.s24) {
+            Text("Insights")
+                .font(.screenTitle)
+                .foregroundStyle(Color.ink)
+                .accessibilityAddTraits(.isHeader)
+            EmptyState("See where your money goes, by category, week and day, with Pro.",
+                       systemImage: "chart.pie", actionTitle: "Get Pro") {
+                Task { await storeKit.requirePro({}, otherwise: { showGoPro = true }) }
+            }
+        }
+        .padding()
+    }
+
     private func fetchBudget() {
         budgetForMonth = Budget.amount(for: MonthUtil.monthKey(selectedMonth), in: ctx)
     }
@@ -101,4 +138,5 @@ struct InsightsView: View {
 
 #Preview {
     InsightsView()
+        .environmentObject(StoreKitManager())
 }

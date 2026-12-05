@@ -575,7 +575,7 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
 
 ## Phase 6 — Free tier and first run
 
-- [ ] **6.1 Free logging, and Pro gates where they belong** · ~70 lines · D35, D44
+- [x] **6.1 Free logging, and Pro gates where they belong** · ~70 lines · D35, D44
   - Remove three gates:
     - adding an expense or income: `RootTabView.startAddExpense`, which serves Home's and History's + and the widget's `SpendWise://addExpense` link;
     - adding a card: `CreditCardView.handleAddCardTap` (D35);
@@ -585,6 +585,8 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
   - Already gated in their own steps, unchanged: card alerts (5.4–5.5), bills and subscriptions (5.6–5.12), the payoff plan (5.14). Unlimited goals (7.3–7.4) and CSV export (7.5) are gated when they're built.
   - Update CLAUDE.md, which calls mark-as-paid Pro.
   - *Done when:* a fresh install with no purchase can log, edit and delete expenses and income, add a card, open its detail, mark a statement paid and browse past months; the Insights tab shows the Pro state; and every Pro entry point (Insights, Settings' Card Alerts row, Set up plan, adding or opening a bill, Subscriptions) opens the paywall.
+  - Built in 6.1 (66 lines, most of them `InsightsView`'s body moving into `insights` and `proState`). `RootTabView.startAddExpense` goes straight to the category prompt or the form, and its paywall sheet is gone; Add card and Mark as paid / Change payment open their sheets directly. `InsightsView` shows nothing until entitlements load, then the charts with Pro or "See where your money goes, by category, week and day, with Pro." and Get Pro without it; its data refresh stays on the outer screen, so the delete-all cache clearing still runs while it's locked. In a scratch build on an in-memory store with no Pro (a `simctl` launch never uses the StoreKit file): Insights showed the Pro state and Get Pro opened the paywall; Home's + saved Rs25 (Rs1,800 to Rs1,825); the widget link `SpendWise://addExpense` opened the form; an Rs10,000 income saved, then was edited from Salary to Freelance in History; the Rs25 expense was deleted; Add card opened its sheet; the card detail opened, stepped back to the statement of 25 Oct–25 Nov (Overdue · Rs7,500), Mark as paid → Paid in full turned it to Paid and the tile to "Closes 25 Dec"; Set up plan, Add bill and Settings → Card Alerts each opened the paywall. With Pro forced, Insights showed its charts. The Pro state checked in dark, right to left and at the largest accessibility size (Get Pro scrolls into view under the tab bar). Past months carry no gate anywhere (checked in the code). The real build was reinstalled after.
+  - Not checked: buying in the paywall swapping the charts in live (needs Xcode with the StoreKit file; `hasPro` is published, so the view redraws); saving a new card (its day pickers are menus that need full control; only the gate changed).
 - [ ] **6.2 Paywall, part 1: plans** · ~130 lines
   - Monthly, Yearly and Lifetime. Yearly is preselected, with its per-month price and saving worked out from the live prices. Lifetime is labelled "one-time purchase".
   - *Done when:* all three plans buy and restore with the local StoreKit file, and at today's prices the badge reads "$1.67/mo · save 44%".

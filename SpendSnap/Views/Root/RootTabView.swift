@@ -46,7 +46,6 @@ struct RootTabView: View {
     @State private var showCategoryPrompt = false
     @State private var addCategoryAfterPrompt = false
     @State private var showAddCategory = false
-    @State private var showGoPro = false
 
     var body: some View {
         TabView(selection: $selection) {
@@ -121,20 +120,12 @@ struct RootTabView: View {
         .sheet(isPresented: $showAddCategory) {
             AddCategorySheet(activeMonth: addMonth)
         }
-        .sheet(isPresented: $showGoPro) {
-            GoProSheet()
-                .presentationDetents([.large])
-        }
     }
 
-    /// Pro first, then a category, then the form for that month.
+    /// A category first, then the form for that month. Logging is free (D44).
     private func startAddExpense(in month: Date) {
         addMonth = month
-        Task { @MainActor in
-            await storeKit.requirePro({
-                if categories.isEmpty { showCategoryPrompt = true } else { showAddExpense = true }
-            }, otherwise: { showGoPro = true })
-        }
+        if categories.isEmpty { showCategoryPrompt = true } else { showAddExpense = true }
     }
 
     private func tab<Content: View>(_ tab: MainTab, title: String, systemImage: String,

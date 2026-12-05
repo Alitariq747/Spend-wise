@@ -36,11 +36,6 @@ struct CreditCardView: View {
         CardSnapShot(card: card, cycle: cardStatementToShow(statementDay: card.statementDay, dueDay: card.dueDay).cycle)
     }
 
-    @MainActor
-    private func handleAddCardTap() async {
-        await storeKit.requirePro({ showAddCardSheet = true }, otherwise: { showGoProSheet = true })
-    }
-    
     /// Recurring rules are Pro (5.6).
     @MainActor
     private func handleAddBillTap() async {
@@ -69,7 +64,8 @@ struct CreditCardView: View {
                         .accessibilityAddTraits(.isHeader)
                     if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
                     // In words: the + alone could mean a bill too.
-                    Button { Task { await handleAddCardTap() } } label: { Label("Add card", systemImage: "plus") }
+                    // Free for everyone (D35).
+                    Button { showAddCardSheet = true } label: { Label("Add card", systemImage: "plus") }
                         .buttonStyle(.chip)
                         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                         .accessibilityShowsLargeContentViewer()
@@ -77,7 +73,7 @@ struct CreditCardView: View {
 
                 if cards.isEmpty {
                     EmptyState("Add a card to see its statement and due date.", systemImage: "creditcard",
-                               actionTitle: "Add card") { Task { await handleAddCardTap() } }
+                               actionTitle: "Add card") { showAddCardSheet = true }
                 } else {
                     CreditCardList(creditCards: cards) { card in
                         selected = makeSnapshot(for: card)

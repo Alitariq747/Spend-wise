@@ -156,7 +156,7 @@ Changed on 2026-11-10, 11 and 18 and 2026-12-05 (D15–D21, D24, D35, D44); new 
 Each item has a **Done when** line. Tick the boxes as items land.
 
 ### 6.1 Monetization & first run
-- [ ] **Free logging.** Remove the subscription gate from add-expense in Home and History. Gate the Pro features from §5 instead (redrawn by D44; BUILD_ORDER 6.1).
+- [x] **Free logging.** Remove the subscription gate from add-expense in Home and History. Gate the Pro features from §5 instead (redrawn by D44; BUILD_ORDER 6.1).
   - *Done when:* a fresh install with no subscription can log, edit and delete expenses. Every Pro entry point shows `GoProSheet`.
 - [ ] **Entitlement model.** `StoreKitManager` grants Pro for an active `sw1`/`sw2` **or** the lifetime non-consumable. Rename `hasActiveSubscription` to `hasPro`.
   - *Done when:* sandbox tests pass for monthly, yearly, lifetime, restore, and a lapsed subscription.

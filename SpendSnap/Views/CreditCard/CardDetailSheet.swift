@@ -216,11 +216,9 @@ struct CardDetailSheet: View {
                     .font(.smallLabel)
                     .foregroundStyle(Color.juniper)
             }
+            // Free (D44): a free card would otherwise show "Overdue" with no way to clear it.
             Button {
-                Task {
-                    await storeKit.requirePro({ paying = Paying(cycle: cycle, total: total) },
-                                              otherwise: { showGoProSheet = true })
-                }
+                paying = Paying(cycle: cycle, total: total)
             } label: {
                 recorded ? Text("Change payment") : Text("Mark as paid")
             }
