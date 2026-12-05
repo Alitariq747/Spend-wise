@@ -37,13 +37,13 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 4 Income | 6 | Nov 25 | 6 |
 | 5 Bills & Cards | 15 | Nov 28 | 15 |
 | 6 Free tier and first run | 14 | Nov 30 | 14 |
-| 7 Everyday tools | 6 | Dec 1 | 0 |
+| 7 Everyday tools | 6 | Dec 1 | 1 |
 | 8 Fast logging | 11 | Dec 3 | 0 |
 | 9 Receipt scanning: dropped (D37) | 0 | — | — |
 | 10 Polish | 4 | Dec 4 | 0 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **100** | Freeze Dec 4, submit Dec 7 | **68** |
+| **Total** | **100** | Freeze Dec 4, submit Dec 7 | **69** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -696,9 +696,16 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
 
 ## Phase 7 — Everyday tools
 
-- [ ] **7.1 Face ID lock, part 1** · ~120 lines · D16, free
+- [x] **7.1 Face ID lock, part 1** · ~120 lines · D16, free
   - `LocalAuthentication`: Face ID or Touch ID, falling back to the passcode. The app locks on launch and on return from the background, and the app switcher shows a cover instead of data. The setting is stored per device. Add `NSFaceIDUsageDescription`.
   - *Done when:* with the lock on, nothing shows before unlocking, after a cold launch or after backgrounding, and cancelling stays locked with a retry button.
+  - Decided 2026-12-06:
+    - The cover goes up when the app goes to the background, never when it is only inactive. The app switcher's picture is taken in the background, so it shows the lock; a cover on inactive would also flash behind every system sheet (notification permission, review prompt, purchase sheet, Control Center). While the user swipes up from inside the app the card is live, as they were just looking at it.
+    - The lock is a window above every other (sheets, alerts and menus included); an overlay on the root view would sit under an open sheet. The root view also shows it for the first frame of a cold launch, before the window can be added.
+    - It asks by itself only after a launch or a return from the background, so a cancel never brings the prompt straight back; after that, only the Unlock button asks. If the device no longer has a passcode, there is nothing to check against: the app opens and the lock is turned off.
+  - Built in 7.1 (155 lines). `Services/AppLock.swift`: `AppLock` (`@MainActor`, created in `SpendSnapApp`), the per-device setting `appLock.enabled` (`AppLock.isEnabled`), `.deviceOwnerAuthentication`, and `LockWindow`, a window at alert level + 1 that takes the app's own appearance from the main window, ends editing under it (the keyboard sits above every app window) and fades out on unlock. It listens to `UIScene.didEnterBackgroundNotification` and `didActivateNotification`, not `scenePhase`, so the cover is up inside the background callback, before iOS takes its picture; on activation it shows the window at launch too, as a widget link can open a sheet before unlocking. `Views/Root/LockScreen.swift`: a lock symbol, "SpendWise is locked" and, after a cancel, Unlock. `AppBootView` overlays it while locked for the first frame. `NSFaceIDUsageDescription` is in `Info.plist` without the app's name, so 11.6 doesn't touch it.
+  - Checked in the simulator (iPhone 17 Pro, iOS 26.5, Face ID enrolled with `notifyutil`, lock on with `-appLock.enabled YES`): a cold launch showed only the lock, then Face ID; a non-matching face then Cancel left it locked with Unlock and no new prompt; Unlock then a matching face opened Home. With the expense form open (Rs44, "Lock test" typed), Home sent the app to the background: the app switcher snapshot iOS saved (`Library/SplashBoard/Snapshots`, converted with `sips`) shows the lock, not the form. Back in the app the lock covered the form and asked; after a match the form was there with Rs44 and "Lock test". With the system in light mode and the app set to Dark, the lock was dark. Lock off: Home at once, as before. The largest accessibility size, right to left: the title wraps, Unlock fits. Without Face ID enrolled the simulator offered its passcode with "Unlock to see your spending.".
+  - Not checked: the no-passcode path (this simulator counts as having a passcode, so it offered one; 7.2's check needs a way round that), VoiceOver focus on the lock window, and a real phone.
 - [ ] **7.2 Face ID lock, part 2** · ~50 lines
   - A toggle under Settings → Security, with a note that widgets and Siri still show amounts. It can't be turned on without a device passcode.
   - *Done when:* on a simulator with no passcode, the toggle explains why it can't be turned on.
@@ -793,7 +800,7 @@ Dropped on 2026-11-22, with its six steps (9.1–9.6), the camera permission and
   - Also the 5 logging-reminder titles and bodies in `NotificationScheduler`, which are plain `String`s today.
   - *Done when:* switching the simulator to German shows no English in those places, once 11.5 has filled the catalog.
 - [ ] **11.2 Widgets and Siri phrases localizable** · ~60 lines
-  - Widget names and descriptions, and the App Shortcut phrases. The widget names and descriptions are already in the widget catalog (their APIs extract them; checked in 0.3), so this is mainly the Siri phrases and any widget text held in plain `String`s.
+  - Widget names and descriptions, and the App Shortcut phrases. The widget names and descriptions are already in the widget catalog (their APIs extract them; checked in 0.3), so this is mainly the Siri phrases and any widget text held in plain `String`s. Also `NSFaceIDUsageDescription` (7.1), which needs an `InfoPlist.xcstrings` in the app target.
   - *Done when:* they appear in the catalogs ready for translation.
 - [ ] **11.3 Right-to-left pass** · ~100 lines
   - The tab bar, charts, progress bars, card visuals, chevrons and onboarding, checked in Arabic.

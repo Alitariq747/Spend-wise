@@ -99,6 +99,7 @@ final class AppBootController: ObservableObject {
 struct SpendSnapApp: App {
     @StateObject private var boot = AppBootController()
     @StateObject private var storeKit = StoreKitManager()
+    @StateObject private var appLock = AppLock() // 7.1
 
     var body: some Scene {
         WindowGroup {
@@ -117,12 +118,14 @@ struct SpendSnapApp: App {
     private var bootView: some View {
         AppBootView(boot: boot)
             .environmentObject(storeKit)
+            .environmentObject(appLock)
     }
 }
 
 private struct AppBootView: View {
     @ObservedObject var boot: AppBootController
     @EnvironmentObject private var storeKit: StoreKitManager
+    @EnvironmentObject private var appLock: AppLock
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
@@ -142,6 +145,8 @@ private struct AppBootView: View {
                 BootErrorView(primary: primary, fallback: fallback, onRetry: boot.retry)
             }
         }
+        // The first frame of a cold launch, before `AppLock` can add its window (7.1).
+        .overlay { if appLock.isLocked { LockScreen() } }
         .task {
             boot.start()
             if !storeKit.isEntitlementsLoaded {

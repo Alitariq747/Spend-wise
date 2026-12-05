@@ -275,7 +275,7 @@ Dropped from 2.4 on 2026-11-22; the reasons are in D37. The section number stays
   - *Done when:* typing filters the list and clearing restores it; the screen still clears its cache on `.spendWiseDidDeleteAllData`.
 - [ ] **Face ID app lock (D16, free).**
   - `LocalAuthentication` with `.deviceOwnerAuthentication`: Face ID or Touch ID, falling back to the device passcode.
-  - A Settings toggle. The app locks on launch and on return from the background, and hides its content in the app switcher.
+  - A Settings toggle. The app locks on launch and on return from the background, and covers its content once it is in the background, so the app switcher shows the lock (decided 2026-12-06: not when it is only inactive, so no cover flashes behind system sheets).
   - Stored **per device** (UserDefaults), not in the synced `Settings` row, so one device's lock doesn't lock another.
   - The toggle's footnote says that widgets and Siri answers still show amounts.
   - Add `NSFaceIDUsageDescription`.
@@ -444,7 +444,7 @@ Rules:
 
 **Store and review**
 - [ ] Lifetime product created and approved in App Store Connect. Subscription and product display names renamed.
-- [ ] `NSFaceIDUsageDescription` is present for the app lock. No camera usage string is needed (D37).
+- [x] `NSFaceIDUsageDescription` is present for the app lock (7.1; translated in 11.2). No camera usage string is needed (D37).
 - [ ] Privacy label is still "Data Not Collected" and the privacy manifest is up to date.
 - [ ] **App Review notes:** what's free vs Pro, how to reach the paywall, the sandbox path, why Face ID is used, and how to try Siri and Control Center.
 - [ ] The paywall shows price, period, trial terms, Restore, and Terms/Privacy links. Lifetime is labelled as a one-time purchase.

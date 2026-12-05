@@ -26,6 +26,9 @@
     "%@ every month" : {
 
     },
+    "%@ is locked" : {
+
+    },
     "%@ left" : {
 
     },
@@ -1421,6 +1424,12 @@
     },
     "Uncategorized" : {
 
+    },
+    "Unlock" : {
+
+    },
+    "Unlock to see your spending." : {
+      "comment" : "Shown with Touch ID and the passcode when unlocking the app."
     },
     "Update Budget" : {
 
