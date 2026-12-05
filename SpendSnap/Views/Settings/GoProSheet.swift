@@ -43,9 +43,9 @@ enum ProPlan: String, CaseIterable, Identifiable {
 }
 
 /// What Pro adds (D45), as the paywall lists it. Only features already built:
-/// unlimited goals join in 7.3, CSV export in 7.5.
+/// CSV export joins in 7.5.
 enum ProFeature: CaseIterable, Identifiable {
-    case trends, categoryBudgets, cardAlerts, payoff, bills
+    case trends, categoryBudgets, cardAlerts, payoff, bills, goals
 
     var id: Self { self }
 
@@ -56,6 +56,7 @@ enum ProFeature: CaseIterable, Identifiable {
         case .cardAlerts: "bell.badge"
         case .payoff: "chart.line.downtrend.xyaxis"
         case .bills: "repeat"
+        case .goals: "target"
         }
     }
 
@@ -66,6 +67,7 @@ enum ProFeature: CaseIterable, Identifiable {
         case .cardAlerts: "Card alerts"
         case .payoff: "Payoff plan"
         case .bills: "Bills and subscriptions"
+        case .goals: "Unlimited savings goals"
         }
     }
 
@@ -76,6 +78,7 @@ enum ProFeature: CaseIterable, Identifiable {
         case .cardAlerts: "Before a card is due, and before its statement closes."
         case .payoff: "When each card will be paid off, and what it costs in interest."
         case .bills: "Logged when they're due, with reminders and yearly totals."
+        case .goals: "Save toward as many things as you like, each with its own target."
         }
     }
 }

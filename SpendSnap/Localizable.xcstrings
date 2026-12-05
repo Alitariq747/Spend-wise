@@ -38,6 +38,16 @@
     "%@ not assigned" : {
 
     },
+    "%@ of %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$@"
+          }
+        }
+      }
+    },
     "%@ of the limit" : {
 
     },
@@ -167,6 +177,9 @@
     "Add a credit card" : {
 
     },
+    "Add a date" : {
+
+    },
     "Add a merchant or note" : {
 
     },
@@ -186,6 +199,9 @@
 
     },
     "Add expense or income" : {
+
+    },
+    "Add goal" : {
 
     },
     "Add income" : {
@@ -292,6 +308,9 @@
     },
     "Butter" : {
       "comment" : "Category colour tone"
+    },
+    "By %@" : {
+
     },
     "By day" : {
 
@@ -408,6 +427,9 @@
 
     },
     "Couldn't Save Expense" : {
+
+    },
+    "Couldn't Save Goal" : {
 
     },
     "Couldn't Save Income" : {
@@ -707,6 +729,9 @@
     "Gift" : {
 
     },
+    "Goals" : {
+
+    },
     "Graduation cap" : {
 
     },
@@ -884,6 +909,9 @@
     "Music" : {
 
     },
+    "Name, like New car or Holiday" : {
+
+    },
     "Name, like Rent or Netflix" : {
 
     },
@@ -911,6 +939,9 @@
     "New expenses" : {
 
     },
+    "New goal" : {
+
+    },
     "Next" : {
 
     },
@@ -930,6 +961,9 @@
 
     },
     "No card spending in this statement." : {
+
+    },
+    "No date" : {
 
     },
     "No expenses in %@." : {
@@ -1191,6 +1225,12 @@
     "Save plan" : {
 
     },
+    "Save toward as many things as you like, each with its own target." : {
+
+    },
+    "Save toward something" : {
+
+    },
     "Scissors" : {
 
     },
@@ -1362,6 +1402,9 @@
     "Suitcase" : {
 
     },
+    "Symbol and colour" : {
+
+    },
     "System" : {
 
     },
@@ -1372,6 +1415,9 @@
 
     },
     "Tag" : {
+
+    },
+    "Target" : {
 
     },
     "Target Budget" : {
@@ -1450,6 +1496,9 @@
 
     },
     "Uncategorized" : {
+
+    },
+    "Unlimited savings goals" : {
 
     },
     "Unlock" : {

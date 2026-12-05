@@ -37,13 +37,13 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 4 Income | 6 | Nov 25 | 6 |
 | 5 Bills & Cards | 15 | Nov 28 | 15 |
 | 6 Free tier and first run | 14 | Nov 30 | 14 |
-| 7 Everyday tools | 6 | Dec 1 | 3 |
+| 7 Everyday tools | 6 | Dec 1 | 4 |
 | 8 Fast logging | 11 | Dec 3 | 0 |
 | 9 Receipt scanning: dropped (D37) | 0 | — | — |
 | 10 Polish | 4 | Dec 4 | 0 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **100** | Freeze Dec 4, submit Dec 7 | **71** |
+| **Total** | **100** | Freeze Dec 4, submit Dec 7 | **72** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -720,11 +720,15 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
   - Built in 7.2a (63 lines). `Services/AmountPrivacy.swift`: an `@Observable` `AmountPrivacy.shared.hidden`, stored per device under `amountsHidden`; `connect()` at launch points `Money.isHidden` at it. `Money.format(_:code:hideable:)` returns `Money.hiddenText` when hidden; `Money.signed` too. A view that reads an observable value while drawing is redrawn when it changes, so the ~70 call sites follow the eye without each watching the setting (`Money.swift` stays Foundation-only; the widget process never connects it). `hideable: false`: the notification texts and `AmountKeypad`'s spoken value. Insights' trend axes hide their compact numbers. `Views/Home/HideAmountsButton.swift`: `eye` / `eye.slash` beside Settings, a toggle for VoiceOver ("Hide amounts", on or off), cross-fading the amounts. Every call site was checked to format while drawing, none stores a formatted string.
   - Checked in the simulator: tapping the eye hid every figure on Home (headline, "about ••• a day", left of, today, this week, "••• not assigned") while the bar and its pace mark stayed; History's rows and day total; every card on Bills & Cards ("Overdue · •••", limits); the card detail (statement total, limit, rows); the statement payment form's "Total •••" with the typed amount still shown; Insights' donut total and legend, percentages kept. With Pro forced in a scratch copy, the day and pace charts' axes went from 3K and 75K to none, while Insights was already on screen. Home's own body never reads the flag, yet its headline and grid changed, and History opened before the tap showed amounts on return: the observation drives it. Hidden after a relaunch, with `eye.slash`; `amountsHidden` stored. The accessibility tree reads the button as a switch, "Hide amounts". The largest accessibility size, right to left: the eye and Settings sit together under the month, mirrored.
   - Not checked: widgets and a notification while hidden (both by construction: the widget process never connects the flag, and the scheduler passes `hideable: false`), VoiceOver speaking on or off on a phone.
-- [ ] **7.3 Savings goals, part 1** · ~130 lines · D19, D24
+- [x] **7.3 Savings goals, part 1** · ~130 lines · D19, D24
   - A Goals section on Home, and a sheet to create a goal: name, symbol (the 3.4b picker), target and optional date.
   - A free user's second goal opens the paywall. A lapsed subscriber keeps their existing goals.
   - Add "Unlimited savings goals" to the paywall's Pro list (D45).
   - *Done when:* a free user can create one goal and is asked to upgrade for a second.
+  - Decided 2026-12-06: Goals show on the current month only, as "Coming up" does: a goal isn't about a month, and a past month would show today's progress. The section always shows, with one "Save toward something" tile while there are none, so a free user finds the free goal. The limit is checked only when creating: two devices that each made the free goal offline keep both, and a lapsed subscriber keeps every goal because nothing deletes one. A goal opens nothing until 7.4's detail. Kept as one step at Ahmad's call, though it came to about 280 lines.
+  - Built in 7.3 (about 280 lines, not 130: the kit form and the section). `Views/Goals/GoalForm.swift`: a kit sheet like the bill form: `SheetHeader` with Close and a prominent checkmark, the goal's `CategorySymbol` (tapping it swaps the keypad for `SymbolPicker`, which needs the room), `AmountDisplay(label: "Target")` and `AmountKeypad`, a name of up to 40 characters, and "Add a date", which becomes the shared `DateChip` ("By 6 Dec 2027", from tomorrow to 50 years ahead) beside "No date". `Views/Home/GoalsSection.swift`: `SectionHeader("Goals")` with "New goal" once there's a goal, and a surface per goal (symbol, name, "Rs15,000 of Rs50,000", "By Dec 2027", and a `ProgressBar` in the goal's tone), the symbol above the words at accessibility sizes. `ProgressBar` gains `tint`, one colour at any fraction, since a goal near or past its target isn't a warning. `SavingsGoal.displaySymbol`/`displayTone` (`banknote` in Sage when unset). Home's `newGoal()` opens the form while there's no goal and goes through `requirePro` otherwise. `ProFeature.goals`, "Unlimited savings goals". No model change.
+  - Checked in the simulator (scratch build with goals at the top of Home): without Pro, the empty tile opened the form; Rs50,000, "New laptop", a date and Lilac Car saved a goal that showed on Home with its date; "New goal" then opened the paywall, which lists "Unlimited savings goals". With Pro forced, "New goal" opened the form and a second goal (no date, a 39-character name) saved and wrapped. A scratch contribution of Rs15,000 filled the bar 30% in Lilac. The largest accessibility size, right to left: the symbol sits above the words, the bar fills from the right. The test goals were deleted after (0 rows in sqlite).
+  - Not checked: the section in its real place below the categories (the scratch build moved it up, as Home doesn't scroll in the background), VoiceOver speaking a row on a phone, and a save failure.
 - [ ] **7.4 Savings goals, part 2** · ~140 lines
   - Goal detail shows:
     - progress

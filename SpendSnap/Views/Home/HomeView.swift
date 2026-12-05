@@ -12,6 +12,7 @@ struct HomeView: View {
     @Environment(\.modelContext) private var ctx
     @Query(sort: \CategoryEntity.name) private var categories: [CategoryEntity]
     @Query(sort: Settings.oldestFirst) private var settingsRow: [Settings]
+    @Query(sort: \SavingsGoal.createdAt) private var goals: [SavingsGoal]
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.selectTab) private var selectTab
@@ -37,6 +38,7 @@ struct HomeView: View {
     @State private var openedCard: CardSnapShot? = nil
     @State private var editingRule: RecurringRule? = nil
     @State private var showGoProSheet = false
+    @State private var showGoalForm = false
     
     private var categoryTotals:[CategoryEntity: Decimal] {
         totalsByCategory(_expenses: monthExpenses)
@@ -131,6 +133,10 @@ struct HomeView: View {
                 }
 
                 categoriesSection
+
+                if isViewingCurrentMonth {
+                    GoalsSection(goals: goals, code: currencyCode, onNew: newGoal)
+                }
             }
             .padding()
         }
@@ -163,6 +169,7 @@ struct HomeView: View {
         }
         .sheet(item: $editingRule) { RecurringRuleForm(rule: $0) }
         .sheet(isPresented: $showGoProSheet) { GoProSheet() }
+        .sheet(isPresented: $showGoalForm) { GoalForm() }
         .navigationDestination(isPresented: $showAllCategories) {
             CategoriesView(month: selectedMonth, budget: budgetForMonth)
         }
@@ -232,6 +239,14 @@ struct HomeView: View {
         } else if let rule = entry.rule {
             Task { await storeKit.requirePro({ editingRule = rule }, otherwise: { showGoProSheet = true }) }
         }
+    }
+
+    /// One goal is free; another needs Pro (D24). Goals already made stay
+    /// whatever happens to Pro, and two devices that each made the free one
+    /// offline keep both.
+    private func newGoal() {
+        if goals.isEmpty { showGoalForm = true; return }
+        Task { await storeKit.requirePro({ showGoalForm = true }, otherwise: { showGoProSheet = true }) }
     }
 
     private func fetchIncome() {

@@ -68,6 +68,9 @@ struct ProgressBar: View {
     var size: Size = .hero
     /// Tracks inside a surface use the lighter inset hairline.
     var insideSurface = false
+    /// One colour at any fraction, for progress that is never a problem (a
+    /// savings goal); the screen then gives the spoken value too.
+    var tint: Color? = nil
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -81,7 +84,7 @@ struct ProgressBar: View {
                     .fill(insideSurface ? Color.hairlineInset : .hairline)
                     .frame(height: size.height)
                 Capsule()
-                    .fill(BudgetStatus(fraction: fraction).fill(onTrack: .ink))
+                    .fill(tint ?? BudgetStatus(fraction: fraction).fill(onTrack: .ink))
                     .frame(width: width * drawn(fraction), height: size.height)
                 if let pace {
                     Capsule()

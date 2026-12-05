@@ -13,7 +13,7 @@ import SwiftData
 final class SavingsGoal {
     var name: String = ""
     var emoji: String = ""
-    /// SF Symbol name and `CategoryTone` raw value (D40); the picker comes in 7.3.
+    /// SF Symbol name and `CategoryTone` raw value (D40), picked in `GoalForm`.
     var symbolName: String? = nil
     var toneRaw: String? = nil
     var targetAmount: Decimal = 0
@@ -37,6 +37,14 @@ final class SavingsGoal {
     var savedAmount: Decimal {
         (contributions ?? []).reduce(0) { $0 + $1.amount }
     }
+
+    /// A new goal's look, and the one shown for a goal saved without one.
+    static let defaultSymbol = "banknote"
+    static let defaultTone = CategoryTone.sage
+
+    var displaySymbol: String { symbolName ?? Self.defaultSymbol }
+    /// Stone for a tone from a newer version, as categories do.
+    var displayTone: CategoryTone { toneRaw.map { CategoryTone(rawValue: $0) ?? .stone } ?? Self.defaultTone }
 }
 
 /// One deposit or withdrawal. Each is its own record, so money added on two
