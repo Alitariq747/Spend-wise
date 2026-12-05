@@ -10,6 +10,16 @@
     "%@ a year" : {
       "comment" : "Subscriptions' yearly total, such as Rs6,000 a year"
     },
+    "%@ added on %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ added on %2$@."
+          }
+        }
+      }
+    },
     "%@ due in %lld days, on %@." : {
       "localizations" : {
         "en" : {
@@ -72,6 +82,42 @@
     },
     "%@ this month" : {
 
+    },
+    "%@ to go" : {
+
+    },
+    "%@ to go. Save %@ a month to reach it by %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ to go. Save %2$@ a month to reach it by %3$@."
+          }
+        }
+      }
+    },
+    "%@ to go. Save it by %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ to go. Save it by %2$@."
+          }
+        }
+      }
+    },
+    "%@ to go. The date you set has passed." : {
+
+    },
+    "%@ withdrawn on %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ withdrawn on %2$@."
+          }
+        }
+      }
     },
     "%@ · One-time purchase" : {
 
@@ -207,6 +253,9 @@
     "Add income" : {
 
     },
+    "Add money" : {
+
+    },
     "Add regular income" : {
 
     },
@@ -214,6 +263,9 @@
 
     },
     "Add your rent, subscriptions or salary once, and they're logged when due." : {
+
+    },
+    "Added" : {
 
     },
     "Aggressive" : {
@@ -423,6 +475,9 @@
     "Couldn't Delete Income" : {
 
     },
+    "Couldn't Save" : {
+
+    },
     "Couldn't Save Bill" : {
 
     },
@@ -511,6 +566,9 @@
     "Delete Expense" : {
 
     },
+    "Delete Goal" : {
+
+    },
     "Delete Income" : {
 
     },
@@ -526,13 +584,22 @@
     "Delete expense" : {
 
     },
+    "Delete goal" : {
+
+    },
     "Delete income" : {
 
     },
     "Delete this bill?" : {
 
     },
+    "Delete this entry?" : {
+
+    },
     "Delete this expense?" : {
+
+    },
+    "Delete this goal?" : {
 
     },
     "Delete this income?" : {
@@ -616,6 +683,9 @@
 
     },
     "Edit category" : {
+
+    },
+    "Edit goal" : {
 
     },
     "Education" : {
@@ -727,6 +797,9 @@
 
     },
     "Gift" : {
+
+    },
+    "Goal reached" : {
 
     },
     "Goals" : {
@@ -895,6 +968,9 @@
       "comment" : "Category colour tone"
     },
     "Mobile phone" : {
+
+    },
+    "Money in and out" : {
 
     },
     "Monthly" : {
@@ -1141,6 +1217,9 @@
     "Pro" : {
 
     },
+    "Progress" : {
+
+    },
     "Quiet" : {
 
     },
@@ -1229,6 +1308,9 @@
 
     },
     "Save toward something" : {
+
+    },
+    "Saved so far: %@" : {
 
     },
     "Scissors" : {
@@ -1441,10 +1523,16 @@
     "The expense wasn't deleted. Make sure your iPhone has free storage, then try again." : {
 
     },
+    "The money recorded in it goes too. Your spending doesn't change." : {
+
+    },
     "This can't be undone." : {
 
     },
     "This cycle so far" : {
+
+    },
+    "This goal holds %@." : {
 
     },
     "This month" : {
@@ -1564,6 +1652,12 @@
     "Wine glass" : {
 
     },
+    "Withdraw" : {
+
+    },
+    "Withdrawn" : {
+
+    },
     "Yearly" : {
 
     },
@@ -1594,10 +1688,16 @@
     "You've kept %@ of your income." : {
 
     },
+    "You've put %@ into your goals." : {
+
+    },
     "You've spent %@ more than came in." : {
 
     },
     "You've spent exactly what came in." : {
+
+    },
+    "You've taken %@ out of your goals." : {
 
     },
     "Your change wasn't saved. Make sure your iPhone has free storage, then try again." : {
@@ -1656,6 +1756,9 @@
 
     },
     "over your %@ budget" : {
+
+    },
+    "saved of %@" : {
 
     },
     "spent" : {

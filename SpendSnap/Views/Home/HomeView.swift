@@ -39,6 +39,7 @@ struct HomeView: View {
     @State private var editingRule: RecurringRule? = nil
     @State private var showGoProSheet = false
     @State private var showGoalForm = false
+    @State private var openedGoal: SavingsGoal? = nil
     
     private var categoryTotals:[CategoryEntity: Decimal] {
         totalsByCategory(_expenses: monthExpenses)
@@ -135,7 +136,7 @@ struct HomeView: View {
                 categoriesSection
 
                 if isViewingCurrentMonth {
-                    GoalsSection(goals: goals, code: currencyCode, onNew: newGoal)
+                    GoalsSection(goals: goals, code: currencyCode, onNew: newGoal) { openedGoal = $0 }
                 }
             }
             .padding()
@@ -170,6 +171,7 @@ struct HomeView: View {
         .sheet(item: $editingRule) { RecurringRuleForm(rule: $0) }
         .sheet(isPresented: $showGoProSheet) { GoProSheet() }
         .sheet(isPresented: $showGoalForm) { GoalForm() }
+        .sheet(item: $openedGoal) { GoalDetailSheet(goal: $0) }
         .navigationDestination(isPresented: $showAllCategories) {
             CategoriesView(month: selectedMonth, budget: budgetForMonth)
         }
@@ -197,6 +199,7 @@ struct HomeView: View {
             upcoming = nil
             openedCard = nil
             editingRule = nil
+            openedGoal = nil
             selectedMonth = Date()
             earliestMonth = Date()
         }

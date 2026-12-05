@@ -3,9 +3,12 @@ import SwiftUI
 /// Money in against money out for the month (4.4b): Home's Income · Spent ·
 /// Net row, so the two always agree, then both as bars on one scale and one
 /// sentence, never coloured (D38). Insights shows it only for a month with income.
+/// A second sentence says what went into goals (7.4a), which no total counts.
 struct IncomeSpendingCard: View {
     let income: Decimal
     let spent: Decimal
+    /// Money into goals this month less withdrawals.
+    var goals: Decimal = 0
     let code: String
 
     var body: some View {
@@ -17,12 +20,17 @@ struct IncomeSpendingCard: View {
                 bar(spent, tint: .ink)
             }
             .accessibilityHidden(true)
-            if let summary = IncomeSummary(income: income, spent: spent) {
-                sentence(summary)
-                    .font(.subheadline)
-                    .foregroundStyle(Color.inkSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: Space.s4) {
+                if let summary = IncomeSummary(income: income, spent: spent) { sentence(summary) }
+                if goals > 0 {
+                    Text("You've put \(Money.format(goals, code: code)) into your goals.")
+                } else if goals < 0 {
+                    Text("You've taken \(Money.format(-goals, code: code)) out of your goals.")
+                }
             }
+            .font(.subheadline)
+            .foregroundStyle(Color.inkSecondary)
+            .fixedSize(horizontal: false, vertical: true)
         }
         .surfaceStyle()
     }

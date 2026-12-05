@@ -25,6 +25,8 @@ struct InsightsView: View {
     @State private var monthExpenses: [Expense] = []
     /// A sum, not rows, as on Home.
     @State private var incomeThisMonth: Decimal = 0
+    /// Money into goals less withdrawals (7.4a), fetched with the income.
+    @State private var goalsThisMonth: Decimal = 0
     @State private var showGoPro = false
 
     private var currencyCode: String {
@@ -54,6 +56,7 @@ struct InsightsView: View {
         .onReceive(NotificationCenter.default.publisher(for: .spendWiseDidDeleteAllData)) { _ in
             monthExpenses = []
             incomeThisMonth = 0
+            goalsThisMonth = 0
             budgetForMonth = 0
             selectedMonth = Date()
             earliestMonth = Date()
@@ -85,8 +88,8 @@ struct InsightsView: View {
             if storeKit.hasPro, incomeThisMonth > 0 {
                 VStack(alignment: .leading, spacing: Space.s12) {
                     SectionHeader(title: "Income and spending", size: .large)
-                    IncomeSpendingCard(income: incomeThisMonth,
-                                       spent: monthExpenses.reduce(0) { $0 + $1.amount }, code: currencyCode)
+                    IncomeSpendingCard(income: incomeThisMonth, spent: monthExpenses.reduce(0) { $0 + $1.amount },
+                                       goals: goalsThisMonth, code: currencyCode)
                 }
             }
             if !monthExpenses.isEmpty {
@@ -143,6 +146,7 @@ struct InsightsView: View {
 
     private func fetchIncome() {
         incomeThisMonth = Income.total(for: MonthUtil.monthKey(selectedMonth), in: ctx)
+        goalsThisMonth = GoalContribution.net(forMonth: MonthUtil.monthKey(selectedMonth), in: ctx)
     }
 }
 

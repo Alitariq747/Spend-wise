@@ -263,7 +263,7 @@ Dropped from 2.4 on 2026-11-22; the reasons are in D37. The section number stays
   - History lists income alongside expenses. Budgets, card cycles, the Insights spending charts, widgets and Siri's "how much have I spent" keep counting **spending only**.
   - Income is its own `Income` model (D27), so existing expenses are untouched and 2.3 devices never count income as spending.
   - *Done when:* adding income changes no spending total, budget bar, card cycle or widget figure; Home shows the three numbers; an upgrade from 2.3 leaves existing data untouched.
-- [ ] **Savings goals (D19).**
+- [x] **Savings goals (D19).** Done 2026-12-06 in BUILD_ORDER 7.3–7.4; the two-device check is on the TestFlight 1 list.
   - New models: a goal (name, symbol (D40), target amount, optional target date) and its contributions. Each contribution is **its own record**, so money added on two devices merges instead of overwriting.
   - Entry point: a Goals section on Home that opens the goal detail. No new tab.
   - The detail shows progress, the amount still needed, and "save X a month to reach it by *date*".

@@ -13,6 +13,7 @@ struct GoalsSection: View {
     let goals: [SavingsGoal]
     let code: String
     let onNew: () -> Void
+    let onOpen: (SavingsGoal) -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s12) {
@@ -21,7 +22,7 @@ struct GoalsSection: View {
             if goals.isEmpty {
                 startTile
             } else {
-                ForEach(goals) { GoalRow(goal: $0, code: code) }
+                ForEach(goals) { goal in GoalRow(goal: goal, code: code) { onOpen(goal) } }
             }
         }
     }
@@ -52,11 +53,12 @@ struct GoalsSection: View {
     }
 }
 
-/// A goal's symbol, name, saved of target, its date, and a bar in its tone.
-/// Opens nothing until the goal detail arrives (7.4).
+/// A goal's symbol, name, saved of target, its date, and a bar in its tone;
+/// it opens the goal's detail (7.4).
 private struct GoalRow: View {
     let goal: SavingsGoal
     let code: String
+    let action: () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
 
     private var fraction: Double {
@@ -68,18 +70,23 @@ private struct GoalRow: View {
         let tone = goal.displayTone.pair
         // The symbol above the words at accessibility sizes, so they keep the width.
         let head = AnyLayout.rowOrColumn(typeSize.isAccessibilitySize, spacing: Space.s12, alignment: .center)
-        VStack(alignment: .leading, spacing: Space.s12) {
-            head {
-                CategorySymbol(systemImage: goal.displaySymbol, tone: tone)
-                words
-                Spacer(minLength: 0)
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: Space.s12) {
+                head {
+                    CategorySymbol(systemImage: goal.displaySymbol, tone: tone)
+                    words
+                    Spacer(minLength: 0)
+                }
+                ProgressBar(fraction: fraction, size: .row, insideSurface: true, tint: tone.ink)
             }
-            ProgressBar(fraction: fraction, size: .row, insideSurface: true, tint: tone.ink)
+            .surfaceStyle()
+            .contentShape(.surfaceRect)
         }
-        .surfaceStyle()
+        .buttonStyle(.pressable)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(spoken)
         .accessibilityValue(Text(fraction, format: .percent.precision(.fractionLength(0))))
+        .accessibilityAddTraits(.isButton)
     }
 
     private var words: some View {
