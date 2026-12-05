@@ -91,6 +91,7 @@ Initial targets for **2027-01-31**. Reset them after two weeks of 2.4 data.
 | D42 | 2026-11-27 | **Hide amounts (free).** An eye button at the top right of Home, next to Settings, hides every amount in the app (each shows as •••) until tapped again. Stored per device, like the Face ID lock (D16). Widgets and Siri answers are unaffected. For checking money in public or recording the screen. |
 | D43 | 2026-12-02 | **One + opens the form; Expense / Income is a switch in it.** The + stays a single button and the form opens on Expense, with a segmented Expense / Income switch at the top (only when adding). Expenses are logged many times a day and income a few times a month, so a menu would add a tap to the common case; the HIG suggests a switch over a two-item pull-down and warns against hiding primary actions in one. Typed amount, date and note carry across the switch. Replaces D29's "the + button offers Expense and Income". |
 | D44 | 2026-12-05 | **Free vs Pro redrawn: free records and shows, Pro plans, automates and analyses.** Free adds every month in Home and History (search already reached every month, D17, so a month gate only made the long way round) and a card's cycles, due date, statement status and mark-as-paid (with mark-as-paid in Pro, a free card showed "Overdue" every month with no way to clear it). Pro is Insights (charts and trends, any month), card alerts, the payoff plan, bills and subscriptions, unlimited savings goals and CSV export. Bills and subscriptions are all Pro, with no free count: a count leaves a lapsed user's extra bills and two devices each adding the last free one to sort out. **No cap on logging:** fast logging is the pitch, D2 makes it free, the paywall will say "free forever", and a cap would need checks in Siri, Control Center and the widget's +, which can't see Pro. Research behind it in Appendix B. Amends D35, closes Q9. |
+| D45 | 2026-12-05 | **The Pro list is final: Insights is split, category budgets move to Pro, sync stays free.** Moving sync to Pro was researched and declined. The guidelines allow it as one feature among several (4.10 bars charging for iCloud storage itself; 3.1.2(a) lists "cloud support"), and most iCloud-based peers do it (MoneyCoach, Money Pro, Xpenses, Spending Tracker; Tappy by Ahmad's check), but it means opening the store with or without CloudKit and switching while the app runs, the code that has crashed before. One Pro item isn't worth that risk, so **D3 stands**. **Insights:** where the money went (the category donut and its amounts, any month) is free, so the app can say you can always see your Insights; the analysis is Pro: weeks, days, pace, and income against spending. **Category budgets are Pro:** setting or changing one. The monthly budget stays free, and budgets already set keep showing and counting. The best-selling peers charge for charts and planning, not logging (DaTrack: charts, category budgets and recurring bills). **No cap on logging** (D44 stands). **No price cut:** higher-priced apps turn more downloads into trials (RevenueCat 2025), and $19.99 a year is already below Quanto and DaTrack; local prices for Pakistan and India stay with Q2. D44's rule holds: free records and shows, Pro plans, automates and analyses. Research in Appendix B. Amends D44. |
 
 ---
 
@@ -119,18 +120,19 @@ Initial targets for **2027-01-31**. Reset them after two weeks of 2.4 data.
 
 | Free | Pro |
 |---|---|
-| Unlimited manual logging of expenses **and income**, with **no monthly cap** (D44) | **Insights:** charts and trends, any month |
-| Siri, Shortcuts & Control Center logging | Card due-date & statement **alerts**, **payoff plan** |
-| Default + custom categories | Recurring expenses, bill reminders & **Subscriptions view** (all of them; no free count) |
-| Monthly budget | CSV export |
-| **Every month** in Home and History, with search (D44) | **Unlimited savings goals** |
+| Unlimited manual logging of expenses **and income**, with **no monthly cap** (D44) | **Spending trends** (D45): by week and day, the spending pace, and income against spending, any month |
+| Siri, Shortcuts & Control Center logging | **Category budgets** (D45): setting or changing one |
+| Default + custom categories | Card due-date & statement **alerts**, **payoff plan** |
+| Monthly budget | Recurring expenses, bill reminders & **Subscriptions view** (all of them; no free count) |
+| **Every month** in Home and History, with search (D44) | CSV export |
+| **Insights: where your money went**, by category, any month (D45) | **Unlimited savings goals** |
 | **Home Screen & Lock Screen widgets** | |
 | **One savings goal** | |
 | **Face ID app lock, hide amounts** (D42) | |
 | **Credit cards:** as payment methods, with cycles, due dates and **mark as paid** (D35, D44) | |
-| iCloud sync, light/dark mode, 49 currencies | |
+| **iCloud sync** (D3, re-confirmed by D45), light/dark mode, 49 currencies | |
 
-Changed on 2026-11-10, 11 and 18 and 2026-12-05 (D15–D21, D24, D35, D44); new or moved items are in bold. On-device receipt scanning left Pro on 2026-11-22 (D37). The rule since D44: **free records and shows, Pro plans, automates and analyses.** **Widgets carry no Pro check.** The Credit Cards widget and the "next card due" Lock Screen widget read card data, so they show an empty state until the user has a card. Due dates are free in the app (D44), so those two widgets show them to free users too (closes Q9).
+Changed on 2026-11-10, 11 and 18 and 2026-12-05 (D15–D21, D24, D35, D44, D45); new or moved items are in bold. A category budget set before D45, or while Pro was active, keeps showing and counting without Pro. On-device receipt scanning left Pro on 2026-11-22 (D37). The rule since D44: **free records and shows, Pro plans, automates and analyses.** **Widgets carry no Pro check.** The Credit Cards widget and the "next card due" Lock Screen widget read card data, so they show an empty state until the user has a card. Due dates are free in the app (D44), so those two widgets show them to free users too (closes Q9).
 
 **Prices**
 - **Today:** $2.99/mo and $19.99/yr, with a 2-week free trial. The products are `sw1` and `sw2` in group `21928894`.
@@ -140,13 +142,13 @@ Changed on 2026-11-10, 11 and 18 and 2026-12-05 (D15–D21, D24, D35, D44); new 
   - Fleur: A$9.99/mo, A$49.99–59.99/yr
   - Quanto: $2.99/mo, $24.99/yr, $59.99 lifetime
   - Tappy: ₹79 / ₹499 / ₹1,999
-- **Open question Q2:** raise Yearly to $24.99–29.99 in the US, UK, Australia and Canada, and set lower local prices in Pakistan and India.
+- **Open question Q2:** raise Yearly to $24.99–29.99 in the US, UK, Australia and Canada, and set lower local prices in Pakistan and India. D45 rules out a general price cut.
 
 **Paywall rules**
 - Shown once after onboarding, and it can be dismissed. The **+ button always works.**
 - Yearly is preselected with a "$1.67/mo · save 44%" badge. Lifetime is clearly labelled as a one-time purchase.
 - Show the trial timeline: "Today: full access → Day 12: reminder → Day 14: billed".
-- The feature list shows Pro features only. Drop "Light and dark appearance" ([GoProSheet.swift:76](../SpendSnap/Views/Settings/GoProSheet.swift)).
+- The feature list shows Pro features only, and only ones already built: spending trends, category budgets, card alerts, the payoff plan, bills and subscriptions (D45). Unlimited goals and CSV export join it in their own steps. Drop "Light and dark appearance" ([GoProSheet.swift:76](../SpendSnap/Views/Settings/GoProSheet.swift)).
 - Copy explains what's free forever and what Pro adds. Tappy shipped this exact change in Oct 2026.
 
 ---
@@ -519,7 +521,7 @@ Built-in and private (no SDKs, D7). Review every **Monday**.
 | # | Question | Owner | Due |
 |---|---|---|---|
 | Q1 | Final app name | Ahmad (Claude shortlists) | **Nov 21** (overdue; was Nov 13) |
-| Q2 | Raise Yearly in US/UK/AU/CA? Lower local prices in PK/IN? | Ahmad | Nov 27, before `sw_lifetime` is created in App Store Connect |
+| Q2 | Raise Yearly in US/UK/AU/CA? Lower local prices in PK/IN? (No general price cut: D45.) | Ahmad | Nov 27, before `sw_lifetime` is created in App Store Connect |
 | Q3 | Currency for the shared en-GB screenshot set (GBP vs neutral/multi) | Ahmad | screenshot production |
 | Q4 | Who reviews the Arabic and German translations | Ahmad | Nov 23 |
 | ~~Q5~~ | ~~Lock Screen widgets: Pro or Free?~~ **Resolved by D21:** all widgets are free. | Ahmad | done Nov 10 |
@@ -607,6 +609,14 @@ Volume is 0–100 (5 = AppTweak's floor, essentially no searches). d = difficult
 - **Card and bill reminder apps** keep due reminders and mark-as-paid free, and charge for more cards (CardBee) or richer reminders (Payment Calendar, AllPaid).
 - **Conversion:** RevenueCat 2026 puts freemium at 2.1% of downloads paying by day 35, against 10.7% behind a hard paywall. A free tier has to leave limits people reach as they use the app.
 
+**Sync, charts and price (researched 2026-12-05, for D45).** From App Store listings, developer pages and RevenueCat's reports.
+- **Sync splits by how the app stores data.** Apps that keep data on the phone and sync through iCloud or the user's own Drive mostly charge for it: MoneyCoach, Money Pro, Xpenses and Spending Tracker say so in their listings, Monefy according to reviews, Tappy by Ahmad's check; Amounts and Balance keep it free. Apps with their own accounts and servers keep sync free and charge for limits, sharing and bank links: Spendee, Goodbudget (2 devices free, 5 in Premium), Money Lover, Toshl, Cashew. Bear keeps CloudKit sync in Pro beside other features.
+- **The guidelines:** 4.10 forbids monetizing "iCloud storage" itself; 3.1.2(a) lists "cloud support" as a fair use of a subscription. One developer rejected under 4.10 reports Apple asked for the feature to be bundled with others.
+- **DaTrack** (top-50 grossing in the UK, Australia and Canada): free is manual logging, calendar, reminders and CSV export; Pro is charts and statistics, budgets by category, recurring expenses and bills, and AI logging.
+- **Card reminder apps** that charge do it by card count (kardfolio: 5 free).
+- **When people buy:** about 82% of trial starts happen on install day (RevenueCat 2025), so the paywall after onboarding is the main sale. Trials of 17+ days convert at a median 42.5%, against 25.5% for 4 days or less (RevenueCat 2026).
+- **Price:** higher-priced apps turned downloads into trials at about twice the rate of low-priced ones, 9.8% against 4.3% (RevenueCat 2025).
+
 ## Appendix C — Sources
 - RevenueCat, State of Subscription Apps 2026: https://www.revenuecat.com/blog/growth/subscription-app-trends-benchmarks-2026
 - Adapty, App Store conversion benchmarks: https://adapty.io/blog/app-store-conversion-rate/
@@ -618,6 +628,7 @@ Volume is 0–100 (5 = AppTweak's floor, essentially no searches). d = difficult
 - Competitor listings: Tappy https://apps.apple.com/in/app/id6777520962 · DaTrack https://apps.apple.com/gb/app/id6760328162 · Fleur https://apps.apple.com/au/app/id1621020173 · Quanto https://apps.apple.com/us/app/id6749017099 · Kharcha Book https://apps.apple.com/pk/app/id1608360032 · TapSheet https://apps.apple.com/us/app/id6757964945
 - AppTweak keyword data: Ahmad's AppTweak workspace (trial), pulled 2026-10-24.
 - Free vs Pro research, 2026-12-05 (D44): Tappy https://play.google.com/store/apps/details?id=com.tappy.expenses · Spendee https://millennialmoney.com/spendee-review · Wallet https://www.techradar.com/reviews/wallet-finance-management · Money Lover https://note.moneylover.me/what-special-about-money-lover-premium/ · Goodbudget https://goodbudget.com/help/billing/subscribe-to-goodbudget/ · Bobby https://www.macstories.net/reviews/bobby-subscription-tracking-made-easy/ · CardBee https://apps.apple.com/us/app/cardbee-credit-card-reminder/id6800172529 · Payment Calendar https://apps.apple.com/in/app/payment-calendar-bill-planner/id6779705923 · AllPaid https://lagerland.app/apps/allpaid/ · Budgetpeer https://www.budgetpeer.com/ · Expense Hunter https://apps.apple.com/us/app/expense-hunter-money-tracker/id6752562601 · RevenueCat https://www.revenuecat.com/blog/growth/hard-paywall-vs-freemium
+- Sync, charts and price research, 2026-12-05 (D45): App Review Guidelines https://developer.apple.com/app-store/review/guidelines/ · 4.10 forum thread https://developer.apple.com/forums/thread/767043 · Bear https://bear.app/faq/features-and-price-of-bear-pro/ · MoneyCoach https://apps.apple.com/us/app/id989642198 · Money Pro https://apps.apple.com/us/app/id972572731 · Spending Tracker https://apps.apple.com/us/app/id6711355457 · Xpenses https://apps.apple.com/app/id6743875432 · Amounts https://apps.apple.com/us/app/-/id738654899 · Balance https://apps.apple.com/app/id1606536498 · Spendee https://www.spendee.com/premium · Goodbudget https://goodbudget.com/help/mobile-apps/device-limit-reached/ · Toshl https://toshl.com/pricing · Cashew https://cashewapp.web.app/faq.html · DaTrack https://appshunter.io/ios/app/daily-expense-tracker-datrack/id6760328162 · kardfolio https://apps.apple.com/us/app/-/id6759400652 · RevenueCat 2025 https://revenuecat.com/state-of-subscription-apps-2025 · RevenueCat trial length https://www.revenuecat.com/blog/growth/free-trial-length
 - Design research, 2026-11-26/27: App Store screenshots of Copilot, Monarch, Dime, YNAB, Luna, Things 3, Structured, Gentler Streak, Flighty and Revolut; Cecilia Kim, "I'm Launching My First App. Here's How I Designed It (15 steps)" https://www.youtube.com/watch?v=VlMj58MTz0Q ; Calm Technology principles https://en.wikipedia.org/wiki/Calm_technology ; Sketch interview with Gentler Streak https://sketch.com/blog/gentler-streak
 
 ---

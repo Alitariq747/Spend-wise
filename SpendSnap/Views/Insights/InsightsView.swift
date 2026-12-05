@@ -10,7 +10,8 @@ import SwiftData
 
 /// The month in cards on the canvas (4.4): income and spending (only with
 /// income), spending by category, then the trends by week, by day and the pace.
-/// Pro (D44): without it, one sentence and the paywall.
+/// Spending by category is free in any month (D45); the income card and the
+/// trends are Pro, and without it one card in their place opens the paywall.
 struct InsightsView: View {
     @Environment(\.modelContext) private var ctx
     @Environment(\.addExpense) private var addExpense
@@ -32,15 +33,7 @@ struct InsightsView: View {
 
     var body: some View {
         ScrollView {
-            // Pro (D44). Nothing until entitlements load, so a free user never
-            // sees the charts flash; buying swaps them in without a relaunch.
-            if !storeKit.isEntitlementsLoaded {
-                Color.clear
-            } else if storeKit.hasPro {
-                insights
-            } else {
-                proState
-            }
+            insights
         }
         .background(Color.canvas)
         .task {
@@ -87,7 +80,9 @@ struct InsightsView: View {
                 EmptyState("No spending in \(MonthTitleMenu.title(selectedMonth)).", systemImage: "chart.pie",
                            actionTitle: "Add expense") { addExpense(selectedMonth) }
             }
-            if incomeThisMonth > 0 {
+            // Pro (D45). `hasPro` is false until entitlements load, so nothing Pro
+            // flashes for a free user; buying swaps these in without a relaunch.
+            if storeKit.hasPro, incomeThisMonth > 0 {
                 VStack(alignment: .leading, spacing: Space.s12) {
                     SectionHeader(title: "Income and spending", size: .large)
                     IncomeSpendingCard(income: incomeThisMonth,
@@ -99,25 +94,40 @@ struct InsightsView: View {
                     SectionHeader(title: "Spending by category", size: .large)
                     SpendingBreakdownCard(expenses: monthExpenses, code: currencyCode)
                 }
-                TrendSections(expenses: monthExpenses, month: selectedMonth, budget: budgetForMonth, code: currencyCode)
+                if storeKit.hasPro {
+                    TrendSections(expenses: monthExpenses, month: selectedMonth, budget: budgetForMonth, code: currencyCode)
+                }
+            }
+            if showsProCard {
+                trendsProCard
             }
         }
         .padding()
     }
 
-    /// Without Pro: the screen's name, then one sentence and the paywall.
-    private var proState: some View {
-        VStack(alignment: .leading, spacing: Space.s24) {
-            Text("Insights")
-                .font(.screenTitle)
-                .foregroundStyle(Color.ink)
-                .accessibilityAddTraits(.isHeader)
-            EmptyState("See where your money goes, by category, week and day, with Pro.",
-                       systemImage: "chart.pie", actionTitle: "Get Pro") {
-                Task { await storeKit.requirePro({}, otherwise: { showGoPro = true }) }
+    /// Once entitlements have loaded, so a Pro user never sees it flash, and only
+    /// in a month with something the trends or the income card would show.
+    private var showsProCard: Bool {
+        storeKit.isEntitlementsLoaded && !storeKit.hasPro && (!monthExpenses.isEmpty || incomeThisMonth > 0)
+    }
+
+    /// Without Pro (D45): one card in place of the income card and the trends,
+    /// saying what they show, with a button to the paywall.
+    private var trendsProCard: some View {
+        VStack(alignment: .leading, spacing: Space.s12) {
+            SectionHeader(title: "Trends", size: .large)
+            VStack(alignment: .leading, spacing: Space.s16) {
+                Text("See your spending by week and day, your pace against your budget, and income against spending, with Pro.")
+                    .font(.body)
+                    .foregroundStyle(Color.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button("Get Pro") {
+                    Task { await storeKit.requirePro({}, otherwise: { showGoPro = true }) }
+                }
+                .buttonStyle(.secondary)
             }
+            .surfaceStyle()
         }
-        .padding()
     }
 
     private func fetchBudget() {

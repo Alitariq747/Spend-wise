@@ -2,7 +2,7 @@
 
 > [MASTER_PLAN.md](MASTER_PLAN.md) says **what** ships in 2.4. This file says **in what order** we build it, as small numbered steps done one at a time.
 > Created 2026-11-18. It replaces the week-by-week table in MASTER_PLAN §7, whose dates are stale: no 2.4 code had landed by Nov 18.
-> On 2026-11-22, D36 and D37 dropped Spanish and receipt scanning: step 11.6 and all of Phase 9 are gone, leaving 85 steps. On 2026-11-24, step 1.4 (CloudKit schema in Development) was added, making 86, and step 11.7 (month labels on the Islamic calendar), making 87. On 2026-11-25, step 2.5a (one budget row per month) was added, making 88. On 2026-11-27, the design work (D38–D41) added steps 3.4a and 3.4b (category symbols) and split 3.5 into 3.5a and 3.5b (the keypad), and D42 added step 7.2a (hide amounts), making 92. On 2026-12-01, step 3.5c (Save in the expense form's header) was added, making 93, and step 3.9a (the Categories screen), making 94. On 2026-12-02, step 4.4 was split into 4.4a–4.4c (about 380 lines, not 130), making 96. Later that day, step 5.2 was split into 5.2a and 5.2b (about 250 lines, not 120), making 97.
+> On 2026-11-22, D36 and D37 dropped Spanish and receipt scanning: step 11.6 and all of Phase 9 are gone, leaving 85 steps. On 2026-11-24, step 1.4 (CloudKit schema in Development) was added, making 86, and step 11.7 (month labels on the Islamic calendar), making 87. On 2026-11-25, step 2.5a (one budget row per month) was added, making 88. On 2026-11-27, the design work (D38–D41) added steps 3.4a and 3.4b (category symbols) and split 3.5 into 3.5a and 3.5b (the keypad), and D42 added step 7.2a (hide amounts), making 92. On 2026-12-01, step 3.5c (Save in the expense form's header) was added, making 93, and step 3.9a (the Categories screen), making 94. On 2026-12-02, step 4.4 was split into 4.4a–4.4c (about 380 lines, not 130), making 96. Later that day, step 5.2 was split into 5.2a and 5.2b (about 250 lines, not 120), making 97. On 2026-12-05, D45 added steps 6.2a (Insights split) and 6.2b (category budgets in Pro), making 99.
 > Tick a step when it lands. The rules for step size and workflow are in [CLAUDE.md → Working in steps](../CLAUDE.md#working-in-steps).
 
 **Contents:** How a step works · Status board · Decisions this order builds on · Phases 0–12 · Ahmad's track · Slip order · Schedule check
@@ -36,14 +36,14 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 3 Design kit and core screens | 17 | Nov 24 | 17 |
 | 4 Income | 6 | Nov 25 | 6 |
 | 5 Bills & Cards | 15 | Nov 28 | 13 |
-| 6 Free tier and first run | 11 | Nov 30 | 0 |
+| 6 Free tier and first run | 13 | Nov 30 | 3 |
 | 7 Everyday tools | 6 | Dec 1 | 0 |
 | 8 Fast logging | 11 | Dec 3 | 0 |
 | 9 Receipt scanning: dropped (D37) | 0 | — | — |
 | 10 Polish | 4 | Dec 4 | 0 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **97** | Freeze Dec 4, submit Dec 7 | **52** |
+| **Total** | **99** | Freeze Dec 4, submit Dec 7 | **55** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -71,6 +71,7 @@ All of these are recorded in MASTER_PLAN §3. The ones added for this build:
 - **D42** An eye button on Home hides every amount, per device.
 - **D43** One + opens the form on Expense; Expense / Income is a switch at the top of the form, not a menu on the +.
 - **D44** Free records and shows, Pro plans, automates and analyses. Every month in Home and History, and a card's due date and mark-as-paid, are free. Insights, card alerts, payoff, bills and subscriptions, unlimited goals and CSV export are Pro. No cap on logging.
+- **D45** The Pro list is final. Insights is split: where the money went (the category breakdown, any month) is free; weeks, days, pace, and income against spending are Pro. Setting or changing a category budget is Pro; the monthly budget stays free, and budgets already set keep showing. Sync stays free (D3). No price cut.
 
 **Closed:** **Q9** (card due dates in the free widgets), by D44 on 2026-12-05: yes, with no Pro check.
 
@@ -593,10 +594,23 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
   - Built in 6.2 (149 lines). `Services/PlanSavings.swift` (Foundation only) gives Yearly's price per month (yearly ÷ 12, rounded by the store's price format) and its saving against twelve months of Monthly, rounded down to a whole percent, with no badge under 1% or when a price is missing. In `GoProSheet`, `SubscriptionTier` became `ProPlan` (monthly, yearly, lifetime); the plans are three stacked rows (name, price, Yearly's badge, a selected mark), Yearly preselected; Lifetime counts as available when its non-consumable product loads, reads "$39.99 · One-time purchase", skips the trial check, and its banner reads "One-time purchase · $39.99, paid once. Nothing renews." The badge's capsule becomes a rounded rectangle at accessibility sizes, as `StatementPill`'s does. Checked with a `swiftc` harness (16 cases: today's prices give $1.67 and 44%; $24.99 a year gives $2.08 and 30%; $29.99 gives 16%; equal to or above 12 months, under 1%, a missing or zero price give none; exactly 1%; yen; PKR; 55.9% shows 55); planting rounding to nearest failed the last. Run from Xcode with the StoreKit file: the badge read "$1.67/mo · save 44%" with Yearly preselected; Monthly, Yearly and Lifetime each bought through Xcode's sheet (pro_monthly with its 2-week trial, pro_yearly, pro_lifetime at $39.99 one-time), closed the paywall and unlocked Insights with no relaunch; deleting each transaction locked the app again on the next foreground; after a fresh run with Lifetime kept, Insights was unlocked at launch; Settings → Restore Purchases with nothing owned said no purchases were found. Checked in dark (the simulator's setting), at the largest accessibility size (where the wrapped badge's capsule was a blob before the fix) and in the Right-to-Left Pseudolanguage (rows, badge and banner mirror).
   - Not checked: Restore Purchases bringing back a purchase the app didn't know about (Xcode's StoreKit testing can't hide an owned purchase from the app; the launch read above is the same check restore makes first). Light mode, since the app's own setting is Dark on this simulator.
   - Found: at the largest text size the plan rows are tall and Continue sits two screens down, under the paywall's old fixed-size header. 6.3 rewrites that header.
+- [x] **6.2a Insights: the breakdown free, trends Pro** · ~50 lines · D45
+  - Undo 6.1's gate on the whole tab. Free, any month: the month menu, Spending by category (`SpendingBreakdownCard`) and the empty state.
+  - Pro: Income and spending (`IncomeSpendingCard`) and `TrendSections` (weeks, days, pace). Without Pro, one card in their place says in a sentence what they show, with a button that opens the paywall through `requirePro`. Nothing Pro shows until entitlements load, as now.
+  - Update CLAUDE.md (Monetization and the Insights paragraph).
+  - *Done when:* without Pro, Insights shows any month's breakdown and the Pro card, and its button opens the paywall; with Pro, every card shows as before, and buying swaps them in without a relaunch.
+  - Built in 6.2a (33 lines). `InsightsView` drops 6.1's whole-screen gate and its `proState`: the month menu, the empty state and Spending by category show for everyone; the income card and `TrendSections` need `hasPro`, which stays false until entitlements load, so nothing Pro flashes. Without Pro, a Trends card (`SectionHeader` and a surface: "See your spending by week and day, your pace against your budget, and income against spending, with Pro." and Get Pro in `.secondary`) takes their place in a month with spending or income. In a scratch build on an in-memory store (Rs10,750 over four categories in December with Rs100,000 income and a Rs50,000 budget; Rs12,100 in November) with no Pro: December and November each showed their breakdown and the Trends card; January 2027 showed the empty state and no card; Get Pro opened the paywall. With Pro forced, December showed Income and spending, the breakdown and By week / By day as before, with no Trends card. The free state checked in dark, at the largest accessibility size (the sentence wraps, the card stays in the scroll view) and right to left. The real build was reinstalled after.
+  - Not checked: buying in the paywall swapping the trends in live (needs Xcode with the StoreKit file; `hasPro` is published, as in 6.1).
+- [ ] **6.2b Category budgets in Pro** · ~60 lines · D45
+  - In `AddCategorySheet` and `CategoryEditSheet`, setting or changing a category's budget needs Pro. Without Pro, the budget field and its This month / Every month choice give way to one row: the category's current budget, if it has one, and a line that opens the paywall through `requirePro`.
+  - Saving without Pro leaves the category's budget rows as they are; name, symbol and tone still save.
+  - Budgets already set (from 2.3, or while Pro was active) keep showing and counting: Home's rings, the assignment line, Insights. The monthly budget (Home's budget sheet, onboarding) stays free.
+  - Update CLAUDE.md.
+  - *Done when:* without Pro, a new category saves with no budget and the budget row opens the paywall; a category with a budget keeps it on Home after its name is edited; with Pro, both sheets set budgets as before.
 - [ ] **6.3 Paywall, part 2: what it says** · ~100 lines
   - Change the paywall's text:
-    - List Pro features only, as MASTER_PLAN §5 has them since D44: Insights, card alerts, payoff plan, bills and subscriptions, unlimited savings goals, CSV export. "Light and dark appearance" and the other free items go.
-    - Add a "free forever" line and the trial timeline (today, day 12 reminder, day 14 billed).
+    - List Pro features only, as MASTER_PLAN §5 has them since D45, and only ones already built: spending trends, category budgets, card alerts, payoff plan, bills and subscriptions. Unlimited goals join in 7.3, CSV export in 7.5. "Light and dark appearance" and the other free items go.
+    - Add a "free forever" line (logging, history, the monthly budget, cards with due dates and mark as paid, where your money went, widgets, iCloud sync) and the trial timeline (today, day 12 reminder, day 14 billed).
     - Replace the top line, which today says logging needs Pro.
   - Price, period, trial terms, Restore, and the Terms and Privacy links stay (MASTER_PLAN §11).
   - *Done when:* nothing on the paywall presents a free feature as Pro.
@@ -641,6 +655,7 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
 - [ ] **7.3 Savings goals, part 1** · ~130 lines · D19, D24
   - A Goals section on Home, and a sheet to create a goal: name, symbol (the 3.4b picker), target and optional date.
   - A free user's second goal opens the paywall. A lapsed subscriber keeps their existing goals.
+  - Add "Unlimited savings goals" to the paywall's Pro list (D45).
   - *Done when:* a free user can create one goal and is asked to upgrade for a second.
 - [ ] **7.4 Savings goals, part 2** · ~140 lines
   - Goal detail shows:
@@ -652,6 +667,7 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
   - *Done when:* three contributions and a withdrawal show the right total, and two simulators that each add money end up with both contributions.
 - [ ] **7.5 CSV export** · ~110 lines · Pro · file builder ⇄ · ✂
   - Columns: ISO date, type, amount, currency code, merchant, category, method, card. Quoting follows RFC 4180, and decimals use `.` whatever the locale. Shared from Settings → Data.
+  - Add "CSV export" to the paywall's Pro list (D45).
   - *Done when:* a harness checks quotes, commas and line breaks inside merchant names, and an exported file opens correctly in Numbers.
 
 ## Phase 8 — Fast logging (Siri, Shortcuts, Control Center, Lock Screen)

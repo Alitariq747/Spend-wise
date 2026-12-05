@@ -648,9 +648,6 @@
         }
       }
     },
-    "Insights" : {
-
-    },
     "Laptop" : {
 
     },
@@ -1015,7 +1012,7 @@
     "See when this card will be paid off, and what it costs in interest." : {
 
     },
-    "See where your money goes, by category, week and day, with Pro." : {
+    "See your spending by week and day, your pace against your budget, and income against spending, with Pro." : {
 
     },
     "Set a budget" : {
@@ -1201,6 +1198,9 @@
 
     },
     "Train" : {
+
+    },
+    "Trends" : {
 
     },
     "Try Again" : {
