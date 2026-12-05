@@ -37,6 +37,7 @@ struct AppEntryView: View {
         .task {
             SettingsReconciler.reconcile(in: modelContext)
             IdentityBackfill.run(in: modelContext)
+            DefaultCategories.seedIfNeeded(in: modelContext) // after onboarding only (6.4)
             BudgetReconciler.reconcile(in: modelContext)
             StatementPaymentReconciler.reconcile(in: modelContext)
             Budget.carryOverLatest(in: modelContext)
@@ -63,6 +64,7 @@ struct AppEntryView: View {
         }
         .onChange(of: settingsRow.first?.onboardingComplete ?? false) { oldValue, newValue in
             guard oldValue == false, newValue == true else { return }
+            DefaultCategories.seedIfNeeded(in: modelContext)
             Task {
                 await presentPostOnboardingPaywallIfNeeded()
             }

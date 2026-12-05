@@ -426,6 +426,8 @@ struct SettingsView: View {
             // against an invalidated object.
             NotificationCenter.default.post(name: .spendWiseDidDeleteAllData, object: nil)
 
+            // The default categories come back, so + still opens the form (6.4).
+            DefaultCategories.reseed(in: modelContext)
             WidgetRefresh.reloadAll()
 
             deleteResultTitle = "All Data Deleted"

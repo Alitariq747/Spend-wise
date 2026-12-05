@@ -243,7 +243,7 @@
 
     },
     "Bills" : {
-
+      "comment" : "A default category: invoices and subscriptions."
     },
     "Bills & Cards" : {
 
@@ -489,6 +489,9 @@
     "Delete this regular income?" : {
 
     },
+    "Dine out" : {
+      "comment" : "A default category: restaurants and takeaway."
+    },
     "Document" : {
 
     },
@@ -551,6 +554,9 @@
     "Edit category" : {
 
     },
+    "Education" : {
+      "comment" : "A default category: courses and books."
+    },
     "Enter Budget" : {
 
     },
@@ -562,6 +568,9 @@
     },
     "Enter your card name" : {
 
+    },
+    "Entertainment" : {
+      "comment" : "A default category: films, games, outings."
     },
     "Entries already logged stay in History." : {
 
@@ -653,8 +662,14 @@
     "Grid" : {
 
     },
+    "Groceries" : {
+      "comment" : "A default category."
+    },
     "Headphones" : {
 
+    },
+    "Health" : {
+      "comment" : "A default category: doctors, pharmacy."
     },
     "Heart" : {
 
@@ -1078,6 +1093,9 @@
     "Shoe" : {
 
     },
+    "Shopping" : {
+      "comment" : "A default category: clothes and other buys."
+    },
     "Shopping bag" : {
 
     },
@@ -1251,6 +1269,9 @@
     "Train" : {
 
     },
+    "Transport" : {
+      "comment" : "A default category: fuel, taxis, fares."
+    },
     "Trends" : {
 
     },
@@ -1271,6 +1292,9 @@
     },
     "Upgrade" : {
 
+    },
+    "Utilities" : {
+      "comment" : "A default category: electricity, gas, water, internet."
     },
     "Water drop" : {
 
@@ -1368,6 +1392,18 @@
     },
     "^[%lld payment](inflect: true) · no interest" : {
 
+    },
+    "category.other" : {
+      "comment" : "A default category: anything that fits no other category.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Other"
+          }
+        }
+      }
     },
     "iCloud Sync" : {
 

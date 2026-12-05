@@ -57,6 +57,11 @@ enum SettingsReconciler {
             survivor.onboardingComplete = true
         }
 
+        // Never regresses either: a device that seeded must not seed again.
+        if duplicate.hasSeededDefaultCategories {
+            survivor.hasSeededDefaultCategories = true
+        }
+
         if defaultCurrencyCodes.contains(survivor.currencyCode),
            !defaultCurrencyCodes.contains(duplicate.currencyCode) {
             survivor.currencyCode = duplicate.currencyCode
