@@ -221,6 +221,9 @@
     "At this payment it never clears. Pay more each month." : {
 
     },
+    "Back" : {
+
+    },
     "Bank" : {
 
     },
@@ -356,6 +359,9 @@
     "Choose a card" : {
 
     },
+    "Choose another currency" : {
+
+    },
     "Close" : {
 
     },
@@ -369,6 +375,9 @@
 
     },
     "Contact Us" : {
+
+    },
+    "Continue" : {
 
     },
     "Couldn't Delete" : {
@@ -599,6 +608,9 @@
     "Every 2 weeks" : {
 
     },
+    "Every amount in the app is shown in it. You can change it later in Settings." : {
+
+    },
     "Every category at a glance" : {
 
     },
@@ -751,6 +763,9 @@
     "Its bills log to %@ from now on." : {
 
     },
+    "It’s your budget for every month. You can change it any time from Home." : {
+
+    },
     "Know where you stand" : {
 
     },
@@ -831,6 +846,9 @@
 
     },
     "Monthly" : {
+
+    },
+    "Monthly budget" : {
 
     },
     "Mountains" : {
@@ -1185,6 +1203,9 @@
     "Sign in to iCloud in Settings to sync your %@ data across devices." : {
 
     },
+    "Skip" : {
+
+    },
     "Sofa" : {
 
     },
@@ -1379,10 +1400,16 @@
     "What Pro adds" : {
 
     },
+    "What do you want to spend each month?" : {
+
+    },
     "What you owed before your statements in the app. Part-paid statements are added for you." : {
 
     },
     "When each card will be paid off, and what it costs in interest." : {
+
+    },
+    "Which currency do you use?" : {
 
     },
     "Wi-Fi" : {

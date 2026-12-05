@@ -36,14 +36,14 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 3 Design kit and core screens | 17 | Nov 24 | 17 |
 | 4 Income | 6 | Nov 25 | 6 |
 | 5 Bills & Cards | 15 | Nov 28 | 15 |
-| 6 Free tier and first run | 13 | Nov 30 | 10 |
+| 6 Free tier and first run | 13 | Nov 30 | 11 |
 | 7 Everyday tools | 6 | Dec 1 | 0 |
 | 8 Fast logging | 11 | Dec 3 | 0 |
 | 9 Receipt scanning: dropped (D37) | 0 | — | — |
 | 10 Polish | 4 | Dec 4 | 0 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **99** | Freeze Dec 4, submit Dec 7 | **64** |
+| **Total** | **99** | Freeze Dec 4, submit Dec 7 | **65** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -661,11 +661,16 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
   - Checked in a scratch build on an in-memory store (`-qaFresh`), simulator region Pakistan: all three pages in English, light and dark; forced right to left (text, bar fill, ring direction, card order and dots mirror); the largest accessibility size (pages scroll, category rows and date cards stack); Next, Next, Get started landed on Home with the default categories seeded and the paywall shown once, and Close left Home.
   - Fixed during the check: the date cards kept their 120-point width (the scene was narrower than the others), and at accessibility sizes the category rows broke words ("Gro-cerie s"); amounts now stack under names there.
   - Not checked: Arabic strings (none until 11.4), swiping by hand (Next was tapped), VoiceOver by ear. Note: sample amounts are the same numbers in every currency, so Rs820 left of Rs2,000 reads small in Pakistan.
-- [ ] **6.9 Onboarding, part 2: setup** · ~140 lines
-  - Currency (defaulting to the device region's, if supported), monthly budget (saved as every month) and default payment method. Every step can be skipped.
+- [x] **6.9 Onboarding, part 2: setup** · ~140 lines
+  - Currency (defaulting to the device region's, if supported) and monthly budget (saved as every month). Every step can be skipped.
+  - Decided 2026-12-05: the default payment moves to 6.10's card step (a new user has no cards yet, and nothing chosen already means Cash). Currency has no separate Skip: it opens on the region's currency and Continue accepts it; the budget has Skip. Choices are written in one save when onboarding completes, with a back button between steps.
   - *Done when:* the choices are saved to `Settings`, and skipping every step still leaves a working app.
+  - Built in 6.9 (145 lines). `Views/Onboarding/OnboardingSetup.swift`: `SetupPage` (Back, an optional Skip, title and sentence in a scroll view, the controls pinned at the bottom at their full height), `CurrencyStep` (the chosen currency by its localized name, "Rs · PKR", and "Choose another currency" opening the existing `CurrencyPickerSheet`, in a Settings card) and `BudgetStep` (`AmountDisplay` pinned above `AmountKeypad`, so a long title at large sizes can't scroll the amount away; Continue needs an amount over 0). `OnboardingView` goes intro → Get started → Currency → Budget, with a fade between them (kept under Reduce Motion); Back from Currency returns to the intro's last page. It holds the choices and writes them in one save when onboarding completes (currency, and the budget as `Settings.defaultMonthlyBudget` when one was typed; a skipped budget leaves the stored one), then `WidgetRefresh.reloadAll()`; a failed save puts the values back through their setters and rolls back. Changing the currency clears a typed budget.
+  - Checked in a scratch build on an in-memory store, simulator region Pakistan: Currency opened on Pakistani Rupee; choosing US Dollar in the picker, typing 1,500, going Back (US Dollar kept) and forward again ($1,500 kept), then Continue saved USD and 1500 on the one settings row; the paywall showed once, and Home read "$1,500 left of $1,500", its budget sheet on Every month. Continue on the suggestion then Skip saved PKR and no budget; Home read "No budget set" and an Rs55 expense saved. Get started opened Currency and Back returned to the intro's last page. Light and dark, forced right to left (the back chevron and rows mirror), and the largest accessibility size checked.
+  - Fixed during the check: at the largest size the amount sat under the title and scrolled out of sight; it is pinned with the keypad now, which first shrank it until the pinned area got its full height.
+  - Not checked: a failed save (same pattern as 6.8), VoiceOver by ear.
 - [ ] **6.10 Onboarding, part 3: first card and finish** · ~110 lines
-  - An optional first card (name, statement day, due day), free for everyone (D35). Then a "Your plan is ready" summary, then the paywall once, which can be closed.
+  - An optional first card (name, statement day, due day), free for everyone (D35), with a "Use for new expenses" switch, on by default, that makes it the default payment (6.7's fields, moved here from 6.9 on 2026-12-05). Then a "Your plan is ready" summary, then the paywall once, which can be closed.
   - *Done when:* finishing shows the paywall once, and closing it lands on Home with the setup applied.
 - [ ] **6.11 Review prompt** · ~50 lines
   - Ask for a review after the 5th logged expense, or at the end of the first week under budget. The counts are kept per device.
@@ -758,7 +763,7 @@ Dropped on 2026-11-22, with its six steps (9.1–9.6), the camera permission and
 - [ ] **10.2 Budget and card sheets on the kit** · ~150 lines
   - *Done when:* the budget sheet and the add and edit card sheets match the new look.
 - [ ] **10.3 Pickers and info sheets on the kit** · ~120 lines · ✂
-  - The currency, reminders and widget info sheets.
+  - The currency, reminders and widget info sheets. The currency picker lists the region's currency first (`CurrencyOption.regionCode()`), as onboarding does (decided 2026-12-05).
   - *Done when:* no screen still uses fixed font sizes or the old colours.
 - [ ] **10.4 Home Screen widgets on the kit** · ~120 lines
   - The three existing widgets match the app's new look (store screenshot 6).
