@@ -117,7 +117,8 @@ enum DefaultCategories {
                comment: "A default category: anything that fits no other category.")
     }
 
-    private static func name(of category: Category) -> String {
+    /// Also the onboarding intro's sample names (6.8).
+    static func name(of category: Category) -> String {
         switch category {
         case .food: String(localized: "Dine out", comment: "A default category: restaurants and takeaway.")
         case .groceries: String(localized: "Groceries", comment: "A default category.")

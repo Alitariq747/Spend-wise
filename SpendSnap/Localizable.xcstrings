@@ -317,6 +317,9 @@
     "Card alerts" : {
 
     },
+    "Card payments and bills show up on Home before they’re due." : {
+
+    },
     "Carrot" : {
 
     },
@@ -596,8 +599,14 @@
     "Every 2 weeks" : {
 
     },
+    "Every category at a glance" : {
+
+    },
     "Every month" : {
 
+    },
+    "Everyday card" : {
+      "comment" : "Onboarding sample: a credit card's name."
     },
     "Expense" : {
 
@@ -711,6 +720,9 @@
         }
       }
     },
+    "Internet" : {
+      "comment" : "Onboarding sample: a monthly bill's name."
+    },
     "It has no expenses." : {
 
     },
@@ -737,6 +749,9 @@
       }
     },
     "Its bills log to %@ from now on." : {
+
+    },
+    "Know where you stand" : {
 
     },
     "Laptop" : {
@@ -831,6 +846,9 @@
 
     },
     "Net" : {
+
+    },
+    "Never miss a due date" : {
 
     },
     "Never over-spend!" : {
@@ -934,6 +952,16 @@
     },
     "Owed from before. %@ left on part-paid statements is added for you." : {
 
+    },
+    "Page %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Page %1$lld of %2$lld"
+          }
+        }
+      }
     },
     "Paid" : {
 
@@ -1109,7 +1137,13 @@
     "See all" : {
 
     },
+    "See what’s left this month, and whether you’re spending faster than an even pace." : {
+
+    },
     "See when this card will be paid off, and what it costs in interest." : {
+
+    },
+    "See where the money goes, and which categories are close to their limit." : {
 
     },
     "See your spending by week and day, your pace against your budget, and income against spending, with Pro." : {

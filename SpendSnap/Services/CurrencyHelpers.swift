@@ -43,6 +43,12 @@ enum CurrencyUtil {
 
 
 extension CurrencyOption {
+    /// The region's currency when the app offers it (onboarding, 6.8 and 6.9).
+    static func regionCode(_ locale: Locale = .current) -> String? {
+        guard let code = locale.currency?.identifier else { return nil }
+        return allCurrencies.first { $0.code.caseInsensitiveCompare(code) == .orderedSame }?.code
+    }
+
     static let allCurrencies: [CurrencyOption] = [
         // 🇵🇰 South Asia / local relevance first
         CurrencyOption(code: "PKR", symbol: "₨",     name: "Pakistani Rupee"),

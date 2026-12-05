@@ -123,12 +123,16 @@ struct CCView: View {
 
 /// A card's colour as a small chip (5.2a), never a full-colour card. Home's
 /// "Coming up" uses it too (5.11).
+/// The onboarding intro draws one from a colour alone (6.8).
 struct CardChip: View {
-    let card: CreditCard
+    let color: CardColor
+
+    init(card: CreditCard) { color = card.color }
+    init(color: CardColor) { self.color = color }
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: 5, style: .continuous)
-        shape.fill(card.color.gradient)
+        shape.fill(color.gradient)
             .overlay(shape.strokeBorder(Color.ink.opacity(0.14), lineWidth: 1))
             .frame(width: 36, height: 24)
             .accessibilityHidden(true)

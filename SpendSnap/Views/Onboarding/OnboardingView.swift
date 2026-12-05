@@ -8,162 +8,83 @@
 import SwiftUI
 import SwiftData
 
-private struct OnboardingPage: Identifiable {
-    let id = UUID()
-    let title: String
-    let subtitle: String
-    let imageName: String
-}
-
+/// The intro (6.8): three pages that swipe, mirrored in right-to-left
+/// languages, with page dots and Next, then Get started on the last.
 struct OnboardingView: View {
     @Bindable var settings: Settings
     @Environment(\.modelContext) private var modelContext
-    
-    @State private var pageIndex: Int = 0
-    @State private var pulse: Bool = false
-    @State private var showTitle: Bool = false
-    @State private var showSubtitle: Bool = false
-    @State private var showImage: Bool = false
-    @State private var showCTA: Bool = false
-    
-    private let pages: [OnboardingPage] = [
-        .init(
-            title: "Hard to keep track?",
-            subtitle: "Receipts, cards, and cash scattered across the month.",
-            imageName: "problem1"
-        ),
-        .init(
-            title: "Budgets slip away",
-            subtitle: "Spikes mid-month and surprise expenses ruin the plan.",
-            imageName: "problem2"
-        ),
-        .init(
-            title: "Card dues sneak up",
-            subtitle: "Different cycles and due dates make payments easy to miss.",
-            imageName: "problem3"
-        ),
-        .init(
-            title: "Meet \(AppInfo.name)",
-            subtitle: "Budget by category, track weekly pace, and never miss a card due date.",
-            imageName: "solution"
-        )
-    ]
-    
-    private var isLastPage: Bool {
-        pageIndex == pages.count - 1
-    }
-    
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    @State private var page = IntroPage.standing
+
+    /// Sample amounts in the region's currency, the one setup suggests (6.9).
+    private var code: String { CurrencyOption.regionCode() ?? settings.currencyCode }
+
     var body: some View {
-        VStack(spacing: 24) {
-            TabView(selection: $pageIndex) {
-                ForEach(Array(pages.enumerated()), id: \.offset) { idx, page in
-                    pageView(page)
-                        .padding(.horizontal)
-                        .tag(idx)
+        VStack(spacing: Space.s20) {
+            TabView(selection: $page) {
+                ForEach(IntroPage.allCases, id: \.self) { page in
+                    pageView(page).tag(page)
                 }
             }
-            .tabViewStyle(.page(indexDisplayMode: .always))
-            
-            actionButtons
-                .padding(.horizontal)
-                .padding(.bottom, 12)
-        }
-        .onAppear {
-            withAnimation(.easeInOut(duration: 1.2).repeatForever(autoreverses: true)) {
-                pulse.toggle()
+            .tabViewStyle(.page(indexDisplayMode: .never))
+
+            VStack(spacing: Space.s20) {
+                dots
+                Button(page == IntroPage.allCases.last ? "Get started" : "Next", action: advance)
+                    .buttonStyle(.primary)
             }
-            startPageAnimation()
+            .padding(.horizontal, Space.margin)
+            .padding(.bottom, Space.s12)
         }
-        .onChange(of: pageIndex) { 
-            startPageAnimation()
-        }
+        .background(Color.canvas.ignoresSafeArea())
     }
-    
-    private func pageView(_ page: OnboardingPage) -> some View {
-        return VStack(spacing: 18) {
-            VStack(spacing: 10) {
-                Text(page.title)
-                    .font(.system(size: 24, weight: .semibold))
-                    .multilineTextAlignment(.center)
-                    .opacity(showTitle ? 1 : 0)
-                    .offset(y: showTitle ? 0 : -24)
-                Text(page.subtitle)
-                    .font(.system(size: 16, weight: .regular))
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-                    .opacity(showSubtitle ? 1 : 0)
-                    .offset(x: showSubtitle ? 0 : -28)
-            }
-            .padding(.horizontal)
-            
-            Image(page.imageName)
-                .resizable()
-                .scaledToFit()
-                .frame(maxWidth: .infinity)
-                .clipShape(
-                    RoundedRectangle(cornerRadius: 24, style: .continuous)
-                )
-                .opacity(showImage ? 1 : 0)
-                .offset(x: showImage ? 0 : 28)
-        }
-    }
-    
-    private var actionButtons: some View {
-        VStack(spacing: 12) {
-            Button {
-                if isLastPage {
-                    completeOnboarding()
-                } else {
-                    withAnimation { pageIndex += 1 }
+
+    private func pageView(_ page: IntroPage) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Space.s32) {
+                IntroScene(page: page, code: code)
+                VStack(alignment: .leading, spacing: Space.s12) {
+                    Text(page.title).font(.screenTitle).foregroundStyle(Color.ink)
+                        .accessibilityAddTraits(.isHeader)
+                    Text(page.sentence).font(.body).foregroundStyle(Color.inkSecondary)
                 }
-            } label: {
-                Text(isLastPage ? "Get started" : "Next")
-                    .font(.headline)
-                    .frame(maxWidth: .infinity)
-                    .padding()
-                    .background(Color.primary, in: RoundedRectangle(cornerRadius: 14))
-                    .foregroundStyle(.white)
-                    .scaleEffect(pulse ? 1.02 : 0.98)
-                    .opacity(showCTA ? 1 : 0)
-                    .offset(y: showCTA ? 0 : 26)
+                .fixedSize(horizontal: false, vertical: true)
             }
-            
+            .padding(.horizontal, Space.margin)
+            .padding(.top, Space.s32)
         }
+        .scrollBounceBehavior(.basedOnSize)
     }
-    
-    private func completeOnboarding() {
+
+    /// The current page is a wider ink capsule; follows the swipe direction.
+    private var dots: some View {
+        HStack(spacing: Space.s8) {
+            ForEach(IntroPage.allCases, id: \.self) { dot in
+                Capsule()
+                    .fill(dot == page ? Color.ink : Color.hairline)
+                    .frame(width: dot == page ? 20 : 8, height: 8)
+            }
+        }
+        .animation(reduceMotion ? nil : .spring(duration: 0.35, bounce: 0.1), value: page)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Page \(page.rawValue + 1) of \(IntroPage.allCases.count)"))
+    }
+
+    private func advance() {
+        guard let next = IntroPage(rawValue: page.rawValue + 1) else { return complete() }
+        withAnimation(reduceMotion ? nil : .default) { page = next }
+    }
+
+    private func complete() {
         settings.onboardingComplete = true
-        try? modelContext.save()
-    }
-    
-    private func resetStages() {
-        showTitle = false
-        showSubtitle = false
-        showImage = false
-        showCTA = false
-    }
-    
-    @State private var animationTask: Task<Void, Never>?
-
-    private func startPageAnimation() {
-        animationTask?.cancel()
-        resetStages()
-
-        animationTask = Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(100))
-            withAnimation(.easeOut(duration: 0.55)) { showTitle = true }
-
-            try? await Task.sleep(for: .milliseconds(160))
-            withAnimation(.easeOut(duration: 0.55)) { showSubtitle = true }
-
-            try? await Task.sleep(for: .milliseconds(180))
-            withAnimation(.easeOut(duration: 0.55)) { showImage = true }
-
-            try? await Task.sleep(for: .milliseconds(180))
-            withAnimation(.easeOut(duration: 0.55)) { showCTA = true }
+        do {
+            try modelContext.save()
+        } catch {
+            settings.onboardingComplete = false // through the setter, so the view notices
+            modelContext.rollback()
         }
     }
-
 }
 
 #Preview {

@@ -35,15 +35,15 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 2 Fixes and shared building blocks | 9 | Nov 21 | 9 |
 | 3 Design kit and core screens | 17 | Nov 24 | 17 |
 | 4 Income | 6 | Nov 25 | 6 |
-| 5 Bills & Cards | 15 | Nov 28 | 13 |
-| 6 Free tier and first run | 13 | Nov 30 | 5 |
+| 5 Bills & Cards | 15 | Nov 28 | 15 |
+| 6 Free tier and first run | 13 | Nov 30 | 10 |
 | 7 Everyday tools | 6 | Dec 1 | 0 |
 | 8 Fast logging | 11 | Dec 3 | 0 |
 | 9 Receipt scanning: dropped (D37) | 0 | — | — |
 | 10 Polish | 4 | Dec 4 | 0 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **99** | Freeze Dec 4, submit Dec 7 | **57** |
+| **Total** | **99** | Freeze Dec 4, submit Dec 7 | **64** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -654,9 +654,13 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
   - Built in 6.7 (61 lines). `Services/DefaultPayment.swift`: `Settings.defaultPayment(from:)` returns the stored card only while a card with that `stableID` exists, else Cash, so a card deleted here or on another device falls back with nothing written. Settings → Preferences has a "Default Payment" row under Currency: a `Menu`/`Picker` like Appearance (Cash, then each card), saving method and card id as a pair (a 2.3 card without an id gets one), rolling back on failure, then `WidgetRefresh.reloadAll()`. `ExpenseForm` (adding only) and `RecurringRuleForm` (a new bill; decided 2026-12-05) start on it; edits keep their own payment.
   - Checked in a scratch build on an in-memory store (Meezan Visa, Faysal, an old cash expense): the row read Cash; choosing Meezan Visa in the menu saved `card` and its id and the row read Meezan Visa; + opened on Meezan Visa; after the scratch deleted Meezan the stored value was unchanged, the row read Cash and + opened on Cash. With Faysal as the default, a new bill opened on Faysal and editing the old cash expense kept Cash.
   - Not checked: the row at the largest text size (below the fold, and background scrolling doesn't move Settings); it is the same `SettingsRowLabel` as Appearance.
-- [ ] **6.8 Onboarding, part 1: intro** · ~120 lines
+- [x] **6.8 Onboarding, part 1: intro** · ~120 lines
   - New intro pages built in SwiftUI from real app visuals. They replace the four images with English text baked in, one of which has garbled text.
   - *Done when:* the intro reads correctly in English and mirrors in Arabic.
+  - Built in 6.8 (198 lines; decided 2026-12-05: three pages that show the app instead of four problem → solution pictures, no Skip, no canvas mock). `Views/Onboarding/OnboardingIntro.swift`: `IntroPage` (Know where you stand, Every category at a glance, Never miss a due date) and `IntroScene`, built from the kit with sample numbers and hidden from VoiceOver: Home's status sentence, hero amount and bar with the even-pace mark; three `ProgressRing` rows (Groceries, Dine out amber at 90%, Transport) under their seeded names (`DefaultCategories.name(of:)`, now internal); two `UpcomingCard`s (a card due in 2 days, an Internet bill in 6). Bars and rings grow from zero the first time a page shows. Sample amounts use the region's currency when the app offers it (`CurrencyOption.regionCode()`, which 6.9 reuses), else the settings row's. `OnboardingView` is on the kit: canvas, paged `TabView` with its own ink dots ("Page 1 of 3" to VoiceOver), `.primary` Next / Get started, pages that scroll at large sizes; the pulsing button and staged animations are gone, and Next doesn't animate under Reduce Motion. A failed save puts `onboardingComplete` back and rolls back. `UpcomingCard` now takes a `due` and a badge (`UpcomingBadge` for Home's entries) and `CardChip` a `CardColor`, so the intro draws them without rows. The `problem1–3` and `solution` image sets are deleted.
+  - Checked in a scratch build on an in-memory store (`-qaFresh`), simulator region Pakistan: all three pages in English, light and dark; forced right to left (text, bar fill, ring direction, card order and dots mirror); the largest accessibility size (pages scroll, category rows and date cards stack); Next, Next, Get started landed on Home with the default categories seeded and the paywall shown once, and Close left Home.
+  - Fixed during the check: the date cards kept their 120-point width (the scene was narrower than the others), and at accessibility sizes the category rows broke words ("Gro-cerie s"); amounts now stack under names there.
+  - Not checked: Arabic strings (none until 11.4), swiping by hand (Next was tapped), VoiceOver by ear. Note: sample amounts are the same numbers in every currency, so Rs820 left of Rs2,000 reads small in Pakistan.
 - [ ] **6.9 Onboarding, part 2: setup** · ~140 lines
   - Currency (defaulting to the device region's, if supported), monthly budget (saved as every month) and default payment method. Every step can be skipped.
   - *Done when:* the choices are saved to `Settings`, and skipping every step still leaves a working app.

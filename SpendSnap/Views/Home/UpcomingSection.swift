@@ -100,14 +100,15 @@ struct UpcomingSection: View {
 }
 
 /// Month and day, the bill's symbol or the card's colour, name, amount and
-/// how soon; the month and "in 2 days" turn amber at 3 days or fewer.
-struct UpcomingCard: View {
-    let entry: UpcomingEntry
+/// how soon; the month and "in 2 days" turn amber at 3 days or fewer. The
+/// onboarding intro (6.8) draws one from sample values and its own badge.
+struct UpcomingCard<Badge: View>: View {
+    let due: UpcomingDues.Due
     let code: String
     var fullWidth = false
+    @ViewBuilder let badge: Badge
 
     var body: some View {
-        let due = entry.due
         let accent = due.isSoon ? Color.amberText : Color.inkSecondary
         VStack(alignment: .leading, spacing: Space.s12) {
             HStack(alignment: .top, spacing: Space.s8) {
@@ -146,14 +147,25 @@ struct UpcomingCard: View {
     }
 
     private var when: Text {
-        switch entry.due.days {
+        switch due.days {
         case 0: Text("Today")
         case 1: Text("Tomorrow")
         case let days: Text("in \(days) days")
         }
     }
+}
 
-    @ViewBuilder private var badge: some View {
+extension UpcomingCard where Badge == UpcomingBadge {
+    init(entry: UpcomingEntry, code: String, fullWidth: Bool = false) {
+        self.init(due: entry.due, code: code, fullWidth: fullWidth) { UpcomingBadge(entry: entry) }
+    }
+}
+
+/// The card's colour, the bill's category symbol, or a repeat symbol.
+struct UpcomingBadge: View {
+    let entry: UpcomingEntry
+
+    var body: some View {
         if let card = entry.card {
             CardChip(card: card)
         } else if let category = entry.rule?.category {
