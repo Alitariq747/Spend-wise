@@ -36,14 +36,14 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 3 Design kit and core screens | 17 | Nov 24 | 17 |
 | 4 Income | 6 | Nov 25 | 6 |
 | 5 Bills & Cards | 15 | Nov 28 | 15 |
-| 6 Free tier and first run | 14 | Nov 30 | 13 |
+| 6 Free tier and first run | 14 | Nov 30 | 14 |
 | 7 Everyday tools | 6 | Dec 1 | 0 |
 | 8 Fast logging | 11 | Dec 3 | 0 |
 | 9 Receipt scanning: dropped (D37) | 0 | — | — |
 | 10 Polish | 4 | Dec 4 | 0 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **100** | Freeze Dec 4, submit Dec 7 | **67** |
+| **Total** | **100** | Freeze Dec 4, submit Dec 7 | **68** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -685,10 +685,14 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
   - Checked in a scratch build on an in-memory store with the purchase simulated (a `simctl` launch can't use the StoreKit file), permission undecided on the simulator: Meezan Visa 25/15 from onboarding with one Rs120 expense, Start tracking, then Continue on the paywall: the paywall closed and the system prompt appeared over Home; after Allow the card's three alerts were pending (close the day before, due 3 and 1 days before). Then, permission allowed: a bill with a 3-day reminder and no card scheduled its reminder at once with no second prompt; no card, a bill without a reminder, and a card with Card Alerts off each skipped the ask.
   - Fixed during the check: the switch was read with `as? Bool`, which misses a value stored as text, so `@AppStorage` and the helper could disagree; it is read the way `@AppStorage` reads it now.
   - Not checked: Don't Allow (it would leave the simulator's permission denied; the code path does nothing), a real test purchase from Xcode with the StoreKit file, where the App Store's own confirmation comes first, and Settings' Restore (a Pro user never sees it).
-- [ ] **6.11 Review prompt** · ~50 lines
+- [x] **6.11 Review prompt** · ~50 lines
   - Ask for a review after the 5th logged expense, or at the end of the first week under budget. The counts are kept per device.
   - The Rate us row opens the write-review page.
   - *Done when:* in a debug build, the prompt appears on the 5th expense and not before.
+  - Decided 2026-12-06: both triggers are checked at one moment, a second after the add sheet closes having saved a new expense, never at launch; "under budget" means on pace (Home's "You're on track.", `BudgetPace` `.onTrack`), so day 7 of nearly any budget doesn't count; at most once per app version, within iOS's 3 a year. The Rate row was calling `requestReview()`, which iOS may ignore, so a tap could do nothing; it opens the write-review page now.
+  - Built in 6.11 (80 lines). `Services/ReviewPrompt.swift` (Foundation only): `shouldAsk` (the 5th expense exactly, or 7 days since first use while on pace; never twice in one version) and this device's counts in `UserDefaults` (`review.loggedExpenses`, `review.firstUse`, set when `RootTabView` first appears, so existing users count from the update, and `review.askedVersion`). `ExpenseForm` counts a new expense after its save succeeds (not income, edits, bills logged automatically or synced rows). `RootTabView` notes the count when the add flow opens; when the sheet closes with a higher count it works out this month's pace and calls `requestReview` a second later. Settings' "Rate SpendWise" opens `AppInfo.writeReviewURL` with the outside-link mark.
+  - Checked: a `swiftc` harness passes 15 cases (4, 5 and 6 expenses; asked in this version or the last; day 6 and day 7 on pace, day 7 just after local midnight, day 7 not on pace, day 30 asked and in a new version; a first-use date in the future; the first-use date kept; six turns asking only on the 5th; the week after the 5th already asked). In a scratch build on an in-memory store (iPhone 17 Pro, iOS 26.5): Rs4 expenses 1–4 asked nothing, a cancelled form and an Rs1 income didn't count, the 5th showed "Enjoying SpendWise?" a second after the sheet closed, and the 6th asked nothing. With first use set 8 days back and a Rs100,000 budget the first expense asked; 5 days back it didn't; 8 days back with a Rs10 budget ("You're spending a little fast.") it didn't. The Rate row opened Safari on `apps.apple.com/app/id6756066717?action=write-review`, which the simulator can't open without the App Store app.
+  - Not checked: the link on a phone (it opens the App Store's review sheet there), and TestFlight, where iOS never shows the prompt.
 
 ## Phase 7 — Everyday tools
 

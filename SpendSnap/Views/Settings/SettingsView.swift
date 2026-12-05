@@ -20,7 +20,6 @@ extension Notification.Name {
 
 struct SettingsView: View {
     @Environment(\.openURL) private var openUrl
-    @Environment(\.requestReview) private var requestReview
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
     @Query(sort: Settings.oldestFirst) private var settingsRow: [Settings]
@@ -340,7 +339,7 @@ struct SettingsView: View {
         SettingsDivider()
         SettingsRow(title: Text("Contact Us"), trailing: .external) { openUrl(AppInfo.supportURL) }
         SettingsDivider()
-        SettingsRow(title: Text("Rate \(AppInfo.name)")) { requestReview() }
+        SettingsRow(title: Text("Rate \(AppInfo.name)"), trailing: .external) { openUrl(AppInfo.writeReviewURL) }
     }
 
     /// What a new expense starts on (6.7): Cash or one card, ticked in the menu.

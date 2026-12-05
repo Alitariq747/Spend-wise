@@ -195,7 +195,9 @@ struct ExpenseForm: View {
         target.method = method
         target.card = method == .card ? card : nil
         if expense != nil { target.editedAt = .now } // an edit beats an untouched copy (5.9)
-        if commit(or: .save, undo: undo) { dismiss() }
+        guard commit(or: .save, undo: undo) else { return }
+        if expense == nil { ReviewPrompt.countExpense() } // a new one (6.11)
+        dismiss()
     }
 
     /// Money in: its own model (D27), so no spending total, budget or card cycle reads it.

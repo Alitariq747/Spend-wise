@@ -7,6 +7,7 @@
 
 import SwiftUI
 import SwiftData
+import StoreKit
 
 extension Notification.Name {
     /// Posted when the add-expense sheet closes, so screens that fetch by hand
@@ -32,6 +33,7 @@ struct RootTabView: View {
     @EnvironmentObject private var storeKit: StoreKitManager
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.requestReview) private var requestReview
     @Query(sort: \CategoryEntity.name) private var categories: [CategoryEntity]
     /// Bumped by launch, foreground, every save and the alert settings; every
     /// notification is rescheduled after it.
@@ -46,6 +48,8 @@ struct RootTabView: View {
     @State private var showCategoryPrompt = false
     @State private var addCategoryAfterPrompt = false
     @State private var showAddCategory = false
+    /// Expenses logged on this device when the form opened (6.11).
+    @State private var loggedAtOpen = 0
 
     var body: some View {
         TabView(selection: $selection) {
@@ -86,6 +90,7 @@ struct RootTabView: View {
             }
             await storeKit.requirePro({ reschedule(true) }, otherwise: { reschedule(false) })
         }
+        .onAppear { ReviewPrompt.recordFirstUse() } // the review prompt's first week (6.11)
         .onChange(of: scenePhase) { _, phase in if phase == .active { alertsTick += 1 } }
         .onChange(of: cardAlertsOn) { alertsTick += 1 }
         .onChange(of: cardAlertLead) { alertsTick += 1 }
@@ -100,6 +105,7 @@ struct RootTabView: View {
         }
         .sheet(isPresented: $showAddExpense, onDismiss: {
             NotificationCenter.default.post(name: .spendWiseDidCloseAddExpense, object: nil)
+            if ReviewPrompt.logged > loggedAtOpen { askForReviewIfDue() }
         }) {
             ExpenseForm(month: addMonth)
         }
@@ -125,7 +131,22 @@ struct RootTabView: View {
     /// A category first, then the form for that month. Logging is free (D44).
     private func startAddExpense(in month: Date) {
         addMonth = month
+        loggedAtOpen = ReviewPrompt.logged
         if categories.isEmpty { showCategoryPrompt = true } else { showAddExpense = true }
+    }
+
+    /// After a new expense, once its sheet has gone (6.11): the 5th, or any
+    /// after the first week while this month is on pace (Home's "on track").
+    private func askForReviewIfDue() {
+        let key = MonthUtil.monthKey(.now)
+        let expenses = (try? modelContext.fetch(FetchDescriptor<Expense>(predicate: #Predicate { $0.monthKey == key }))) ?? []
+        let pace = BudgetPace(budget: Budget.amount(for: key, in: modelContext), spent: expenses.reduce(0) { $0 + $1.amount },
+                              month: .now, now: .now, calendar: MonthUtil.gregorian)
+        guard ReviewPrompt.takeTurn(onPace: pace.status == .onTrack, calendar: MonthUtil.gregorian) else { return }
+        Task {
+            try? await Task.sleep(for: .seconds(1)) // a beat after the sheet, not over it
+            requestReview()
+        }
     }
 
     private func tab<Content: View>(_ tab: MainTab, title: String, systemImage: String,

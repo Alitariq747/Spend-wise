@@ -170,7 +170,7 @@ Each item has a **Done when** line. Tick the boxes as items land.
 - [x] **Money formatting everywhere.** Use `.formatted(.currency(code:))` and drop raw `"\(symbol)\(amount)"` interpolation.
   - *Done when:* amounts show thousands separators and correct decimals, and Arabic-locale numerals render correctly.
 - [ ] **Faster add-expense form.** Amount first. Merchant optional. Category chips visible without scrolling. Payment method defaults from Settings.
-- [ ] **Review prompt.**
+- [x] **Review prompt.** (6.11)
   - Call `requestReview` automatically after the 5th logged expense, or at the end of the first week under budget (rate-limited by iOS).
   - The "Rate us" row opens `https://apps.apple.com/app/id6756066717?action=write-review`.
 
