@@ -140,6 +140,9 @@
     "<%@" : {
       "comment" : "Insights: a share under 1% (of the month's spending, or of income kept)."
     },
+    "A budget for each category, every month or just this one." : {
+
+    },
     "Active" : {
 
     },
@@ -191,9 +194,6 @@
     "Add your rent, subscriptions or salary once, and they're logged when due." : {
 
     },
-    "Adding and tracking expenses requires an active %@ subscription. Here's everything included." : {
-
-    },
     "Aggressive" : {
 
     },
@@ -236,6 +236,9 @@
     "Bed" : {
 
     },
+    "Before a card is due, and before its statement closes." : {
+
+    },
     "Bicycle" : {
 
     },
@@ -246,6 +249,9 @@
 
     },
     "Bills & alerts" : {
+
+    },
+    "Bills and subscriptions" : {
 
     },
     "Book" : {
@@ -284,6 +290,9 @@
     "By week" : {
 
     },
+    "By week and day, your pace, and income against spending." : {
+
+    },
     "Cake" : {
 
     },
@@ -305,6 +314,9 @@
     "Card Name" : {
 
     },
+    "Card alerts" : {
+
+    },
     "Carrot" : {
 
     },
@@ -315,6 +327,9 @@
 
     },
     "Category" : {
+
+    },
+    "Category budgets" : {
 
     },
     "Category name" : {
@@ -584,6 +599,12 @@
     "First aid kit" : {
 
     },
+    "First payment of %@, then every month until you cancel. Cancel before this date and you pay nothing." : {
+
+    },
+    "First payment of %@, then every year until you cancel. Cancel before this date and you pay nothing." : {
+
+    },
     "Flame" : {
 
     },
@@ -596,10 +617,16 @@
     "Fork and knife" : {
 
     },
+    "Free forever: logging, history, your monthly budget, cards with due dates and mark as paid, where your money went, widgets and iCloud sync." : {
+
+    },
     "Freelance" : {
 
     },
     "Fuel pump" : {
+
+    },
+    "Full access to Pro. Nothing to pay." : {
 
     },
     "Game controller" : {
@@ -685,6 +712,9 @@
 
     },
     "Loading plans..." : {
+
+    },
+    "Logged when they're due, with reminders and yearly totals." : {
 
     },
     "Logs %lld entries, from %@ to %@." : {
@@ -913,6 +943,9 @@
     "Plan" : {
 
     },
+    "Plan ahead, automate your bills and see how your spending moves." : {
+
+    },
     "Plans couldn't be loaded" : {
 
     },
@@ -1073,6 +1106,9 @@
 
     },
     "Spending pace" : {
+
+    },
+    "Spending trends" : {
 
     },
     "Spent" : {
@@ -1245,7 +1281,13 @@
     "Weekly" : {
 
     },
+    "What Pro adds" : {
+
+    },
     "What you owed before your statements in the app. Part-paid statements are added for you." : {
+
+    },
+    "When each card will be paid off, and what it costs in interest." : {
 
     },
     "Wi-Fi" : {
@@ -1401,9 +1443,6 @@
           }
         }
       }
-    },
-    "•" : {
-
     }
   },
   "version" : "1.0"

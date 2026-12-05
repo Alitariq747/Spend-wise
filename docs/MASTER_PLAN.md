@@ -147,7 +147,7 @@ Changed on 2026-11-10, 11 and 18 and 2026-12-05 (D15–D21, D24, D35, D44, D45);
 **Paywall rules**
 - Shown once after onboarding, and it can be dismissed. The **+ button always works.**
 - Yearly is preselected with a "$1.67/mo · save 44%" badge. Lifetime is clearly labelled as a one-time purchase.
-- Show the trial timeline: "Today: full access → Day 12: reminder → Day 14: billed".
+- Show the trial timeline: "Today: full access" → the date of the first payment, with the price. No reminder step until the app sends a reminder (decided 2026-12-05, BUILD_ORDER 6.3).
 - The feature list shows Pro features only, and only ones already built: spending trends, category budgets, card alerts, the payoff plan, bills and subscriptions (D45). Unlimited goals and CSV export join it in their own steps. Drop "Light and dark appearance" ([GoProSheet.swift:76](../SpendSnap/Views/Settings/GoProSheet.swift)).
 - Copy explains what's free forever and what Pro adds. Tappy shipped this exact change in Oct 2026.
 
@@ -162,7 +162,7 @@ Each item has a **Done when** line. Tick the boxes as items land.
   - *Done when:* a fresh install with no subscription can log, edit and delete expenses. Every Pro entry point shows `GoProSheet`.
 - [ ] **Entitlement model.** `StoreKitManager` grants Pro for an active `sw1`/`sw2` **or** the lifetime non-consumable. Rename `hasActiveSubscription` to `hasPro`.
   - *Done when:* sandbox tests pass for monthly, yearly, lifetime, restore, and a lapsed subscription.
-- [ ] **Paywall rework** per §5.
+- [x] **Paywall rework** per §5. Done 2026-12-05 in BUILD_ORDER 6.2 (plans and the yearly saving) and 6.3 (Pro list, free-forever line, trial timeline).
 - [ ] **Default categories on first run.** Seed from the existing `Category` enum plus "Other", using the `hasSeededDefaultCategories` flag (currently unused). It must be idempotent across synced devices.
   - *Done when:* a new user can log their first expense with zero setup, and two devices don't produce duplicate categories.
 - [ ] **Onboarding setup.** Ask for currency (default from `Locale.current.currency` if supported), monthly budget, default payment method, and optionally the first card (statement and due day). Then show "Your plan is ready" and the paywall.
@@ -536,6 +536,7 @@ Built-in and private (no SDKs, D7). Review every **Monday**.
 - In-app quick-type bar ("coffee 4.50"). It reuses the 2.4 parser.
 - Payoff across several cards (which to pay first). Rewards / cashback per card.
 - Shared or family books, Apple Watch, iPad.
+- A trial reminder: a local notification two days before the free trial turns into a payment, which would let the paywall's timeline add a reminder step (left out of 2.4 on 2026-12-05).
 - **Moved into 2.4 on 2026-11-10:** savings goals (D19) and the card payoff helper (D20, the first slice of the debt payoff planner).
 - **First to move to 2.5 if we fall behind** (the slip order in BUILD_ORDER.md): Siri confirmation buttons, the pickers and info sheets restyle, card payoff, CSV export.
 - **Dropped on 2026-11-22:** Spanish (D36), until there is a keyword source for it, and receipt scanning (D37), unless users ask for it.

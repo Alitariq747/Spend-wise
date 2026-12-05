@@ -42,44 +42,40 @@ enum ProPlan: String, CaseIterable, Identifiable {
     }
 }
 
-enum PremiumFeature: String, CaseIterable, Identifiable {
-    case expenses
-    case budgets
-    case categories
-    case iCloudBackup
-    case widgets
-    case reminders
-    case display
-    case card
-    case support
+/// What Pro adds (D45), as the paywall lists it. Only features already built:
+/// unlimited goals join in 7.3, CSV export in 7.5.
+enum ProFeature: CaseIterable, Identifiable {
+    case trends, categoryBudgets, cardAlerts, payoff, bills
 
-    var id: String { rawValue }
+    var id: Self { self }
 
-    var emoji: String {
+    var symbol: String {
         switch self {
-        case .expenses: return "checkmark.seal.fill"
-        case .budgets: return "checkmark.seal.fill"
-        case .categories: return "checkmark.seal.fill"
-        case .iCloudBackup: return "checkmark.seal.fill"
-        case .widgets: return "checkmark.seal.fill"
-        case .reminders: return "checkmark.seal.fill"
-        case .display: return "checkmark.seal.fill"
-        case .card: return "checkmark.seal.fill"
-        case .support: return "heart.fill"
+        case .trends: "chart.bar.xaxis"
+        case .categoryBudgets: "square.grid.2x2"
+        case .cardAlerts: "bell.badge"
+        case .payoff: "chart.line.downtrend.xyaxis"
+        case .bills: "repeat"
         }
     }
 
-    var text: String {
+    var title: LocalizedStringResource {
         switch self {
-        case .expenses: return "Add and track expenses"
-        case .budgets: return "Monthly and category budgets"
-        case .categories: return "Custom categories"
-        case .iCloudBackup: return "iCloud sync across devices"
-        case .widgets: return "Home Screen widgets"
-        case .reminders: return "Expense reminders"
-        case .display: return "Light and dark appearance"
-        case .card: return "Credit card tracking"
-        case .support: return "Support an indie developer"
+        case .trends: "Spending trends"
+        case .categoryBudgets: "Category budgets"
+        case .cardAlerts: "Card alerts"
+        case .payoff: "Payoff plan"
+        case .bills: "Bills and subscriptions"
+        }
+    }
+
+    var detail: LocalizedStringResource {
+        switch self {
+        case .trends: "By week and day, your pace, and income against spending."
+        case .categoryBudgets: "A budget for each category, every month or just this one."
+        case .cardAlerts: "Before a card is due, and before its statement closes."
+        case .payoff: "When each card will be paid off, and what it costs in interest."
+        case .bills: "Logged when they're due, with reminders and yearly totals."
         }
     }
 }
@@ -97,12 +93,18 @@ struct GoProSheet: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dynamicTypeSize) private var typeSize
     @EnvironmentObject private var storeKit: StoreKitManager
     @State private var selectedTier: ProPlan = .yearly
     @State private var paywallMessage: String?
-    @State private var trialEligibilityState: TrialEligibilityState = .checking
+    /// StoreKit's answer to "can this account still have the free trial?", asked
+    /// once per paywall. Trial eligibility belongs to the subscription group, and
+    /// Monthly and Yearly share one, so one answer covers both and picking a plan
+    /// never waits on StoreKit. nil until it arrives.
+    @State private var introOfferEligible: Bool?
+    /// The first load of plans and eligibility has finished; until then the
+    /// paywall is still checking, not unavailable.
+    @State private var didFinishFirstCheck = false
     
     private func product(for tier: ProPlan) -> Product? {
         storeKit.products.first(where: { $0.id == tier.productID })
@@ -230,6 +232,57 @@ struct GoProSheet: View {
         return "\(length.count) \(noun)"
     }
 
+    /// When the free trial turns into the first payment: today plus the offer's
+    /// length, as StoreKit returns it.
+    private func trialEndDate(for tier: ProPlan) -> Date? {
+        guard let offer = product(for: tier)?.subscription?.introductoryOffer,
+              offer.paymentMode == .freeTrial else { return nil }
+        let count = offer.period.value * offer.periodCount
+        let component: Calendar.Component
+        switch offer.period.unit {
+        case .day: component = .day
+        case .week: return Calendar.current.date(byAdding: .day, value: count * 7, to: Date())
+        case .month: component = .month
+        case .year: component = .year
+        @unknown default: return nil
+        }
+        return Calendar.current.date(byAdding: component, value: count, to: Date())
+    }
+
+    /// The trial as two steps, today and the first payment (6.3). It replaces the
+    /// banner while a trial is on offer, so the terms are stated once. No reminder
+    /// step until the app sends one (MASTER_PLAN §5).
+    private func trialTimeline(price: String, firstPayment: Date) -> some View {
+        let then = selectedTier == .monthly
+            ? Text("First payment of \(price), then every month until you cancel. Cancel before this date and you pay nothing.")
+            : Text("First payment of \(price), then every year until you cancel. Cancel before this date and you pay nothing.")
+        return VStack(alignment: .leading, spacing: Space.s16) {
+            timelineStep(Text("Today"), Text("Full access to Pro. Nothing to pay."), now: true)
+            timelineStep(Text(firstPayment, format: .dateTime.day().month(.abbreviated)), then, now: false)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .surfaceStyle()
+    }
+
+    private func timelineStep(_ when: Text, _ what: Text, now: Bool) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: Space.s12) {
+            Image(systemName: now ? "circle.fill" : "circle")
+                .font(.caption)
+                .foregroundStyle(Color.juniper)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                when
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color.ink)
+                what
+                    .font(.subheadline)
+                    .foregroundStyle(Color.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+
     private var chargeDisclosureTitle: String {
         switch trialEligibilityState {
         case .checking, .unavailable:
@@ -253,7 +306,9 @@ struct GoProSheet: View {
                 return "Start your free trial"
             }
             return "Start your \(duration) free trial"
-        case .checking, .unavailable:
+        case .checking:
+            return String(localized: "Get \(AppInfo.proName)")
+        case .unavailable:
             return "Subscribe to \(AppInfo.proName)"
         case .ineligible, .noOffer:
             return "Subscribe to \(AppInfo.proName)"
@@ -284,14 +339,13 @@ struct GoProSheet: View {
         }
     }
 
+    /// Juniper for what's good news (a trial, a one-time purchase); quiet otherwise (D38).
     private var chargeDisclosureAccent: Color {
         switch trialEligibilityState {
-        case .checking, .unavailable:
-            return .gray
         case .eligible, .oneTime:
-            return .green
-        case .ineligible, .noOffer:
-            return .orange
+            return .juniper
+        case .checking, .unavailable, .ineligible, .noOffer:
+            return .inkSecondary
         }
     }
     
@@ -300,103 +354,86 @@ struct GoProSheet: View {
 
         return HStack(spacing: 10) {
             Image(systemName: "sparkles")
-                .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(accent.opacity(0.9))
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(accent)
+                .accessibilityHidden(true)
             
             VStack(alignment: .leading, spacing: 2) {
                 Text(chargeDisclosureTitle)
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(.primary)
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Color.ink)
                 Text(chargeDisclosureDetail)
-                    .font(.system(size: 12, weight: .regular))
-                    .foregroundStyle(.secondary)
+                    .font(.footnote)
+                    .foregroundStyle(Color.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            
-            Spacer()
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 10)
-        .background(accent.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
-        .overlay(
-            RoundedRectangle(cornerRadius: 12)
-                .stroke(accent.opacity(0.22), lineWidth: 1)
-        )
+        .padding(Space.s12)
+        .background(accent.opacity(0.08), in: .controlRect)
+        .overlay(RoundedRectangle.controlRect.stroke(accent.opacity(0.22), lineWidth: 1))
     }
 
     private var productsUnavailableNotice: some View {
         HStack(spacing: 10) {
             Image(systemName: "exclamationmark.triangle.fill")
-                .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(Color.orange.opacity(0.9))
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(Color.amberText)
+                .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text("Plans couldn't be loaded")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(.primary)
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Color.ink)
                 Text("Check your internet connection and try again. Prices and subscription terms appear once plans load.")
-                    .font(.system(size: 12, weight: .regular))
-                    .foregroundStyle(.secondary)
+                    .font(.footnote)
+                    .foregroundStyle(Color.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
-
-            Spacer()
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 10)
-        .background(Color.orange.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
-        .overlay(
-            RoundedRectangle(cornerRadius: 12)
-                .stroke(Color.orange.opacity(0.22), lineWidth: 1)
-        )
+        .padding(Space.s12)
+        .background(Color.amberText.opacity(0.08), in: .controlRect)
+        .overlay(RoundedRectangle.controlRect.stroke(Color.amberText.opacity(0.22), lineWidth: 1))
     }
 
     @ViewBuilder
     private var purchaseDisclosureSection: some View {
         if isUnavailable {
             productsUnavailableNotice
+        } else if trialEligibilityState == .checking {
+            // Nothing while the plans load: "Loading plans…" shows below, and no
+            // terms are stated before StoreKit has answered.
+            EmptyView()
+        } else if trialEligibilityState == .eligible, let price = displayPrice(for: selectedTier),
+                  let firstPayment = trialEndDate(for: selectedTier) {
+            trialTimeline(price: price, firstPayment: firstPayment)
         } else {
             chargeDisclosureBanner
         }
     }
 
-    private func refreshTrialEligibilityState() async {
-        await MainActor.run {
-            trialEligibilityState = .checking
-        }
-
+    /// Worked out from the selected plan and the saved answer, so a new plan
+    /// changes the title and terms in the same frame.
+    private var trialEligibilityState: TrialEligibilityState {
+        guard didFinishFirstCheck else { return .checking }
         if selectedTier == .lifetime {
-            let available = isAvailable(.lifetime)
-            await MainActor.run {
-                trialEligibilityState = available ? .oneTime : .unavailable
-            }
-            return
+            return isAvailable(.lifetime) ? .oneTime : .unavailable
         }
-
-        guard let subscription = product(for: selectedTier)?.subscription else {
-            await MainActor.run {
-                trialEligibilityState = .unavailable
-            }
-            return
-        }
-
+        guard let subscription = product(for: selectedTier)?.subscription else { return .unavailable }
         // Only a *free* intro offer may be described as a trial. A pay-up-front
         // or pay-as-you-go intro offer still costs money on day one, so it falls
         // through to the plain-price copy rather than claiming a free trial.
-        guard subscription.introductoryOffer?.paymentMode == .freeTrial else {
-            await MainActor.run {
-                trialEligibilityState = .noOffer
-            }
-            return
+        guard subscription.introductoryOffer?.paymentMode == .freeTrial else { return .noOffer }
+        guard let eligible = introOfferEligible else { return .checking }
+        return eligible ? .eligible : .ineligible
+    }
+
+    private func refreshTrialEligibility() async {
+        if let group = storeKit.products.compactMap({ $0.subscription?.subscriptionGroupID }).first {
+            introOfferEligible = await Product.SubscriptionInfo.isEligibleForIntroOffer(for: group)
         }
-        
-        let isEligible = await Product.SubscriptionInfo.isEligibleForIntroOffer(
-            for: subscription.subscriptionGroupID
-        )
-        
-        await MainActor.run {
-            trialEligibilityState = isEligible ? .eligible : .ineligible
-        }
+        didFinishFirstCheck = true
     }
     
     private func handleRetryTap() {
@@ -405,7 +442,7 @@ struct GoProSheet: View {
             await storeKit.loadProducts()
             // Re-run explicitly: a repeated failure leaves `products` empty, so
             // the onChange(of:) observer would not fire on its own.
-            await refreshTrialEligibilityState()
+            await refreshTrialEligibility()
         }
     }
 
@@ -484,151 +521,146 @@ struct GoProSheet: View {
         }
     }
     
-    var body: some View {
-        ScrollView {
-        VStack(spacing: 18) {
-            // HStack for close button
-            HStack {
-                Spacer()
-                Button {
-                    dismiss()
-                } label: {
-                    Image(systemName: "x.circle")
-                        .font(.system(size: 24, weight: .semibold))
-                        .foregroundStyle(.primary)
-                }
-                .accessibilityLabel("Close")
-                .buttonStyle(.plain)
-                .disabled(storeKit.isPurchasing)
-                .opacity(storeKit.isPurchasing ? 0.35 : 1)
+    private func featureRow(_ feature: ProFeature) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: Space.s12) {
+            Image(systemName: feature.symbol)
+                .font(.body.weight(.semibold))
+                .foregroundStyle(Color.juniper)
+                .frame(minWidth: 28)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(feature.title)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Color.ink)
+                Text(feature.detail)
+                    .font(.subheadline)
+                    .foregroundStyle(Color.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            Image(systemName: "crown.fill")
-                .font(.system(size: 24, weight: .semibold))
-                .foregroundStyle(.primary)
-                .padding(.vertical, 12)
-                .padding(.horizontal, 12)
-                .background(Color.black.opacity(0.05), in: Circle())
-                .overlay(Circle().stroke(Color.black.opacity(0.05), lineWidth: 1))
-            
-            Text(paywallTitle)
-                .font(.system(size: 18, weight: .semibold))
-            Text("Adding and tracking expenses requires an active \(AppInfo.proName) subscription. Here's everything included.")
-                .font(.system(size: 12, weight: .regular))
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-                .lineLimit(nil)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .center)
-            
-            
-            VStack(spacing: 8) {
-                ForEach(PremiumFeature.allCases) { feature in
-                    HStack(alignment: .center) {
-                        Image(systemName: feature.emoji)
-                            .font(.system(size: 20, weight: .semibold))
-                            .foregroundStyle(feature != .support ? Color.green.opacity(0.6) : Color.pink.opacity(0.6))
-                            .frame(width: 26, alignment: .leading)
-                        Text(feature.text)
-                            .font(.system(size: 14, weight: .regular))
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                }
-            }
-            .frame(maxWidth: 260, alignment: .leading)
-            .frame(maxWidth: .infinity, alignment: .center)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .accessibilityElement(children: .combine)
+    }
 
-            VStack(spacing: Space.s8) {
-                ForEach(ProPlan.allCases) { plan in
-                    planRow(plan)
-                }
+    private var continueButton: some View {
+        Button {
+            if isUnavailable {
+                handleRetryTap()
+            } else {
+                handleSubscribeTap()
             }
-            purchaseDisclosureSection
+        } label: {
+            HStack(spacing: Space.s8) {
+                if showsPrimaryButtonSpinner {
+                    ProgressView()
+                        .tint(Color.canvas)
+                }
+                Text(primaryButtonTitle)
+            }
+        }
+        .buttonStyle(.primary)
+        .disabled(isPrimaryButtonDisabled)
+    }
 
-
-            Button {
-                if isUnavailable {
-                    handleRetryTap()
-                } else {
-                    handleSubscribeTap()
-                }
-            } label: {
-                HStack(spacing: 8) {
-                    if showsPrimaryButtonSpinner {
-                        ProgressView()
-                            .tint(.white)
-                    }
-                    Text(primaryButtonTitle)
-                        .font(.system(size: 18, weight: .semibold))
-                }
-                    .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
-                    .background(colorScheme == .light ? Color.black : Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 14))
-                
-                
-            }
-            .disabled(isPrimaryButtonDisabled)
-            Button {
-                handleRestoreTap()
-            } label: {
-                HStack(spacing: 8) {
-                    if storeKit.isRestoring {
-                        ProgressView()
-                            .controlSize(.small)
-                    }
-                    Text(storeKit.isRestoring ? "Restoring..." : "Restore Purchases")
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(.primary)
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 10)
-                .background(Color(.systemGray6), in: RoundedRectangle(cornerRadius: 12))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12)
-                        .stroke(Color.gray.opacity(0.15), lineWidth: 1)
-                )
-            }
-            .buttonStyle(.plain)
-            .disabled(storeKit.isPurchasing || storeKit.isRestoring)
-            
-            if storeKit.isLoadingProducts && !isUnavailable {
-                ProgressView("Loading plans...")
-                    .font(.system(size: 12, weight: .regular))
-            }
-
+    /// Continue, with what the last purchase or restore said right above it.
+    private var purchaseFooter: some View {
+        VStack(spacing: Space.s8) {
             if let message = statusMessage {
                 Text(message)
-                    .font(.system(size: 12, weight: .regular))
-                    .foregroundStyle(.secondary)
+                    .font(.footnote)
+                    .foregroundStyle(Color.inkSecondary)
                     .multilineTextAlignment(.center)
             }
-            
-            
-            HStack(spacing: 6) {
-                Button("Terms of Service") {
-                    openURL(AppInfo.termsURL)
-                }
-                .font(.system(size: 12, weight: .regular))
-                .foregroundStyle(.secondary)
-                .buttonStyle(.plain)
-                
-                Text("•")
-                    .font(.system(size: 12, weight: .regular))
-                    .foregroundStyle(.secondary)
-                
-                Button("Privacy Policy") {
-                    openURL(AppInfo.privacyURL)
-                }
-                .font(.system(size: 12, weight: .regular))
-                .foregroundStyle(.secondary)
-                .buttonStyle(.plain)
-            }
-            .frame(maxWidth: .infinity, alignment: .center)
-            
-            
+            continueButton
         }
-        .padding()
+    }
+
+    private var restoreButton: some View {
+        Button {
+            handleRestoreTap()
+        } label: {
+            HStack(spacing: Space.s8) {
+                if storeKit.isRestoring {
+                    ProgressView()
+                        .controlSize(.small)
+                }
+                Text(storeKit.isRestoring ? "Restoring..." : "Restore Purchases")
+            }
+        }
+        .buttonStyle(.secondary)
+        .disabled(storeKit.isPurchasing || storeKit.isRestoring)
+    }
+
+    private var legalLinks: some View {
+        HStack(spacing: Space.s8) {
+            Button("Terms of Service") {
+                openURL(AppInfo.termsURL)
+            }
+            Text(verbatim: "·")
+                .accessibilityHidden(true)
+            Button("Privacy Policy") {
+                openURL(AppInfo.privacyURL)
+            }
+        }
+        .font(.footnote)
+        .foregroundStyle(Color.inkSecondary)
+        .buttonStyle(.plain)
+        .frame(maxWidth: .infinity)
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Space.s24) {
+                SheetHeader(onClose: { dismiss() })
+                    .disabled(storeKit.isPurchasing)
+                VStack(alignment: .leading, spacing: Space.s8) {
+                    Text(paywallTitle)
+                        .font(.statusSentence)
+                        .foregroundStyle(Color.ink)
+                        .accessibilityAddTraits(.isHeader)
+                    Text("Plan ahead, automate your bills and see how your spending moves.")
+                        .font(.body)
+                        .foregroundStyle(Color.inkSecondary)
+                }
+                VStack(alignment: .leading, spacing: Space.s16) {
+                    SectionHeader(title: "What Pro adds")
+                    ForEach(ProFeature.allCases) { featureRow($0) }
+                    Text("Free forever: logging, history, your monthly budget, cards with due dates and mark as paid, where your money went, widgets and iCloud sync.")
+                        .font(.footnote)
+                        .foregroundStyle(Color.inkSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                VStack(spacing: Space.s8) {
+                    ForEach(ProPlan.allCases) { plan in
+                        planRow(plan)
+                    }
+                }
+                purchaseDisclosureSection
+                if typeSize.isAccessibilitySize {
+                    purchaseFooter
+                }
+                restoreButton
+                if storeKit.isLoadingProducts && !isUnavailable {
+                    ProgressView("Loading plans...")
+                        .font(.footnote)
+                        .frame(maxWidth: .infinity)
+                }
+                legalLinks
+            }
+            .padding(.horizontal, Space.margin)
+            .padding(.vertical, Space.s16)
+        }
+        .background(Color.canvas)
+        // Continue stays in view at standard sizes. At accessibility sizes it
+        // scrolls with the rest, so it never covers half the screen.
+        .safeAreaInset(edge: .bottom) {
+            if !typeSize.isAccessibilitySize {
+                purchaseFooter
+                    .padding(.horizontal, Space.margin)
+                    .padding(.vertical, Space.s12)
+                    .background(Color.canvas)
+            }
+        }
         .interactiveDismissDisabled(storeKit.isPurchasing)
         .task {
             if storeKit.products.isEmpty {
@@ -637,18 +669,12 @@ struct GoProSheet: View {
             if !storeKit.isEntitlementsLoaded {
                 await storeKit.refreshEntitlements()
             }
-            await refreshTrialEligibilityState()
-        }
-        .onChange(of: selectedTier) {
-            Task {
-                await refreshTrialEligibilityState()
-            }
+            await refreshTrialEligibility()
         }
         .onChange(of: storeKit.products.map(\.id)) {
             Task {
-                await refreshTrialEligibilityState()
+                await refreshTrialEligibility()
             }
-        }
         }
     }
 }
