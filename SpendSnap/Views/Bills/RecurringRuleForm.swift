@@ -125,6 +125,9 @@ struct RecurringRuleForm: View {
         }
         .padding(.top, Space.s16)
         .presentationBackground(Color.canvas)
+        .task { // a new bill starts on the default payment (6.7), as a new expense does
+            if rule == nil, let settings = settingsRow.first { (method, card) = settings.defaultPayment(from: cards) }
+        }
         .followsCategoryMerge($category)
         .alert(isExpense ? "Couldn't Save Bill" : "Couldn't Save Income", isPresented: $saveFailed) {
             Button("OK", role: .cancel) {}

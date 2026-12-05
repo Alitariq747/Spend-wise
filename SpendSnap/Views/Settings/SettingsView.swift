@@ -24,6 +24,7 @@ struct SettingsView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
     @Query(sort: Settings.oldestFirst) private var settingsRow: [Settings]
+    @Query(sort: \CreditCard.name) private var cards: [CreditCard]
     
     private var settings: Settings? {
         settingsRow.first
@@ -248,6 +249,8 @@ struct SettingsView: View {
         let code = settings?.currencyCode ?? Settings.defaultCurrencyCode
         SettingsRow(title: Text("Currency"), value: Text(verbatim: code)) { showCurrencySheet = true }
         SettingsDivider()
+        defaultPaymentRow
+        SettingsDivider()
         // The whole row opens the menu, which ticks the current choice.
         Menu {
             Picker(selection: Binding(get: { settings?.appearance ?? .system },
@@ -337,6 +340,39 @@ struct SettingsView: View {
         SettingsRow(title: Text("Contact Us"), trailing: .external) { openUrl(AppInfo.supportURL) }
         SettingsDivider()
         SettingsRow(title: Text("Rate \(AppInfo.name)")) { requestReview() }
+    }
+
+    /// What a new expense starts on (6.7): Cash or one card, ticked in the menu.
+    private var defaultPaymentRow: some View {
+        let card = settings?.defaultPayment(from: cards).card
+        return Menu {
+            Picker(selection: Binding(get: { card?.persistentModelID },
+                                      set: { id in setDefaultPayment(cards.first { $0.persistentModelID == id }) })) {
+                Label("Cash", systemImage: "banknote").tag(PersistentIdentifier?.none)
+                ForEach(cards) { Label($0.name, systemImage: "creditcard").tag(Optional($0.persistentModelID)) }
+            } label: {}
+        } label: {
+            SettingsRowLabel(title: Text("Default Payment"),
+                             value: card.map { Text(verbatim: $0.name) } ?? Text("Cash"), trailing: .menu)
+        }
+        .buttonStyle(.pressable)
+    }
+
+    /// Method and card change as a pair, as `SettingsReconciler` merges them.
+    private func setDefaultPayment(_ card: CreditCard?) {
+        guard let settings else { return }
+        let old = (settings.defaultPaymentMethodRaw, settings.defaultCardID)
+        if let card, card.stableID == nil { card.stableID = UUID() } // a 2.3 card IdentityBackfill hasn't reached
+        settings.defaultPaymentMethodRaw = (card == nil ? PaymentMethod.cash : .card).rawValue
+        settings.defaultCardID = card?.stableID
+        do {
+            try modelContext.save()
+            WidgetRefresh.reloadAll()
+        } catch {
+            (settings.defaultPaymentMethodRaw, settings.defaultCardID) = old
+            modelContext.rollback()
+            showSaveFailedAlert = true
+        }
     }
 
     /// Saves one change to the settings row. On failure the old value goes back

@@ -156,6 +156,9 @@ struct ExpenseForm: View {
         }
         .padding(.top, Space.s16)
         .presentationBackground(Color.canvas)
+        .task { // a new expense starts on the default payment (6.7); an edit keeps its own
+            if isAdding, let settings = settingsRow.first { (method, card) = settings.defaultPayment(from: cards) }
+        }
         .followsCategoryMerge($category) // a sync can merge it away mid-edit (6.5)
         // A full disk is the realistic cause; the error's own text means nothing to a user.
         .alert(failure == .delete ? (kind == .income ? Text("Couldn't Delete Income") : Text("Couldn't Delete Expense"))
