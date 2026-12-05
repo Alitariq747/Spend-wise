@@ -36,14 +36,14 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 3 Design kit and core screens | 17 | Nov 24 | 17 |
 | 4 Income | 6 | Nov 25 | 6 |
 | 5 Bills & Cards | 15 | Nov 28 | 13 |
-| 6 Free tier and first run | 13 | Nov 30 | 3 |
+| 6 Free tier and first run | 13 | Nov 30 | 4 |
 | 7 Everyday tools | 6 | Dec 1 | 0 |
 | 8 Fast logging | 11 | Dec 3 | 0 |
 | 9 Receipt scanning: dropped (D37) | 0 | — | — |
 | 10 Polish | 4 | Dec 4 | 0 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **99** | Freeze Dec 4, submit Dec 7 | **55** |
+| **Total** | **99** | Freeze Dec 4, submit Dec 7 | **56** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -601,12 +601,15 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
   - *Done when:* without Pro, Insights shows any month's breakdown and the Pro card, and its button opens the paywall; with Pro, every card shows as before, and buying swaps them in without a relaunch.
   - Built in 6.2a (33 lines). `InsightsView` drops 6.1's whole-screen gate and its `proState`: the month menu, the empty state and Spending by category show for everyone; the income card and `TrendSections` need `hasPro`, which stays false until entitlements load, so nothing Pro flashes. Without Pro, a Trends card (`SectionHeader` and a surface: "See your spending by week and day, your pace against your budget, and income against spending, with Pro." and Get Pro in `.secondary`) takes their place in a month with spending or income. In a scratch build on an in-memory store (Rs10,750 over four categories in December with Rs100,000 income and a Rs50,000 budget; Rs12,100 in November) with no Pro: December and November each showed their breakdown and the Trends card; January 2027 showed the empty state and no card; Get Pro opened the paywall. With Pro forced, December showed Income and spending, the breakdown and By week / By day as before, with no Trends card. The free state checked in dark, at the largest accessibility size (the sentence wraps, the card stays in the scroll view) and right to left. The real build was reinstalled after.
   - Not checked: buying in the paywall swapping the trends in live (needs Xcode with the StoreKit file; `hasPro` is published, as in 6.1).
-- [ ] **6.2b Category budgets in Pro** · ~60 lines · D45
+- [x] **6.2b Category budgets in Pro** · ~60 lines · D45
   - In `AddCategorySheet` and `CategoryEditSheet`, setting or changing a category's budget needs Pro. Without Pro, the budget field and its This month / Every month choice give way to one row: the category's current budget, if it has one, and a line that opens the paywall through `requirePro`.
   - Saving without Pro leaves the category's budget rows as they are; name, symbol and tone still save.
   - Budgets already set (from 2.3, or while Pro was active) keep showing and counting: Home's rings, the assignment line, Insights. The monthly budget (Home's budget sheet, onboarding) stays free.
   - Update CLAUDE.md.
   - *Done when:* without Pro, a new category saves with no budget and the budget row opens the paywall; a category with a budget keeps it on Home after its name is edited; with Pro, both sheets set budgets as before.
+  - Built in 6.2b (164 lines, about 85 of them the two sheets' budget sections re-indented under `if storeKit.hasPro` and the edit sheet's budget saving moved into `saveBudget(_:)`, unchanged). Only these two sheets write category budgets; everything else reads them through `budget(for:)`, so nothing else changed. New `CategoryBudgetProRow` (`Views/Home/`): a "Budget" heading, the saved budget ("Rs5,000 every month" or "Rs3,000 this month", from `budget(for:)` and whether the month has its own row), and Change budget with Pro, or Set a budget with Pro when there is none, in `.secondary`, opening the paywall through `requirePro`. Without Pro, `AddCategorySheet` creates the category with no budget and `CategoryEditSheet` saves name, symbol and tone only. In a scratch build on an in-memory store (Groceries Rs5,000 every month, Dining Rs3,000 this month, Transport none) with no Pro: the three edit sheets showed "Rs5,000 every month", "Rs3,000 this month" and Set a budget; Change budget opened the paywall; renaming Groceries to Food shop kept 5,000 every month, and Dining to Eating out kept its one 3,000 row; a new Pets saved with no budget. With Pro forced, Transport saved Rs2,000 every month and a new Gym Rs1,500 this month. The free row checked in dark, at the largest accessibility size and right to left. The real build was reinstalled after.
+  - Found: at accessibility sizes the old sheets' labels ("Category name") stay at a fixed 16 points while the new "Budget" heading grows. 10.1 restyles both sheets.
+  - Not checked: buying from this paywall turning the row into the field in place (needs Xcode with the StoreKit file; the sheet reads `hasPro`, which is published).
 - [ ] **6.3 Paywall, part 2: what it says** · ~100 lines
   - Change the paywall's text:
     - List Pro features only, as MASTER_PLAN §5 has them since D45, and only ones already built: spending trends, category budgets, card alerts, payoff plan, bills and subscriptions. Unlimited goals join in 7.3, CSV export in 7.5. "Light and dark appearance" and the other free items go.

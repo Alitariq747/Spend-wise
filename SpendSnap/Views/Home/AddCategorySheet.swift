@@ -16,6 +16,8 @@ struct AddCategorySheet: View {
     
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
+    @EnvironmentObject private var storeKit: StoreKitManager
+    @State private var showGoPro = false
     
     @Query(sort: Settings.oldestFirst) private var settingsRows: [Settings]
     
@@ -80,62 +82,70 @@ struct AddCategorySheet: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Budget (optional)")
-                        .font(.system(size: 16, weight: .regular))
-                    HStack {
-                        Text(verbatim: symbol)
-                            .font(.subheadline)
-                        TextField("200", text: $categoryBudget)
-                            .font(.subheadline)
-                            .keyboardType(.decimalPad)
-                            .focused($focusedField, equals: .budget)
+                // Setting or changing a category budget is Pro (D45).
+                if storeKit.hasPro {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Budget (optional)")
+                            .font(.system(size: 16, weight: .regular))
+                        HStack {
+                            Text(verbatim: symbol)
+                                .font(.subheadline)
+                            TextField("200", text: $categoryBudget)
+                                .font(.subheadline)
+                                .keyboardType(.decimalPad)
+                                .focused($focusedField, equals: .budget)
                            
-                    }
-                    .padding(.horizontal)
-                    .padding(.vertical, 14)
-                    .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Applies")
-                        .font(.system(size: 16, weight: .regular))
-                    HStack {
-                        Button {
-                            budgetScope = .thisMonth
-                        } label: {
-                            Text("This month")
-                                .font(budgetScope == .thisMonth ? .headline : .subheadline)
-                                .foregroundStyle(budgetScope == .thisMonth ? Color.indigo : Color(.systemGray2))
                         }
+                        .padding(.horizontal)
                         .padding(.vertical, 14)
-                        .frame(maxWidth: .infinity)
                         .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Applies")
+                            .font(.system(size: 16, weight: .regular))
+                        HStack {
+                            Button {
+                                budgetScope = .thisMonth
+                            } label: {
+                                Text("This month")
+                                    .font(budgetScope == .thisMonth ? .headline : .subheadline)
+                                    .foregroundStyle(budgetScope == .thisMonth ? Color.indigo : Color(.systemGray2))
+                            }
+                            .padding(.vertical, 14)
+                            .frame(maxWidth: .infinity)
+                            .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
                       
-                        Button {
-                            budgetScope = .everyMonth
-                        } label: {
-                            Text("All months")
-                                .font(budgetScope == .everyMonth ? .headline : .subheadline)
-                                .foregroundStyle(budgetScope == .everyMonth ? Color.indigo : Color(.systemGray2))
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
+                            Button {
+                                budgetScope = .everyMonth
+                            } label: {
+                                Text("All months")
+                                    .font(budgetScope == .everyMonth ? .headline : .subheadline)
+                                    .foregroundStyle(budgetScope == .everyMonth ? Color.indigo : Color(.systemGray2))
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 14)
+                            .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
                         
+                        }
+                   
+                   
                     }
-                   
-                   
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    CategoryBudgetProRow(current: nil) { upgrade() }
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
 
-                
                 SymbolPicker(symbol: $pickedSymbol, tone: $tone)
             }
         }
         .padding(12)
         .presentationDetents([.large])
+        .sheet(isPresented: $showGoPro) {
+            GoProSheet()
+                .presentationDetents([.large])
+        }
         .scrollDismissesKeyboard(.interactively)
         .interactiveDismissDisabled(focusedField != nil)
         .toolbar {
@@ -148,6 +158,10 @@ struct AddCategorySheet: View {
         }
     }
     
+    private func upgrade() {
+        Task { await storeKit.requirePro({}, otherwise: { showGoPro = true }) }
+    }
+
     /// The budget field's value: 0 when left empty (no budget), nil when it isn't a valid amount.
     private var enteredBudget: Decimal? {
         let text = categoryBudget.trimmingCharacters(in: .whitespaces)
@@ -162,9 +176,11 @@ struct AddCategorySheet: View {
     }
     
     private func saveCat() {
-        guard let budget = enteredBudget, !categoryName.trimmingCharacters(in: .whitespaces).isEmpty, categoryName.count <= 20 else {
+        // Without Pro the field isn't shown, and a new category has no budget (D45).
+        guard let entered = enteredBudget, !categoryName.trimmingCharacters(in: .whitespaces).isEmpty, categoryName.count <= 20 else {
             return
         }
+        let budget = storeKit.hasPro ? entered : .zero
         let category = CategoryEntity(name: categoryName, emoji: CategoryLook.emoji(forSymbol: pickedSymbol),
                                       monthlyBudget: budgetScope == .everyMonth ? budget : .zero, colorHex: tone.legacyHex)
         category.symbolName = pickedSymbol
@@ -183,4 +199,5 @@ struct AddCategorySheet: View {
 
 #Preview {
     AddCategorySheet(activeMonth: .now)
+        .environmentObject(StoreKitManager())
 }
