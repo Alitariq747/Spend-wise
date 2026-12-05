@@ -8,32 +8,36 @@
 import SwiftUI
 import StoreKit
 
-enum SubscriptionTier: String, CaseIterable, Identifiable {
+/// The three plans (6.2). Lifetime is a one-time purchase, not a subscription.
+enum ProPlan: String, CaseIterable, Identifiable {
     case monthly
     case yearly
-    
+    case lifetime
+
     var id: String { rawValue }
-    
-    var title: String {
+
+    var title: LocalizedStringResource {
         switch self {
-        case .monthly: return "Monthly"
-        case .yearly: return "Yearly"
+        case .monthly: "Monthly"
+        case .yearly: "Yearly"
+        case .lifetime: "Lifetime"
         }
     }
-    
+
+    /// For "$2.99/month" in the charge terms; Lifetime has no period.
     var period: String {
         switch self {
-        case .monthly: return "month"
-        case .yearly: return "year"
+        case .monthly: "month"
+        case .yearly: "year"
+        case .lifetime: ""
         }
     }
-    
+
     var productID: String {
         switch self {
-        case .monthly:
-            return SpendWiseProductIDs.monthly
-        case .yearly:
-            return SpendWiseProductIDs.yearly
+        case .monthly: SpendWiseProductIDs.monthly
+        case .yearly: SpendWiseProductIDs.yearly
+        case .lifetime: SpendWiseProductIDs.lifetime
         }
     }
 }
@@ -87,36 +91,104 @@ struct GoProSheet: View {
         case eligible
         case ineligible
         case noOffer
+        /// Lifetime is selected: no trial, nothing renews.
+        case oneTime
     }
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dynamicTypeSize) private var typeSize
     @EnvironmentObject private var storeKit: StoreKitManager
-    @State private var selectedTier: SubscriptionTier = .monthly
+    @State private var selectedTier: ProPlan = .yearly
     @State private var paywallMessage: String?
     @State private var trialEligibilityState: TrialEligibilityState = .checking
     
-    private func product(for tier: SubscriptionTier) -> Product? {
+    private func product(for tier: ProPlan) -> Product? {
         storeKit.products.first(where: { $0.id == tier.productID })
     }
-    
-    /// A tier is purchasable only when StoreKit returned a product *and* its
-    /// subscription terms, since a price may never be shown without them.
-    private func isAvailable(_ tier: SubscriptionTier) -> Bool {
-        product(for: tier)?.subscription != nil
+
+    /// A subscription is purchasable only when StoreKit returned a product *and*
+    /// its subscription terms, since a price may never be shown without them.
+    /// Lifetime has no terms beyond its price: it needs only its product.
+    private func isAvailable(_ tier: ProPlan) -> Bool {
+        guard let product = product(for: tier) else { return false }
+        return tier == .lifetime ? product.type == .nonConsumable : product.subscription != nil
     }
 
     /// The only source of a currency string in this view. Never falls back to a
     /// literal — an unavailable tier has no price to show.
-    private func displayPrice(for tier: SubscriptionTier) -> String? {
+    private func displayPrice(for tier: ProPlan) -> String? {
         guard isAvailable(tier) else { return nil }
         return product(for: tier)?.displayPrice
     }
 
-    private func pricePerPeriod(for tier: SubscriptionTier) -> String? {
+    private func pricePerPeriod(for tier: ProPlan) -> String? {
         guard let price = displayPrice(for: tier) else { return nil }
-        return "\(price)/\(tier.period)"
+        return tier == .lifetime ? price : "\(price)/\(tier.period)"
+    }
+
+    /// Yearly's "$1.67/mo · save 44%", from the live prices in the store's currency.
+    private var yearlyBadge: Text? {
+        guard isAvailable(.monthly), isAvailable(.yearly), let yearly = product(for: .yearly),
+              let badge = PlanSavings.yearly(monthly: product(for: .monthly)?.price, yearly: yearly.price)
+        else { return nil }
+        let perMonth = badge.perMonth.formatted(yearly.priceFormatStyle)
+        let saved = (Double(badge.percent) / 100).formatted(.percent)
+        return Text("\(perMonth)/mo · save \(saved)")
+    }
+
+    private func priceLine(for plan: ProPlan) -> Text {
+        guard let price = displayPrice(for: plan) else { return Text(verbatim: "—") }
+        switch plan {
+        case .monthly: return Text("\(price) a month")
+        case .yearly: return Text("\(price) a year")
+        case .lifetime: return Text("\(price) · One-time purchase")
+        }
+    }
+
+    /// One plan as a row: name, price, Yearly's badge, and a selected mark.
+    private func planRow(_ plan: ProPlan) -> some View {
+        let selected = selectedTier == plan
+        return Button {
+            guard !storeKit.isPurchasing else { return }
+            selectedTier = plan
+        } label: {
+            HStack(spacing: Space.s12) {
+                VStack(alignment: .leading, spacing: Space.s4) {
+                    Text(plan.title)
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(Color.ink)
+                    priceLine(for: plan)
+                        .font(.subheadline)
+                        .foregroundStyle(Color.inkSecondary)
+                    if plan == .yearly, let badge = yearlyBadge {
+                        badge
+                            .font(.smallLabel)
+                            .foregroundStyle(Color.juniper)
+                            .padding(.horizontal, Space.s8)
+                            .padding(.vertical, 2)
+                            // A capsule turns into a blob once the text wraps (as StatementPill).
+                            .background(Color.juniper.opacity(0.12),
+                                        in: typeSize.isAccessibilitySize ? AnyShape(.controlRect) : AnyShape(Capsule()))
+                    }
+                }
+                Spacer(minLength: 0)
+                Image(systemName: selected ? "checkmark.circle.fill" : "circle")
+                    .font(.title3)
+                    .foregroundStyle(selected ? Color.ink : Color.inkTertiary)
+                    .accessibilityHidden(true)
+            }
+            .padding(Space.s16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.surface, in: .controlRect)
+            .overlay(RoundedRectangle.controlRect.stroke(selected ? Color.ink : Color.hairline,
+                                                         lineWidth: selected ? 2 : 1))
+            .contentShape(.controlRect)
+        }
+        .buttonStyle(.pressable)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     private var isUnavailable: Bool {
@@ -126,7 +198,7 @@ struct GoProSheet: View {
     /// The trial length is read from the offer StoreKit actually returned, never
     /// hardcoded — a literal here would state terms App Store won't honor the
     /// moment the offer is changed in App Store Connect.
-    private func trialLength(for tier: SubscriptionTier) -> (count: Int, unit: String)? {
+    private func trialLength(for tier: ProPlan) -> (count: Int, unit: String)? {
         guard let offer = product(for: tier)?.subscription?.introductoryOffer,
               offer.paymentMode == .freeTrial else { return nil }
 
@@ -146,13 +218,13 @@ struct GoProSheet: View {
     }
 
     /// Compound-adjective form for headings: "14-day", "2-week".
-    private func trialDuration(for tier: SubscriptionTier) -> String? {
+    private func trialDuration(for tier: ProPlan) -> String? {
         guard let length = trialLength(for: tier) else { return nil }
         return "\(length.count)-\(length.unit)"
     }
 
     /// Noun-phrase form for sentences: "14 days", "2 weeks".
-    private func trialDurationPhrase(for tier: SubscriptionTier) -> String? {
+    private func trialDurationPhrase(for tier: ProPlan) -> String? {
         guard let length = trialLength(for: tier) else { return nil }
         let noun = length.count == 1 ? length.unit : "\(length.unit)s"
         return "\(length.count) \(noun)"
@@ -169,6 +241,8 @@ struct GoProSheet: View {
             return "\(duration) free trial"
         case .ineligible, .noOffer:
             return "Subscribe anytime"
+        case .oneTime:
+            return String(localized: "One-time purchase")
         }
     }
 
@@ -183,6 +257,8 @@ struct GoProSheet: View {
             return "Subscribe to \(AppInfo.proName)"
         case .ineligible, .noOffer:
             return "Subscribe to \(AppInfo.proName)"
+        case .oneTime:
+            return String(localized: "Get \(AppInfo.proName)")
         }
     }
 
@@ -203,6 +279,8 @@ struct GoProSheet: View {
             return "Nothing due today. After \(phrase), you'll be charged \(price), auto-renewing unless canceled."
         case .ineligible, .noOffer:
             return "\(price), auto-renewing. Cancel anytime in App Store settings."
+        case .oneTime:
+            return String(localized: "\(price), paid once. Nothing renews.")
         }
     }
 
@@ -210,7 +288,7 @@ struct GoProSheet: View {
         switch trialEligibilityState {
         case .checking, .unavailable:
             return .gray
-        case .eligible:
+        case .eligible, .oneTime:
             return .green
         case .ineligible, .noOffer:
             return .orange
@@ -285,6 +363,14 @@ struct GoProSheet: View {
     private func refreshTrialEligibilityState() async {
         await MainActor.run {
             trialEligibilityState = .checking
+        }
+
+        if selectedTier == .lifetime {
+            let available = isAvailable(.lifetime)
+            await MainActor.run {
+                trialEligibilityState = available ? .oneTime : .unavailable
+            }
+            return
         }
 
         guard let subscription = product(for: selectedTier)?.subscription else {
@@ -452,30 +538,11 @@ struct GoProSheet: View {
             .frame(maxWidth: 260, alignment: .leading)
             .frame(maxWidth: .infinity, alignment: .center)
 
-            // VStack for monthly
-            HStack(spacing: 8) {
-                ForEach(SubscriptionTier.allCases) { sub in
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(verbatim: "\(sub.title) Subscription")
-                            .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(.secondary)
-                        
-                        Text(verbatim: displayPrice(for: sub).map { "\($0) / \(sub.period)" } ?? "—")
-                            .font(.system(size: 12, weight: .bold))
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.leading, 8)
-                    .padding(.vertical, 14)
-                    .background(Color(.systemGray6), in: RoundedRectangle(cornerRadius: 12))
-                    .overlay(RoundedRectangle(cornerRadius: 12).stroke(selectedTier == sub ? Color.gray : Color.gray.opacity(0.05), lineWidth: selectedTier == sub ? 2 : 1))
-                    .onTapGesture {
-                        guard !storeKit.isPurchasing else { return }
-                        selectedTier = sub
-                    }
+            VStack(spacing: Space.s8) {
+                ForEach(ProPlan.allCases) { plan in
+                    planRow(plan)
                 }
-                
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
             purchaseDisclosureSection
 
 

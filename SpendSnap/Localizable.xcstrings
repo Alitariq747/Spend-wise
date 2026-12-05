@@ -4,6 +4,9 @@
     "" : {
 
     },
+    "%@ a month" : {
+
+    },
     "%@ a year" : {
       "comment" : "Subscriptions' yearly total, such as Rs6,000 a year"
     },
@@ -51,11 +54,27 @@
     "%@ spent" : {
 
     },
+    "%@ · One-time purchase" : {
+
+    },
     "%@, close to the limit" : {
 
     },
     "%@, over budget" : {
 
+    },
+    "%@, paid once. Nothing renews." : {
+
+    },
+    "%@/mo · save %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@/mo · save %2$@"
+          }
+        }
+      }
     },
     "%lld days before" : {
 
@@ -577,6 +596,9 @@
     "General" : {
 
     },
+    "Get %@" : {
+
+    },
     "Get Pro" : {
 
     },
@@ -784,6 +806,9 @@
 
     },
     "On" : {
+
+    },
+    "One-time purchase" : {
 
     },
     "Only for %@." : {
