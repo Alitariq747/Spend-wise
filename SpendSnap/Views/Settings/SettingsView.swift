@@ -199,7 +199,8 @@ struct SettingsView: View {
             Text("This permanently removes your expenses, income, categories, budgets, cards, bills and savings goals from this device — and from your other devices once iCloud finishes syncing. Your currency, appearance, and reminder preferences are kept. This can't be undone.")
         }
         .alert("Restore Purchases", isPresented: $showRestoreAlert) {
-            Button("OK", role: .cancel) { }
+            // After a restore, permission is asked once this alert has gone (6.10a).
+            Button("OK", role: .cancel) { if storeKit.hasPro { NotificationScheduler.askAfterProStarts(in: modelContext) } }
         } message: {
             Text(restoreAlertMessage)
         }

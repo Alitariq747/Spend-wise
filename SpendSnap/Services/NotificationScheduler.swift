@@ -183,6 +183,22 @@ enum NotificationScheduler {
 
     // MARK: Permission
 
+    /// Right after a purchase or restore (6.10a): asks for permission when Pro
+    /// has something to alert about here, a card with Card Alerts on or a bill
+    /// with a reminder. Cards added in onboarding and bills synced from another
+    /// device were never asked for; once decided, the system doesn't ask again.
+    @MainActor
+    static func askAfterProStarts(in context: ModelContext) {
+        let key = CardAlertPlan.Lead.enabledKey // read as @AppStorage reads it, on by default
+        let cardAlertsOn = UserDefaults.standard.object(forKey: key) == nil || UserDefaults.standard.bool(forKey: key)
+        let hasCard = cardAlertsOn && ((try? context.fetchCount(FetchDescriptor<CreditCard>())) ?? 0) > 0
+        let hasReminder = ((try? context.fetch(FetchDescriptor<RecurringRule>())) ?? []).contains {
+            $0.isActive && $0.kind == .expense && BillAlertPlan.choices.contains($0.reminderDays ?? 0)
+        }
+        guard hasCard || hasReminder else { return }
+        requestAuthorizationIfNeeded(onDenied: nil, then: requestReschedule)
+    }
+
     /// Runs `schedule` once notifications are allowed, asking first if the user
     /// hasn't been asked yet. Calls `onDenied` instead when they are turned off.
     static func requestAuthorizationIfNeeded(onDenied: (() -> Void)?, then schedule: @escaping () -> Void) {

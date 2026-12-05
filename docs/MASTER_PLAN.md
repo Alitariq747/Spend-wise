@@ -165,7 +165,7 @@ Each item has a **Done when** line. Tick the boxes as items land.
 - [x] **Paywall rework** per §5. Done 2026-12-05 in BUILD_ORDER 6.2 (plans and the yearly saving) and 6.3 (Pro list, free-forever line, trial timeline).
 - [x] **Default categories on first run.** Seed from the existing `Category` enum plus "Other", using the `hasSeededDefaultCategories` flag. Done 2026-12-05 in BUILD_ORDER 6.4 (seeding after onboarding) and 6.5 (duplicate merge). It must be idempotent across synced devices.
   - *Done when:* a new user can log their first expense with zero setup, and two devices don't produce duplicate categories.
-- [ ] **Onboarding setup.** Ask for currency (default from `Locale.current.currency` if supported), monthly budget, default payment method, and optionally the first card (statement and due day). Then show "Your plan is ready" and the paywall.
+- [x] **Onboarding setup.** Ask for currency (default from `Locale.current.currency` if supported), monthly budget, default payment method, and optionally the first card (statement and due day). Then show "Your plan is ready" and the paywall. Done 2026-12-05 in BUILD_ORDER 6.8–6.10; the default payment is the first card's "Use for new expenses" switch.
   - *Done when:* the steps can be skipped, and values persist to `Settings` and the models.
 - [x] **Money formatting everywhere.** Use `.formatted(.currency(code:))` and drop raw `"\(symbol)\(amount)"` interpolation.
   - *Done when:* amounts show thousands separators and correct decimals, and Arabic-locale numerals render correctly.

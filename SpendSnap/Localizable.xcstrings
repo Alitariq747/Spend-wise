@@ -161,6 +161,9 @@
     "Add a category to see where your money goes." : {
 
     },
+    "Add a credit card" : {
+
+    },
     "Add a merchant or note" : {
 
     },
@@ -318,6 +321,9 @@
 
     },
     "Card alerts" : {
+
+    },
+    "Card name" : {
 
     },
     "Card payments and bills show up on Home before they’re due." : {
@@ -532,6 +538,12 @@
         }
       }
     },
+    "Due day" : {
+
+    },
+    "Due day %lld" : {
+
+    },
     "Due in %lld days" : {
 
     },
@@ -544,6 +556,9 @@
           }
         }
       }
+    },
+    "Due the month after the statement." : {
+
     },
     "Due today" : {
 
@@ -702,6 +717,9 @@
       "comment" : "A default category: doctors, pharmacy."
     },
     "Heart" : {
+
+    },
+    "Here’s what you set up. You can change any of it later." : {
 
     },
     "House" : {
@@ -878,6 +896,9 @@
     "New category" : {
 
     },
+    "New expenses" : {
+
+    },
     "Next" : {
 
     },
@@ -912,6 +933,9 @@
 
     },
     "Not now" : {
+
+    },
+    "Not set" : {
 
     },
     "Nothing due" : {
@@ -1158,6 +1182,9 @@
     "See what’s left this month, and whether you’re spending faster than an even pace." : {
 
     },
+    "See when its statement closes and when it’s due. You can add more on Bills & Cards." : {
+
+    },
     "See when this card will be paid off, and what it costs in interest." : {
 
     },
@@ -1233,6 +1260,9 @@
     "Spent: %@" : {
 
     },
+    "Start tracking" : {
+
+    },
     "Starts %@" : {
 
     },
@@ -1248,6 +1278,22 @@
     },
     "Statement closes tomorrow: %@ this cycle." : {
 
+    },
+    "Statement day" : {
+
+    },
+    "Statement day %lld" : {
+
+    },
+    "Statement on day %lld, due on day %lld." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Statement on day %1$lld, due on day %2$lld."
+          }
+        }
+      }
     },
     "Statement payment" : {
 
@@ -1385,6 +1431,9 @@
     "Upgrade" : {
 
     },
+    "Use for new expenses" : {
+
+    },
     "Utilities" : {
       "comment" : "A default category: electricity, gas, water, internet."
     },
@@ -1470,6 +1519,9 @@
 
     },
     "Your expenses, income, categories, budgets, cards, bills and savings goals have been removed. If iCloud sync is on, your other devices will update the next time they sync." : {
+
+    },
+    "Your plan is ready" : {
 
     },
     "Your whole budget is assigned." : {

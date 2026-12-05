@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// The setup steps after the intro (6.9). Nothing is saved until onboarding completes.
-enum SetupStep { case currency, budget }
+/// The setup steps after the intro (6.9, 6.10). Nothing is saved until onboarding completes.
+enum SetupStep { case currency, budget, card, ready }
 
 /// A setup page: Back and an optional Skip, a title and a sentence, the
 /// step's content, and its controls pinned at the bottom.
@@ -45,6 +45,7 @@ struct SetupPage<Content: View, Footer: View>: View {
                 }
             }
             .scrollBounceBehavior(.basedOnSize)
+            .scrollDismissesKeyboard(.interactively)
             footer.fixedSize(horizontal: false, vertical: true) // its full height; the scroll view takes the rest
         }
         .padding(.horizontal, Space.margin)

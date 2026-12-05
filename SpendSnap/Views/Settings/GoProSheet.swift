@@ -95,6 +95,7 @@ struct GoProSheet: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.dynamicTypeSize) private var typeSize
     @EnvironmentObject private var storeKit: StoreKitManager
+    @Environment(\.modelContext) private var modelContext
     @State private var selectedTier: ProPlan = .yearly
     @State private var paywallMessage: String?
     /// StoreKit's answer to "can this account still have the free trial?", asked
@@ -458,6 +459,7 @@ struct GoProSheet: View {
             case .success(_):
                 paywallMessage = nil
                 dismiss()
+                NotificationScheduler.askAfterProStarts(in: modelContext) // 6.10a
             case .pending:
                 paywallMessage = "Purchase is pending approval."
             case .userCancelled:
@@ -508,6 +510,7 @@ struct GoProSheet: View {
                 paywallMessage = "Subscription restored successfully."
                 try? await Task.sleep(for: .seconds(1.2))
                 dismiss()
+                NotificationScheduler.askAfterProStarts(in: modelContext)
 
             case .nothingToRestore:
                 paywallMessage = "No active subscription found to restore."
