@@ -133,11 +133,12 @@ private extension View {
     /// Days 1, 8, 15, 22 (where the week ranges start; 29 is cut off in a 30-day month); short amounts ("10K")
     /// trailing, in the locale's digits; hairline grid. Axis text stops at the largest standard size: the chart can't grow.
     func trendAxes() -> some View {
-        chartXAxis { AxisMarks(values: [1, 8, 15, 22]) { AxisValueLabel().font(.caption2).foregroundStyle(Color.inkSecondary) } }
+        let hidden = AmountPrivacy.shared.hidden // read while drawing, so the chart follows the eye (7.2a)
+        return chartXAxis { AxisMarks(values: [1, 8, 15, 22]) { AxisValueLabel().font(.caption2).foregroundStyle(Color.inkSecondary) } }
         .chartYAxis {
             AxisMarks(position: .trailing) { value in
                 AxisGridLine().foregroundStyle(Color.hairline)
-                AxisValueLabel { if let amount = value.as(Double.self) { Text(amount, format: .number.notation(.compactName)) } }
+                AxisValueLabel { if !hidden, let amount = value.as(Double.self) { Text(amount, format: .number.notation(.compactName)) } }
                 .font(.caption2).foregroundStyle(Color.inkSecondary)
             }
         }

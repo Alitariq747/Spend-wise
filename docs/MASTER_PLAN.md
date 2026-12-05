@@ -280,7 +280,7 @@ Dropped from 2.4 on 2026-11-22; the reasons are in D37. The section number stays
   - The toggle's footnote says that widgets and Siri answers still show amounts.
   - Add `NSFaceIDUsageDescription`.
   - *Done when:* with the lock on, nothing is visible before authentication on cold launch and after backgrounding; a cancelled or failed check leaves the app locked; a device with no passcode can't turn the lock on.
-- [ ] **Hide amounts (D42, free).** The eye button on Home hides every amount in the app, per device.
+- [x] **Hide amounts (D42, free).** Done 2026-12-06 in BUILD_ORDER 7.2a. The eye button on Home hides every amount in the app, per device.
   - *Done when:* with amounts hidden, no screen shows a figure, the setting survives a relaunch, and the eye button's VoiceOver label says whether amounts are hidden.
 
 ### 6.9 Fixes found in the code audit (2026-11-11)

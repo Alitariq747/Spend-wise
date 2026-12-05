@@ -86,6 +86,6 @@ struct AmountDisplay: View {
         .minimumScaleFactor(0.4)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(label)
-        .accessibilityValue(percent ? (value / 100).formatted(.percent) : Money.format(value, code: code))
+        .accessibilityValue(percent ? (value / 100).formatted(.percent) : Money.format(value, code: code, hideable: false)) // being typed: shown (7.2a)
     }
 }

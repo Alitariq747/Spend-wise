@@ -10,12 +10,21 @@ import Foundation
 
 enum Money {
 
+    /// Set by the app to hide amounts (7.2a); the widgets leave it, so they
+    /// always show them.
+    static var isHidden: () -> Bool = { false }
+    /// What a hidden amount shows: no digits and no symbol.
+    static let hiddenText = "•••"
+
     /// An amount as the user's locale writes money, with the app's own symbol
     /// for `code` (`Rs`, not `PKR`): grouping, decimal mark, numerals and the
     /// symbol's position all follow the locale. Whole amounts drop the
     /// decimals (`₨1,250`); others show at least two (`$12.50`, `₨0.50`,
     /// `¥1,250.50`), or three for three-decimal currencies (`KD 1.250`).
-    static func format(_ amount: Decimal, code: String, locale: Locale = .current) -> String {
+    /// `hideable: false` is for amounts that show while hidden: the one being
+    /// typed, and notifications, which like widgets are left alone (D42).
+    static func format(_ amount: Decimal, code: String, locale: Locale = .current, hideable: Bool = true) -> String {
+        if hideable, isHidden() { return hiddenText }
         let formatter = formatter(code: code, locale: locale, whole: isWhole(amount))
         return formatter.string(from: amount as NSDecimalNumber) ?? "\(amount)"
     }

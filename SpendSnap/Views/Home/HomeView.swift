@@ -112,7 +112,10 @@ struct HomeView: View {
                 header {
                     MonthTitleMenu(month: $selectedMonth, earliest: earliestMonth)
                     if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
-                    IconButton("Settings", systemImage: "gearshape") { showSettings = true }
+                    HStack(spacing: Space.s8) {
+                        HideAmountsButton() // 7.2a
+                        IconButton("Settings", systemImage: "gearshape") { showSettings = true }
+                    }
                 }
 
                 HomeHeadline(budget: budgetForMonth, spent: spentThisMonth, month: selectedMonth,

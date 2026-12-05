@@ -86,7 +86,8 @@ struct HomeFigure: View {
 extension Money {
     /// Money in, with a plus sign before the amount ("+Rs150,000").
     static func signed(_ amount: Decimal, code: String) -> String {
-        String(localized: "+\(format(amount, code: code))",
+        if isHidden() { return hiddenText } // no "+" either (7.2a)
+        return String(localized: "+\(format(amount, code: code))",
                comment: "Money in (income, or a positive net): a plus sign before the amount.")
     }
 }

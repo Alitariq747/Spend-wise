@@ -37,13 +37,13 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 4 Income | 6 | Nov 25 | 6 |
 | 5 Bills & Cards | 15 | Nov 28 | 15 |
 | 6 Free tier and first run | 14 | Nov 30 | 14 |
-| 7 Everyday tools | 6 | Dec 1 | 2 |
+| 7 Everyday tools | 6 | Dec 1 | 3 |
 | 8 Fast logging | 11 | Dec 3 | 0 |
 | 9 Receipt scanning: dropped (D37) | 0 | — | — |
 | 10 Polish | 4 | Dec 4 | 0 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **100** | Freeze Dec 4, submit Dec 7 | **70** |
+| **Total** | **100** | Freeze Dec 4, submit Dec 7 | **71** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -713,9 +713,13 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
   - Built in 7.2 (90 lines, over the ~65 planned: the shared `Method` and the section note). `AppLock.Method` (`.faceID`, `.touchID`, `.passcode`, `.none`) from `LAContext`, biometrics only when enrolled and allowed; `AppLock.authenticate(reason:)`, used by unlocking and the switch; 7.1's no-passcode check now goes through `Method`, so the switch and the lock agree. Settings' Security section sits between Preferences and Bills & alerts, styled like the Card Alerts switch; `section(_:footer:rows:)` gains a note under the card ("Widgets and Siri still show amounts.", or the passcode note). The switch shows on while the check runs, and back off on a cancel. Settings re-reads the method on every return to the app, and turns the stored setting off if the passcode has gone.
   - Checked in the simulator: "Require Face ID" with Face ID enrolled; turning it on asked Face ID, a cancel put it back to off, a match kept it on and stored `appLock.enabled` true; the next return from the background locked. With the lock up, the Mac accessibility tree held only "SpendWise is locked" and Unlock, nothing from Settings behind it (7.1's VoiceOver point). Turning it off didn't ask, stored false, and the next return didn't lock. Removing Face ID while in the background renamed it "Require Passcode" on return. The Done when, in a scratch copy whose `Method` reports no passcode (this simulator always counts as having one): no switch, "Require Passcode · Needs a passcode" and "Set a passcode in iPhone Settings to lock the app."; with the lock stored on, a launch opened Home at once and stored it off (7.1's unchecked path). Light mode, right to left and the largest accessibility size: the switch mirrors, titles wrap, the no-passcode value stacks under its title.
   - Not checked: iOS's Face ID permission question (the simulator never showed it in 7.1 or 7.2), Touch ID, and a real phone.
-- [ ] **7.2a Hide amounts** · ~70 lines · D42, free
+- [x] **7.2a Hide amounts** · ~70 lines · D42, free
   - The eye button at the top right of Home, next to Settings, toggles a per-device setting. While it's on, `MoneyText` and `Money.format` callers on screen show ••• instead of figures, and progress bars and rings stay as they are. The button's symbol changes between `eye` and `eye.slash`, and its VoiceOver label says which state it's in. Widgets and Siri are unchanged.
   - *Done when:* with amounts hidden, Home, History, Bills & Cards, Insights and the forms show no figure, and the setting survives a relaunch.
+  - Decided 2026-12-06: the amount being typed or edited stays visible (on screen and for VoiceOver), as nobody can enter what they can't see; a form's other figures hide. Notifications keep their amounts, like widgets and Siri (D42 leaves system surfaces alone). A hidden amount is `•••` alone, with no currency symbol and no `+`.
+  - Built in 7.2a (63 lines). `Services/AmountPrivacy.swift`: an `@Observable` `AmountPrivacy.shared.hidden`, stored per device under `amountsHidden`; `connect()` at launch points `Money.isHidden` at it. `Money.format(_:code:hideable:)` returns `Money.hiddenText` when hidden; `Money.signed` too. A view that reads an observable value while drawing is redrawn when it changes, so the ~70 call sites follow the eye without each watching the setting (`Money.swift` stays Foundation-only; the widget process never connects it). `hideable: false`: the notification texts and `AmountKeypad`'s spoken value. Insights' trend axes hide their compact numbers. `Views/Home/HideAmountsButton.swift`: `eye` / `eye.slash` beside Settings, a toggle for VoiceOver ("Hide amounts", on or off), cross-fading the amounts. Every call site was checked to format while drawing, none stores a formatted string.
+  - Checked in the simulator: tapping the eye hid every figure on Home (headline, "about ••• a day", left of, today, this week, "••• not assigned") while the bar and its pace mark stayed; History's rows and day total; every card on Bills & Cards ("Overdue · •••", limits); the card detail (statement total, limit, rows); the statement payment form's "Total •••" with the typed amount still shown; Insights' donut total and legend, percentages kept. With Pro forced in a scratch copy, the day and pace charts' axes went from 3K and 75K to none, while Insights was already on screen. Home's own body never reads the flag, yet its headline and grid changed, and History opened before the tap showed amounts on return: the observation drives it. Hidden after a relaunch, with `eye.slash`; `amountsHidden` stored. The accessibility tree reads the button as a switch, "Hide amounts". The largest accessibility size, right to left: the eye and Settings sit together under the month, mirrored.
+  - Not checked: widgets and a notification while hidden (both by construction: the widget process never connects the flag, and the scheduler passes `hideable: false`), VoiceOver speaking on or off on a phone.
 - [ ] **7.3 Savings goals, part 1** · ~130 lines · D19, D24
   - A Goals section on Home, and a sheet to create a goal: name, symbol (the 3.4b picker), target and optional date.
   - A free user's second goal opens the paywall. A lapsed subscriber keeps their existing goals.
@@ -732,6 +736,7 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
 - [ ] **7.5 CSV export** · ~110 lines · Pro · file builder ⇄ · ✂
   - Columns: ISO date, type, amount, currency code, merchant, category, method, card. Quoting follows RFC 4180, and decimals use `.` whatever the locale. Shared from Settings → Data.
   - Add "CSV export" to the paywall's Pro list (D45).
+  - Amounts in the file use `Money.format(…, hideable: false)` or plain decimals, never what's on screen, so a file exported while amounts are hidden (7.2a) still has them.
   - *Done when:* a harness checks quotes, commas and line breaks inside merchant names, and an exported file opens correctly in Numbers.
 
 ## Phase 8 — Fast logging (Siri, Shortcuts, Control Center, Lock Screen)

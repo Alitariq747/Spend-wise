@@ -101,6 +101,10 @@ struct SpendSnapApp: App {
     @StateObject private var storeKit = StoreKitManager()
     @StateObject private var appLock = AppLock() // 7.1
 
+    init() {
+        AmountPrivacy.connect() // 7.2a
+    }
+
     var body: some Scene {
         WindowGroup {
             #if DEBUG

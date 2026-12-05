@@ -139,14 +139,14 @@ enum NotificationScheduler {
 
     private static func cardAlertBody(_ alert: CardAlertPlan.Alert, code: String) -> String {
         guard alert.kind == .due else {
-            return String(localized: "Statement closes tomorrow: \(Money.format(alert.amount, code: code)) this cycle.")
+            return String(localized: "Statement closes tomorrow: \(Money.format(alert.amount, code: code, hideable: false)) this cycle.")
         }
         return dueBody(alert.amount, daysBefore: alert.daysBefore, on: alert.date, code: code)
     }
 
     /// "Rs970 due tomorrow." or "Rs970 due in 3 days, on 7 Dec.", for cards and bills.
     private static func dueBody(_ amount: Decimal, daysBefore: Int, on date: Date, code: String) -> String {
-        let amount = Money.format(amount, code: code)
+        let amount = Money.format(amount, code: code, hideable: false) // notifications keep amounts (D42)
         if daysBefore == 1 { return String(localized: "\(amount) due tomorrow.") }
         let day = date.formatted(.dateTime.day().month(.abbreviated))
         return String(localized: "\(amount) due in \(daysBefore) days, on \(day).")

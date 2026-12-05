@@ -728,6 +728,9 @@
     "Here’s what you set up. You can change any of it later." : {
 
     },
+    "Hide amounts" : {
+
+    },
     "House" : {
 
     },
@@ -966,6 +969,9 @@
 
     },
     "OK" : {
+
+    },
+    "Off" : {
 
     },
     "On" : {
