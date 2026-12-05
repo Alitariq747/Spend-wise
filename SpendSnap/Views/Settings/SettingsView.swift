@@ -35,6 +35,7 @@ struct SettingsView: View {
     @State private var showGoProSheet: Bool = false
     @State private var showDeleteConfirmation: Bool = false
     @State private var showWidgetInfoSheet: Bool = false
+    @State private var showExportSheet = false
     @State private var showRestoreAlert: Bool = false
     @State private var restoreAlertMessage: String = ""
     @State private var showDeleteResultAlert: Bool = false
@@ -197,6 +198,10 @@ struct SettingsView: View {
         }
         .sheet(isPresented: $showWidgetInfoSheet) {
             WidgetInfoSheet()
+        }
+        .sheet(isPresented: $showExportSheet) {
+            ExportSheet()
+                .presentationDetents([.medium, .large])
         }
         .confirmationDialog("Delete All Data?", isPresented: $showDeleteConfirmation, titleVisibility: .visible) {
             Button("Delete", role: .destructive) { deleteAllSyncedData() }
@@ -376,7 +381,11 @@ struct SettingsView: View {
                 withAnimation { showICloudToast = true }
             }
         }
-        // 7.5 adds CSV export here, above the destructive row.
+        SettingsDivider()
+        // Pro (D46); the sheet only opens once Pro is confirmed.
+        SettingsRow(title: Text("Export Data"), value: hasPro ? nil : Text("Pro")) {
+            Task { await storeKit.requirePro({ showExportSheet = true }, otherwise: { showGoProSheet = true }) }
+        }
         SettingsDivider()
         SettingsRow(title: Text("Delete All Data"), trailing: .none, destructive: true) {
             showDeleteConfirmation = true

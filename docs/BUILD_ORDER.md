@@ -2,7 +2,7 @@
 
 > [MASTER_PLAN.md](MASTER_PLAN.md) says **what** ships in 2.4. This file says **in what order** we build it, as small numbered steps done one at a time.
 > Created 2026-11-18. It replaces the week-by-week table in MASTER_PLAN §7, whose dates are stale: no 2.4 code had landed by Nov 18.
-> On 2026-11-22, D36 and D37 dropped Spanish and receipt scanning: step 11.6 and all of Phase 9 are gone, leaving 85 steps. On 2026-11-24, step 1.4 (CloudKit schema in Development) was added, making 86, and step 11.7 (month labels on the Islamic calendar), making 87. On 2026-11-25, step 2.5a (one budget row per month) was added, making 88. On 2026-11-27, the design work (D38–D41) added steps 3.4a and 3.4b (category symbols) and split 3.5 into 3.5a and 3.5b (the keypad), and D42 added step 7.2a (hide amounts), making 92. On 2026-12-01, step 3.5c (Save in the expense form's header) was added, making 93, and step 3.9a (the Categories screen), making 94. On 2026-12-02, step 4.4 was split into 4.4a–4.4c (about 380 lines, not 130), making 96. Later that day, step 5.2 was split into 5.2a and 5.2b (about 250 lines, not 120), making 97. On 2026-12-05, D45 added steps 6.2a (Insights split) and 6.2b (category budgets in Pro), making 99. Later that day, step 6.10a (notification permission when Pro starts) was added, making 100. On 2026-12-06, step 7.4a (goals on the income card) was added, making 101.
+> On 2026-11-22, D36 and D37 dropped Spanish and receipt scanning: step 11.6 and all of Phase 9 are gone, leaving 85 steps. On 2026-11-24, step 1.4 (CloudKit schema in Development) was added, making 86, and step 11.7 (month labels on the Islamic calendar), making 87. On 2026-11-25, step 2.5a (one budget row per month) was added, making 88. On 2026-11-27, the design work (D38–D41) added steps 3.4a and 3.4b (category symbols) and split 3.5 into 3.5a and 3.5b (the keypad), and D42 added step 7.2a (hide amounts), making 92. On 2026-12-01, step 3.5c (Save in the expense form's header) was added, making 93, and step 3.9a (the Categories screen), making 94. On 2026-12-02, step 4.4 was split into 4.4a–4.4c (about 380 lines, not 130), making 96. Later that day, step 5.2 was split into 5.2a and 5.2b (about 250 lines, not 120), making 97. On 2026-12-05, D45 added steps 6.2a (Insights split) and 6.2b (category budgets in Pro), making 99. Later that day, step 6.10a (notification permission when Pro starts) was added, making 100. On 2026-12-06, step 7.4a (goals on the income card) was added, making 101. Later that day, D46 added a PDF statement and a period to export, and 7.5 was split into 7.5a (sheet and CSV) and 7.5b (PDF), making 102.
 > Tick a step when it lands. The rules for step size and workflow are in [CLAUDE.md → Working in steps](../CLAUDE.md#working-in-steps).
 
 **Contents:** How a step works · Status board · Decisions this order builds on · Phases 0–12 · Ahmad's track · Slip order · Schedule check
@@ -37,13 +37,13 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 4 Income | 6 | Nov 25 | 6 |
 | 5 Bills & Cards | 15 | Nov 28 | 15 |
 | 6 Free tier and first run | 14 | Nov 30 | 14 |
-| 7 Everyday tools | 7 | Dec 1 | 6 |
+| 7 Everyday tools | 8 | Dec 1 | 7 |
 | 8 Fast logging | 11 | Dec 3 | 0 |
 | 9 Receipt scanning: dropped (D37) | 0 | — | — |
 | 10 Polish | 4 | Dec 4 | 0 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **101** | Freeze Dec 4, submit Dec 7 | **74** |
+| **Total** | **102** | Freeze Dec 4, submit Dec 7 | **75** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -750,11 +750,22 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
   - Built in 7.4a (30 lines). `GoalContribution.net(forMonth:in:)` in `Models/SavingsGoal.swift` fetches by date from `MonthUtil.date(fromKey:)` to a month later (the same local month boundary `monthKey` uses). `IncomeSpendingCard` takes `goals` and puts the sentence under the kept one, in the same style. `InsightsView` fetches it in `fetchIncome()`, so on appear, month change, the add sheet closing and any save, and zeroes it on Delete all data.
   - Checked in a scratch build (Pro forced, QA income of Rs150,000 in September to December, a QA goal with entries): December read "You've put Rs62,700 into your goals." (10,000 + 5,000 − 3,000, a 700 entry at exactly 00:00 on 1 December, and 50,000 on the Umrah goal already in the store), as sqlite's December sum; November "Rs2,000" from an entry at 23:30 on 30 November; October "You've taken Rs1,500 out of your goals."; September no sentence. December's Income · Spent · Net matched Home's row (+Rs150,000 · Rs132 · +Rs149,868). Hidden amounts: "You've put ••• into your goals." The QA goal and income were deleted after; Umrah and its entry are untouched.
   - Not checked: the sentence at the largest text size (below the fold there; it wraps like the kept sentence above it), and right to left beyond the card's top.
-- [ ] **7.5 CSV export** · ~110 lines · Pro · file builder ⇄ · ✂
-  - Columns: ISO date, type, amount, currency code, merchant, category, method, card. Quoting follows RFC 4180, and decimals use `.` whatever the locale. Shared from Settings → Data.
-  - Add "CSV export" to the paywall's Pro list (D45).
-  - Amounts in the file use `Money.format(…, hideable: false)` or plain decimals, never what's on screen, so a file exported while amounts are hidden (7.2a) still has them.
-  - *Done when:* a harness checks quotes, commas and line breaks inside merchant names, and an exported file opens correctly in Numbers.
+- [x] **7.5a Export sheet and CSV** · ~200 lines · Pro · D46 · builders ⇄ · ✂
+  - Foundation only, in `Services/ExportFile.swift`: `ExportPeriod` (This month, Last month, This year, All time and Custom (from, to)), each turned into `[start, end)` on the calendar passed in (`MonthUtil.gregorian`); Custom runs from the start of From to the start of the day after To, so To's whole day counts; All time has no bounds.
+  - `CSVExport`: a `Row` of plain values (date, type, amount, currency, merchant, category, method, card) and `file(_:)`. Columns `Date,Type,Amount,Currency,Merchant,Category,Method,Card`, in English, with `expense`/`income` and `cash`/`card` (D46). Dates are `yyyy-MM-dd` on a Gregorian `en_US_POSIX` formatter; amounts are `NSDecimalNumber.stringValue`, so `.` in any locale and never what's on screen (7.2a). A field is quoted when it holds `,`, `"`, a line break or a leading or trailing space, with `"` doubled (RFC 4180); lines end in CRLF; the file starts with a UTF-8 BOM so Excel reads Arabic. Text is written as the user typed it.
+  - Settings → Data gets "Export Data" above Delete All Data (where the `// 7.5` comment is); without Pro it opens the paywall through `requirePro`.
+  - `ExportSheet` (`Views/Settings/`), a kit sheet: `SheetHeader` with Close; Period as chips (`.chip(selected:)`), Custom adding From and To `DateChip`s (To never before From); a summary of the period ("142 entries", spent and income, through `Money.format`, so it follows the eye); and an Export button (`.primary`). A period with nothing in it shows a sentence instead of the button.
+  - Export fetches the period's `Expense` and `Income` rows by date, builds the file (income: note as merchant, its source's name as category, no method or card; the currency from `Settings.currencyCode`), writes `SpendWise 2026-09-01 to 2026-12-06.csv` (named with `AppInfo.name`) to the temporary folder, and opens the system share sheet.
+  - Add "CSV export" to the paywall's Pro list (`ProFeature`).
+  - *Done when:* a `swiftc` harness passes merchants with a comma, quotes, a line break, a leading space and Arabic text; `1250.5` under a German locale; an entry at 00:30 on the 1st with a Hijri system calendar; Last month in January; Custom including 23:59 on To and excluding 00:00 the day after; and an empty list giving the header alone. In the simulator, without Pro the row opens the paywall; with Pro each period's summary matches sqlite; a Custom export saved to Files opens in Numbers on the Mac with the tricky merchant names in one cell each and amounts as numbers; and a file exported with amounts hidden still has them.
+  - Built in 7.5a (267 lines, over the 200 limit; estimated at 200 once the builders and the sheet were one step, and counted only after the check). `Services/ExportFile.swift` (Foundation only) holds `ExportPeriod.range(now:from:to:calendar:)` and `CSVExport` (`Row`, `file`, `field`, `number`, `day`, `fileName`). `Views/Settings/ExportSheet.swift` keeps the period's rows as plain `CSVExport.Row` values, never models, so "Delete all data" has nothing to clear there; it refetches on appear and on every change of period or date. Export is a `ShareLink` (the HIG's activity views page: "Use the Share button to display an activity view"), labelled Export with the share symbol, whose `Transferable` writes the file only when the share sheet asks for it; no UIKit wrapper. The chip row runs to the sheet's edges and scrolls the chosen chip into view. Settings → Data shows "Pro" on the row without Pro. Paywall: "CSV export", "Any period's expenses and income, as a spreadsheet file." "%lld entries" has an English plural.
+  - Checked: the `swiftc` harness passes 29 cases, both in the default locale and with `-AppleLocale de_DE@calendar=islamic-umalqura -AppleLanguages (de)` (`1250.5` stays as is; 00:30 on 1 December is `2026-12-01`). In a scratch build (Pro forced, Data first in Settings, five QA expenses at Rs1,250.50 with a comma, quotes, a line break, a leading space and Arabic, and a QA salary of Rs150,000): without Pro the row opened the paywall, whose list has "CSV export"; with Pro, This month (8 entries, Rs6,384.50), Last month (8, Rs36,200.25), This year and All time (29, Rs98,036) and Custom from 1 September to today (29, Rs98,036) matched sqlite; Custom's From and To appear, its calendar greys out days after today. The share sheet opened with the file's name and Copy and Save to Files. The file it got: a BOM, CRLF line ends (the only bare line break inside the quoted merchant), 29 rows of 8 columns summing to 98,036, every QA name back intact through Python's `csv` reader, card rows with the card's name; Quick Look on the Mac showed it as a table. With amounts hidden the summary read "Spent: •••" and "Income: •••" and the file still held `150000` and `1250.5`; the income row read `income, 150000, PKR, QA Dec pay, Salary` with no method or card. The QA rows were deleted after (24 expenses, Rs91,783.50, as before).
+  - Not checked: Save to Files and Numbers (the share sheet's buttons aren't in the accessibility tree from the background, and Numbers isn't installed on this Mac); right to left; the largest text sizes.
+- [ ] **7.5b PDF statement** · ~170 lines · Pro · needs 7.5a · ✂
+  - The sheet gains a Format switch, Spreadsheet / PDF statement (D46). The PDF: title, period and currency; Income, Spent and Net for the period; spending by category with `SpendingBreakdown.shares`; then every entry grouped by month, newest first (date, merchant or source, category, amount; income in Juniper with `Money.signed`).
+  - Drawn with `UIGraphicsPDFRenderer`, paged, with the month's heading repeated after a page break and "Page N of M"; A4, or US Letter where the region uses it. In the user's language, right to left in Arabic. Every amount `Money.format(…, hideable: false)`.
+  - The paywall's line becomes "Export as CSV or PDF".
+  - *Done when:* a three-month export runs over several pages with nothing cut at a page break; one month's totals and category shares match Insights; Arabic is mirrored with its own digits; and it prints from the share sheet.
 
 ## Phase 8 — Fast logging (Siri, Shortcuts, Control Center, Lock Screen)
 
@@ -894,7 +905,8 @@ D9's rule: anything not solid at code freeze moves to 2.5. If we fall behind, cu
 1. 8.11 Siri confirmation buttons (iOS 26)
 2. 10.3 Pickers and info sheets restyle
 3. 5.13–5.14 Card payoff. Remove `debt` and `payoff`.
-4. 7.5 CSV export
+4. 7.5b PDF statement
+5. 7.5a CSV export
 
 Everything else is the release: the fixes, free logging, paywall, onboarding, income, savings goals, bills, subscriptions, alerts, Face ID, search, Siri logging, the widgets, and English, Arabic and German.
 
@@ -903,7 +915,7 @@ Everything else is the release: the fixes, free logging, paywall, onboarding, in
 ## Schedule check
 
 - **The pace needed.** None of the 85 steps (87 since 1.4 and 11.7 were added) had landed by Nov 22, so the Dec 4 freeze needs about 6–7 steps a day, every day.
-- **Parallel help.** The ⇄ steps (2.1, 5.1, 5.8, 5.12, 5.13, 7.5, 8.1) can run in parallel sessions.
+- **Parallel help.** The ⇄ steps (2.1, 5.1, 5.8, 5.12, 5.13, 7.5a, 8.1) can run in parallel sessions.
 - **The fallback.** At 4–5 steps a day, the work needs MASTER_PLAN's fallback dates: freeze Dec 11, submit Dec 14. That still leaves two weeks before Dec 28.
 - **Dec 2.** 36 of 96 steps done, with the Dec 4 freeze two days off, so it can't hold. The choice between the fallback dates (freeze Dec 11, submit Dec 14) and cutting from the slip order is Ahmad's. Splitting 4.4 added about 250 lines.
 - **Checkpoints.** Nov 24 (end of Phase 3) and Nov 30 (end of Phase 6). More than a day behind at a checkpoint means a choice: take the fallback dates, or cut from the slip order.

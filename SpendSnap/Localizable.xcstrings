@@ -157,6 +157,28 @@
         }
       }
     },
+    "%lld entries" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld entry"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld entries"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld · %@ a month" : {
       "comment" : "How many subscriptions and their monthly total, such as 3 · Rs4,170 a month",
       "localizations" : {
@@ -280,7 +302,13 @@
     "All months" : {
 
     },
+    "All time" : {
+
+    },
     "Amount" : {
+
+    },
+    "Any period's expenses and income, as a spreadsheet file." : {
 
     },
     "Appearance" : {
@@ -371,6 +399,9 @@
 
     },
     "By week and day, your pace, and income against spending." : {
+
+    },
+    "CSV export" : {
 
     },
     "Cake" : {
@@ -509,6 +540,9 @@
 
     },
     "Currency" : {
+
+    },
+    "Custom" : {
 
     },
     "Daily share" : {
@@ -742,6 +776,12 @@
     "Expenses must belong to a category so your totals and insights stay organized." : {
 
     },
+    "Export" : {
+
+    },
+    "Export Data" : {
+
+    },
     "Family" : {
 
     },
@@ -773,6 +813,9 @@
 
     },
     "Freelance" : {
+
+    },
+    "From" : {
 
     },
     "Fuel pump" : {
@@ -857,6 +900,9 @@
         }
       }
     },
+    "Income: %@" : {
+
+    },
     "Internet" : {
       "comment" : "Onboarding sample: a monthly bill's name."
     },
@@ -898,6 +944,9 @@
 
     },
     "Last day of the month" : {
+
+    },
+    "Last month" : {
 
     },
     "Lifetime" : {
@@ -1069,6 +1118,9 @@
     "Nothing owed on this card." : {
 
     },
+    "Nothing to export in this period." : {
+
+    },
     "Nothing was deleted. Please try again." : {
 
     },
@@ -1173,6 +1225,9 @@
 
     },
     "Percent" : {
+
+    },
+    "Period" : {
 
     },
     "Personal Limit" : {
@@ -1547,10 +1602,16 @@
     "This week" : {
 
     },
+    "This year" : {
+
+    },
     "Ticket" : {
 
     },
     "Tips" : {
+
+    },
+    "To" : {
 
     },
     "Today" : {
