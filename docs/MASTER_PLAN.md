@@ -290,7 +290,7 @@ The checks for each fix are in [BUILD_ORDER.md](BUILD_ORDER.md), steps 2.1–2.7
 - [x] **Amount entry in every locale.** `12,50`, `1.250,00` and Arabic digits are read correctly in every amount field. Today `12,50` saves as 1250 on phones that use a decimal comma, such as German ones, and Arabic digits can't be saved.
 - [x] **The budget carries over (D26).** An "every month" budget applies to new months. On upgrade, the latest month's budget becomes the default.
 - [x] **Reminders stop wiping other alerts.** Changing the reminder level removes only the logging reminders.
-- [ ] **Deleting a category keeps its expenses (D28).**
+- [x] **Deleting a category keeps its expenses (D28).** Done 2026-12-05 in BUILD_ORDER 6.6.
 - [x] **Small fixes.**
   - A category can be created without a budget.
   - Silver and platinum cards get readable text.

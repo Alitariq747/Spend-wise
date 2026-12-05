@@ -34,6 +34,8 @@ struct CategoryEditSheet: View {
 
     @State private var budgetScope: BudgetScope
     @State private var showDeleteConfirm: Bool = false
+    @State private var deleteFailed = false
+    @Query(filter: #Predicate<CategoryEntity> { $0.systemKey == "other" }) private var otherRows: [CategoryEntity]
     
     let activeMonth: Date
     
@@ -94,17 +96,26 @@ struct CategoryEditSheet: View {
                         } else {
                             EmptyView()
                         }
-                        Button {
-                          showDeleteConfirm = true
-                        } label: {
-                            Image(systemName: "trash")
-                                .font(.system(size: 12, weight:.semibold))
-                                .foregroundStyle(Color(.systemGray))
-                                .padding(6)
-                                .background(Color(.secondarySystemBackground), in: Circle())
+                        if !category.isOther { // where deleted categories' expenses go (D28)
+                            Button {
+                              showDeleteConfirm = true
+                            } label: {
+                                Image(systemName: "trash")
+                                    .font(.system(size: 12, weight:.semibold))
+                                    .foregroundStyle(Color(.systemGray))
+                                    .padding(6)
+                                    .background(Color(.secondarySystemBackground), in: Circle())
+                            }
+                            .accessibilityLabel("Delete category")
+                            .buttonStyle(.plain)
+                            .confirmationDialog(Text("Delete \u{201C}\(category.name)\u{201D}?"),
+                                                isPresented: $showDeleteConfirm, titleVisibility: .visible) {
+                                Button("Delete Category", role: .destructive, action: deleteCategory)
+                                Button("Cancel", role: .cancel) {}
+                            } message: {
+                                Text(verbatim: deleteMessage)
+                            }
                         }
-                        .accessibilityLabel("Delete category")
-                        .buttonStyle(.plain)
                     }
                 }
                 CategorySymbol(systemImage: pickedSymbol, tone: tone.pair, size: 88)
@@ -184,42 +195,10 @@ struct CategoryEditSheet: View {
             GoProSheet()
                 .presentationDetents([.large])
         }
-        .sheet(isPresented: $showDeleteConfirm) {
-            VStack(spacing: 16) {
-                Capsule()
-                    .frame(width: 40, height: 4)
-                    .foregroundColor(Color(.systemGray4))
-                    .padding(.top, 8)
-
-                Text("Delete this category?")
-                    .font(.headline)
-
-                Text("This will delete this category and all expenses assigned to it. This action cannot be undone.")
-                    .font(.subheadline)
-                    .foregroundColor(.secondary)
-                    .multilineTextAlignment(.center)
-
-                HStack(spacing: 12) {
-                    Button("Cancel") {
-                        showDeleteConfirm = false
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 10)
-                    .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
-
-                    Button("Delete") {
-                        deleteCategory()
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 10)
-                    .background(Color.red, in: RoundedRectangle(cornerRadius: 12))
-                    .foregroundColor(.white)
-                }
-                .padding(.bottom, 8)
-            }
-            .padding(.horizontal, 16)
-            .presentationDetents([.height(200)])
-            .presentationDragIndicator(.hidden)
+        .alert("Couldn't Delete Category", isPresented: $deleteFailed) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Nothing was deleted. Please try again.")
         }
         .scrollDismissesKeyboard(.interactively)
     }
@@ -308,24 +287,25 @@ struct CategoryEditSheet: View {
         }
     }
 
+    /// What happens to the expenses and bills, with Other by its current name.
+    private var deleteMessage: String {
+        let other = otherRows.first?.name ?? DefaultCategories.otherName
+        let count = category.expenses?.count ?? 0
+        let expenses = count == 0 ? String(localized: "It has no expenses.")
+            : String(localized: "Its \(count) expenses move to \(other).")
+        guard !(category.recurringRules ?? []).isEmpty else { return expenses }
+        return expenses + " " + String(localized: "Its bills log to \(other) from now on.")
+    }
+
+    /// Expenses and bills move to Other (D28); its budgets go with it.
     private func deleteCategory() {
-        let descriptor = FetchDescriptor<Expense>()
-        if let expenses = try? modelContext.fetch(descriptor) {
-            for exp in expenses {
-                if exp.category === category {
-                    modelContext.delete(exp)
-                }
-            }
+        do {
+            try category.deleteKeepingExpenses(in: modelContext)
+            onSaved?()
+            dismiss()
+        } catch {
+            deleteFailed = true // rolled back: nothing changed
         }
-          
-        
-        modelContext.delete(category)
-        try? modelContext.save()
-        // Deleting a category deletes its expenses, so the month and week
-        // totals move even though no expense screen was involved.
-        WidgetRefresh.reloadAll()
-        onSaved?()
-        dismiss()
     }
 
 }

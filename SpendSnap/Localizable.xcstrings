@@ -371,6 +371,9 @@
     "Couldn't Delete" : {
 
     },
+    "Couldn't Delete Category" : {
+
+    },
     "Couldn't Delete Expense" : {
 
     },
@@ -453,6 +456,9 @@
     "Delete Bill" : {
 
     },
+    "Delete Category" : {
+
+    },
     "Delete Expense" : {
 
     },
@@ -477,9 +483,6 @@
     "Delete this bill?" : {
 
     },
-    "Delete this category?" : {
-
-    },
     "Delete this expense?" : {
 
     },
@@ -487,6 +490,9 @@
 
     },
     "Delete this regular income?" : {
+
+    },
+    "Delete “%@”?" : {
 
     },
     "Dine out" : {
@@ -702,6 +708,34 @@
         }
       }
     },
+    "It has no expenses." : {
+
+    },
+    "Its %lld expenses move to %@." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Its %1$lld expense moves to %2$@."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Its %1$lld expenses move to %2$@."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Its bills log to %@ from now on." : {
+
+    },
     "Laptop" : {
 
     },
@@ -848,6 +882,9 @@
 
     },
     "Nothing owed on this card." : {
+
+    },
+    "Nothing was deleted. Please try again." : {
 
     },
     "Notifications are off, so card alerts can't arrive. Turn them on in iPhone Settings." : {
@@ -1240,9 +1277,6 @@
 
     },
     "This week" : {
-
-    },
-    "This will delete this category and all expenses assigned to it. This action cannot be undone." : {
 
     },
     "Ticket" : {

@@ -60,6 +60,28 @@ enum DefaultCategories {
 
     static let otherKey = "other"
 
+    /// Where a deleted category's expenses go (6.6). Made again if missing, as
+    /// when a 2.3 device deleted it; with copies not yet merged, the one 6.5 keeps.
+    /// A new one is saved on its own, so a later failed save can't roll back a
+    /// row a view has already drawn (SwiftData stops the app on that).
+    @MainActor
+    static func other(in context: ModelContext) throws -> CategoryEntity {
+        let key = otherKey
+        let rows = (try? context.fetch(FetchDescriptor<CategoryEntity>(predicate: #Predicate { $0.systemKey == key }))) ?? []
+        if let kept = rows.min(by: { ($0.stableID?.uuidString ?? "~") < ($1.stableID?.uuidString ?? "~") }) {
+            return kept
+        }
+        let row = makeOther()
+        context.insert(row)
+        do {
+            try context.save()
+        } catch {
+            context.rollback()
+            throw error
+        }
+        return row
+    }
+
     /// A 2.3 row that already plays Other's part, so the user doesn't get two.
     private static func adoptableOther(in categories: [CategoryEntity]) -> CategoryEntity? {
         let names: Set<String> = ["other", otherName.lowercased()]
@@ -89,7 +111,7 @@ enum DefaultCategories {
     }
 
     /// Written once, in the user's language at the time; renamed like any other category.
-    private static var otherName: String {
+    static var otherName: String {
         // Its own key: the income source "Other" may need another form (Arabic agrees in gender).
         String(localized: "category.other", defaultValue: "Other",
                comment: "A default category: anything that fits no other category.")

@@ -43,7 +43,10 @@ final class CategoryEntity {
     @Relationship(deleteRule: .cascade, inverse: \CategoryMonthlyBudget.category)
     var monthlyBudgets: [CategoryMonthlyBudget]? = []
     
-    @Relationship(deleteRule: .cascade , inverse: \Expense.category)
+    /// Nullify, not cascade (6.6): the app moves expenses to Other before deleting
+    /// (D28), and a device that receives the delete before those moves would
+    /// otherwise delete the expenses and sync that everywhere. Not a CloudKit field.
+    @Relationship(deleteRule: .nullify, inverse: \Expense.category)
     var expenses: [Expense]? = []
 
     /// Deleting the category clears the link on its rules; the rules stay.

@@ -14,8 +14,8 @@ extension Notification.Name {
 
 /// Merges duplicate categories (6.5) as `CategoryDuplicates.plan` says.
 ///
-/// Deleting a category cascades to its expenses, so everything on a merged
-/// row moves to the kept row before the merged row is deleted. Runs at launch
+/// Everything on a merged row moves to the kept row before the merged row is
+/// deleted: its budgets would cascade, and its expenses would be left without one. Runs at launch
 /// and on every foreground, after `IdentityBackfill`, and whenever
 /// `CategoryDuplicateWatch` sees categories arrive.
 enum CategoryReconciler {
