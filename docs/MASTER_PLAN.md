@@ -1,7 +1,7 @@
 # SpendWise Growth Master Plan — v2.4 "Relaunch"
 
 > Single source of truth for the relaunch: decisions, scope, ASO, launch and metrics.
-> Started 2026-10-24. Scope widened on 2026-11-10 (D15–D24). Audit decisions and the step-by-step build order added on 2026-11-18 (D25–D35, [BUILD_ORDER.md](BUILD_ORDER.md)). Spanish and receipt scanning dropped on 2026-11-22 (D36, D37). Update the **Decision log** and tick the checklists as work lands.
+> Started 2026-10-24. Scope widened on 2026-11-10 (D15–D24). Audit decisions and the step-by-step build order added on 2026-11-18 (D25–D35, [BUILD_ORDER.md](BUILD_ORDER.md)). Spanish and receipt scanning dropped on 2026-11-22 (D36, D37). Free vs Pro redrawn on 2026-12-05 (D44). Update the **Decision log** and tick the checklists as work lands.
 
 **Contents:** 1. Where we are · 2. Goals · 3. Decision log · 4. Positioning · 5. Free vs Pro & pricing · 6. v2.4 scope · 7. Build order & timeline · 8. Naming · 9. ASO & metadata · 10. Screenshots & icon · 11. App Review & release checklist · 12. Launch & growth · 13. Measurement · 14. Risks · 15. Open questions · 16. Out of scope · Appendix A–D
 
@@ -81,7 +81,7 @@ Initial targets for **2027-01-31**. Reset them after two weeks of 2.4 data.
 | D32 | 2026-11-18 | **Income sources are a fixed list:** Salary, Business, Freelance, Gift, Other. |
 | D33 | 2026-11-18 | **Card-alert lead days are set per device**, like the Face ID lock (D16). |
 | D34 | 2026-11-18 | **Work runs in small steps** of about 150 changed lines, 200 at most, in the order set by [BUILD_ORDER.md](BUILD_ORDER.md). The rules are in CLAUDE.md. |
-| D35 | 2026-11-18 | **Free users can add credit cards as payment methods.** Cycles, due-date and statement alerts, mark-as-paid and the payoff plan stay Pro, so the onboarding card step works for everyone. Closes Q8. |
+| D35 | 2026-11-18 | **Free users can add credit cards as payment methods.** Cycles, due-date and statement alerts, mark-as-paid and the payoff plan stay Pro, so the onboarding card step works for everyone. Closes Q8. Amended 2026-12-05 by D44: cycles, due dates and mark-as-paid are free too; alerts and the payoff plan stay Pro. |
 | D36 | 2026-11-22 | **Spanish is dropped from 2.4:** app, store listing and Siri phrases. Its keywords couldn't be researched once the AppTweak trial ended, and a listing built on guessed keywords doesn't repay the translation, review and screenshot work. Mexico and Spain keep the English listing. An optional Spanish (Mexico) listing can still carry extra English keywords for the US store (§9.1). Closes Q6. |
 | D37 | 2026-11-22 | **Receipt scanning is dropped from 2.4.** It is slower than the logging 2.4 is built around (Siri, Control Center, the + button), most everyday spending has no usable receipt, and the faster extraction needs Apple Intelligence. It removes six build steps, the camera permission and the 20-receipt test. `receipt` and `scanner` leave the keyword fields (§9.2). |
 | D38 | 2026-11-27 | **Visual language: "a quiet ledger".** Neutral and spacious, one figure per screen, colour only where money needs attention. Warm off-white canvas (`#F7F6F3`) and white surfaces in light mode; graphite (`#111213`/`#1B1C1E`) in dark mode. Actions are ink (near-black in light, off-white in dark). **Juniper** (`#1F6F62` light, `#63C7B2` dark) is the one signature colour and means "good": income, paid, brand, the selected tab. Amber means close or due, coral means over or an error, and on track has no colour. Eight muted category tones. SF Pro, with amounts in SF Pro Rounded and the currency symbol at half size in a tertiary colour. Corner radii 14 (controls) and 22 (surfaces), spacing in steps of 4, screen margins 20. Full values in Appendix D; drawn on the design canvas linked there. Research behind it: Copilot, Monarch, Dime, YNAB, Luna, Things 3, Structured, Gentler Streak, Flighty, Revolut. |
@@ -90,6 +90,7 @@ Initial targets for **2027-01-31**. Reset them after two weeks of 2.4 data.
 | D41 | 2026-11-27 | **The expense form has its own keypad.** It shows the user's digits and decimal mark (Arabic-Indic digits, a comma in German), feeds `AmountParser`, and swaps digits without animation while typing. Amended 2026-12-01: the display groups the whole part as the locale does; the typed text stays ungrouped. The pad stays left to right in every language. |
 | D42 | 2026-11-27 | **Hide amounts (free).** An eye button at the top right of Home, next to Settings, hides every amount in the app (each shows as •••) until tapped again. Stored per device, like the Face ID lock (D16). Widgets and Siri answers are unaffected. For checking money in public or recording the screen. |
 | D43 | 2026-12-02 | **One + opens the form; Expense / Income is a switch in it.** The + stays a single button and the form opens on Expense, with a segmented Expense / Income switch at the top (only when adding). Expenses are logged many times a day and income a few times a month, so a menu would add a tap to the common case; the HIG suggests a switch over a two-item pull-down and warns against hiding primary actions in one. Typed amount, date and note carry across the switch. Replaces D29's "the + button offers Expense and Income". |
+| D44 | 2026-12-05 | **Free vs Pro redrawn: free records and shows, Pro plans, automates and analyses.** Free adds every month in Home and History (search already reached every month, D17, so a month gate only made the long way round) and a card's cycles, due date, statement status and mark-as-paid (with mark-as-paid in Pro, a free card showed "Overdue" every month with no way to clear it). Pro is Insights (charts and trends, any month), card alerts, the payoff plan, bills and subscriptions, unlimited savings goals and CSV export. Bills and subscriptions are all Pro, with no free count: a count leaves a lapsed user's extra bills and two devices each adding the last free one to sort out. **No cap on logging:** fast logging is the pitch, D2 makes it free, the paywall will say "free forever", and a cap would need checks in Siri, Control Center and the widget's +, which can't see Pro. Research behind it in Appendix B. Amends D35, closes Q9. |
 
 ---
 
@@ -118,18 +119,18 @@ Initial targets for **2027-01-31**. Reset them after two weeks of 2.4 data.
 
 | Free | Pro |
 |---|---|
-| Unlimited manual logging of expenses **and income** | Credit card cycles, due-date & statement alerts, mark as paid, **payoff plan** |
-| Siri, Shortcuts & Control Center logging | Recurring expenses, bill reminders & **Subscriptions view** |
-| Default + custom categories | Insights / trends and past-month history |
+| Unlimited manual logging of expenses **and income**, with **no monthly cap** (D44) | **Insights:** charts and trends, any month |
+| Siri, Shortcuts & Control Center logging | Card due-date & statement **alerts**, **payoff plan** |
+| Default + custom categories | Recurring expenses, bill reminders & **Subscriptions view** (all of them; no free count) |
 | Monthly budget | CSV export |
-| Current-month overview, **with search** | **Unlimited savings goals** |
+| **Every month** in Home and History, with search (D44) | **Unlimited savings goals** |
 | **Home Screen & Lock Screen widgets** | |
 | **One savings goal** | |
 | **Face ID app lock, hide amounts** (D42) | |
-| **Credit cards as payment methods** (D35) | |
+| **Credit cards:** as payment methods, with cycles, due dates and **mark as paid** (D35, D44) | |
 | iCloud sync, light/dark mode, 49 currencies | |
 
-Changed on 2026-11-10, 11 and 18 (D15–D21, D24, D35); new or moved items are in bold. On-device receipt scanning left Pro on 2026-11-22 (D37). **Widgets carry no Pro check.** The Credit Cards widget and the "next card due" Lock Screen widget read card data, so they show an empty state until the user has a card. Since free users can now add cards (D35), those two widgets show due dates to free users too (Q9).
+Changed on 2026-11-10, 11 and 18 and 2026-12-05 (D15–D21, D24, D35, D44); new or moved items are in bold. On-device receipt scanning left Pro on 2026-11-22 (D37). The rule since D44: **free records and shows, Pro plans, automates and analyses.** **Widgets carry no Pro check.** The Credit Cards widget and the "next card due" Lock Screen widget read card data, so they show an empty state until the user has a card. Due dates are free in the app (D44), so those two widgets show them to free users too (closes Q9).
 
 **Prices**
 - **Today:** $2.99/mo and $19.99/yr, with a 2-week free trial. The products are `sw1` and `sw2` in group `21928894`.
@@ -155,7 +156,7 @@ Changed on 2026-11-10, 11 and 18 (D15–D21, D24, D35); new or moved items are i
 Each item has a **Done when** line. Tick the boxes as items land.
 
 ### 6.1 Monetization & first run
-- [ ] **Free logging.** Remove the subscription gate from add-expense in Home and History. Gate the Pro features from §5 instead.
+- [ ] **Free logging.** Remove the subscription gate from add-expense in Home and History. Gate the Pro features from §5 instead (redrawn by D44; BUILD_ORDER 6.1).
   - *Done when:* a fresh install with no subscription can log, edit and delete expenses. Every Pro entry point shows `GoProSheet`.
 - [ ] **Entitlement model.** `StoreKitManager` grants Pro for an active `sw1`/`sw2` **or** the lifetime non-consumable. Rename `hasActiveSubscription` to `hasPro`.
   - *Done when:* sandbox tests pass for monthly, yearly, lifetime, restore, and a lapsed subscription.
@@ -200,7 +201,7 @@ Each item has a **Done when** line. Tick the boxes as items land.
 ### 6.3 Bills & Cards
 - [x] **Card due-date alerts:** 3 days and 1 day before the due date (lead days set per device, D33), plus a statement-close alert ("Statement closes tomorrow: Rs X this cycle"). Alerts follow the statement that is actually due (D25).
   - Built in BUILD_ORDER 5.4 (2026-12-03). Since 5.5 (the same day) Settings → Bills & alerts turns them on or off and picks the lead days per device: 1 day, 3 days and 1 day (the default), or 1 week and 1 day before. Free users see a Pro row there.
-- [x] **Mark statement as paid.**
+- [x] **Mark statement as paid** (free since D44).
   - Stored as **one record per card per cycle**, so two devices merge cleanly.
   - Reminders skip paid cycles.
   - The card shows *Nothing due / Paid / Due in N days / Overdue* (*Nothing due* when the statement had no spending, decided 2026-12-02).
@@ -524,8 +525,8 @@ Built-in and private (no SDKs, D7). Review every **Monday**.
 | ~~Q5~~ | ~~Lock Screen widgets: Pro or Free?~~ **Resolved by D21:** all widgets are free. | Ahmad | done Nov 10 |
 | ~~Q6~~ | ~~Spanish keyword set~~ **Resolved by D36:** Spanish is dropped from 2.4. | Claude | done Nov 22 |
 | ~~Q7~~ | ~~Savings goals: one free, or fully free?~~ **Resolved by D24:** one goal free, unlimited in Pro. | Ahmad | done Nov 11 |
-| ~~Q8~~ | ~~What can a free user do with cards?~~ **Resolved by D35:** add them as payment methods; cycles, alerts, mark-as-paid and payoff are Pro. | Ahmad | done Nov 18 |
-| Q9 | Free users with a card see due dates in the Credit Cards and "next card due" widgets, which are free (D21). Keep that as a teaser (recommended), or hide due dates there for free users? Hiding them means sharing Pro status with the widget process. | Ahmad | Nov 28, before BUILD_ORDER step 6.1 |
+| ~~Q8~~ | ~~What can a free user do with cards?~~ **Resolved by D35:** add them as payment methods; cycles, alerts, mark-as-paid and payoff are Pro. Amended by D44: cycles and mark-as-paid are free too. | Ahmad | done Nov 18 |
+| ~~Q9~~ | ~~Show card due dates in the free widgets to free users?~~ **Resolved by D44:** yes. Due dates are free in the app too, so the widgets need no Pro check. | Ahmad | done Dec 5 |
 
 ---
 
@@ -597,6 +598,15 @@ Volume is 0–100 (5 = AppTweak's floor, essentially no searches). d = difficult
 - Fleur: 4 variants
 - Fudget: "Monthly Budget Planner" / "Budget Planner" / "Budget Tracker"
 
+**Free vs Pro in the niche (researched 2026-12-05, for D44).** From store listings, developer pages and reviews. Several splits come from third-party write-ups, and Fleur, Buddy and Cashew publish none.
+- **Logging** is free everywhere except hard-paywall apps (Copilot, Monarch, YNAB, TapSheet). A cap on entries is rare and found only in small apps: Budgetpeer (20 a month), Fudget (250 in all). Expense Hunter had a cap and dropped it. Tappy says logging and history are always free; its developer says a 50-expense count in Settings belongs to the Pro trial, and a review complains that logging stopped after about 15 days.
+- **Past months:** nobody locks them by month. Goodbudget comes closest, with 1 year of history free and 7 in Premium.
+- **Charts and trends** are usually paid: Tappy, DaTrack, Wallet, Monefy.
+- **Most apps limit counts, not features:** Spendee 1 wallet and 1 budget, Wallet 3 accounts, Money Lover one each of wallet, budget, recurring item and bill, Monefy 1 account, Bobby about 5 subscriptions.
+- **Recurring transactions** are paid in Quanto and DaTrack.
+- **Card and bill reminder apps** keep due reminders and mark-as-paid free, and charge for more cards (CardBee) or richer reminders (Payment Calendar, AllPaid).
+- **Conversion:** RevenueCat 2026 puts freemium at 2.1% of downloads paying by day 35, against 10.7% behind a hard paywall. A free tier has to leave limits people reach as they use the app.
+
 ## Appendix C — Sources
 - RevenueCat, State of Subscription Apps 2026: https://www.revenuecat.com/blog/growth/subscription-app-trends-benchmarks-2026
 - Adapty, App Store conversion benchmarks: https://adapty.io/blog/app-store-conversion-rate/
@@ -607,6 +617,7 @@ Volume is 0–100 (5 = AppTweak's floor, essentially no searches). d = difficult
 - Siri AI & App Intents in iOS 27: https://www.cultofmac.com/news/siri-ai-third-party-apps-ios-27
 - Competitor listings: Tappy https://apps.apple.com/in/app/id6777520962 · DaTrack https://apps.apple.com/gb/app/id6760328162 · Fleur https://apps.apple.com/au/app/id1621020173 · Quanto https://apps.apple.com/us/app/id6749017099 · Kharcha Book https://apps.apple.com/pk/app/id1608360032 · TapSheet https://apps.apple.com/us/app/id6757964945
 - AppTweak keyword data: Ahmad's AppTweak workspace (trial), pulled 2026-10-24.
+- Free vs Pro research, 2026-12-05 (D44): Tappy https://play.google.com/store/apps/details?id=com.tappy.expenses · Spendee https://millennialmoney.com/spendee-review · Wallet https://www.techradar.com/reviews/wallet-finance-management · Money Lover https://note.moneylover.me/what-special-about-money-lover-premium/ · Goodbudget https://goodbudget.com/help/billing/subscribe-to-goodbudget/ · Bobby https://www.macstories.net/reviews/bobby-subscription-tracking-made-easy/ · CardBee https://apps.apple.com/us/app/cardbee-credit-card-reminder/id6800172529 · Payment Calendar https://apps.apple.com/in/app/payment-calendar-bill-planner/id6779705923 · AllPaid https://lagerland.app/apps/allpaid/ · Budgetpeer https://www.budgetpeer.com/ · Expense Hunter https://apps.apple.com/us/app/expense-hunter-money-tracker/id6752562601 · RevenueCat https://www.revenuecat.com/blog/growth/hard-paywall-vs-freemium
 - Design research, 2026-11-26/27: App Store screenshots of Copilot, Monarch, Dime, YNAB, Luna, Things 3, Structured, Gentler Streak, Flighty and Revolut; Cecilia Kim, "I'm Launching My First App. Here's How I Designed It (15 steps)" https://www.youtube.com/watch?v=VlMj58MTz0Q ; Calm Technology principles https://en.wikipedia.org/wiki/Calm_technology ; Sketch interview with Gentler Streak https://sketch.com/blog/gentler-streak
 
 ---

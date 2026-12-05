@@ -61,7 +61,7 @@ All of these are recorded in MASTER_PLAN §3. The ones added for this build:
 - **D31** Merchant memory uses the merchant's most recent expense, then a bundled list. No new model.
 - **D32** Income sources are a fixed list: Salary, Business, Freelance, Gift, Other.
 - **D33** Card-alert lead days are set per device.
-- **D35** Free users can add cards as payment methods. Cycles, alerts, mark-as-paid and payoff are Pro.
+- **D35** Free users can add cards as payment methods. Alerts and payoff are Pro; cycles and mark-as-paid became free with D44.
 - **D36** No Spanish in 2.4. The languages are English, Arabic and German.
 - **D37** No receipt scanning in 2.4, so no camera permission and no Scan in the + menu.
 - **D38** The visual language is "a quiet ledger": neutral, ink actions, Juniper as the one signature colour, amber and coral only for attention. Every token value, the motion rules and the design canvas links are in MASTER_PLAN Appendix D.
@@ -70,8 +70,9 @@ All of these are recorded in MASTER_PLAN §3. The ones added for this build:
 - **D41** The expense form has its own keypad.
 - **D42** An eye button on Home hides every amount, per device.
 - **D43** One + opens the form on Expense; Expense / Income is a switch at the top of the form, not a menu on the +.
+- **D44** Free records and shows, Pro plans, automates and analyses. Every month in Home and History, and a card's due date and mark-as-paid, are free. Insights, card alerts, payoff, bills and subscriptions, unlimited goals and CSV export are Pro. No cap on logging.
 
-**Still open:** **Q9**, whether the free card widgets show due dates to free users (MASTER_PLAN §15). It is needed before step 6.1.
+**Closed:** **Q9** (card due dates in the free widgets), by D44 on 2026-12-05: yes, with no Pro check.
 
 ---
 
@@ -574,16 +575,22 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
 
 ## Phase 6 — Free tier and first run
 
-- [ ] **6.1 Free logging, and Pro gates where they belong** · ~100 lines · D35, needs Q9
-  - Remove the subscription gate from adding expenses (Home, History and the widget link) and from adding a card (D35).
-  - Gate the Pro items from MASTER_PLAN §5 with `requirePro`: past months (the month picker's back arrow), Insights, and the card cycle view. Alerts, mark-as-paid and payoff are already gated in their own steps.
-  - *Done when:* a fresh install with no purchase can log, edit and delete expenses and income and add a card, and every Pro entry point opens the paywall.
+- [ ] **6.1 Free logging, and Pro gates where they belong** · ~70 lines · D35, D44
+  - Remove three gates:
+    - adding an expense or income: `RootTabView.startAddExpense`, which serves Home's and History's + and the widget's `SpendWise://addExpense` link;
+    - adding a card: `CreditCardView.handleAddCardTap` (D35);
+    - Mark as paid / Change payment in `CardDetailSheet` (D44).
+  - Gate Insights: without Pro the Insights tab shows an `EmptyState` (one symbol, one sentence, a button that opens the paywall through `requirePro`) in place of its cards. The tab stays and selecting it is never intercepted: a tab bar navigates, it doesn't run actions (HIG).
+  - Stay free, no gate: past months in Home and History (`MonthTitleMenu`), the card detail and its older statements, the card tile's status pill, and Home's card dues.
+  - Already gated in their own steps, unchanged: card alerts (5.4–5.5), bills and subscriptions (5.6–5.12), the payoff plan (5.14). Unlimited goals (7.3–7.4) and CSV export (7.5) are gated when they're built.
+  - Update CLAUDE.md, which calls mark-as-paid Pro.
+  - *Done when:* a fresh install with no purchase can log, edit and delete expenses and income, add a card, open its detail, mark a statement paid and browse past months; the Insights tab shows the Pro state; and every Pro entry point (Insights, Settings' Card Alerts row, Set up plan, adding or opening a bill, Subscriptions) opens the paywall.
 - [ ] **6.2 Paywall, part 1: plans** · ~130 lines
   - Monthly, Yearly and Lifetime. Yearly is preselected, with its per-month price and saving worked out from the live prices. Lifetime is labelled "one-time purchase".
   - *Done when:* all three plans buy and restore with the local StoreKit file, and at today's prices the badge reads "$1.67/mo · save 44%".
 - [ ] **6.3 Paywall, part 2: what it says** · ~100 lines
   - Change the paywall's text:
-    - List Pro features only. "Light and dark appearance" and the other free items go.
+    - List Pro features only, as MASTER_PLAN §5 has them since D44: Insights, card alerts, payoff plan, bills and subscriptions, unlimited savings goals, CSV export. "Light and dark appearance" and the other free items go.
     - Add a "free forever" line and the trial timeline (today, day 12 reminder, day 14 billed).
     - Replace the top line, which today says logging needs Pro.
   - Price, period, trial terms, Restore, and the Terms and Privacy links stay (MASTER_PLAN §11).
@@ -762,7 +769,7 @@ Work only Ahmad can do, and what it holds up.
 | **Q1** Final app name (overdue since Nov 13) | Nov 21 | 11.6, screenshots, metadata, saying the name to Siri before locking it |
 | Featuring nomination in App Store Connect | Nov 21 | MASTER_PLAN §12 |
 | **Q4** Translation reviewers for AR and DE | Nov 23 | 11.4–11.5 |
-| **Q9** Show card due dates in the free widgets to free users? | Nov 28 | 6.1 |
+| ~~**Q9** Show card due dates in the free widgets to free users?~~ Closed by D44: yes | Nov 28 | — |
 | **Q2** Final prices, and `sw_lifetime` created in App Store Connect | Nov 27 | sandbox test of 6.2 |
 | TestFlight internal group, with two devices on one iCloud account | Nov 28 | TestFlight 1 |
 | Test devices on iOS 17, 18, 26 and 27 | Dec 1 | checks in Phase 8 |
