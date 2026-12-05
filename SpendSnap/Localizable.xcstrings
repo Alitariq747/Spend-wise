@@ -383,6 +383,9 @@
     "Coming up" : {
 
     },
+    "Confirm it's you to turn on the lock." : {
+      "comment" : "Shown with Touch ID and the passcode when turning on the app lock in Settings."
+    },
     "Contact Us" : {
 
     },
@@ -884,6 +887,9 @@
     "Name, like Salary" : {
 
     },
+    "Needs a passcode" : {
+
+    },
     "Net" : {
 
     },
@@ -1119,6 +1125,15 @@
     "Remove this payoff plan?" : {
 
     },
+    "Require Face ID" : {
+
+    },
+    "Require Passcode" : {
+
+    },
+    "Require Touch ID" : {
+
+    },
     "Restore Purchases" : {
 
     },
@@ -1179,6 +1194,9 @@
     "Search" : {
 
     },
+    "Security" : {
+
+    },
     "See all" : {
 
     },
@@ -1201,6 +1219,9 @@
 
     },
     "Set a budget with Pro" : {
+
+    },
+    "Set a passcode in iPhone Settings to lock the app." : {
 
     },
     "Set up plan" : {
@@ -1477,6 +1498,9 @@
 
     },
     "Widgets & Shortcuts" : {
+
+    },
+    "Widgets and Siri still show amounts." : {
 
     },
     "Widgets auto-refresh, but you can tap a card to refresh inside the app after changes." : {

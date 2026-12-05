@@ -37,13 +37,13 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 4 Income | 6 | Nov 25 | 6 |
 | 5 Bills & Cards | 15 | Nov 28 | 15 |
 | 6 Free tier and first run | 14 | Nov 30 | 14 |
-| 7 Everyday tools | 6 | Dec 1 | 1 |
+| 7 Everyday tools | 6 | Dec 1 | 2 |
 | 8 Fast logging | 11 | Dec 3 | 0 |
 | 9 Receipt scanning: dropped (D37) | 0 | — | — |
 | 10 Polish | 4 | Dec 4 | 0 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **100** | Freeze Dec 4, submit Dec 7 | **69** |
+| **Total** | **100** | Freeze Dec 4, submit Dec 7 | **70** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -706,9 +706,13 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
   - Built in 7.1 (155 lines). `Services/AppLock.swift`: `AppLock` (`@MainActor`, created in `SpendSnapApp`), the per-device setting `appLock.enabled` (`AppLock.isEnabled`), `.deviceOwnerAuthentication`, and `LockWindow`, a window at alert level + 1 that takes the app's own appearance from the main window, ends editing under it (the keyboard sits above every app window) and fades out on unlock. It listens to `UIScene.didEnterBackgroundNotification` and `didActivateNotification`, not `scenePhase`, so the cover is up inside the background callback, before iOS takes its picture; on activation it shows the window at launch too, as a widget link can open a sheet before unlocking. `Views/Root/LockScreen.swift`: a lock symbol, "SpendWise is locked" and, after a cancel, Unlock. `AppBootView` overlays it while locked for the first frame. `NSFaceIDUsageDescription` is in `Info.plist` without the app's name, so 11.6 doesn't touch it.
   - Checked in the simulator (iPhone 17 Pro, iOS 26.5, Face ID enrolled with `notifyutil`, lock on with `-appLock.enabled YES`): a cold launch showed only the lock, then Face ID; a non-matching face then Cancel left it locked with Unlock and no new prompt; Unlock then a matching face opened Home. With the expense form open (Rs44, "Lock test" typed), Home sent the app to the background: the app switcher snapshot iOS saved (`Library/SplashBoard/Snapshots`, converted with `sips`) shows the lock, not the form. Back in the app the lock covered the form and asked; after a match the form was there with Rs44 and "Lock test". With the system in light mode and the app set to Dark, the lock was dark. Lock off: Home at once, as before. The largest accessibility size, right to left: the title wraps, Unlock fits. Without Face ID enrolled the simulator offered its passcode with "Unlock to see your spending.".
   - Not checked: the no-passcode path (this simulator counts as having a passcode, so it offered one; 7.2's check needs a way round that), VoiceOver focus on the lock window, and a real phone.
-- [ ] **7.2 Face ID lock, part 2** · ~50 lines
+- [x] **7.2 Face ID lock, part 2** · ~50 lines
   - A toggle under Settings → Security, with a note that widgets and Siri still show amounts. It can't be turned on without a device passcode.
   - *Done when:* on a simulator with no passcode, the toggle explains why it can't be turned on.
+  - Decided 2026-12-06: the switch is named for what the device checks with ("Require Face ID", "Require Touch ID", "Require Passcode"), Apple's wording. Turning it on asks once, so it's known to work (and iOS asks for Face ID permission there); turning it off doesn't ask, as whoever is in Settings has already unlocked the app. Without a passcode there is no switch, only "Require Passcode · Needs a passcode" and a note to set one.
+  - Built in 7.2 (90 lines, over the ~65 planned: the shared `Method` and the section note). `AppLock.Method` (`.faceID`, `.touchID`, `.passcode`, `.none`) from `LAContext`, biometrics only when enrolled and allowed; `AppLock.authenticate(reason:)`, used by unlocking and the switch; 7.1's no-passcode check now goes through `Method`, so the switch and the lock agree. Settings' Security section sits between Preferences and Bills & alerts, styled like the Card Alerts switch; `section(_:footer:rows:)` gains a note under the card ("Widgets and Siri still show amounts.", or the passcode note). The switch shows on while the check runs, and back off on a cancel. Settings re-reads the method on every return to the app, and turns the stored setting off if the passcode has gone.
+  - Checked in the simulator: "Require Face ID" with Face ID enrolled; turning it on asked Face ID, a cancel put it back to off, a match kept it on and stored `appLock.enabled` true; the next return from the background locked. With the lock up, the Mac accessibility tree held only "SpendWise is locked" and Unlock, nothing from Settings behind it (7.1's VoiceOver point). Turning it off didn't ask, stored false, and the next return didn't lock. Removing Face ID while in the background renamed it "Require Passcode" on return. The Done when, in a scratch copy whose `Method` reports no passcode (this simulator always counts as having one): no switch, "Require Passcode · Needs a passcode" and "Set a passcode in iPhone Settings to lock the app."; with the lock stored on, a launch opened Home at once and stored it off (7.1's unchecked path). Light mode, right to left and the largest accessibility size: the switch mirrors, titles wrap, the no-passcode value stacks under its title.
+  - Not checked: iOS's Face ID permission question (the simulator never showed it in 7.1 or 7.2), Touch ID, and a real phone.
 - [ ] **7.2a Hide amounts** · ~70 lines · D42, free
   - The eye button at the top right of Home, next to Settings, toggles a per-device setting. While it's on, `MoneyText` and `Money.format` callers on screen show ••• instead of figures, and progress bars and rings stay as they are. The button's symbol changes between `eye` and `eye.slash`, and its VoiceOver label says which state it's in. Widgets and Siri are unchanged.
   - *Done when:* with amounts hidden, Home, History, Bills & Cards, Insights and the forms show no figure, and the setting survives a relaunch.

@@ -273,7 +273,7 @@ Dropped from 2.4 on 2026-11-22; the reasons are in D37. The section number stays
   - *Done when:* a user can create a goal, add and remove money, and see progress and the monthly amount needed; two devices that add money offline show both contributions after sync.
 - [x] **Search in History (D17, free).** `.searchable` over every month, matching merchant, category and amount.
   - *Done when:* typing filters the list and clearing restores it; the screen still clears its cache on `.spendWiseDidDeleteAllData`.
-- [ ] **Face ID app lock (D16, free).**
+- [x] **Face ID app lock (D16, free).** Done 2026-12-06 in BUILD_ORDER 7.1–7.2.
   - `LocalAuthentication` with `.deviceOwnerAuthentication`: Face ID or Touch ID, falling back to the device passcode.
   - A Settings toggle. The app locks on launch and on return from the background, and covers its content once it is in the background, so the app switcher shows the lock (decided 2026-12-06: not when it is only inactive, so no cover flashes behind system sheets).
   - Stored **per device** (UserDefaults), not in the synced `Settings` row, so one device's lock doesn't lock another.

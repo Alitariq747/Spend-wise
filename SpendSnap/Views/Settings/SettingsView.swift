@@ -50,6 +50,10 @@ struct SettingsView: View {
     @AppStorage(CardAlertPlan.Lead.enabledKey) private var cardAlertsOn = true
     @AppStorage(CardAlertPlan.Lead.storageKey) private var cardAlertLead = CardAlertPlan.Lead.default
     @State private var notificationsDenied = false
+    /// The Face ID lock (7.1–7.2), per device.
+    @AppStorage(AppLock.enabledKey) private var appLockOn = false
+    @State private var lockMethod = AppLock.Method.current
+    @State private var confirmingLock = false
 
     private static let manageSubscriptionsURL = URL(string: "https://apps.apple.com/account/subscriptions")!
 
@@ -109,14 +113,15 @@ struct SettingsView: View {
         }
     }
 
-    // Sections in their final order (3.12). Security (7.2) is left out until
-    // it has a row: an empty card looks broken.
+    // Sections in their final order (3.12).
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.s8) {
                 section("Plan") { planRows }
                 section("Preferences") { preferenceRows }
-                // Security (7.2): the Face ID lock goes here.
+                section("Security", footer: lockMethod == .none
+                        ? "Set a passcode in iPhone Settings to lock the app."
+                        : "Widgets and Siri still show amounts.") { securityRows }
                 section("Bills & alerts") { alertRows }
                 section("Widgets & Shortcuts") {
                     // 8.10 adds the Back Tap and Action Button guide here.
@@ -129,9 +134,11 @@ struct SettingsView: View {
             .padding(.bottom, Space.s32)
         }
         .background(Color.canvas)
-        // Back from iPhone Settings, where notifications may have been turned on.
+        // Back from iPhone Settings, where notifications or a passcode may have been turned on.
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { Task { await refreshNotificationStatus() } }
+            guard phase == .active else { return }
+            Task { await refreshNotificationStatus() }
+            refreshLockMethod()
         }
         .task {
             await refreshNotificationStatus()
@@ -215,13 +222,20 @@ struct SettingsView: View {
         }
     }
 
-    /// A section header over one card of rows.
-    private func section(_ title: LocalizedStringKey, @ViewBuilder rows: () -> some View) -> some View {
+    /// A section header over one card of rows, and an optional note under it.
+    private func section(_ title: LocalizedStringKey, footer: LocalizedStringKey? = nil,
+                         @ViewBuilder rows: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: Space.s8) {
             SectionHeader(title: title)
                 .padding(.horizontal, Space.s16)
             VStack(spacing: 0) { rows() }
                 .settingsCard()
+            if let footer {
+                Text(footer)
+                    .font(.footnote)
+                    .foregroundStyle(Color.inkSecondary)
+                    .padding(.horizontal, Space.s16)
+            }
         }
         .padding(.top, Space.s16)
     }
@@ -266,6 +280,43 @@ struct SettingsView: View {
         SettingsRow(title: Text("Reminders"), value: reminderName(settings?.reminderLevel ?? .quiet)) {
             showRemindersSheet = true
         }
+    }
+
+    /// Security (7.2): the lock, named for what this device checks with. Turning
+    /// it on asks once, so it's known to work; turning it off doesn't, as whoever
+    /// is here has already unlocked the app. No passcode, no switch.
+    @ViewBuilder private var securityRows: some View {
+        if let title = lockTitle {
+            Toggle(isOn: Binding(get: { appLockOn || confirmingLock }, set: { on in
+                guard on else { appLockOn = false; return }
+                confirmingLock = true
+                Task {
+                    appLockOn = await AppLock.authenticate(reason: String(localized: "Confirm it's you to turn on the lock.", comment: "Shown with Touch ID and the passcode when turning on the app lock in Settings."))
+                    confirmingLock = false
+                }
+            })) {
+                Text(title).font(.body).foregroundStyle(Color.ink)
+            }
+            .tint(.juniper)
+            .padding(.vertical, Space.s12)
+            .frame(minHeight: Space.touchTarget)
+        } else {
+            SettingsRowLabel(title: Text("Require Passcode"), value: Text("Needs a passcode"), trailing: .none)
+        }
+    }
+
+    private var lockTitle: LocalizedStringKey? {
+        switch lockMethod {
+        case .faceID: return "Require Face ID"
+        case .touchID: return "Require Touch ID"
+        case .passcode: return "Require Passcode"
+        case .none: return nil
+        }
+    }
+
+    private func refreshLockMethod() {
+        lockMethod = .current
+        if lockMethod == .none { appLockOn = false } // nothing to check against
     }
 
     /// Bills & alerts (5.5). Card alerts are Pro (D35): without it, one row that opens the paywall.

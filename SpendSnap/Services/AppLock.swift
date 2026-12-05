@@ -60,25 +60,45 @@ final class AppLock: ObservableObject {
     func unlock() {
         guard isLocked, !checking else { return }
         promptOnActive = false
-        let context = LAContext()
-        var error: NSError?
-        guard context.canEvaluatePolicy(.deviceOwnerAuthentication, error: &error) else {
-            // No passcode any more: nothing to check against, so the lock goes.
-            if (error as? LAError)?.code == .passcodeNotSet {
-                Self.isEnabled = false
-                open()
-            } else {
-                showsRetry = true
-            }
+        // No passcode any more: nothing to check against, so the lock goes.
+        guard Method.current != .none else {
+            Self.isEnabled = false
+            open()
             return
         }
         checking = true
         showsRetry = false
-        let reason = String(localized: "Unlock to see your spending.", comment: "Shown with Touch ID and the passcode when unlocking the app.")
         Task {
-            let passed = (try? await context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason)) ?? false
+            let passed = await Self.authenticate(reason: String(localized: "Unlock to see your spending.", comment: "Shown with Touch ID and the passcode when unlocking the app."))
             checking = false
             if passed { open() } else { showsRetry = true }
+        }
+    }
+
+    /// One check, for unlocking and for turning the lock on (7.2). The reason
+    /// shows with Touch ID and the passcode; Face ID uses the Info.plist text.
+    static func authenticate(reason: String) async -> Bool {
+        (try? await LAContext().evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason)) ?? false
+    }
+
+    /// What the lock checks with on this device (7.2): it names the switch in
+    /// Settings, and `.none` means there's no passcode to check against.
+    enum Method {
+        case faceID, touchID, passcode, none
+
+        static var current: Method {
+            let context = LAContext()
+            var error: NSError?
+            guard context.canEvaluatePolicy(.deviceOwnerAuthentication, error: &error) else {
+                return (error as? LAError)?.code == .passcodeNotSet ? .none : .passcode
+            }
+            // Biometrics count only when enrolled and allowed for this app.
+            guard context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: nil) else { return .passcode }
+            switch context.biometryType {
+            case .faceID: return .faceID
+            case .touchID: return .touchID
+            default: return .passcode
+            }
         }
     }
 

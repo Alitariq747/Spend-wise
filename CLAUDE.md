@@ -133,7 +133,7 @@ A failed `context.save()` must be rolled back (`ctx.rollback()`), or the next un
 
 "Delete all data" runs `DataWipe.deleteAll(in:)` (`Services/DataWipe.swift`), which deletes every model except `Settings`, children before parents. **A new model must be added to it**, as well as to the two schema lists.
 
-The Face ID lock (7.1, D16) is `AppLock` (`Services/AppLock.swift`), created in `SpendSnapApp`; its setting is per device (`AppLock.isEnabled`, `UserDefaults` key `appLock.enabled`). It locks at launch and when the app goes to the background, never on inactive, and covers the app with `LockScreen` (`Views/Root/LockScreen.swift`) in a window above every other, so open sheets are covered too and the app switcher's picture shows the lock. It asks by itself only after a launch or a return from the background; after a cancel only its Unlock button asks. Widgets and Siri are not locked.
+The Face ID lock (7.1, D16) is `AppLock` (`Services/AppLock.swift`), created in `SpendSnapApp`; its setting is per device (`AppLock.isEnabled`, `UserDefaults` key `appLock.enabled`). It locks at launch and when the app goes to the background, never on inactive, and covers the app with `LockScreen` (`Views/Root/LockScreen.swift`) in a window above every other, so open sheets are covered too and the app switcher's picture shows the lock. It asks by itself only after a launch or a return from the background; after a cancel only its Unlock button asks. Widgets and Siri are not locked. Settings → Security (7.2) holds its switch, named from `AppLock.Method` (Face ID, Touch ID or passcode; no switch without a passcode); turning it on goes through `AppLock.authenticate(reason:)` first, turning it off doesn't.
 
 ## Widgets
 
