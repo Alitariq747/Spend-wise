@@ -381,9 +381,6 @@
     "Budget used. Even pace today: %@" : {
 
     },
-    "Budgeted: %@" : {
-
-    },
     "Bus" : {
 
     },
@@ -772,9 +769,6 @@
 
     },
     "Expense" : {
-
-    },
-    "Expense details" : {
 
     },
     "Expenses must belong to a category so your totals and insights stay organized." : {
@@ -1447,6 +1441,9 @@
     "Settings" : {
 
     },
+    "Share of the budget" : {
+
+    },
     "Share of the limit" : {
 
     },
@@ -1863,6 +1860,9 @@
 
     },
     "spent in %@" : {
+
+    },
+    "spent of %@" : {
 
     },
     "spent this month" : {

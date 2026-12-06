@@ -188,6 +188,37 @@ struct HistoryRow: View {
     }()
 }
 
+/// Expenses by day, newest first, each day with its total, as History draws
+/// them. The card and category detail sheets show their expenses with it.
+struct ExpenseDayList: View {
+    let expenses: [Expense]
+    let code: String
+    let onOpen: (Expense) -> Void
+
+    var body: some View {
+        let cal = MonthUtil.gregorian
+        let days = Dictionary(grouping: expenses) { cal.startOfDay(for: $0.date) }
+            .sorted { $0.key > $1.key }
+        VStack(alignment: .leading, spacing: Space.s8) {
+            ForEach(days, id: \.key) { day, unsorted in
+                let list = unsorted.sorted { $0.date > $1.date }
+                VStack(alignment: .leading, spacing: 0) {
+                    HistorySectionHeader(day: day, total: list.reduce(Decimal.zero) { $0 + $1.amount }, code: code)
+                    ForEach(list, id: \.persistentModelID) { expense in
+                        HistoryRow(entry: .expense(expense), code: code) { onOpen(expense) }
+                            .buttonStyle(.pressable)
+                            .padding(.vertical, Space.s4)
+                        if expense.persistentModelID != list.last?.persistentModelID {
+                            Rectangle().fill(Color.hairline).frame(height: 1)
+                                .padding(.leading, 40 + Space.s12)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 extension Income {
     /// What a list shows: the note, else the source's name.
     var title: String { note.isEmpty ? String(localized: source.name) : note }

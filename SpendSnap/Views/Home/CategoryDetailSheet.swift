@@ -8,162 +8,119 @@
 import SwiftUI
 import SwiftData
 
+/// One category's month (10.1a): what was spent against its budget, then the
+/// month's expenses by day, drawn as History draws them. The pencil opens
+/// `CategoryEditSheet`; a row opens the expense form.
 struct CategoryDetailSheet: View {
     let category: CategoryEntity
     let spent: Decimal
     let expenses: [Expense]
     var onDataChanged: (() -> Void)? = nil
     let activeMonth: Date
-    
-    private var activeMonthKey: String {
-        MonthUtil.monthKey(activeMonth)
-    }
-    
+
     @Environment(\.dismiss) private var dismiss
-    
     @Query(sort: Settings.oldestFirst) private var settingsRow: [Settings]
-    
     @State private var selectedExpense: Expense? = nil
-    
-    private var currencyCode: String {
+    @State private var showEditSheet = false
+
+    private var code: String {
         settingsRow.first?.currencyCode ?? Settings.defaultCurrencyCode
     }
-    
-    @State private var showCategoryEditSheet: Bool = false
-    
+
     private var budget: Decimal {
-        category.budget(for: activeMonthKey)
+        category.budget(for: MonthUtil.monthKey(activeMonth))
     }
-    private var progress: Double {
-        guard budget > 0 else { return 0 }
-        let spentD  = NSDecimalNumber(decimal: spent).doubleValue
-        let budgetD = NSDecimalNumber(decimal: budget).doubleValue
-        guard spentD.isFinite, budgetD.isFinite, budgetD > 0 else { return 0 }
-        let ratio = spentD / budgetD
-        guard ratio.isFinite else { return 0 }
-        return min(max(ratio, 0), 1)
+
+    /// `nil` with no budget: no bar, and no left or over line.
+    private var fraction: Double? {
+        guard budget > 0 else { return nil }
+        return NSDecimalNumber(decimal: spent / budget).doubleValue
     }
-    
-    private var tintColor: Color {
-        // use a tiny epsilon to avoid float equality issues
-        let eps = 0.000_1
-        if progress <= eps {                  // 0 → gray
-            return Color(.systemGray5)
-        } else if progress >= 1 - eps {       // 1+ → red
-            return .red
-        } else {                              // (0,1) → category color
-            return category.color
+
+    private var monthName: String { MonthUtil.fmt.string(from: activeMonth) }
+
+    var body: some View {
+        // Deleted from the edit sheet: draw nothing while this sheet closes.
+        if category.isDeleted || category.modelContext == nil {
+            Color.canvas.ignoresSafeArea()
+        } else {
+            content
         }
     }
 
-    
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            
-            // HStack for category symbol, title and buttons to edit and close the sheet
-            HStack {
-                CategorySymbol(category)
-                Text(category.name)
-                    .font(.system(size: 20, weight: .medium, design: .default))
-                Spacer()
-                
-                Button {
-                    showCategoryEditSheet = true
-                } label: {
-                    Image(systemName: "pencil")
-                        .font(.system(size: 16, weight: .medium))
-                        .tint(Color(.systemGray))
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 6)
-                }
-                .accessibilityLabel("Edit category")
-                .background(Color(.secondarySystemBackground), in: Circle())
-                
-                Button {
-                    dismiss()
-                } label: {
-                    Image(systemName: "xmark")
-                        .font(.system(size: 16, weight: .medium))
-                        .tint(Color(.systemGray))
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 6)
-                }
-                .accessibilityLabel("Close")
-                .background(Color(.secondarySystemBackground), in: Circle())
+    private var content: some View {
+        VStack(spacing: Space.s16) {
+            SheetHeader(verbatim: category.name, onClose: { dismiss() }) {
+                IconButton("Edit category", systemImage: "pencil") { showEditSheet = true }
             }
-            HStack {
-               
-                Gauge(value: progress, in: 0...1) {
-                    // label (optional)
-                } currentValueLabel: {
-                    Text(verbatim: "\(Int(progress * 100))%")
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                }
-                .gaugeStyle(.accessoryCircular)        
-                .tint(tintColor)
-                .frame(width: 64, height: 64)
-                
-                Spacer()
-                
-                VStack(alignment: .leading, spacing: 4) {
-                    (budget > 0 ? Text("Budgeted: \(Money.format(budget, code: currencyCode))") : Text("No budget"))
-                        .font(.system(size: 15, weight: .regular))
-                        .foregroundStyle(.primary)
-                    Text("Spent: \(Money.format(spent, code: currencyCode))")
-                        .font(.system(size: 15, weight: .regular))
-                        .foregroundStyle(.primary)
-                }
-            }
-            Divider()
-            
-            ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading) {
-                    ForEach(expenses, id: \.id) { exp in
-                        VStack(alignment: .leading, spacing: 12) {
-                            HStack {
-                                Text(exp.date, style: .date)
-                                    .font(.system(size: 14, weight: .light))
-                                Spacer()
-                                Button {
-                                    selectedExpense = exp
-                                 
-                                } label: {
-                                    Image(systemName: "ellipsis")
-                                        .font(.system(size: 12, weight: .light))
-                                        .tint(Color(.systemGray4))
-                                }
-                                .accessibilityLabel("Expense details")
-                                .buttonStyle(.plain)
-                              
-                            }
-                            HStack {
-                                Circle().fill(exp.category?.color ?? Color(.systemGray5))
-                                    .frame(width: 12, height: 12)
-                                Text(exp.title)
-                                    .font(.system(size: 16, weight: .regular))
-                                Spacer()
-                                MoneyText(exp.amount, code: currencyCode)
-                            }         
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 12)
+            .padding(.horizontal, Space.margin)
+            ScrollView {
+                VStack(alignment: .leading, spacing: Space.s20) {
+                    summary
+                    if expenses.isEmpty {
+                        EmptyState("No expenses in \(monthName).", systemImage: category.displaySymbol)
+                    } else {
+                        ExpenseDayList(expenses: expenses, code: code) { selectedExpense = $0 }
                     }
                 }
-              
+                // Inside the scroll view, so it doesn't clip the surface's shadow.
+                .padding(.horizontal, Space.margin)
+                .padding(.bottom, Space.s20)
             }
         }
-        .padding()
-        .sheet(item: $selectedExpense, content: { expense in
+        .padding(.top, Space.s16)
+        .presentationBackground(Color.canvas)
+        .sheet(item: $selectedExpense) { expense in
             ExpenseForm(editing: expense, onDelete: { onDataChanged?() })
-        })
-        .presentationDetents([.large])
-        .sheet(isPresented: $showCategoryEditSheet) {
-            CategoryEditSheet(category: category, activeMonth: activeMonth, onSaved: { onDataChanged?()
-            dismiss()
+        }
+        .sheet(isPresented: $showEditSheet) {
+            CategoryEditSheet(category: category, activeMonth: activeMonth, onSaved: {
+                onDataChanged?()
+                dismiss()
             })
         }
+    }
+
+    /// The month, what was spent and of what budget; with a budget, the bar
+    /// and what's left or over, as on Home's tile.
+    private var summary: some View {
+        VStack(alignment: .leading, spacing: Space.s12) {
+            CategorySymbol(category, size: 56)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: monthName)
+                    .font(.subheadline)
+                    .foregroundStyle(Color.inkSecondary)
+                MoneyText(spent, code: code, style: .title)
+                    .foregroundStyle(Color.ink)
+                (budget > 0 ? Text("spent of \(Money.format(budget, code: code))") : Text("spent · no budget"))
+                    .font(.subheadline)
+                    .foregroundStyle(Color.inkSecondary)
+            }
+            .accessibilityElement(children: .combine)
+            if let fraction {
+                ProgressBar(fraction: fraction, insideSurface: true)
+                    .accessibilityLabel("Share of the budget")
+                status(fraction)
+            }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .surfaceStyle()
+    }
+
+    /// On track has no colour (D38): amber when close, coral when over.
+    private func status(_ fraction: Double) -> some View {
+        let words = spent > budget
+            ? Text("\(Money.format(spent - budget, code: code)) over")
+            : Text("\(Money.format(budget - spent, code: code)) left")
+        let color: Color = switch BudgetStatus(fraction: fraction) {
+        case .onTrack: .ink
+        case .close: .amberText
+        case .over: .coralText
+        }
+        return words
+            .font(.amount(.subheadline))
+            .foregroundStyle(color)
+    }
 }
 
 #Preview {

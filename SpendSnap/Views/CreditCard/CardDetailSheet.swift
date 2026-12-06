@@ -78,7 +78,7 @@ struct CardDetailSheet: View {
                         if expenses.isEmpty {
                             EmptyState("No card spending in this statement.", systemImage: "creditcard")
                         } else {
-                            rows(expenses)
+                            ExpenseDayList(expenses: expenses, code: code) { selectedExpense = $0 }
                         }
                     }
                     // Inside the scroll view, so it doesn't clip the card's shadow.
@@ -239,31 +239,6 @@ struct CardDetailSheet: View {
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
-    }
-
-    // MARK: - Expenses
-
-    /// By day, newest first, with each day's total, as in History.
-    private func rows(_ expenses: [Expense]) -> some View {
-        let cal = MonthUtil.gregorian
-        let days = Dictionary(grouping: expenses) { cal.startOfDay(for: $0.date) }
-            .sorted { $0.key > $1.key }
-        return VStack(alignment: .leading, spacing: Space.s8) {
-            ForEach(days, id: \.key) { day, list in
-                VStack(alignment: .leading, spacing: 0) {
-                    HistorySectionHeader(day: day, total: list.reduce(Decimal.zero) { $0 + $1.amount }, code: code)
-                    ForEach(list, id: \.persistentModelID) { expense in
-                        HistoryRow(entry: .expense(expense), code: code) { selectedExpense = expense }
-                            .buttonStyle(.pressable)
-                            .padding(.vertical, Space.s4)
-                        if expense.persistentModelID != list.last?.persistentModelID {
-                            Rectangle().fill(Color.hairline).frame(height: 1)
-                                .padding(.leading, 40 + Space.s12)
-                        }
-                    }
-                }
-            }
-        }
     }
 }
 
