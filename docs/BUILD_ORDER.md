@@ -38,12 +38,12 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 5 Bills & Cards | 15 | Nov 28 | 15 |
 | 6 Free tier and first run | 14 | Nov 30 | 14 |
 | 7 Everyday tools | 8 | Dec 1 | 8 |
-| 8 Fast logging | 11 | Dec 3 | 0 |
+| 8 Fast logging | 11 | Dec 3 | 1 |
 | 9 Receipt scanning: dropped (D37) | 0 | — | — |
-| 10 Polish | 4 | Dec 4 | 0 |
+| 10 Polish | 4 | Dec 4 | 1 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **102** | Freeze Dec 4, submit Dec 7 | **76** |
+| **Total** | **102** | Freeze Dec 4, submit Dec 7 | **78** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -774,13 +774,18 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
 
 ## Phase 8 — Fast logging (Siri, Shortcuts, Control Center, Lock Screen)
 
-- [ ] **8.1 Sentence parser** · ~150 lines · ⇄ needs 2.1
+- [x] **8.1 Sentence parser** · ~190 lines (mostly keyword lists) · ⇄ needs 2.1
   - Reads a sentence such as "1500 at McDonald's on HBL":
     - the amount
     - the merchant, after "at", "for" or "on"
     - cash, or a card by name or last 4 digits
   - Keywords in English, Arabic and German.
   - *Done when:* a harness passes 30 sample sentences (10 per language), including "Rs 1,500", "15.50" and "١٥٠٠".
+  - Decided 2026-12-06:
+    - `ExpenseSentence.parse(_:cards:locale:)` (`Services/ExpenseSentence.swift`) takes the cards as plain values (`stableID`, name, last 4), so it never touches SwiftData; `payment` is `nil` when the sentence names none, and 8.4 then uses the default payment (6.7).
+    - "on X" (and `على`) is the card when X is a card or a cash word, otherwise the merchant: "1500 at McDonald's on HBL" is the HBL card, "500 on groceries" is the merchant "groceries".
+    - The payment is read first, so a card's last 4 is never taken as the amount. A card matches by its whole name, its last 4 in any digits, or its first name word when only one card starts with it ("on HBL" for "HBL Visa"). German "bar" after an article ("in der Bar") is a place, not cash.
+    - Keywords of all three languages are used at once, as Siri's language needn't be the phone's. Latin accents are not folded ("Uber" would become the German cue "über"); Arabic vowel marks are.
 - [ ] **8.2 Merchant memory** · ~80 lines · D31
   - A merchant gets the category of its most recent expense. Otherwise it comes from a bundled list of about 100 common merchants (PK, IN, Gulf, US, UK, EU). Otherwise it is Other.
   - *Done when:* after logging "Careem" once as Transport, the next "Careem" picks Transport.
@@ -824,8 +829,9 @@ Dropped on 2026-11-22, with its six steps (9.1–9.6), the camera permission and
 
 ## Phase 10 — Polish
 
-- [ ] **10.1 Category sheets on the kit** · ~150 lines
+- [x] **10.1 Category sheets on the kit** · ~150 lines
   - *Done when:* add and edit category match the new look in light and dark mode.
+  - Built in 10.1 (253 lines, estimated 190: one step, Ahmad's call; the two sheets lost about 375 lines). `Views/Design/Field.swift`: `.fieldStyle()`, a text field's `sunken` box (Appendix D), 52 points or taller; 10.2's card and budget fields can use it. `Views/Home/CategoryForm.swift`: `CategoryDraft` (name, budget text, scope, symbol, tone, with `enteredBudget` and `canSave` once instead of twice) and `CategoryFormLayout`, which both sheets draw: `SheetHeader` ("New category" / "Edit category") with a prominent checkmark ("Add category" / "Save changes"), dimmed until it can save instead of hidden (the edit sheet's save had read "Edit"), pinned above the scroll; the canvas; the 88-point preview; the name centred in a field, capped at 20 as you type (a 21st character used to make save do nothing); with Pro, "Budget (optional)" as a small label, the amount in `.amount(.body)` with the symbol in inkTertiary and a zero prompt in the locale's digits, and This month / Every month as the budget sheet's segmented control (it read "All months", as two grey boxes VoiceOver couldn't tell apart); without Pro, `CategoryBudgetProRow`, whose heading is now the same small label; `SymbolPicker`; a footer slot; the paywall; and the decimal pad's Done. The edit sheet's trash icon is now "Delete category" in coral at the bottom, as in the expense, bill and goal forms (hidden for Other, same dialog). Saving: a new name is trimmed; a failed save rolls back and shows "Couldn't Save Category", the edit sheet first putting name, symbol, emoji, tone, colour, default budget and the month's kept row back through their setters (they used `try?` and closed as if saved). Checked in a scratch build on an in-memory store (Groceries 5,000 every month, Dining 3,000 this month, Transport with 2 expenses, Other with 1): free sheets read "Rs5,000 every month" and "Rs3,000 this month"; with Pro forced, Dining moved to 3,500 every month and lost its month row; a new "Pets and vet visits for Milo" stopped at 20 and saved trimmed as "Pets and vet visits", heart, Lilac, a 1,500 row for this month; a forced failed save on Groceries (renamed, Rose, 6,000) showed the alert and left it unchanged underneath, and the retry saved; a forced failed add, then a retry, left one Gym with one row; Transport's delete said "Its 2 expenses move to Other." and Other then had 3; Other has no Delete. Light, dark, the largest accessibility size (labels and fields grow; 6.2b's fixed 16-point labels are gone) and forced right to left. Found: `SheetHeader` truncates "Edit category" to "Edit cate…" at the largest sizes, on every sheet with a title; left as it is. The real build was reinstalled after.
 - [ ] **10.2 Budget and card sheets on the kit** · ~150 lines
   - *Done when:* the budget sheet and the add and edit card sheets match the new look.
 - [ ] **10.3 Pickers and info sheets on the kit** · ~120 lines · ✂

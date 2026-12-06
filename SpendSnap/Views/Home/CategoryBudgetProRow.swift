@@ -11,7 +11,9 @@ struct CategoryBudgetProRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s8) {
             Text("Budget")
-                .font(.callout)
+                .font(.smallLabel)
+                .foregroundStyle(Color.inkSecondary)
+                .accessibilityAddTraits(.isHeader)
             if let current {
                 current
                     .font(.subheadline)

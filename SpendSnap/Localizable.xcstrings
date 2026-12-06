@@ -225,9 +225,6 @@
     "1 week and 1 day before" : {
 
     },
-    "200" : {
-
-    },
     "3 days and 1 day before" : {
 
     },
@@ -276,6 +273,9 @@
     "Add cards in Bills & Cards." : {
 
     },
+    "Add category" : {
+
+    },
     "Add expense" : {
 
     },
@@ -312,9 +312,6 @@
     "All categories" : {
 
     },
-    "All months" : {
-
-    },
     "All time" : {
 
     },
@@ -325,9 +322,6 @@
 
     },
     "Appearance" : {
-
-    },
-    "Applies" : {
 
     },
     "Applies to" : {
@@ -520,6 +514,9 @@
 
     },
     "Couldn't Save Bill" : {
+
+    },
+    "Couldn't Save Category" : {
 
     },
     "Couldn't Save Expense" : {
