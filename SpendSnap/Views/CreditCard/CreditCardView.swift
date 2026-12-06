@@ -99,7 +99,7 @@ struct CreditCardView: View {
         .background(Color.canvas)
         .navigationDestination(isPresented: $showSubscriptions) { SubscriptionsView() }
         .sheet(isPresented: $showAddCardSheet) {
-            AddCardSheet()
+            CardForm()
         }
         .sheet(isPresented: $showAddBill) {
             RecurringRuleForm()

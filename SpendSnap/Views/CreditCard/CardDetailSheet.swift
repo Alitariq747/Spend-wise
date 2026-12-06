@@ -89,7 +89,7 @@ struct CardDetailSheet: View {
         .padding(.top)
         .background(Color.canvas)
         .sheet(isPresented: $showEditSheet) {
-            CardEditSheet(card: card, onDelete: { onClose?() })
+            CardForm(editing: card, onDelete: { onClose?() })
         }
         .sheet(item: $selectedExpense) { expense in
             ExpenseForm(editing: expense, onDelete: { onExpensesChanged?() })

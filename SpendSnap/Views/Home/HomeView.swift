@@ -150,10 +150,9 @@ struct HomeView: View {
             fetchIncome()
         }
         .sheet(isPresented: $showAddBudget, onDismiss: { fetchBudget() }) {
-            AddBudgetSheet(month: $selectedMonth, onSave: {
+            AddBudgetSheet(month: selectedMonth, onSave: {
                 fetchBudget()
             })
-            .presentationDetents([ .medium])
         }
         .followsCategoryMerge($chosenCategory)
         .sheet(item: $chosenCategory, content: { cat in

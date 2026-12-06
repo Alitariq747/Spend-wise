@@ -216,9 +216,6 @@
     "+%@" : {
       "comment" : "Money in (income, or a positive net): a plus sign before the amount."
     },
-    "0.00" : {
-
-    },
     "1 day before" : {
 
     },
@@ -423,12 +420,6 @@
     "Card Alerts" : {
 
     },
-    "Card Color" : {
-
-    },
-    "Card Name" : {
-
-    },
     "Card alerts" : {
 
     },
@@ -486,6 +477,9 @@
     "Cocoa" : {
       "comment" : "Category colour tone"
     },
+    "Colour" : {
+
+    },
     "Coming up" : {
 
     },
@@ -516,6 +510,12 @@
     "Couldn't Save Bill" : {
 
     },
+    "Couldn't Save Budget" : {
+
+    },
+    "Couldn't Save Card" : {
+
+    },
     "Couldn't Save Category" : {
 
     },
@@ -535,9 +535,6 @@
 
     },
     "Couldn't Save Setting" : {
-
-    },
-    "Create" : {
 
     },
     "Credit card" : {
@@ -586,6 +583,9 @@
     "Decimal point" : {
 
     },
+    "Deep purple" : {
+      "comment" : "Card colour"
+    },
     "Default Payment" : {
 
     },
@@ -599,6 +599,9 @@
 
     },
     "Delete Bill" : {
+
+    },
+    "Delete Card" : {
 
     },
     "Delete Category" : {
@@ -632,6 +635,9 @@
 
     },
     "Delete this bill?" : {
+
+    },
+    "Delete this card?" : {
 
     },
     "Delete this entry?" : {
@@ -731,18 +737,6 @@
     },
     "Education" : {
       "comment" : "A default category: courses and books."
-    },
-    "Enter Budget" : {
-
-    },
-    "Enter a budget for %@ to start tracking." : {
-
-    },
-    "Enter your card limit" : {
-
-    },
-    "Enter your card name" : {
-
     },
     "Entertainment" : {
       "comment" : "A default category: films, games, outings."
@@ -864,8 +858,14 @@
     "Goals" : {
 
     },
+    "Gold" : {
+      "comment" : "Card colour"
+    },
     "Graduation cap" : {
 
+    },
+    "Graphite" : {
+      "comment" : "Card colour"
     },
     "Grid" : {
 
@@ -889,6 +889,9 @@
 
     },
     "House" : {
+
+    },
+    "How much you want to spend on it in each statement." : {
 
     },
     "How often" : {
@@ -951,6 +954,9 @@
       }
     },
     "Its bills log to %@ from now on." : {
+
+    },
+    "Its expenses stay, marked as cash. Its payments and payoff plan go with it." : {
 
     },
     "It’s your budget for every month. You can change it any time from Home." : {
@@ -1029,8 +1035,8 @@
     "Merchant, category or amount" : {
 
     },
-    "Missing Information" : {
-
+    "Midnight blue" : {
+      "comment" : "Card colour"
     },
     "Mist" : {
       "comment" : "Category colour tone"
@@ -1075,6 +1081,9 @@
 
     },
     "New Category" : {
+
+    },
+    "New card" : {
 
     },
     "New category" : {
@@ -1252,9 +1261,6 @@
     "Period" : {
 
     },
-    "Personal Limit" : {
-
-    },
     "Pick a currency" : {
 
     },
@@ -1275,6 +1281,9 @@
     },
     "Plans couldn't be loaded" : {
 
+    },
+    "Platinum" : {
+      "comment" : "Card colour"
     },
     "Please try again. If this keeps happening, reinstall the app or contact support." : {
 
@@ -1354,6 +1363,12 @@
     "Rose" : {
       "comment" : "Category colour tone"
     },
+    "Rose gold" : {
+      "comment" : "Card colour"
+    },
+    "Royal blue" : {
+      "comment" : "Card colour"
+    },
     "Runner" : {
 
     },
@@ -1366,10 +1381,7 @@
     "Sand" : {
       "comment" : "Category colour tone"
     },
-    "Save" : {
-
-    },
-    "Save Budget" : {
+    "Save budget" : {
 
     },
     "Save changes" : {
@@ -1459,6 +1471,9 @@
     "Sign in to iCloud in Settings to sync your %@ data across devices." : {
 
     },
+    "Silver" : {
+      "comment" : "Card colour"
+    },
     "Skip" : {
 
     },
@@ -1472,6 +1487,9 @@
 
     },
     "Spending by category" : {
+
+    },
+    "Spending limit (optional)" : {
 
     },
     "Spending pace" : {
@@ -1588,9 +1606,6 @@
     "Target" : {
 
     },
-    "Target Budget" : {
-
-    },
     "Teddy bear" : {
 
     },
@@ -1625,9 +1640,6 @@
 
     },
     "This permanently removes your expenses, income, categories, budgets, cards, bills and savings goals from this device — and from your other devices once iCloud finishes syncing. Your currency, appearance, and reminder preferences are kept. This can't be undone." : {
-
-    },
-    "This removes the card. Existing expenses will stay, but their payment method/card link will be cleared." : {
 
     },
     "This week" : {
@@ -1686,12 +1698,6 @@
     },
     "Unlock to see your spending." : {
       "comment" : "Shown with Touch ID and the passcode when unlocking the app."
-    },
-    "Update Budget" : {
-
-    },
-    "Update your budget for %@" : {
-
     },
     "Upgrade" : {
 
