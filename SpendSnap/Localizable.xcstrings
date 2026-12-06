@@ -122,6 +122,16 @@
     "%@ · One-time purchase" : {
 
     },
+    "%@ – %@ · %@ · made %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ – %2$@ · %3$@ · made %4$@"
+          }
+        }
+      }
+    },
     "%@, close to the limit" : {
 
     },
@@ -199,6 +209,9 @@
           }
         }
       }
+    },
+    "(continued)" : {
+
     },
     "+%@" : {
       "comment" : "Money in (income, or a positive net): a plus sign before the amount."
@@ -308,7 +321,7 @@
     "Amount" : {
 
     },
-    "Any period's expenses and income, as a spreadsheet file." : {
+    "Any period's expenses and income, as a spreadsheet or a statement." : {
 
     },
     "Appearance" : {
@@ -399,9 +412,6 @@
 
     },
     "By week and day, your pace, and income against spending." : {
-
-    },
-    "CSV export" : {
 
     },
     "Cake" : {
@@ -767,6 +777,9 @@
     "Everyday card" : {
       "comment" : "Onboarding sample: a credit card's name."
     },
+    "Everything else" : {
+
+    },
     "Expense" : {
 
     },
@@ -780,6 +793,9 @@
 
     },
     "Export Data" : {
+
+    },
+    "Export as CSV or PDF" : {
 
     },
     "Family" : {
@@ -807,6 +823,9 @@
 
     },
     "Fork and knife" : {
+
+    },
+    "Format" : {
 
     },
     "Free forever: logging, history, your monthly budget, cards with due dates and mark as paid, where your money went, widgets and iCloud sync." : {
@@ -885,6 +904,9 @@
 
     },
     "Income" : {
+
+    },
+    "Income %@" : {
 
     },
     "Income and spending" : {
@@ -1170,6 +1192,9 @@
 
     },
     "Owed from before. %@ left on part-paid statements is added for you." : {
+
+    },
+    "PDF statement" : {
 
     },
     "Page %lld of %lld" : {
@@ -1461,16 +1486,25 @@
     "Spent" : {
 
     },
+    "Spent %@" : {
+
+    },
     "Spent so far" : {
 
     },
     "Spent: %@" : {
 
     },
+    "Spreadsheet" : {
+
+    },
     "Start tracking" : {
 
     },
     "Starts %@" : {
+
+    },
+    "Statement" : {
 
     },
     "Statement %@ – %@" : {

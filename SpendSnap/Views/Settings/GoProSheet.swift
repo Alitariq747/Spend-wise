@@ -69,7 +69,7 @@ enum ProFeature: CaseIterable, Identifiable {
         case .payoff: "Payoff plan"
         case .bills: "Bills and subscriptions"
         case .goals: "Unlimited savings goals"
-        case .export: "CSV export"
+        case .export: "Export as CSV or PDF"
         }
     }
 
@@ -81,7 +81,7 @@ enum ProFeature: CaseIterable, Identifiable {
         case .payoff: "When each card will be paid off, and what it costs in interest."
         case .bills: "Logged when they're due, with reminders and yearly totals."
         case .goals: "Save toward as many things as you like, each with its own target."
-        case .export: "Any period's expenses and income, as a spreadsheet file."
+        case .export: "Any period's expenses and income, as a spreadsheet or a statement."
         }
     }
 }

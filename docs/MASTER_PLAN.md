@@ -243,7 +243,7 @@ Dropped from 2.4 on 2026-11-22; the reasons are in D37. The section number stays
 ### 6.5 Export: CSV and PDF statement (Pro, D46)
 - [x] An export sheet from Settings → Data: period (This month, Last month, This year, All time, Custom from–to), format, and a summary of what's in it, then the share sheet. Done 2026-12-06 in BUILD_ORDER 7.5a (the format switch comes with the PDF in 7.5b).
 - [x] CSV: ISO date, type (expense / income), amount, currency code, merchant, category, method, card. RFC 4180 quoting, locale-independent decimals, English column names and values. Done 2026-12-06 in BUILD_ORDER 7.5a.
-- [ ] PDF statement: the period's income, spent and net, spending by category, then every entry by month; paged, in the user's language, right to left in Arabic.
+- [x] PDF statement: the period's income, spent and net, spending by category, then every entry by month; paged, in the user's language, right to left in Arabic. Done 2026-12-06 in BUILD_ORDER 7.5b (entries oldest first, as a bank statement).
 
 ### 6.6 Localization (Arabic, German)
 - [ ] **String Catalog** for the app and widget targets, **set up first** so every new string is localizable from day one.

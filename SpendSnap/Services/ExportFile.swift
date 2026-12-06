@@ -79,9 +79,9 @@ enum CSVExport {
     }
 
     /// "SpendWise 2026-09-01 to 2026-12-06.csv", or one date for one day.
-    static func fileName(app: String, from: Date, to: Date) -> String {
+    static func fileName(app: String, from: Date, to: Date, ext: String = "csv") -> String {
         let (a, b) = (day(from), day(to))
-        return a == b ? "\(app) \(a).csv" : "\(app) \(a) to \(b).csv"
+        return a == b ? "\(app) \(a).\(ext)" : "\(app) \(a) to \(b).\(ext)"
     }
 
     private static let dayFormatter: DateFormatter = {

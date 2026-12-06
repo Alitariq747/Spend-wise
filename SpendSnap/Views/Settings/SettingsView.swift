@@ -201,7 +201,6 @@ struct SettingsView: View {
         }
         .sheet(isPresented: $showExportSheet) {
             ExportSheet()
-                .presentationDetents([.medium, .large])
         }
         .confirmationDialog("Delete All Data?", isPresented: $showDeleteConfirmation, titleVisibility: .visible) {
             Button("Delete", role: .destructive) { deleteAllSyncedData() }

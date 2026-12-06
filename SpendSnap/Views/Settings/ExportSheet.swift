@@ -13,11 +13,13 @@ import UniformTypeIdentifiers
 struct ExportSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var ctx
+    @Environment(\.layoutDirection) private var direction
     @Query(sort: Settings.oldestFirst) private var settingsRows: [Settings]
 
     @State private var period = ExportPeriod.thisMonth
     @State private var from = MonthUtil.gregorian.dateInterval(of: .month, for: .now)?.start ?? .now
     @State private var to = Date.now
+    @State private var asPDF = false
     /// Plain values, never models, so nothing here outlives "Delete all data".
     @State private var rows: [CSVExport.Row] = []
 
@@ -53,6 +55,12 @@ struct ExportSheet: View {
                             dateField("To") { DateChip(date: $to, range: from...Date.now) }
                         }
                     }
+                    Text("Format").font(.smallLabel).foregroundStyle(Color.inkSecondary)
+                    Picker("Format", selection: $asPDF) {
+                        Text("Spreadsheet").tag(false)
+                        Text("PDF statement").tag(true)
+                    }
+                    .pickerStyle(.segmented)
                     summary
                 }
                 .padding(Space.margin)
@@ -107,19 +115,26 @@ struct ExportSheet: View {
                 .frame(maxWidth: .infinity, minHeight: 54)
         } else {
             // The Share button opens the share sheet, as the HIG asks.
-            let name = fileName
-            ShareLink(item: CSVFile(name: name, rows: rows), preview: SharePreview(name)) {
-                Label("Export", systemImage: "square.and.arrow.up")
+            let (start, end) = bounds
+            let name = CSVExport.fileName(app: AppInfo.name, from: start, to: end, ext: asPDF ? "pdf" : "csv")
+            Group {
+                if asPDF {
+                    let doc = StatementPDF(rows: rows, code: code, from: start, to: end, direction: direction)
+                    ShareLink(item: PDFFile(name: name, doc: doc), preview: SharePreview(name)) { exportLabel }
+                } else {
+                    ShareLink(item: CSVFile(name: name, rows: rows), preview: SharePreview(name)) { exportLabel }
+                }
             }
             .buttonStyle(.primary)
         }
     }
 
+    private var exportLabel: some View { Label("Export", systemImage: "square.and.arrow.up") }
+
     /// From the period's first day (All time: the first entry's) to its last, never past today.
-    private var fileName: String {
+    private var bounds: (Date, Date) {
         let start = range?.lowerBound ?? rows.first?.date ?? .now
-        let end = min(range.map { $0.upperBound.addingTimeInterval(-1) } ?? .now, .now)
-        return CSVExport.fileName(app: AppInfo.name, from: start, to: end)
+        return (start, min(range.map { $0.upperBound.addingTimeInterval(-1) } ?? .now, .now))
     }
 
     private func refresh() {
@@ -153,6 +168,20 @@ private struct CSVFile: Transferable {
         FileRepresentation(exportedContentType: .commaSeparatedText) { file in
             let url = FileManager.default.temporaryDirectory.appending(path: file.name)
             try Data(CSVExport.file(file.rows).utf8).write(to: url, options: .atomic)
+            return SentTransferredFile(url)
+        }
+    }
+}
+
+/// The statement the share sheet receives, drawn when an activity asks for it.
+private struct PDFFile: Transferable {
+    let name: String
+    let doc: StatementPDF
+
+    static var transferRepresentation: some TransferRepresentation {
+        FileRepresentation(exportedContentType: .pdf) { file in
+            let url = FileManager.default.temporaryDirectory.appending(path: file.name)
+            try await MainActor.run { try file.doc.write(to: url) }
             return SentTransferredFile(url)
         }
     }
