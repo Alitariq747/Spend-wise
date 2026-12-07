@@ -49,6 +49,16 @@
     "%@ left" : {
 
     },
+    "%@ left of %@. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ left of %2$@. %3$@"
+          }
+        }
+      }
+    },
     "%@ more assigned than your budget" : {
 
     },
@@ -173,6 +183,19 @@
           }
         }
       }
+    },
+    "%lld days left, about %@ a day." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld days left, about %2$@ a day."
+          }
+        }
+      }
+    },
+    "%lld days left." : {
+
     },
     "%lld entries" : {
       "localizations" : {
@@ -380,6 +403,9 @@
 
     },
     "Budget (optional)" : {
+
+    },
+    "Budget Left" : {
 
     },
     "Budget used" : {
@@ -975,6 +1001,9 @@
     "Last day of the month" : {
 
     },
+    "Last day of the month." : {
+
+    },
     "Last month" : {
 
     },
@@ -1141,6 +1170,9 @@
 
     },
     "No budget" : {
+
+    },
+    "No budget is set. You’ve spent %@ this month." : {
 
     },
     "No budget set." : {
@@ -1444,6 +1476,12 @@
     "Saved so far: %@" : {
 
     },
+    "Says how much of this month’s budget is left." : {
+
+    },
+    "Says how much you’ve spent this month." : {
+
+    },
     "Scissors" : {
 
     },
@@ -1547,6 +1585,9 @@
 
     },
     "Spent %@" : {
+
+    },
+    "Spent This Month" : {
 
     },
     "Spent so far" : {
@@ -1868,6 +1909,19 @@
 
     },
     "Your whole budget is assigned." : {
+
+    },
+    "You’re %@ over your %@ budget." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You’re %1$@ over your %2$@ budget."
+          }
+        }
+      }
+    },
+    "You’ve spent %@ this month." : {
 
     },
     "^[%lld expense](inflect: true)" : {

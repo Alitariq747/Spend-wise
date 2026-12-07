@@ -190,7 +190,7 @@ Each item has a **Done when** line. Tick the boxes as items land.
 - [ ] **Confirmation.**
   - Siri says "Logged Rs 1,500 · McDonald's · Dining · HBL card".
   - On iOS 26+, an interactive snippet adds *Change category* and *Undo* buttons.
-- [ ] **App Shortcuts (Siri / Spotlight / Action Button / Back Tap).** Each must include the app name.
+- [ ] **App Shortcuts (Siri / Spotlight / Action Button / Back Tap).** Each must include the app name. Logging and the two spending questions done 2026-12-07 in BUILD_ORDER 8.5; the card question is 8.6, the phrases' translations 11.2.
   - "Log an expense in *App*"
   - "How much have I spent this month in *App*"
   - "How much budget is left in *App*"

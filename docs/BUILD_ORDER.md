@@ -38,12 +38,12 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 5 Bills & Cards | 15 | Nov 28 | 15 |
 | 6 Free tier and first run | 14 | Nov 30 | 14 |
 | 7 Everyday tools | 8 | Dec 1 | 8 |
-| 8 Fast logging | 11 | Dec 3 | 4 |
+| 8 Fast logging | 11 | Dec 3 | 5 |
 | 9 Receipt scanning: dropped (D37) | 0 | — | — |
 | 10 Polish | 5 | Dec 4 | 3 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **103** | Freeze Dec 4, submit Dec 7 | **83** |
+| **Total** | **103** | Freeze Dec 4, submit Dec 7 | **84** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -575,6 +575,7 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
 - [ ] On TestFlight 1, two devices on one iCloud account mark the same statement before syncing (one in airplane mode): after both sync and relaunch, one `StatementPayment` is left, the one saved last (5.3).
 - [ ] On TestFlight 1, two devices on one iCloud account both finish onboarding before syncing (one in airplane mode): after both sync, one set of default categories is left on both, each holding the expenses logged on either (6.5).
 - [ ] On TestFlight 1, delete a category with expenses on one device while the other is offline: after the other syncs, the expenses are under Other on both, none lost (6.6).
+- [ ] On TestFlight 1, each App Shortcut phrase runs from Siri and from Spotlight, "Log an expense in SpendWise" logs by voice (asking the category once for a new merchant), and the two spending questions ask for Face ID on a locked phone (8.4, 8.5).
 - [ ] On TestFlight 1, two devices on one iCloud account both log the same bill before syncing (both in airplane mode on its due day): after both sync and relaunch, one entry per date is left on both, the same one (5.9).
 - [ ] On TestFlight 1, two devices on one iCloud account each add money to the same goal while one is in airplane mode: after both sync, the goal lists both entries and its total is their sum on both (7.4).
 
@@ -812,9 +813,14 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
     - The category is the Category parameter, then `MerchantMemory.resolve`, then "Which category?" with `CategoryAppQuery`'s list (Other last). The expense is saved with the same fields as `ExpenseForm`, then `WidgetRefresh.reloadAll()`; a failed save rolls back and says so. It refuses with "Open SpendWise to finish setting up first" before onboarding or with no categories.
     - The reply's amount passes `hideable: false`: Siri isn't covered by Hide amounts. An empty merchant is left out of it.
     - Checked 2026-12-07 in the simulator from the Shortcuts app: a new merchant asked once for the category, the same merchant written in lower case asked nothing and took Cash (the default), and a sentence with no amount asked for it. Home showed all three. Siri on a device waits for TestFlight (no debug build on a phone with real data).
-- [ ] **8.5 App Shortcuts and spending questions** · ~120 lines
+- [x] **8.5 App Shortcuts and spending questions** · ~120 lines (124 with comments)
   - App Shortcuts with the app name in every phrase: log an expense, how much I've spent this month, how much budget is left.
   - *Done when:* each phrase works from Siri and from Spotlight.
+  - Decided 2026-12-07:
+    - `SpendWiseShortcuts` (`Intents/SpendWiseShortcuts.swift`) lists three App Shortcuts, each with three phrases through `\(.applicationName)`, so the rename (11.6) carries over: Log Expense (8.4), Spent This Month and Budget Left. English only; Arabic and German phrases are 11.2.
+    - `SpentThisMonthIntent` and `BudgetLeftIntent` (`Intents/SpendingQuestionIntents.swift`) read this month as Home does (expenses by `monthKey`, `Budget.amount(for:in:)`, `BudgetPace` on `MonthUtil.gregorian`) and speak amounts with `hideable: false`. Over budget: "You're Rs2,000 over your Rs150,000 budget." No budget: "No budget is set. You've spent … this month."
+    - The two questions need the phone unlocked (`authenticationPolicy = .requiresAuthentication`, Ahmad, 2026-12-07): they say amounts aloud. Logging stays allowed on a locked phone.
+    - Checked 2026-12-07: the three App Shortcuts appear under SpendWise in the Shortcuts app with their titles and symbols, and as actions both questions answered with Home's figures (Rs132 spent; Rs149,868 left of Rs150,000, 25 days, about Rs5,994 a day). Running an App Shortcut itself fails on the iOS 26.5 simulator ("Couldn't find AppShortcutsProvider"), a known simulator bug that Apple's own sample also hits (Apple Developer Forums threads 836585 and 835888, FB23504349, FB23342158); 26.5 is the only runtime installed. The phrases from Siri and Spotlight are checked on TestFlight 1 (below).
 - [ ] **8.6 "When is my card due?"** · ~70 lines
   - The card is a parameter. The answer gives the date, amount and paid status (from 5.1).
   - *Done when:* asking about a card gives the same date and amount as its tile.
