@@ -177,7 +177,7 @@ Each item has a **Done when** line. Tick the boxes as items land.
   - The "Rate us" row opens `https://apps.apple.com/app/id6756066717?action=write-review`.
 
 ### 6.2 Fast logging (Siri & system surfaces)
-- [ ] **`LogExpenseIntent`** (App Intents, runs without opening the app).
+- [x] **`LogExpenseIntent`** (App Intents, runs without opening the app). Done 2026-12-07 in BUILD_ORDER 8.4.
   - Parameters: `text` (String, `requestValueDialog` "What did you spend?"), plus optional structured `amount`, `merchant`, `card` (AppEntity), `category` (AppEntity) and `method` (AppEnum).
 - [x] **Text parser** (on-device, deterministic, unit-testable):
   - Amount formats: "1500", "1,500", "15.50", "Rs 1500".
@@ -185,8 +185,8 @@ Each item has a **Done when** line. Tick the boxes as items land.
   - Payment: "cash", a card name, or the last 4 digits.
   - Category: a category the sentence names, by the user's own category names (D47).
   - Must work in English, Arabic and German.
-- [ ] **Default payment method** (Settings: Cash or a specific card). A card named in the request overrides it.
-- [ ] **Category (D31, D47).** A category named in the sentence, else the category of the merchant's most recent expense, else Siri asks "Which category?" with the user's categories as a list; the answer is remembered through history. Never a silent Other, no bundled merchant list, no new model.
+- [x] **Default payment method** (Settings: Cash or a specific card). A card named in the request overrides it. Done in BUILD_ORDER 6.7 and 8.4.
+- [x] **Category (D31, D47).** Done in BUILD_ORDER 8.2 and 8.4. A category named in the sentence, else the category of the merchant's most recent expense, else Siri asks "Which category?" with the user's categories as a list; the answer is remembered through history. Never a silent Other, no bundled merchant list, no new model.
 - [ ] **Confirmation.**
   - Siri says "Logged Rs 1,500 · McDonald's · Dining · HBL card".
   - On iOS 26+, an interactive snippet adds *Change category* and *Undo* buttons.

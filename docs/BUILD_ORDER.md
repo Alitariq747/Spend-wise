@@ -38,12 +38,12 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 5 Bills & Cards | 15 | Nov 28 | 15 |
 | 6 Free tier and first run | 14 | Nov 30 | 14 |
 | 7 Everyday tools | 8 | Dec 1 | 8 |
-| 8 Fast logging | 11 | Dec 3 | 3 |
+| 8 Fast logging | 11 | Dec 3 | 4 |
 | 9 Receipt scanning: dropped (D37) | 0 | — | — |
 | 10 Polish | 5 | Dec 4 | 3 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **103** | Freeze Dec 4, submit Dec 7 | **82** |
+| **Total** | **103** | Freeze Dec 4, submit Dec 7 | **83** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -797,7 +797,7 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
   - `SharedStore.load()` (`Services/SharedStore.swift`) builds the app process's one `ModelContainer` (CloudKit, else local, else the error) and keeps it; `AppBootController` and every intent take it from there. An intent can run with no screen, so the boot screen's task may never run, and two CloudKit-syncing containers on one store in one process would conflict. A failure isn't kept, so the error screen's retry builds again.
   - `CardAppEntity` and `CategoryAppEntity` (`Intents/`) with string queries, keyed by the `stableID`s from 1.1; rows without one are left out. A card shows its name, "•••• 4321" and a card symbol, the default payment card (6.7) first, then by name, found by name or last 4. A category shows its name and `displaySymbol`, most used in the last 90 days first (`ModelContext.categoryUses()`, which the expense form's tile row now uses too), ties by name, Other always last (Ahmad, 2026-12-07: Other at the top would become the habit).
   - *Done when:* the Shortcuts app lists the user's cards and categories as choices.
-- [ ] **8.4 Log Expense intent** · ~140 lines
+- [x] **8.4 Log Expense intent** · ~140 lines (168 with comments)
   - Runs without opening the app:
     1. Asks "What did you spend?"
     2. Parses the answer (8.1).
@@ -806,6 +806,12 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
     5. Replies "Logged Rs 1,500 · McDonald's · Dining · HBL card".
   - Structured parameters let iOS 27's one-sentence Siri fill it in.
   - *Done when:* the MASTER_PLAN §6.2 sentence logs correctly from the Shortcuts app and from Siri on a device, asking one question for a known merchant and two for a new one.
+  - Decided 2026-12-07:
+    - `LogExpenseIntent` (`Intents/LogExpenseIntent.swift`) asks "What did you spend?" only when neither the sentence nor an amount is given. Structured parameters win over the sentence: Card, then Payment (Card with no card named takes the default card, else asks "Which card?"), then the sentence's card or cash, then the default payment.
+    - A missing, zero or too-large amount (over `AmountEntry.maxWholeDigits`) asks "How much did you spend?"; the amount is rounded to the currency's places, as the keypad allows.
+    - The category is the Category parameter, then `MerchantMemory.resolve`, then "Which category?" with `CategoryAppQuery`'s list (Other last). The expense is saved with the same fields as `ExpenseForm`, then `WidgetRefresh.reloadAll()`; a failed save rolls back and says so. It refuses with "Open SpendWise to finish setting up first" before onboarding or with no categories.
+    - The reply's amount passes `hideable: false`: Siri isn't covered by Hide amounts. An empty merchant is left out of it.
+    - Checked 2026-12-07 in the simulator from the Shortcuts app: a new merchant asked once for the category, the same merchant written in lower case asked nothing and took Cash (the default), and a sentence with no amount asked for it. Home showed all three. Siri on a device waits for TestFlight (no debug build on a phone with real data).
 - [ ] **8.5 App Shortcuts and spending questions** · ~120 lines
   - App Shortcuts with the app name in every phrase: log an expense, how much I've spent this month, how much budget is left.
   - *Done when:* each phrase works from Siri and from Spotlight.

@@ -24,6 +24,9 @@
         }
       }
     },
+    "%@ card" : {
+
+    },
     "%@ due in %lld days, on %@." : {
       "localizations" : {
         "en" : {
@@ -889,6 +892,9 @@
     "House" : {
 
     },
+    "How much did you spend?" : {
+
+    },
     "How much you want to spend on it in each statement." : {
 
     },
@@ -993,6 +999,32 @@
     "Loading plans..." : {
 
     },
+    "Log ${text}" : {
+
+    },
+    "Log Expense" : {
+
+    },
+    "Logged %@ · %@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Logged %1$@ · %2$@ · %3$@"
+          }
+        }
+      }
+    },
+    "Logged %@ · %@ · %@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Logged %1$@ · %2$@ · %3$@ · %4$@"
+          }
+        }
+      }
+    },
     "Logged when they're due, with reminders and yearly totals." : {
 
     },
@@ -1007,6 +1039,9 @@
       }
     },
     "Logs 1 entry, for %@." : {
+
+    },
+    "Logs an expense from a sentence such as “1500 at McDonald’s on HBL”." : {
 
     },
     "Manage" : {
@@ -1028,6 +1063,9 @@
 
     },
     "Mark this statement as unpaid?" : {
+
+    },
+    "Merchant" : {
 
     },
     "Merchant, category or amount" : {
@@ -1171,6 +1209,9 @@
     "Only for %@." : {
 
     },
+    "Open %@ to finish setting up first." : {
+
+    },
     "Opens the bill" : {
 
     },
@@ -1245,6 +1286,9 @@
 
     },
     "Paw print" : {
+
+    },
+    "Payment" : {
 
     },
     "Payoff plan" : {
@@ -1625,6 +1669,9 @@
     "The expense wasn't deleted. Make sure your iPhone has free storage, then try again." : {
 
     },
+    "The expense wasn’t saved. Make sure your iPhone has free storage, then try again." : {
+
+    },
     "The money recorded in it goes too. Your spending doesn't change." : {
 
     },
@@ -1721,6 +1768,9 @@
     "What Pro adds" : {
 
     },
+    "What did you spend?" : {
+
+    },
     "What do you want to spend each month?" : {
 
     },
@@ -1728,6 +1778,12 @@
 
     },
     "When each card will be paid off, and what it costs in interest." : {
+
+    },
+    "Which card?" : {
+
+    },
+    "Which category?" : {
 
     },
     "Which currency do you use?" : {
