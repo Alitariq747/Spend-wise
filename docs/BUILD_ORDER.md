@@ -2,7 +2,7 @@
 
 > [MASTER_PLAN.md](MASTER_PLAN.md) says **what** ships in 2.4. This file says **in what order** we build it, as small numbered steps done one at a time.
 > Created 2026-11-18. It replaces the week-by-week table in MASTER_PLAN §7, whose dates are stale: no 2.4 code had landed by Nov 18.
-> On 2026-11-22, D36 and D37 dropped Spanish and receipt scanning: step 11.6 and all of Phase 9 are gone, leaving 85 steps. On 2026-11-24, step 1.4 (CloudKit schema in Development) was added, making 86, and step 11.7 (month labels on the Islamic calendar), making 87. On 2026-11-25, step 2.5a (one budget row per month) was added, making 88. On 2026-11-27, the design work (D38–D41) added steps 3.4a and 3.4b (category symbols) and split 3.5 into 3.5a and 3.5b (the keypad), and D42 added step 7.2a (hide amounts), making 92. On 2026-12-01, step 3.5c (Save in the expense form's header) was added, making 93, and step 3.9a (the Categories screen), making 94. On 2026-12-02, step 4.4 was split into 4.4a–4.4c (about 380 lines, not 130), making 96. Later that day, step 5.2 was split into 5.2a and 5.2b (about 250 lines, not 120), making 97. On 2026-12-05, D45 added steps 6.2a (Insights split) and 6.2b (category budgets in Pro), making 99. Later that day, step 6.10a (notification permission when Pro starts) was added, making 100. On 2026-12-06, step 7.4a (goals on the income card) was added, making 101. Later that day, D46 added a PDF statement and a period to export, and 7.5 was split into 7.5a (sheet and CSV) and 7.5b (PDF), making 102. Later that day, step 10.1a (the category detail sheet, missed by 10.1) was added, making 103.
+> On 2026-11-22, D36 and D37 dropped Spanish and receipt scanning: step 11.6 and all of Phase 9 are gone, leaving 85 steps. On 2026-11-24, step 1.4 (CloudKit schema in Development) was added, making 86, and step 11.7 (month labels on the Islamic calendar), making 87. On 2026-11-25, step 2.5a (one budget row per month) was added, making 88. On 2026-11-27, the design work (D38–D41) added steps 3.4a and 3.4b (category symbols) and split 3.5 into 3.5a and 3.5b (the keypad), and D42 added step 7.2a (hide amounts), making 92. On 2026-12-01, step 3.5c (Save in the expense form's header) was added, making 93, and step 3.9a (the Categories screen), making 94. On 2026-12-02, step 4.4 was split into 4.4a–4.4c (about 380 lines, not 130), making 96. Later that day, step 5.2 was split into 5.2a and 5.2b (about 250 lines, not 120), making 97. On 2026-12-05, D45 added steps 6.2a (Insights split) and 6.2b (category budgets in Pro), making 99. Later that day, step 6.10a (notification permission when Pro starts) was added, making 100. On 2026-12-06, step 7.4a (goals on the income card) was added, making 101. Later that day, D46 added a PDF statement and a period to export, and 7.5 was split into 7.5a (sheet and CSV) and 7.5b (PDF), making 102. On 2026-12-07, D47 replaced 8.2's bundled merchant list with the sentence's category word and a question. Later that day, step 10.1a (the category detail sheet, missed by 10.1) was added, making 103.
 > Tick a step when it lands. The rules for step size and workflow are in [CLAUDE.md → Working in steps](../CLAUDE.md#working-in-steps).
 
 **Contents:** How a step works · Status board · Decisions this order builds on · Phases 0–12 · Ahmad's track · Slip order · Schedule check
@@ -38,12 +38,12 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 5 Bills & Cards | 15 | Nov 28 | 15 |
 | 6 Free tier and first run | 14 | Nov 30 | 14 |
 | 7 Everyday tools | 8 | Dec 1 | 8 |
-| 8 Fast logging | 11 | Dec 3 | 1 |
+| 8 Fast logging | 11 | Dec 3 | 2 |
 | 9 Receipt scanning: dropped (D37) | 0 | — | — |
 | 10 Polish | 5 | Dec 4 | 3 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **103** | Freeze Dec 4, submit Dec 7 | **80** |
+| **Total** | **103** | Freeze Dec 4, submit Dec 7 | **81** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -58,7 +58,8 @@ All of these are recorded in MASTER_PLAN §3. The ones added for this build:
 - **D28** Deleting a category moves its expenses to "Other".
 - **D29** Five tabs: Cards becomes "Bills & Cards", goals live on Home, and the + button offers Expense and Income.
 - **D30** The design kit comes before any new screen. Existing screens are restyled in the step where they gain features.
-- **D31** Merchant memory uses the merchant's most recent expense, then a bundled list. No new model.
+- **D31** Merchant memory uses the merchant's most recent expense. No new model.
+- **D47** Siri's category: one the sentence names, then the merchant's history, then Siri asks. No bundled merchant list, never a silent Other. Amends D31.
 - **D32** Income sources are a fixed list: Salary, Business, Freelance, Gift, Other.
 - **D33** Card-alert lead days are set per device.
 - **D35** Free users can add cards as payment methods. Alerts and payoff are Pro; cycles and mark-as-paid became free with D44.
@@ -786,9 +787,12 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
     - "on X" (and `على`) is the card when X is a card or a cash word, otherwise the merchant: "1500 at McDonald's on HBL" is the HBL card, "500 on groceries" is the merchant "groceries".
     - The payment is read first, so a card's last 4 is never taken as the amount. A card matches by its whole name, its last 4 in any digits, or its first name word when only one card starts with it ("on HBL" for "HBL Visa"). German "bar" after an article ("in der Bar") is a place, not cash.
     - Keywords of all three languages are used at once, as Siri's language needn't be the phone's. Latin accents are not folded ("Uber" would become the German cue "über"); Arabic vowel marks are.
-- [ ] **8.2 Merchant memory** · ~80 lines · D31
-  - A merchant gets the category of its most recent expense. Otherwise it comes from a bundled list of about 100 common merchants (PK, IN, Gulf, US, UK, EU). Otherwise it is Other.
-  - *Done when:* after logging "Careem" once as Transport, the next "Careem" picks Transport.
+- [x] **8.2 Category from the sentence and history** · ~100 lines · D31, D47
+  - A category the sentence names, matched against the user's own category names ("500 groceries at Imtiaz"). Otherwise the category of the merchant's most recent expense. Otherwise unknown, so 8.4 asks; never Other by default.
+  - *Done when:* a harness finds named categories in all three languages, and after logging "Careem" once as Transport, the next "Careem" picks Transport; a merchant never logged comes back unknown.
+  - Decided 2026-12-07:
+    - The parser takes the user's categories as plain values (`stableID`, name) and returns `category`. The merchant after its cue word is read before category names, so "at Food Lion" stays a merchant; a category name is then looked for among the words left (whole name, longest first, ignoring case and the Arabic article ال), else the merchant phrase itself is used when it is a category's name ("500 on groceries").
+    - `MerchantMemory.resolve(_:categories:in:)` (`Services/MerchantMemory.swift`) gives 8.4 one call: the sentence's category, else the category of the newest of the last 1,000 expenses whose `ExpenseSentence.merchantKey` matches (case, spaces, punctuation and Arabic vowel marks ignored) and that has a category, else `nil`, and 8.4 asks. History is compared in memory, as a predicate can't normalize a name.
 - [ ] **8.3 Cards and categories for Siri** · ~110 lines
   - App entities and queries for cards (by name and last 4) and categories, keyed by the `stableID`s from 1.1.
   - *Done when:* the Shortcuts app lists the user's cards and categories as choices.
@@ -796,11 +800,11 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
   - Runs without opening the app:
     1. Asks "What did you spend?"
     2. Parses the answer (8.1).
-    3. Picks the category (8.2) and the payment method: the default from 6.7, unless the sentence names a card.
+    3. Picks the category (8.2). When 8.2 doesn't know it, Siri asks "Which category?" with the user's categories as a list (8.3), which history remembers next time. The payment method is the default from 6.7, unless the sentence names a card.
     4. Saves the expense and refreshes the widgets.
     5. Replies "Logged Rs 1,500 · McDonald's · Dining · HBL card".
   - Structured parameters let iOS 27's one-sentence Siri fill it in.
-  - *Done when:* the MASTER_PLAN §6.2 sentence logs correctly from the Shortcuts app and from Siri on a device.
+  - *Done when:* the MASTER_PLAN §6.2 sentence logs correctly from the Shortcuts app and from Siri on a device, asking one question for a known merchant and two for a new one.
 - [ ] **8.5 App Shortcuts and spending questions** · ~120 lines
   - App Shortcuts with the app name in every phrase: log an expense, how much I've spent this month, how much budget is left.
   - *Done when:* each phrase works from Siri and from Spotlight.

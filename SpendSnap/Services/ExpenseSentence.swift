@@ -1,26 +1,41 @@
 //  ExpenseSentence.swift: "1500 at McDonald's on HBL" read as an amount, a merchant
-//  and a payment (8.1), for Siri. Foundation only; cards come in as plain values.
+//  and a payment (8.1), and a category it names (8.2), for Siri. Foundation only;
+//  cards and categories come in as plain values.
 //  English, Arabic and German keywords all at once: Siri's language needn't be the phone's.
 
 import Foundation
 
 struct ExpenseSentence: Equatable {
     struct Card { let id: UUID; let name: String; let last4: String }
+    struct Category { let id: UUID; let name: String }
     enum Payment: Equatable { case cash, card(UUID) }
 
     var amount: Decimal?
     var merchant: String?
     /// `nil` when the sentence names none, so the caller uses the default payment.
     var payment: Payment?
+    /// A category the sentence names (D47); `nil` leaves it to history, then to asking.
+    var category: UUID?
 
     /// Payment first, so a card's last 4 is never read as the amount; then
-    /// the first number; then the merchant from what is left.
+    /// the first number; then the merchant after its cue, so "at Food Lion"
+    /// stays a merchant; then a category name among the words left; then the
+    /// merchant from whatever remains.
     /// "on X" (and `على`) is the card when X is a card or cash, else the merchant.
-    static func parse(_ text: String, cards: [Card], locale: Locale = .current) -> ExpenseSentence {
+    static func parse(_ text: String, cards: [Card], categories: [Category] = [],
+                      locale: Locale = .current) -> ExpenseSentence {
         var reader = Reader(text: text, cards: cards)
         reader.readPayment()
         let amount = reader.readAmount(locale: locale)
-        return ExpenseSentence(amount: amount, merchant: reader.readMerchant(), payment: reader.payment)
+        let place = reader.readPlace()
+        let category = reader.readCategory(categories, place: place)
+        let merchant = (place ?? reader.leftovers()).map { $0.map { reader.words[$0] }.joined(separator: " ") }
+        return ExpenseSentence(amount: amount, merchant: merchant, payment: reader.payment, category: category)
+    }
+
+    /// A merchant as history compares it: "Mc Donald's" and "MCDONALDS" are one.
+    static func merchantKey(_ merchant: String) -> String {
+        String(Words.fold(merchant).filter { $0.isLetter || $0.isNumber })
     }
 }
 
@@ -171,7 +186,8 @@ private struct Reader {
         return s
     }
 
-    func readMerchant() -> String? {
+    /// The words after the strongest place cue ("at", "bei", "في"…), marked used.
+    mutating func readPlace() -> [Int]? {
         for cues in [Words.strongPlace, Words.weakPlace] {
             for i in words.indices where !used[i] && cues.contains(folded[i]) {
                 var j = i + 1
@@ -180,13 +196,45 @@ private struct Reader {
                 while j < words.count, !used[j], !Words.isCue(folded[j]), !Words.verbs.contains(folded[j]) {
                     picked.append(j); j += 1
                 }
-                if !picked.isEmpty { return picked.map { words[$0] }.joined(separator: " ") }
+                if !picked.isEmpty {
+                    picked.forEach { used[$0] = true }
+                    return picked
+                }
             }
         }
+        return nil
+    }
+
+    /// A category named among the words left, longest name first ("Dine out"),
+    /// else the place itself when it is a category's name ("500 on groceries").
+    mutating func readCategory(_ categories: [ExpenseSentence.Category], place: [Int]?) -> UUID? {
+        let named = categories.map { ($0.id, Words.split($0.name).map(Self.bare)) }
+            .filter { !$0.1.isEmpty }
+            .sorted { $0.1.count > $1.1.count }
+        let bare = folded.map(Self.bare)
+        for i in words.indices where !used[i] {
+            for (id, name) in named where i + name.count <= words.count
+                && (i..<i + name.count).allSatisfy({ !used[$0] }) && Array(bare[i..<i + name.count]) == name {
+                for k in i..<i + name.count { used[k] = true }
+                return id
+            }
+        }
+        guard let place else { return nil }
+        return named.first { $0.1 == place.map { bare[$0] } }?.0
+    }
+
+    /// Folded, without the Arabic article: "الطعام" finds a category named "طعام".
+    private static func bare(_ word: String) -> String {
+        let f = Words.fold(word)
+        return f.hasPrefix("ال") && f.count > 3 ? String(f.dropFirst(2)) : f
+    }
+
+    /// The merchant when no cue word names one: the words nothing else took.
+    func leftovers() -> [Int]? {
         let rest = words.indices.filter {
             !used[$0] && !Words.isCue(folded[$0]) && !Words.verbs.contains(folded[$0])
                 && !Words.filler.contains(folded[$0]) && !Words.currency.contains(folded[$0])
         }
-        return rest.isEmpty ? nil : rest.map { words[$0] }.joined(separator: " ")
+        return rest.isEmpty ? nil : rest
     }
 }
