@@ -196,7 +196,7 @@ Each item has a **Done when** line. Tick the boxes as items land.
   - "How much budget is left in *App*"
   - "When is my *card* due in *App*" (card as an AppEntity parameter)
   - Phrases localized in EN/AR/DE.
-- [ ] **Control Center "Add expense" control** (iOS 18+, `@available`-gated). Opens straight to add-expense.
+- [x] **Control Center "Add expense" control** (iOS 18+, `@available`-gated). Opens straight to add-expense. Built 2026-12-07 in BUILD_ORDER 8.7; iOS 18 and 17 devices are checked on TestFlight 1.
 - [ ] **Lock Screen widgets** (accessory circular/rectangular/inline): left this month, next card due. Free (D21).
 - [ ] **Setup guide screen** for Back Tap and the Action Button.
 - *Done when:* "Hey Siri, log an expense in *App*" → "1500 at McDonald's on HBL" logs the correct amount, merchant, category and card, on iOS 17, 18, 26 and 27 test devices, in English and Arabic.

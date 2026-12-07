@@ -27,7 +27,7 @@ enum MainTab: Hashable {
 /// The four tabs (D39) on the system tab bar: Liquid Glass on iOS 26, and
 /// VoiceOver, the keyboard, right to left and the large content viewer for free.
 /// Settings opens from Home. It also owns adding an expense, for the + on Home
-/// and History and the widget link.
+/// and History, the widget link and the Control Center button.
 struct RootTabView: View {
     @Bindable var settings: Settings
     @EnvironmentObject private var storeKit: StoreKitManager
@@ -91,12 +91,19 @@ struct RootTabView: View {
             await storeKit.requirePro({ reschedule(true) }, otherwise: { reschedule(false) })
             SpendWiseShortcuts.updateAppShortcutParameters() // card names for "When is my … due" (8.6)
         }
-        .onAppear { ReviewPrompt.recordFirstUse() } // the review prompt's first week (6.11)
+        .onAppear {
+            ReviewPrompt.recordFirstUse() // the review prompt's first week (6.11)
+            if AddExpenseRequest.take() { startAddExpense(in: Date()) } // the control, on a cold launch (8.7)
+        }
         .onChange(of: scenePhase) { _, phase in if phase == .active { alertsTick += 1 } }
         .onChange(of: cardAlertsOn) { alertsTick += 1 }
         .onChange(of: cardAlertLead) { alertsTick += 1 }
         .onReceive(NotificationCenter.default.publisher(for: .spendWiseDataDidChange).receive(on: RunLoop.main)) { _ in
             alertsTick += 1
+        }
+        // The Control Center button (8.7), with the app already running.
+        .onReceive(NotificationCenter.default.publisher(for: AddExpenseRequest.notification).receive(on: RunLoop.main)) { _ in
+            if AddExpenseRequest.take() { startAddExpense(in: Date()) }
         }
         // The widget's +: the form opens over whichever tab is showing.
         .onOpenURL { url in

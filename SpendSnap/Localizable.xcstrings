@@ -280,6 +280,9 @@
     "Add Category" : {
 
     },
+    "Add Expense" : {
+
+    },
     "Add a card to see its statement and due date." : {
 
     },
@@ -1258,6 +1261,9 @@
 
     },
     "Open %@ to finish setting up first." : {
+
+    },
+    "Opens the app on a new expense." : {
 
     },
     "Opens the bill" : {

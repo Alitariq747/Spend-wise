@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Add Expense" : {
+
+    },
     "Avail %@" : {
 
     },
@@ -11,6 +14,12 @@
 
     },
     "Month Overview" : {
+
+    },
+    "Opens a new expense." : {
+
+    },
+    "Opens the app on a new expense." : {
 
     },
     "Over by %@" : {

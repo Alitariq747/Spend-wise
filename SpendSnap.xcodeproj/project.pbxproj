@@ -79,6 +79,7 @@
 				Models/SavingsGoal.swift,
 				Models/Settings.swift,
 				Models/StatementPayment.swift,
+				Intents/OpenAddExpenseIntent.swift,
 				Services/AppInfo.swift,
 				Services/CurrencyHelpers.swift,
 				Services/DateUtils.swift,
