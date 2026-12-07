@@ -197,7 +197,7 @@ Each item has a **Done when** line. Tick the boxes as items land.
   - "When is my *card* due in *App*" (card as an AppEntity parameter)
   - Phrases localized in EN/AR/DE.
 - [x] **Control Center "Add expense" control** (iOS 18+, `@available`-gated). Opens straight to add-expense. Built 2026-12-07 in BUILD_ORDER 8.7; iOS 18 and 17 devices are checked on TestFlight 1.
-- [ ] **Lock Screen widgets** (accessory circular/rectangular/inline): left this month, next card due. Free (D21).
+- [ ] **Lock Screen widgets** (accessory circular/rectangular/inline): left this month, next card due. Free (D21). Left this month built 2026-12-07 in BUILD_ORDER 8.8, rectangular and inline only (Ahmad dropped the circle), amounts `.privacySensitive()`; next card due is 8.9.
 - [ ] **Setup guide screen** for Back Tap and the Action Button.
 - *Done when:* "Hey Siri, log an expense in *App*" → "1500 at McDonald's on HBL" logs the correct amount, merchant, category and card, on iOS 17, 18, 26 and 27 test devices, in English and Arabic.
 - *iOS 27:* reports say the new Siri can fill App Intent parameters from one sentence (English first, not in the EU at launch). We support it through the structured parameters and verify on device. It's not a release blocker.

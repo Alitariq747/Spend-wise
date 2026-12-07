@@ -65,6 +65,7 @@
 		308B19C12ED8581B00E7674D /* Exceptions for "SpendSnap" folder in "SpendWiseWidgetsExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				Intents/OpenAddExpenseIntent.swift,
 				Models/Budget.swift,
 				Models/Category.swift,
 				Models/CategoryEntity.swift,
@@ -79,8 +80,8 @@
 				Models/SavingsGoal.swift,
 				Models/Settings.swift,
 				Models/StatementPayment.swift,
-				Intents/OpenAddExpenseIntent.swift,
 				Services/AppInfo.swift,
+				Services/BudgetPace.swift,
 				Services/CurrencyHelpers.swift,
 				Services/DateUtils.swift,
 				Services/Money.swift,

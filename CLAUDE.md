@@ -39,7 +39,7 @@ Two targets: `SpendSnap` (app) and `SpendWiseWidgetsExtension` (widget bundle).
 
 The project uses Xcode's **file-system-synchronized groups** (`PBXFileSystemSynchronizedRootGroup`). A new `.swift` file dropped into `SpendSnap/` or `SpendWiseWidgets/` is picked up by its own target automatically — no pbxproj edit needed.
 
-**But** files the widget target shares from the app folder are listed explicitly as `membershipExceptions` in `SpendSnap.xcodeproj/project.pbxproj` (search for `Exceptions for "SpendSnap" folder in "SpendWiseWidgetsExtension" target`). Today that list is all of `Models/` plus `Intents/OpenAddExpenseIntent.swift`, `Services/AppInfo.swift`, `Services/CurrencyHelpers.swift`, `Services/DateUtils.swift` and `Services/Money.swift`.
+**But** files the widget target shares from the app folder are listed explicitly as `membershipExceptions` in `SpendSnap.xcodeproj/project.pbxproj` (search for `Exceptions for "SpendSnap" folder in "SpendWiseWidgetsExtension" target`). Today that list is all of `Models/` plus `Intents/OpenAddExpenseIntent.swift`, `Services/AppInfo.swift`, `Services/BudgetPace.swift`, `Services/CurrencyHelpers.swift`, `Services/DateUtils.swift` and `Services/Money.swift`.
 
 If widget code needs another app file, it must be added to that exception list or the widget target won't compile.
 
@@ -144,7 +144,7 @@ The Face ID lock (7.1, D16) is `AppLock` (`Services/AppLock.swift`), created in 
 
 ## Widgets
 
-Three static widgets in `SpendWiseWidgets/`: Month Overview (medium), Weekly Spent, Credit Cards (large). On iOS 18 and later the bundle also has `AddExpenseControl` (8.7), a Control Center button whose `OpenAddExpenseIntent` (shared from `Intents/`) opens the app and hands `RootTabView` an `AddExpenseRequest`, honoured for 10 seconds so a cold launch still sees it. Each `TimelineProvider` opens `WidgetModelContainer.shared`, fetches directly, and returns a single entry with a `.after(+30 min)` refresh policy.
+Three static Home Screen widgets in `SpendWiseWidgets/`: Month Overview (medium), Weekly Spent, Credit Cards (large), and the Lock Screen's Left This Month (8.8: rectangular and inline; no circle, Ahmad's call), which takes Home's figures from `BudgetPace`. Lock Screen amounts are `.privacySensitive()`: iOS hides them on a locked phone only when the user has turned off Allow Access When Locked → Lock Screen Widgets. On iOS 18 and later the bundle also has `AddExpenseControl` (8.7), a Control Center button whose `OpenAddExpenseIntent` (shared from `Intents/`) opens the app and hands `RootTabView` an `AddExpenseRequest`, honoured for 10 seconds so a cold launch still sees it. Each `TimelineProvider` opens `WidgetModelContainer.shared`, fetches directly, and returns a single entry with a `.after(+30 min)` refresh policy.
 
 Widgets never observe the store, so **any mutation in the app must call `WidgetRefresh.reloadAll()` after `context.save()`** — currency changes, expense/budget/category/card edits. Existing call sites are the reference. It also posts `.spendWiseDataDidChange`, which reschedules the card alerts, so a save that skips it leaves stale alerts as well as stale widgets.
 

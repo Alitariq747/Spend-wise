@@ -38,12 +38,12 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 5 Bills & Cards | 15 | Nov 28 | 15 |
 | 6 Free tier and first run | 14 | Nov 30 | 14 |
 | 7 Everyday tools | 8 | Dec 1 | 8 |
-| 8 Fast logging | 11 | Dec 3 | 7 |
+| 8 Fast logging | 11 | Dec 3 | 8 |
 | 9 Receipt scanning: dropped (D37) | 0 | — | — |
 | 10 Polish | 5 | Dec 4 | 3 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **103** | Freeze Dec 4, submit Dec 7 | **86** |
+| **Total** | **103** | Freeze Dec 4, submit Dec 7 | **87** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -578,6 +578,7 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
 - [ ] On TestFlight 1, each App Shortcut phrase runs from Siri and from Spotlight, "Log an expense in SpendWise" logs by voice (asking the category once for a new merchant), the two spending questions and the card question ask for Face ID on a locked phone, and "When is my HBL due in SpendWise" answers for that card without asking which (8.4–8.6).
 - [ ] On TestFlight 1, two devices on one iCloud account both log the same bill before syncing (both in airplane mode on its due day): after both sync and relaunch, one entry per date is left on both, the same one (5.9).
 - [ ] On TestFlight 1, on an iOS 18 device the Control Center "Add Expense" control opens the expense form, also from the Lock Screen and the Action Button, and on an iOS 17 device the app runs with no control offered (8.7).
+- [ ] On TestFlight 1, the Left This Month Lock Screen widget shows Home's figure in both sizes, and with Allow Access When Locked → Lock Screen Widgets off, a locked phone shows no amounts until Face ID (8.8).
 - [ ] On TestFlight 1, two devices on one iCloud account each add money to the same goal while one is in airplane mode: after both sync, the goal lists both entries and its total is their sum on both (7.4).
 
 ## Phase 6 — Free tier and first run
@@ -838,9 +839,14 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
     - Its action is `OpenAddExpenseIntent` (`Intents/OpenAddExpenseIntent.swift`), in both targets (added to the widget's `membershipExceptions`), with `openAppWhenRun`, so iOS opens the app and runs it there. Not `OpenURLIntent` with `SpendWise://addExpense`: a custom scheme from a control wasn't certain. Hidden from Shortcuts' action list (`isDiscoverable = false`); Log Expense is the shortcut.
     - It posts `AddExpenseRequest.notification` and keeps the request's time; `RootTabView` takes it from the notification, or on appear after a cold launch, and calls `startAddExpense(in: .now)`, the widget +'s path (category prompt, review count). A request is honoured for 10 seconds only, so a tap during onboarding never opens the form later.
     - Checked 2026-12-07 on the iOS 26.5 simulator: the control appears in Control Center's gallery under SpendWise as "Add Expense"; tapping it with the app quit opened the app on the expense form; with the app in the background on History it opened the form in the same process, History underneath; with Require Face ID on and the app quit, the lock screen asked for Face ID and the form was open behind it once a face matched (the lock was turned back off after). Both targets build at the 17.6 minimum; only the 26.5 runtime is installed, so iOS 17 and 18 themselves wait for TestFlight 1 (below). The control is left in the simulator's Control Center.
-- [ ] **8.8 Lock Screen widget: left this month** · ~90 lines · D21, free
-  - Circular, rectangular and inline sizes.
-  - *Done when:* all three sizes show the same "left" figure as Home.
+- [x] **8.8 Lock Screen widget: left this month** · ~90 lines (124) · D21, free
+  - Circular, rectangular and inline sizes. The circular size was dropped after it was built (Ahmad, 2026-12-07: a shortened amount in a ring didn't read well), so rectangular and inline.
+  - *Done when:* all three sizes show the same "left" figure as Home (the two kept sizes).
+  - Decided 2026-12-07:
+    - `LeftThisMonthWidget` (`SpendWiseWidgets/LeftThisMonthWidget.swift`) reads the month as Home does (expenses by `monthKey`, `Budget.amount(for:in:)`) and takes left, over and no budget from `BudgetPace`, now shared with the widget target. Every 30 minutes and on every save (`WidgetRefresh.reloadAll()`); a tap opens the expense form (`SpendWise://addExpense`), as Month Overview does.
+    - A circular size was built (a ring with a shortened amount, "150K left", from a `Money.compact`) and removed with `Money.compact` the same day. Rectangular: "Left this month" / "Over budget" / "Spent this month", the amount, a bar (none without a budget). Inline: "Rs149,868 left this month", "… over budget", "… spent this month". One tint, so over is said in words.
+    - Amounts hide until unlock (Ahmad: "hide until unlock"): every amount is `.privacySensitive()`; the inline line, which can't hide one part, reads its title alone while redacted. iOS applies this only when the user has turned off Settings → Face ID & Passcode → Allow Access When Locked → Lock Screen Widgets (on by default, so widgets show in full). Hiding them whatever that setting says would need the Data Protection capability on the whole widget extension; not done.
+    - Checked 2026-12-07: a scratch screen drew the three views for Home's real figures (Rs149,868 left of 150,000), on track (25,000 left), fast (18,000 left), over (1,500 over) and no budget (4,250 spent), each matching `BudgetPace`, plus their redacted forms (amounts become placeholders, titles stay). On the simulator's Lock Screen the real widgets showed "Rs149,868 left this month" and "Left this month Rs149,868", Home's figure. Redaction on a locked phone wasn't seen: the simulator keeps the default setting. Ahmad kept `.privacySensitive()` following the iPhone's setting rather than the Data Protection capability.
 - [ ] **8.9 Lock Screen widget: next card due** · ~80 lines · free
   - Shows the next card due, or an empty state when there are no cards.
   - *Done when:* it matches the soonest due date on the Cards tab.

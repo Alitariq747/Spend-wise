@@ -1,10 +1,22 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ left this month" : {
+
+    },
+    "%@ over budget" : {
+
+    },
+    "%@ spent this month" : {
+
+    },
     "Add Expense" : {
 
     },
     "Avail %@" : {
+
+    },
+    "Budget used" : {
 
     },
     "Cards" : {
@@ -13,13 +25,25 @@
     "Credit Cards" : {
 
     },
+    "Left This Month" : {
+
+    },
+    "Left this month" : {
+
+    },
     "Month Overview" : {
+
+    },
+    "No budget set" : {
 
     },
     "Opens a new expense." : {
 
     },
     "Opens the app on a new expense." : {
+
+    },
+    "Over budget" : {
 
     },
     "Over by %@" : {
@@ -37,7 +61,13 @@
     "Soonest due" : {
 
     },
+    "Spent this month" : {
+
+    },
     "Weekly Spending" : {
+
+    },
+    "What’s left of this month’s budget." : {
 
     },
     "of %@" : {

@@ -15,6 +15,7 @@ struct SpendWiseWidgetsBundle: WidgetBundle {
         MonthOverviewWidget()
         WeeklySpentWidget()
         CreditCardsWidget()
+        LeftThisMonthWidget() // 8.8: Lock Screen
         if #available(iOS 18.0, *) {
             AddExpenseControl() // 8.7: Control Center, iOS 18 and later
         }
