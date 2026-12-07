@@ -81,7 +81,7 @@ struct RootTabView: View {
         }())
         .environment(\.addExpense, startAddExpense)
         .environment(\.selectTab) { selection = $0 }
-        // Notifications (5.4, 5.5, 5.10): rescheduled a second after the last change, so a burst of saves runs it once.
+        // Notifications (5.4, 5.5, 5.10) and Siri's card names (8.6): refreshed a second after the last change, so a burst of saves runs it once.
         .task(id: alertsTick) {
             guard (try? await Task.sleep(for: .seconds(1))) != nil else { return }
             let reschedule = { (pro: Bool) in
@@ -89,6 +89,7 @@ struct RootTabView: View {
                                                  billAlerts: pro, lead: cardAlertLead)
             }
             await storeKit.requirePro({ reschedule(true) }, otherwise: { reschedule(false) })
+            SpendWiseShortcuts.updateAppShortcutParameters() // card names for "When is my … due" (8.6)
         }
         .onAppear { ReviewPrompt.recordFirstUse() } // the review prompt's first week (6.11)
         .onChange(of: scenePhase) { _, phase in if phase == .active { alertsTick += 1 } }

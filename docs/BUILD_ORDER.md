@@ -38,12 +38,12 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 5 Bills & Cards | 15 | Nov 28 | 15 |
 | 6 Free tier and first run | 14 | Nov 30 | 14 |
 | 7 Everyday tools | 8 | Dec 1 | 8 |
-| 8 Fast logging | 11 | Dec 3 | 5 |
+| 8 Fast logging | 11 | Dec 3 | 6 |
 | 9 Receipt scanning: dropped (D37) | 0 | — | — |
 | 10 Polish | 5 | Dec 4 | 3 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **103** | Freeze Dec 4, submit Dec 7 | **84** |
+| **Total** | **103** | Freeze Dec 4, submit Dec 7 | **85** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -575,7 +575,7 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
 - [ ] On TestFlight 1, two devices on one iCloud account mark the same statement before syncing (one in airplane mode): after both sync and relaunch, one `StatementPayment` is left, the one saved last (5.3).
 - [ ] On TestFlight 1, two devices on one iCloud account both finish onboarding before syncing (one in airplane mode): after both sync, one set of default categories is left on both, each holding the expenses logged on either (6.5).
 - [ ] On TestFlight 1, delete a category with expenses on one device while the other is offline: after the other syncs, the expenses are under Other on both, none lost (6.6).
-- [ ] On TestFlight 1, each App Shortcut phrase runs from Siri and from Spotlight, "Log an expense in SpendWise" logs by voice (asking the category once for a new merchant), and the two spending questions ask for Face ID on a locked phone (8.4, 8.5).
+- [ ] On TestFlight 1, each App Shortcut phrase runs from Siri and from Spotlight, "Log an expense in SpendWise" logs by voice (asking the category once for a new merchant), the two spending questions and the card question ask for Face ID on a locked phone, and "When is my HBL due in SpendWise" answers for that card without asking which (8.4–8.6).
 - [ ] On TestFlight 1, two devices on one iCloud account both log the same bill before syncing (both in airplane mode on its due day): after both sync and relaunch, one entry per date is left on both, the same one (5.9).
 - [ ] On TestFlight 1, two devices on one iCloud account each add money to the same goal while one is in airplane mode: after both sync, the goal lists both entries and its total is their sum on both (7.4).
 
@@ -821,9 +821,14 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
     - `SpentThisMonthIntent` and `BudgetLeftIntent` (`Intents/SpendingQuestionIntents.swift`) read this month as Home does (expenses by `monthKey`, `Budget.amount(for:in:)`, `BudgetPace` on `MonthUtil.gregorian`) and speak amounts with `hideable: false`. Over budget: "You're Rs2,000 over your Rs150,000 budget." No budget: "No budget is set. You've spent … this month."
     - The two questions need the phone unlocked (`authenticationPolicy = .requiresAuthentication`, Ahmad, 2026-12-07): they say amounts aloud. Logging stays allowed on a locked phone.
     - Checked 2026-12-07: the three App Shortcuts appear under SpendWise in the Shortcuts app with their titles and symbols, and as actions both questions answered with Home's figures (Rs132 spent; Rs149,868 left of Rs150,000, 25 days, about Rs5,994 a day). Running an App Shortcut itself fails on the iOS 26.5 simulator ("Couldn't find AppShortcutsProvider"), a known simulator bug that Apple's own sample also hits (Apple Developer Forums threads 836585 and 835888, FB23504349, FB23342158); 26.5 is the only runtime installed. The phrases from Siri and Spotlight are checked on TestFlight 1 (below).
-- [ ] **8.6 "When is my card due?"** · ~70 lines
+- [x] **8.6 "When is my card due?"** · ~70 lines (109)
   - The card is a parameter. The answer gives the date, amount and paid status (from 5.1).
   - *Done when:* asking about a card gives the same date and amount as its tile.
+  - Decided 2026-12-07:
+    - `CardDueIntent` (`Intents/CardDueIntent.swift`) follows the tile (Ahmad: "follow the tile"), as `StatementPill.forTile` does (D25): the last statement until the end of its due date, or while overdue, else the open cycle. Due, unpaid: "Your HBL statement of Rs12,000 is due on 10 December, in 3 days." Part paid: what is left of the total. Overdue: the due date and what is still to pay. Paid, nothing due or past the due date: a second sentence gives the open cycle ("This cycle so far: Rs3,000. It closes on 25 December and is due on 10 January."), so the answer agrees with Home's "Coming up" too.
+    - No card named: the only card, else "Which card?" with `CardAppQuery`'s list (default card first). No cards: "You haven't added a card to SpendWise yet." Free (D44); the phone must be unlocked, as for 8.5's questions; amounts pass `hideable: false`. Spending comes from `ModelContext.spent(on:in:)` (`UpcomingSection.swift`, now internal).
+    - A fourth App Shortcut, "Card Due Date", with phrases that name the card ("When is my \(\.$card) due in …") and two that don't. Siri learns the card names from `SpendWiseShortcuts.updateAppShortcutParameters()`, which `RootTabView` now calls in its debounced task beside the notification pass (launch, foreground, every save).
+    - Checked 2026-12-07: in a scratch build on an in-memory store, six cards (due in 3 days, part paid, paid, overdue, past the due date with an open cycle, empty) gave answers whose amounts, dates and states matched their tiles on Bills & Cards. In the real build the App Shortcut is listed under SpendWise in Shortcuts, and the action with no card asked "Which card?" over the three cards and answered "Your Meezan Visa statement of Rs4,000.25 is due on 21 December, in 14 days.", its two November expenses. A "Card Due Date" shortcut is kept in the simulator's Shortcuts for reruns. Phrases from Siri wait for TestFlight 1 (below).
 - [ ] **8.7 Control Center button** · ~60 lines · iOS 18+
   - An "Add expense" control in the widget extension that opens the form.
   - *Done when:* on iOS 18 the control opens the form, and on iOS 17 the app builds and runs without it.

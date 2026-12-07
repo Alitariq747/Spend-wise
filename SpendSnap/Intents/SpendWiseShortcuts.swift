@@ -42,5 +42,18 @@ struct SpendWiseShortcuts: AppShortcutsProvider {
             shortTitle: "Budget Left",
             systemImageName: "gauge.with.dots.needle.33percent"
         )
+        // Phrases naming a card know the cards from `updateAppShortcutParameters()`,
+        // which `RootTabView` calls after launch, foreground and every save.
+        AppShortcut(
+            intent: CardDueIntent(),
+            phrases: [
+                "When is my \(\.$card) due in \(.applicationName)",
+                "When is my \(\.$card) card due in \(.applicationName)",
+                "When is my card due in \(.applicationName)",
+                "\(.applicationName) card due date",
+            ],
+            shortTitle: "Card Due Date",
+            systemImageName: "creditcard"
+        )
     }
 }

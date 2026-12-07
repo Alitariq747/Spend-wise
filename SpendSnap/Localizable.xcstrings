@@ -78,6 +78,16 @@
     "%@ of the limit" : {
 
     },
+    "%@ of your %@ %@ statement is left to pay, due on %@, %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of your %2$@ %3$@ statement is left to pay, due on %4$@, %5$@."
+          }
+        }
+      }
+    },
     "%@ over" : {
 
     },
@@ -448,6 +458,9 @@
 
     },
     "Card Alerts" : {
+
+    },
+    "Card Due Date" : {
 
     },
     "Card alerts" : {
@@ -1211,6 +1224,9 @@
     "Nothing due in the next 2 weeks." : {
 
     },
+    "Nothing is due on %@ now." : {
+
+    },
     "Nothing owed on this card." : {
 
     },
@@ -1482,6 +1498,9 @@
     "Says how much you’ve spent this month." : {
 
     },
+    "Says when a card’s statement is due, how much, and whether it’s paid." : {
+
+    },
     "Scissors" : {
 
     },
@@ -1722,6 +1741,16 @@
     "This cycle so far" : {
 
     },
+    "This cycle so far: %@. It closes on %@ and is due on %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "This cycle so far: %1$@. It closes on %2$@ and is due on %3$@."
+          }
+        }
+      }
+    },
     "This goal holds %@." : {
 
     },
@@ -1821,6 +1850,9 @@
     "When each card will be paid off, and what it costs in interest." : {
 
     },
+    "When is ${card} due?" : {
+
+    },
     "Which card?" : {
 
     },
@@ -1866,6 +1898,9 @@
     "Yesterday" : {
 
     },
+    "You haven’t added a card to %@ yet." : {
+
+    },
     "You stayed within budget." : {
 
     },
@@ -1895,6 +1930,36 @@
     },
     "You've taken %@ out of your goals." : {
 
+    },
+    "Your %@ %@ statement due on %@ is paid." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Your %1$@ %2$@ statement due on %3$@ is paid."
+          }
+        }
+      }
+    },
+    "Your %@ statement of %@ is due on %@, %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Your %1$@ statement of %2$@ is due on %3$@, %4$@."
+          }
+        }
+      }
+    },
+    "Your %@ statement was due on %@. %@ is still to pay." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Your %1$@ statement was due on %2$@. %3$@ is still to pay."
+          }
+        }
+      }
     },
     "Your change wasn't saved. Make sure your iPhone has free storage, then try again." : {
 
@@ -2032,6 +2097,12 @@
           }
         }
       }
+    },
+    "today" : {
+
+    },
+    "tomorrow" : {
+
     },
     "•••• %@" : {
       "comment" : "Siri and Shortcuts: a card's last 4 digits, under its name."

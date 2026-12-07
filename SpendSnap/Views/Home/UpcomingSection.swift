@@ -53,7 +53,8 @@ extension ModelContext {
     }
 
     /// A card's spending in `[cycle.start, cycle.end)`, as `CardCycleExpenses` filters it.
-    private func spent(on card: CreditCard, in cycle: CardCycle) -> Decimal {
+    /// Siri's card question (8.6) reads it too.
+    func spent(on card: CreditCard, in cycle: CardCycle) -> Decimal {
         let (cardID, start, end) = (card.persistentModelID, cycle.start, cycle.end)
         let rows = (try? fetch(FetchDescriptor<Expense>(predicate: #Predicate {
             $0.card?.persistentModelID == cardID && $0.date >= start && $0.date < end
