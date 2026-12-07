@@ -2,7 +2,7 @@
 
 > [MASTER_PLAN.md](MASTER_PLAN.md) says **what** ships in 2.4. This file says **in what order** we build it, as small numbered steps done one at a time.
 > Created 2026-11-18. It replaces the week-by-week table in MASTER_PLAN §7, whose dates are stale: no 2.4 code had landed by Nov 18.
-> On 2026-11-22, D36 and D37 dropped Spanish and receipt scanning: step 11.6 and all of Phase 9 are gone, leaving 85 steps. On 2026-11-24, step 1.4 (CloudKit schema in Development) was added, making 86, and step 11.7 (month labels on the Islamic calendar), making 87. On 2026-11-25, step 2.5a (one budget row per month) was added, making 88. On 2026-11-27, the design work (D38–D41) added steps 3.4a and 3.4b (category symbols) and split 3.5 into 3.5a and 3.5b (the keypad), and D42 added step 7.2a (hide amounts), making 92. On 2026-12-01, step 3.5c (Save in the expense form's header) was added, making 93, and step 3.9a (the Categories screen), making 94. On 2026-12-02, step 4.4 was split into 4.4a–4.4c (about 380 lines, not 130), making 96. Later that day, step 5.2 was split into 5.2a and 5.2b (about 250 lines, not 120), making 97. On 2026-12-05, D45 added steps 6.2a (Insights split) and 6.2b (category budgets in Pro), making 99. Later that day, step 6.10a (notification permission when Pro starts) was added, making 100. On 2026-12-06, step 7.4a (goals on the income card) was added, making 101. Later that day, D46 added a PDF statement and a period to export, and 7.5 was split into 7.5a (sheet and CSV) and 7.5b (PDF), making 102. On 2026-12-07, D47 replaced 8.2's bundled merchant list with the sentence's category word and a question. Later that day, step 10.1a (the category detail sheet, missed by 10.1) was added, making 103.
+> On 2026-11-22, D36 and D37 dropped Spanish and receipt scanning: step 11.6 and all of Phase 9 are gone, leaving 85 steps. On 2026-11-24, step 1.4 (CloudKit schema in Development) was added, making 86, and step 11.7 (month labels on the Islamic calendar), making 87. On 2026-11-25, step 2.5a (one budget row per month) was added, making 88. On 2026-11-27, the design work (D38–D41) added steps 3.4a and 3.4b (category symbols) and split 3.5 into 3.5a and 3.5b (the keypad), and D42 added step 7.2a (hide amounts), making 92. On 2026-12-01, step 3.5c (Save in the expense form's header) was added, making 93, and step 3.9a (the Categories screen), making 94. On 2026-12-02, step 4.4 was split into 4.4a–4.4c (about 380 lines, not 130), making 96. Later that day, step 5.2 was split into 5.2a and 5.2b (about 250 lines, not 120), making 97. On 2026-12-05, D45 added steps 6.2a (Insights split) and 6.2b (category budgets in Pro), making 99. Later that day, step 6.10a (notification permission when Pro starts) was added, making 100. On 2026-12-06, step 7.4a (goals on the income card) was added, making 101. Later that day, D46 added a PDF statement and a period to export, and 7.5 was split into 7.5a (sheet and CSV) and 7.5b (PDF), making 102. On 2026-12-07, D47 replaced 8.2's bundled merchant list with the sentence's category word and a question. 8.3 came to about 225 lines, not 110 (one step, Ahmad's call). Later that day, step 10.1a (the category detail sheet, missed by 10.1) was added, making 103.
 > Tick a step when it lands. The rules for step size and workflow are in [CLAUDE.md → Working in steps](../CLAUDE.md#working-in-steps).
 
 **Contents:** How a step works · Status board · Decisions this order builds on · Phases 0–12 · Ahmad's track · Slip order · Schedule check
@@ -38,12 +38,12 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 5 Bills & Cards | 15 | Nov 28 | 15 |
 | 6 Free tier and first run | 14 | Nov 30 | 14 |
 | 7 Everyday tools | 8 | Dec 1 | 8 |
-| 8 Fast logging | 11 | Dec 3 | 2 |
+| 8 Fast logging | 11 | Dec 3 | 3 |
 | 9 Receipt scanning: dropped (D37) | 0 | — | — |
 | 10 Polish | 5 | Dec 4 | 3 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **103** | Freeze Dec 4, submit Dec 7 | **81** |
+| **Total** | **103** | Freeze Dec 4, submit Dec 7 | **82** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -793,8 +793,9 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
   - Decided 2026-12-07:
     - The parser takes the user's categories as plain values (`stableID`, name) and returns `category`. The merchant after its cue word is read before category names, so "at Food Lion" stays a merchant; a category name is then looked for among the words left (whole name, longest first, ignoring case and the Arabic article ال), else the merchant phrase itself is used when it is a category's name ("500 on groceries").
     - `MerchantMemory.resolve(_:categories:in:)` (`Services/MerchantMemory.swift`) gives 8.4 one call: the sentence's category, else the category of the newest of the last 1,000 expenses whose `ExpenseSentence.merchantKey` matches (case, spaces, punctuation and Arabic vowel marks ignored) and that has a category, else `nil`, and 8.4 asks. History is compared in memory, as a predicate can't normalize a name.
-- [ ] **8.3 Cards and categories for Siri** · ~110 lines
-  - App entities and queries for cards (by name and last 4) and categories, keyed by the `stableID`s from 1.1.
+- [x] **8.3 Cards and categories for Siri** · ~225 lines (one step, Ahmad's call)
+  - `SharedStore.load()` (`Services/SharedStore.swift`) builds the app process's one `ModelContainer` (CloudKit, else local, else the error) and keeps it; `AppBootController` and every intent take it from there. An intent can run with no screen, so the boot screen's task may never run, and two CloudKit-syncing containers on one store in one process would conflict. A failure isn't kept, so the error screen's retry builds again.
+  - `CardAppEntity` and `CategoryAppEntity` (`Intents/`) with string queries, keyed by the `stableID`s from 1.1; rows without one are left out. A card shows its name, "•••• 4321" and a card symbol, the default payment card (6.7) first, then by name, found by name or last 4. A category shows its name and `displaySymbol`, most used in the last 90 days first (`ModelContext.categoryUses()`, which the expense form's tile row now uses too), ties by name, Other always last (Ahmad, 2026-12-07: Other at the top would become the habit).
   - *Done when:* the Shortcuts app lists the user's cards and categories as choices.
 - [ ] **8.4 Log Expense intent** · ~140 lines
   - Runs without opening the app:

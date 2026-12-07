@@ -4,6 +4,10 @@
     "" : {
 
     },
+    "%@" : {
+      "comment" : "Siri and Shortcuts: a card's or category's own name, as the user wrote it.",
+      "shouldTranslate" : false
+    },
     "%@ a month" : {
 
     },
@@ -1918,6 +1922,9 @@
           }
         }
       }
+    },
+    "•••• %@" : {
+      "comment" : "Siri and Shortcuts: a card's last 4 digits, under its name."
     }
   },
   "version" : "1.0"

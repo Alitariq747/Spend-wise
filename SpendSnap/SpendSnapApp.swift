@@ -49,49 +49,12 @@ final class AppBootController: ObservableObject {
     }
 
     private func loadContainer() {
-        let primary = Self.buildContainer(cloudKit: .automatic)
-        switch primary {
-        case .success(let container):
-            state = .ready(container, cloudKitEnabled: true)
-        case .failure(let error):
-            logBootError(error, label: "primary")
-            let fallback = Self.buildContainer(cloudKit: .none)
-            switch fallback {
-            case .success(let container):
-                state = .ready(container, cloudKitEnabled: false)
-            case .failure(let fallbackError):
-                logBootError(fallbackError, label: "fallback")
-                state = .failed(primary: error, fallbackError: fallbackError)
-            }
+        switch SharedStore.load() {
+        case .ready(let container, let cloudKitEnabled):
+            state = .ready(container, cloudKitEnabled: cloudKitEnabled)
+        case .failed(let primary, let fallback):
+            state = .failed(primary: primary, fallbackError: fallback)
         }
-    }
-
-    private static func buildContainer(cloudKit: ModelConfiguration.CloudKitDatabase) -> Result<ModelContainer, Error> {
-        let schema = Schema(models)
-
-        let configuration = ModelConfiguration(
-            schema: schema,
-            isStoredInMemoryOnly: false,
-            groupContainer: .identifier("group.ahmad.SpendWise"),
-            cloudKitDatabase: cloudKit
-        )
-
-        do {
-            let container = try ModelContainer(
-                for: schema,
-                configurations: [configuration]
-            )
-            return .success(container)
-        } catch {
-            return .failure(error)
-        }
-    }
-
-    private func logBootError(_ error: Error, label: String) {
-        UserDefaults.standard.set("ModelContainer \(label) failure: \(error)", forKey: "AppBoot.lastError")
-        #if DEBUG
-        print("⚠️ ModelContainer \(label) failure: \(error)")
-        #endif
     }
 }
 

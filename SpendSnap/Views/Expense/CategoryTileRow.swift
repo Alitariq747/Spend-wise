@@ -71,11 +71,7 @@ struct CategoryTileRow: View {
     }
 
     private func countUses() {
-        let since = Calendar.current.date(byAdding: .day, value: -90, to: .now) ?? .distantPast
-        let recent = (try? ctx.fetch(FetchDescriptor<Expense>(predicate: #Predicate { $0.date >= since }))) ?? []
-        uses = recent.reduce(into: [:]) { counts, expense in
-            if let id = expense.category?.persistentModelID { counts[id, default: 0] += 1 }
-        }
+        uses = ctx.categoryUses()
     }
 }
 
