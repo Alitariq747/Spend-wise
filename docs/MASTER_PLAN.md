@@ -95,6 +95,7 @@ Initial targets for **2027-01-31**. Reset them after two weeks of 2.4 data.
 | D46 | 2026-12-06 | **Export is CSV and a PDF statement, for a period the user picks (Pro).** One kit sheet from Settings → Data: a period (This month, Last month, This year, All time, or Custom from and to dates) and a format. **CSV** is data for spreadsheets, taxes or moving apps: one row per expense or income, English column names and values, ISO dates, `.` decimals. **PDF** is a document to print or send, like a bank statement: the period's income, spent and net (there's no account balance to open and close with), spending by category, then every entry by month, in the user's language. Neither includes goal entries, statement payments or bill rules. Researched 2026-12-06: banks (Revolut, Monzo, Apple Card) and trackers (Pocket Clear, Spending Tracker, Wallet) offer PDF and CSV with a period; Money Lover CSV with a period; Copilot, YNAB and Monarch CSV of everything. Built as BUILD_ORDER 7.5a (sheet and CSV) and 7.5b (PDF), so the PDF can slip alone. |
 | D47 | 2026-12-07 | **Siri picks the category from the sentence, then history, then asks; no merchant list.** The order is: a category the sentence names (matched against the user's own category names, so it works in any language and for custom categories), then the category of the merchant's most recent expense, then Siri asks with the user's categories as a list, and the answer is remembered through history. Never a silent Other. A bundled brand list was dropped: it would always miss local names in every market, while history learns them after one question. Tappy, by Ahmad's check on 2026-12-07, asks amount, category and an optional note on every log, with no memory; SpendWise asks one question when the merchant is known or the category is said, two the first time for a new merchant. Amends D31. |
 | D48 | 2026-12-07 | **No "next card due" Lock Screen widget.** One Lock Screen widget, "Left this month", is enough: more widgets would confuse users. Card due dates already show in Home's "Coming up", the Credit Cards widget, the card alerts and Siri's "When is my card due?". BUILD_ORDER 8.9 is dropped. Amends D21's widget list. |
+| D49 | 2026-12-08 | **No Siri confirmation buttons in 2.4.** Siri answers with the spoken reply only ("Logged Rs 1,500 · McDonald's · Dining · HBL card"). The iOS 26 card with *Change category* and *Undo* moves to 2.5: while the app supports iOS 17, Log Expense can only reach it by handing off to a second intent, and on the iOS 26.5 simulator the system never ran that hand-off, and the card itself showed empty. Ahmad: a stable experience over a feature that may not show. BUILD_ORDER 8.11 is dropped. |
 
 ---
 
@@ -188,9 +189,9 @@ Each item has a **Done when** line. Tick the boxes as items land.
   - Must work in English, Arabic and German.
 - [x] **Default payment method** (Settings: Cash or a specific card). A card named in the request overrides it. Done in BUILD_ORDER 6.7 and 8.4.
 - [x] **Category (D31, D47).** Done in BUILD_ORDER 8.2 and 8.4. A category named in the sentence, else the category of the merchant's most recent expense, else Siri asks "Which category?" with the user's categories as a list; the answer is remembered through history. Never a silent Other, no bundled merchant list, no new model.
-- [ ] **Confirmation.**
+- [x] **Confirmation.** Done in BUILD_ORDER 8.4.
   - Siri says "Logged Rs 1,500 · McDonald's · Dining · HBL card".
-  - On iOS 26+, an interactive snippet adds *Change category* and *Undo* buttons.
+  - The iOS 26 snippet with *Change category* and *Undo* moved to 2.5 (D49).
 - [ ] **App Shortcuts (Siri / Spotlight / Action Button / Back Tap).** Each must include the app name. Logging and the two spending questions done 2026-12-07 in BUILD_ORDER 8.5, the card question in 8.6 the same day; the phrases' translations are 11.2.
   - "Log an expense in *App*"
   - "How much have I spent this month in *App*"
@@ -460,7 +461,7 @@ Rules:
 |---|---|
 | Two devices on the same iCloud account (sync, no duplicate categories or recurring expenses, mark-as-paid merge, savings contributions merge) | [ ] |
 | A 2.3 device and a 2.4 device on one iCloud account: 2.3 doesn't crash on income, rules or payments and doesn't show them; editing a card on 2.3 keeps its 2.4 fields (`stableID`, `last4`, payoff values); cards and categories created on 2.3 get a `stableID` on 2.4 after a foreground | [ ] |
-| iOS 17 (no Control Center control), iOS 18, iOS 26 (snippets), iOS 27 (new Siri) | [ ] |
+| iOS 17 (no Control Center control), iOS 18, iOS 26, iOS 27 (new Siri) | [ ] |
 | Fresh install vs upgrade from 2.3 with existing data (every card and category gets its own id; the latest month's budget becomes the every-month default) | [ ] |
 | Free user vs subscriber vs lifetime vs lapsed subscriber | [ ] |
 | English, Arabic (RTL), German | [ ] |

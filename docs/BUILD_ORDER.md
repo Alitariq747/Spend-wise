@@ -2,7 +2,7 @@
 
 > [MASTER_PLAN.md](MASTER_PLAN.md) says **what** ships in 2.4. This file says **in what order** we build it, as small numbered steps done one at a time.
 > Created 2026-11-18. It replaces the week-by-week table in MASTER_PLAN §7, whose dates are stale: no 2.4 code had landed by Nov 18.
-> On 2026-11-22, D36 and D37 dropped Spanish and receipt scanning: step 11.6 and all of Phase 9 are gone, leaving 85 steps. On 2026-11-24, step 1.4 (CloudKit schema in Development) was added, making 86, and step 11.7 (month labels on the Islamic calendar), making 87. On 2026-11-25, step 2.5a (one budget row per month) was added, making 88. On 2026-11-27, the design work (D38–D41) added steps 3.4a and 3.4b (category symbols) and split 3.5 into 3.5a and 3.5b (the keypad), and D42 added step 7.2a (hide amounts), making 92. On 2026-12-01, step 3.5c (Save in the expense form's header) was added, making 93, and step 3.9a (the Categories screen), making 94. On 2026-12-02, step 4.4 was split into 4.4a–4.4c (about 380 lines, not 130), making 96. Later that day, step 5.2 was split into 5.2a and 5.2b (about 250 lines, not 120), making 97. On 2026-12-05, D45 added steps 6.2a (Insights split) and 6.2b (category budgets in Pro), making 99. Later that day, step 6.10a (notification permission when Pro starts) was added, making 100. On 2026-12-06, step 7.4a (goals on the income card) was added, making 101. Later that day, D46 added a PDF statement and a period to export, and 7.5 was split into 7.5a (sheet and CSV) and 7.5b (PDF), making 102. On 2026-12-07, D47 replaced 8.2's bundled merchant list with the sentence's category word and a question. 8.3 came to about 225 lines, not 110 (one step, Ahmad's call). Later that day, step 10.1a (the category detail sheet, missed by 10.1) was added, making 103. Later that day, D48 dropped step 8.9 (the next card due Lock Screen widget), making 102.
+> On 2026-11-22, D36 and D37 dropped Spanish and receipt scanning: step 11.6 and all of Phase 9 are gone, leaving 85 steps. On 2026-11-24, step 1.4 (CloudKit schema in Development) was added, making 86, and step 11.7 (month labels on the Islamic calendar), making 87. On 2026-11-25, step 2.5a (one budget row per month) was added, making 88. On 2026-11-27, the design work (D38–D41) added steps 3.4a and 3.4b (category symbols) and split 3.5 into 3.5a and 3.5b (the keypad), and D42 added step 7.2a (hide amounts), making 92. On 2026-12-01, step 3.5c (Save in the expense form's header) was added, making 93, and step 3.9a (the Categories screen), making 94. On 2026-12-02, step 4.4 was split into 4.4a–4.4c (about 380 lines, not 130), making 96. Later that day, step 5.2 was split into 5.2a and 5.2b (about 250 lines, not 120), making 97. On 2026-12-05, D45 added steps 6.2a (Insights split) and 6.2b (category budgets in Pro), making 99. Later that day, step 6.10a (notification permission when Pro starts) was added, making 100. On 2026-12-06, step 7.4a (goals on the income card) was added, making 101. Later that day, D46 added a PDF statement and a period to export, and 7.5 was split into 7.5a (sheet and CSV) and 7.5b (PDF), making 102. On 2026-12-07, D47 replaced 8.2's bundled merchant list with the sentence's category word and a question. 8.3 came to about 225 lines, not 110 (one step, Ahmad's call). Later that day, step 10.1a (the category detail sheet, missed by 10.1) was added, making 103. Later that day, D48 dropped step 8.9 (the next card due Lock Screen widget), making 102. On 2026-12-08, D49 dropped step 8.11 (Siri's confirmation buttons) after a simulator test, making 101.
 > Tick a step when it lands. The rules for step size and workflow are in [CLAUDE.md → Working in steps](../CLAUDE.md#working-in-steps).
 
 **Contents:** How a step works · Status board · Decisions this order builds on · Phases 0–12 · Ahmad's track · Slip order · Schedule check
@@ -38,12 +38,12 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 5 Bills & Cards | 15 | Nov 28 | 15 |
 | 6 Free tier and first run | 14 | Nov 30 | 14 |
 | 7 Everyday tools | 8 | Dec 1 | 8 |
-| 8 Fast logging | 10 | Dec 3 | 9 |
+| 8 Fast logging | 9 | Dec 3 | 9 |
 | 9 Receipt scanning: dropped (D37) | 0 | — | — |
 | 10 Polish | 5 | Dec 4 | 3 |
 | 11 Languages and rename | 7 | Dec 4 | 0 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **102** | Freeze Dec 4, submit Dec 7 | **88** |
+| **Total** | **101** | Freeze Dec 4, submit Dec 7 | **88** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -848,7 +848,7 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
     - A circular size was built (a ring with a shortened amount, "150K left", from a `Money.compact`) and removed with `Money.compact` the same day. Rectangular: "Left this month" / "Over budget" / "Spent this month", the amount, a bar (none without a budget). Inline: "Rs149,868 left this month", "… over budget", "… spent this month". One tint, so over is said in words.
     - Amounts hide until unlock (Ahmad: "hide until unlock"): every amount is `.privacySensitive()`; the inline line, which can't hide one part, reads its title alone while redacted. iOS applies this only when the user has turned off Settings → Face ID & Passcode → Allow Access When Locked → Lock Screen Widgets (on by default, so widgets show in full). Hiding them whatever that setting says would need the Data Protection capability on the whole widget extension; not done.
     - Checked 2026-12-07: a scratch screen drew the three views for Home's real figures (Rs149,868 left of 150,000), on track (25,000 left), fast (18,000 left), over (1,500 over) and no budget (4,250 spent), each matching `BudgetPace`, plus their redacted forms (amounts become placeholders, titles stay). On the simulator's Lock Screen the real widgets showed "Rs149,868 left this month" and "Left this month Rs149,868", Home's figure. Redaction on a locked phone wasn't seen: the simulator keeps the default setting. Ahmad kept `.privacySensitive()` following the iPhone's setting rather than the Data Protection capability.
-- **8.9 Lock Screen widget: next card due**: dropped on 2026-12-07 (D48). The number stays so 8.10 and 8.11 don't change.
+- **8.9 Lock Screen widget: next card due**: dropped on 2026-12-07 (D48). The number stays so 8.10 doesn't change.
 - [x] **8.10 Back Tap and Action Button guide** · ~90 lines (155)
   - A screen under Settings → Shortcuts with the steps to bind the Log Expense shortcut.
   - *Done when:* following the steps on a device logs an expense from a double tap on the back of the phone.
@@ -856,9 +856,8 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
     - The guide also covers Siri and adding the shortcut in the Shortcuts app (Ahmad: many users have never made a shortcut). Every path runs Log Expense (8.4), the typed or spoken sentence, never the full form. Both button cards show on every iPhone, the Action Button's marked "iPhone 15 Pro and later", as the app can't reliably tell the model.
     - Walked on the iOS 26.5 simulator before writing the steps: Settings → Action Button → Shortcut → Choose a Shortcut lists apps with their App Shortcuts, SpendWise among them ("Log Expense" with its + symbol), so the Action Button needs no setup in Shortcuts. Back Tap lists only the user's own shortcuts, so one is made first: `shortcuts://create-shortcut` opens Shortcuts on a new shortcut, searching "SpendWise" lists Log Expense, and the shortcut is named after it. App Shortcut tiles in Shortcuts offer no "add to my shortcuts".
   - Built in 8.10 (155 lines). `Views/Settings/QuickLogGuideSheet.swift`, a kit sheet "Back Tap & Action Button" (`SheetHeader`, canvas, surfaces): a line on what it does and an example sentence, then four cards, each a symbol tile, title and note: Ask Siri ("Works right away", the phrase); Action Button (three steps); Add the shortcut ("Back Tap needs it. Do this once.", three steps and a secondary New Shortcut button opening `shortcuts://create-shortcut`); Back Tap (Settings → Accessibility → Touch → Back Tap → Double Tap → Log Expense). Steps are numbered, with the UI names in bold (Markdown in the catalog strings), each read as one sentence by VoiceOver. The number circle and symbol tile scale with text size, and the symbol goes above the title at accessibility sizes. Settings → Widgets & Shortcuts has a "Back Tap & Action Button" row under Widgets. Checked on the simulator: with the Action Button set to Log Expense, Device → Action Button asked "What did you spend?"; New Shortcut opened Shortcuts on an empty new shortcut; the sheet in light, dark, the largest accessibility size and forced right to left. The simulator has no Touch → Back Tap, so the double tap waits for TestFlight 1 (below). The iOS menu names in the steps must match iOS's own Arabic and German names when 11.4 and 11.5 translate them. Found: `SheetHeader` truncates the title at the largest sizes ("Back Tap…"), as noted in 10.1. The simulator's Action Button is left on the Log Expense shortcut.
-- [ ] **8.11 Siri confirmation with buttons** · ~120 lines · iOS 26+ · ✂
-  - An interactive snippet with *Change category* and *Undo*.
-  - *Done when:* on iOS 26, both buttons work, and older versions get the spoken reply only.
+- **8.11 Siri confirmation with buttons**: dropped on 2026-12-08 (D49), after a simulator test; Siri keeps 8.4's spoken reply. Moved to 2.5.
+  - Tested 2026-12-08 on the iOS 26.5 simulator, code reverted after. A snippet intent can't be Log Expense's result while the app supports iOS 17 (`ShowsSnippetIntent` and its container type are iOS 26 only), so Log Expense handed off on iOS 26 to a second intent showing the card, through `.result(opensIntent:dialog:)` (iOS 18.2, the same result type as the spoken reply). Run from a shortcut in the editor and from the Action Button, Log Expense saved the expense and showed the reply, but the system never ran the second intent (no trace in the logs). Run directly as a shortcut action, the card intent ran and showed an empty card with only Done, then "This action could not be run with the current user interface". Ahmad: leave it unless it works reliably, for a stable experience. The two other ways were not tried: asking before saving (a confirm button on every Siri log) or a second, iOS 26-only Log Expense (two "Log Expense" actions in Shortcuts).
 
 ## Phase 9 — Receipt scanning: dropped (D37)
 
@@ -955,11 +954,10 @@ Work only Ahmad can do, and what it holds up.
 
 D9's rule: anything not solid at code freeze moves to 2.5. If we fall behind, cut from the top of this list first. When a feature is cut, remove the keyword that promises it before submitting.
 
-1. 8.11 Siri confirmation buttons (iOS 26)
-2. 10.3 Pickers and info sheets restyle
-3. 5.13–5.14 Card payoff. Remove `debt` and `payoff`.
-4. 7.5b PDF statement
-5. 7.5a CSV export
+1. 10.3 Pickers and info sheets restyle
+2. 5.13–5.14 Card payoff. Remove `debt` and `payoff`.
+3. 7.5b PDF statement
+4. 7.5a CSV export
 
 Everything else is the release: the fixes, free logging, paywall, onboarding, income, savings goals, bills, subscriptions, alerts, Face ID, search, Siri logging, the widgets, and English, Arabic and German.
 
