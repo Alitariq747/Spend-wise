@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 
 // MARK: - Status
 
@@ -73,6 +74,9 @@ struct ProgressBar: View {
     var tint: Color? = nil
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// A tinted or clear Home Screen draws every colour as one tint, so the
+    /// track is see-through there, or it reads as a full bar.
+    @Environment(\.widgetRenderingMode) private var renderingMode
 
     private let markHeight: CGFloat = 16
 
@@ -81,7 +85,7 @@ struct ProgressBar: View {
             let width = geo.size.width
             ZStack(alignment: .leading) {
                 Capsule()
-                    .fill(insideSurface ? Color.hairlineInset : .hairline)
+                    .fill(renderingMode != .fullColor ? Color.ink.opacity(0.25) : insideSurface ? Color.hairlineInset : .hairline)
                     .frame(height: size.height)
                 Capsule()
                     .fill(tint ?? BudgetStatus(fraction: fraction).fill(onTrack: .ink))

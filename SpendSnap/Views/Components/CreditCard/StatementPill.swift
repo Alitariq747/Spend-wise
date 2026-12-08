@@ -4,6 +4,7 @@
 //
 
 import SwiftUI
+import WidgetKit
 
 /// A card statement's status in words, with its colour only repeating them
 /// (D38): coral overdue, amber due within 3 days, Juniper paid, else neutral.
@@ -19,6 +20,8 @@ struct StatementPill: View {
     let kind: Kind
     let code: String
     @Environment(\.dynamicTypeSize) private var typeSize
+    /// Tinted widgets draw colours as one tint: an opaque fill would hide the words.
+    @Environment(\.widgetRenderingMode) private var renderingMode
 
     /// What a tile shows (D25): the statement's status while the tile shows
     /// the statement or it is overdue, else when the open cycle closes.
@@ -76,7 +79,7 @@ struct StatementPill: View {
             .padding(.horizontal, Space.s12)
             .padding(.vertical, 6)
             // A capsule turns into a blob once the text wraps.
-            .background(colours.fill, in: typeSize.isAccessibilitySize ? AnyShape(.controlRect) : AnyShape(Capsule()))
+            .background(renderingMode == .fullColor ? colours.fill : Color.ink.opacity(0.12), in: typeSize.isAccessibilitySize ? AnyShape(.controlRect) : AnyShape(Capsule()))
     }
 }
 

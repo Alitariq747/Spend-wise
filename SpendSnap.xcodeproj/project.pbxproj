@@ -85,6 +85,14 @@
 				Services/CurrencyHelpers.swift,
 				Services/DateUtils.swift,
 				Services/Money.swift,
+				Services/StatementStatus.swift,
+				Views/Components/CreditCard/CardCycleExpenses.swift,
+				Views/Components/CreditCard/CardStatementReader.swift,
+				Views/Components/CreditCard/StatementPill.swift,
+				Views/Design/CardChip.swift,
+				Views/Design/CategorySymbol.swift,
+				Views/Design/Progress.swift,
+				Views/Design/Tokens.swift,
 			);
 			target = 308B19A72ED7310E00E7674D /* SpendWiseWidgetsExtension */;
 		};

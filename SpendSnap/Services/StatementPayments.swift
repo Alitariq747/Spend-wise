@@ -10,11 +10,6 @@ import Foundation
 import SwiftData
 
 extension StatementPayment {
-    /// `paidAt` is when the row was last saved, so the latest edit counts.
-    var statusPayment: StatementStatus.Payment {
-        .init(amount: amountPaid, inFull: paidInFull, savedAt: paidAt)
-    }
-
     /// The row that counts, by `StatementStatus.Payment.latestIndex`.
     static func latest(_ rows: [StatementPayment]) -> StatementPayment? {
         StatementStatus.Payment.latestIndex(rows.map(\.statusPayment)).map { rows[$0] }

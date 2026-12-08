@@ -27,3 +27,10 @@ final class StatementPayment {
         self.paidAt = Date()
     }
 }
+
+extension StatementPayment {
+    /// `paidAt` is when the row was last saved, so the latest edit counts.
+    var statusPayment: StatementStatus.Payment {
+        .init(amount: amountPaid, inFull: paidInFull, savedAt: paidAt)
+    }
+}
