@@ -47,19 +47,19 @@ If widget code needs another app file, it must be added to that exception list o
 
 ## Strings and languages
 
-Each target has its own String Catalog: `SpendSnap/Localizable.xcstrings` and `SpendWiseWidgets/Localizable.xcstrings`. Languages are English (source), Arabic (`ar`) and German (`de`). Every new user-facing string goes through a catalog: SwiftUI literals (`Text("…")`, button titles) are extracted automatically; a string held in a plain `String` is not, and needs `String(localized:)` or `LocalizedStringResource`.
+Each target has its own String Catalog: `SpendSnap/Localizable.xcstrings` and `SpendWiseWidgets/Localizable.xcstrings`. The app also has `AppShortcuts.xcstrings`, the Siri phrases (every phrase in every language must contain `${applicationName}`, or iOS ignores it; a language may have more or fewer phrases than English), and `InfoPlist.xcstrings`, the Face ID prompt (11.2). Languages are English (source), Arabic (`ar`) and German (`de`). Every new user-facing string goes through a catalog: SwiftUI literals (`Text("…")`, button titles) are extracted automatically; a string held in a plain `String` is not, and needs `String(localized:)` or `LocalizedStringResource`.
 
 `xcodebuild` does not write new strings back into the catalogs. After a build, refresh them from the build's `.stringsdata`:
 
 ```bash
 bash -c 'D=.derivedData/Build/Intermediates.noindex/SpendSnap.build/Debug-iphonesimulator
-for p in SpendSnap/Localizable.xcstrings:SpendSnap SpendWiseWidgets/Localizable.xcstrings:SpendWiseWidgetsExtension; do
+for p in SpendSnap/Localizable.xcstrings:SpendSnap SpendSnap/AppShortcuts.xcstrings:SpendSnap SpendWiseWidgets/Localizable.xcstrings:SpendWiseWidgetsExtension; do
   f=( $(ls $D/${p##*:}.build/Objects-normal/arm64/*.stringsdata | grep -v /Generated) )
   xcrun xcstringstool sync "${p%%:*}" --stringsdata "${f[@]}"
 done'
 ```
 
-Building once in Xcode does the same.
+Building once in Xcode does the same. Info.plist keys are extracted only by an Xcode build, never by `xcodebuild`: `NSFaceIDUsageDescription` was written into `InfoPlist.xcstrings` by hand, and a new Info.plist string needs the same. If Xcode adds `CFBundleDisplayName` or `CFBundleName` there, an entry overrides the build setting, so mark them Don't translate and change them with the rename (11.6).
 
 ## Data layer
 

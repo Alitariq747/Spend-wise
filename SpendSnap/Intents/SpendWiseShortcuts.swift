@@ -5,7 +5,9 @@
 //  The App Shortcuts (8.5): ready in Siri, Spotlight, the Shortcuts app and
 //  the Action Button as soon as the app is installed. Every phrase names the
 //  app through `.applicationName`, which follows the display name, so a
-//  rename (11.6) carries over. Arabic and German phrases come in 11.2.
+//  rename (11.6) carries over. The phrases are translated in
+//  `AppShortcuts.xcstrings` (11.2), where every phrase in every language must
+//  keep `${applicationName}`, or iOS drops it.
 //
 
 import AppIntents

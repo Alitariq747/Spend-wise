@@ -1,0 +1,17 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSFaceIDUsageDescription" : {
+      "comment" : "The Face ID permission prompt, shown when the app lock is turned on in Settings → Security.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Face ID unlocks the app when you turn on the lock in Settings."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

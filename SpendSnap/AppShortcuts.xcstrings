@@ -1,0 +1,71 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "How much budget is left in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "How much budget is left in ${applicationName}",
+              "How much is left in my ${applicationName} budget",
+              "${applicationName} budget left"
+            ]
+          }
+        }
+      },
+      "comment" : "Siri phrases for asking how much budget is left. Every phrase must contain ${applicationName}, or iOS ignores it; a language may have more or fewer phrases than English."
+    },
+    "How much have I spent this month in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "How much have I spent this month in ${applicationName}",
+              "How much have I spent in ${applicationName}",
+              "${applicationName} spending this month"
+            ]
+          }
+        }
+      },
+      "comment" : "Siri phrases for asking what was spent this month. Every phrase must contain ${applicationName}, or iOS ignores it; a language may have more or fewer phrases than English."
+    },
+    "Log an expense in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Log an expense in ${applicationName}",
+              "Add an expense in ${applicationName}",
+              "${applicationName} log expense"
+            ]
+          }
+        }
+      },
+      "comment" : "Siri phrases for logging an expense. Every phrase must contain ${applicationName}, or iOS ignores it; a language may have more or fewer phrases than English."
+    },
+    "When is my ${card} due in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "When is my ${card} due in ${applicationName}",
+              "When is my ${card} card due in ${applicationName}",
+              "When is my card due in ${applicationName}",
+              "${applicationName} card due date"
+            ]
+          }
+        }
+      },
+      "comment" : "Siri phrases for asking when a card is due; ${card} is the card's own name. Every phrase must contain ${applicationName}, or iOS ignores it; a language may have more or fewer phrases than English."
+    }
+  },
+  "version" : "1.0"
+}

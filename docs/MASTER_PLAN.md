@@ -197,7 +197,7 @@ Each item has a **Done when** line. Tick the boxes as items land.
   - "How much have I spent this month in *App*"
   - "How much budget is left in *App*"
   - "When is my *card* due in *App*" (card as an AppEntity parameter)
-  - Phrases localized in EN/AR/DE.
+  - Phrases localized in EN/AR/DE. Ready for translation 2026-12-08 in BUILD_ORDER 11.2 (`AppShortcuts.xcstrings`); the Arabic and German phrases are 11.4 and 11.5.
 - [x] **Control Center "Add expense" control** (iOS 18+, `@available`-gated). Opens straight to add-expense. Built 2026-12-07 in BUILD_ORDER 8.7; iOS 18 and 17 devices are checked on TestFlight 1.
 - [x] **Lock Screen widget**: left this month. Free (D21). Built 2026-12-07 in BUILD_ORDER 8.8, rectangular and inline only (Ahmad dropped the circle), amounts `.privacySensitive()`. A "next card due" widget was dropped (D48).
 - [x] **Setup guide screen** for Back Tap and the Action Button. Built 2026-12-07 in BUILD_ORDER 8.10, with Siri and the Shortcuts app setup too; the double tap is checked on TestFlight 1.
