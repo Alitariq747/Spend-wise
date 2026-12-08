@@ -115,6 +115,7 @@ struct CategoryFormLayout<Footer: View>: View {
                 }
                 .keyboardType(.decimalPad)
                 .focused($typing, equals: .budget)
+                .numberFieldAlignment()
             }
             .font(.amount(.body))
             .fieldStyle()

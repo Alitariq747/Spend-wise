@@ -160,6 +160,7 @@ struct CardForm: View {
                 }
                 .keyboardType(.decimalPad)
                 .focused($typing, equals: .limit)
+                .numberFieldAlignment()
             }
             .font(.amount(.body))
             .fieldStyle()

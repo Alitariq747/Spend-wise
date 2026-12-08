@@ -107,9 +107,7 @@ private struct GoalRow: View {
     }
 
     private var spoken: Text {
-        let head = Text(verbatim: goal.name + ", ") + progress
-        guard let due else { return head }
-        return head + Text(verbatim: ", ") + due
+        ListText.spoken([Text(verbatim: goal.name), progress] + (due.map { [$0] } ?? []))
     }
 
     private var progress: Text {

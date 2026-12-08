@@ -65,7 +65,7 @@ private struct CurrencyRow: View {
                     Text(verbatim: Locale.current.localizedString(forCurrencyCode: option.code) ?? option.name)
                         .font(.body)
                         .foregroundStyle(Color.ink)
-                    Text(verbatim: "\(option.symbol) · \(option.code)")
+                    Text(verbatim: ListText.shown([option.symbol, option.code]))
                         .font(.footnote)
                         .foregroundStyle(Color.inkSecondary)
                 }

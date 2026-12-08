@@ -67,7 +67,7 @@ struct CurrencyStep: View {
                   onBack: onBack) {
             VStack(spacing: 0) {
                 SettingsRowLabel(title: Text(verbatim: Locale.current.localizedString(forCurrencyCode: code) ?? code),
-                                 value: Text(verbatim: "\(CurrencyUtil.symbol(for: code)) · \(code)"), trailing: .none)
+                                 value: Text(verbatim: ListText.shown([CurrencyUtil.symbol(for: code), code])), trailing: .none)
                     .accessibilityElement(children: .combine)
                     .accessibilityAddTraits(.isSelected)
                 SettingsDivider()

@@ -138,7 +138,8 @@ struct GoProSheet: View {
               let badge = PlanSavings.yearly(monthly: product(for: .monthly)?.price, yearly: yearly.price)
         else { return nil }
         let perMonth = badge.perMonth.formatted(yearly.priceFormatStyle)
-        let saved = (Double(badge.percent) / 100).formatted(.percent)
+        // In the price's locale, so the badge's digits match its price's (11.3).
+        let saved = (Double(badge.percent) / 100).formatted(.percent.locale(yearly.priceFormatStyle.locale))
         return Text("\(perMonth)/mo · save \(saved)")
     }
 

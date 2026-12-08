@@ -108,6 +108,7 @@ struct UpcomingCard<Badge: View>: View {
     let code: String
     var fullWidth = false
     @ViewBuilder let badge: Badge
+    @Environment(\.locale) private var locale
 
     var body: some View {
         let accent = due.isSoon ? Color.amberText : Color.inkSecondary
@@ -117,7 +118,8 @@ struct UpcomingCard<Badge: View>: View {
                     Text(due.date, format: .dateTime.month(.abbreviated))
                         .textCase(.uppercase)
                         .font(.caption2.weight(.bold))
-                        .tracking(0.8)
+                        // Spaced out, Arabic letters come apart ("د يسمبر"; 11.3).
+                        .tracking(locale.language.characterDirection == .rightToLeft ? 0 : 0.8)
                         .foregroundStyle(accent)
                     Text(due.date, format: .dateTime.day())
                         .font(.amount(.title))

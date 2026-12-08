@@ -62,7 +62,7 @@ struct MonthOverviewWidgetView: View {
                         .widgetAccentable()
                     // The days left give way when the line is too narrow.
                     ViewThatFits(in: .horizontal) {
-                        if pace.status != .noBudget { caption(pace) + Text(verbatim: " · ") + daysLine(pace) }
+                        if pace.status != .noBudget { caption(pace) + Text(verbatim: String(localized: "shown.separator", defaultValue: " · ", comment: "Joins two facts, as in left of Rs80,000 · 9 days left. In Arabic, · looks like the zero ٠, so use another mark.")) + daysLine(pace) }
                         caption(pace)
                     }
                     .font(.footnote)

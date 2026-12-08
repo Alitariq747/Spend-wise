@@ -111,12 +111,11 @@ struct CCView: View {
 
     /// Name, amount and which statement, share of the limit, status.
     private func spoken(_ s: CardStatementSummary) -> Text {
-        let comma = Text(verbatim: ", ")
-        var text = Text(card.name) + comma + Text(verbatim: Money.format(amount(s), code: code)) + comma + rangeLabel(s)
+        var parts = [Text(verbatim: card.name), Text(verbatim: Money.format(amount(s), code: code)), rangeLabel(s)]
         if let fraction = fraction(s) {
             let percent = FloatingPointFormatStyle<Double>.Percent().precision(.fractionLength(0))
-            text = text + comma + Text("\(fraction, format: percent) of the limit")
+            parts.append(Text("\(fraction, format: percent) of the limit"))
         }
-        return text + comma + pill(s).text
+        return ListText.spoken(parts + [pill(s).text])
     }
 }

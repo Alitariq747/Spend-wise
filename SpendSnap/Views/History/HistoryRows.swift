@@ -127,7 +127,7 @@ struct HistoryRow: View {
             .contentShape(Rectangle())
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(verbatim: "\(title), \(amount), \(detail)"))
+        .accessibilityLabel(Text(verbatim: ListText.spoken([title, amount, detail])))
         .accessibilityHint(entry.spent == nil ? Text("Opens the income") : Text("Opens the expense"))
         // Combining the children inside a List row drops the button trait.
         .accessibilityAddTraits(.isButton)
@@ -177,7 +177,7 @@ struct HistoryRow: View {
             if !income.note.isEmpty { parts.insert(String(localized: income.source.name), at: 0) }
         }
         if showsDate { parts.insert(Self.shortDate.string(from: entry.date), at: 0) }
-        return parts.joined(separator: " · ")
+        return ListText.shown(parts)
     }
 
     private static let shortDate: DateFormatter = {

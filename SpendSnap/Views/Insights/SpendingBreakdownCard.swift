@@ -87,7 +87,7 @@ struct SpendingBreakdownCard: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(verbatim: "\(name(share.key)), \(Money.format(share.amount, code: code)), \(percent)"))
+        .accessibilityLabel(Text(verbatim: ListText.spoken([name(share.key), Money.format(share.amount, code: code), percent])))
     }
 
     /// A whole percent; "<1%" for one that rounds to nothing, so no share reads as 0%.

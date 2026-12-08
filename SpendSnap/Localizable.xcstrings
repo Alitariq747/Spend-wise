@@ -262,9 +262,6 @@
     "(continued)" : {
 
     },
-    "+%@" : {
-      "comment" : "Money in (income, or a positive net): a plus sign before the amount."
-    },
     "1 day before" : {
 
     },
@@ -2259,6 +2256,18 @@
     "saved of %@" : {
 
     },
+    "shown.separator" : {
+      "comment" : "Joins short facts on screen, such as Groceries · Cash or Monthly · Next 5 Dec. In Arabic, · looks like the zero ٠, so use another mark.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : " · "
+          }
+        }
+      }
+    },
     "spent" : {
 
     },
@@ -2273,6 +2282,18 @@
     },
     "spent · no budget" : {
 
+    },
+    "spoken.separator" : {
+      "comment" : "Joins the parts of a VoiceOver label, such as: Groceries, Rs1,500, Today. Arabic uses its own comma.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : ", "
+          }
+        }
+      }
     },
     "tab.billsAndCards" : {
       "comment" : "Tab bar label, a quarter of the width: keep it short. The screen keeps its full title.",

@@ -46,7 +46,7 @@ struct HomeCategoryTile: View {
         }
         .buttonStyle(.pressable)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(category.name) + Text(verbatim: ", ") + status + Text(verbatim: " ") + detail)
+        .accessibilityLabel(ListText.spoken([Text(verbatim: category.name), status + Text(verbatim: " ") + detail]))
         .accessibilityValue(BudgetStatus.accessibilityValue(fraction))
         .accessibilityAddTraits(.isButton)
     }

@@ -181,6 +181,18 @@
     "over your %@ budget" : {
 
     },
+    "shown.separator" : {
+      "comment" : "Joins two facts, as in left of Rs80,000 · 9 days left. In Arabic, · looks like the zero ٠, so use another mark.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : " · "
+          }
+        }
+      }
+    },
     "spent this month" : {
 
     },

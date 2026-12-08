@@ -176,7 +176,7 @@ struct BillRow: View {
         }
         .buttonStyle(.pressable)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(verbatim: "\(rule.name), \(amount), \(detail)"))
+        .accessibilityLabel(Text(verbatim: ListText.spoken([rule.name, amount, detail])))
         .accessibilityHint(isIncome ? Text("Opens the regular income") : Text("Opens the bill"))
         .accessibilityAddTraits(.isButton)
     }
@@ -203,6 +203,6 @@ struct BillRow: View {
         } else {
             when = String(localized: "Paused")
         }
-        return "\(rule.frequency.name) · \(when)"
+        return ListText.shown([rule.frequency.name, when])
     }
 }
