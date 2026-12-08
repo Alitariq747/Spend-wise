@@ -170,22 +170,6 @@ func cardCycleReference(
 }
 
 
-let monthDateFormatter: DateFormatter = {
-    let df = DateFormatter()
-    df.dateFormat = "MMM d"
-    return df
-}()
-
-func dueLabel(for date: Date, calendar: Calendar = .current) -> String {
-    if calendar.isDateInToday(date) {
-        return "Today"
-    }
-    if calendar.isDateInTomorrow(date) {
-        return "Tomorrow"
-    }
-    return monthDateFormatter.string(from: date)
-}
-
 func monthRange(for d: Date) -> ClosedRange<Date> {
     let cal = MonthUtil.gregorian
     if let interval = cal.dateInterval(of: .month, for: d) {

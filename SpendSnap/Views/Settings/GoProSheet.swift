@@ -24,15 +24,6 @@ enum ProPlan: String, CaseIterable, Identifiable {
         }
     }
 
-    /// For "$2.99/month" in the charge terms; Lifetime has no period.
-    var period: String {
-        switch self {
-        case .monthly: "month"
-        case .yearly: "year"
-        case .lifetime: ""
-        }
-    }
-
     var productID: String {
         switch self {
         case .monthly: SpendWiseProductIDs.monthly
@@ -134,7 +125,11 @@ struct GoProSheet: View {
 
     private func pricePerPeriod(for tier: ProPlan) -> String? {
         guard let price = displayPrice(for: tier) else { return nil }
-        return tier == .lifetime ? price : "\(price)/\(tier.period)"
+        switch tier {
+        case .monthly: return String(localized: "\(price)/month", comment: "A monthly plan's price in the charge terms")
+        case .yearly: return String(localized: "\(price)/year", comment: "A yearly plan's price in the charge terms")
+        case .lifetime: return price
+        }
     }
 
     /// Yearly's "$1.67/mo · save 44%", from the live prices in the store's currency.
@@ -207,36 +202,25 @@ struct GoProSheet: View {
     /// The trial length is read from the offer StoreKit actually returned, never
     /// hardcoded — a literal here would state terms App Store won't honor the
     /// moment the offer is changed in App Store Connect.
-    private func trialLength(for tier: ProPlan) -> (count: Int, unit: String)? {
+    /// "14 days", "2 weeks", in the user's language (11.1), in the offer's own
+    /// unit only, so 14 days never reads as 2 weeks.
+    private func trialDurationPhrase(for tier: ProPlan) -> String? {
         guard let offer = product(for: tier)?.subscription?.introductoryOffer,
               offer.paymentMode == .freeTrial else { return nil }
-
-        let period = offer.period
-        let count = period.value * offer.periodCount
-
-        let unit: String
-        switch period.unit {
-        case .day: unit = "day"
-        case .week: unit = "week"
-        case .month: unit = "month"
-        case .year: unit = "year"
+        let count = offer.period.value * offer.periodCount
+        var parts = DateComponents()
+        let unit: NSCalendar.Unit
+        switch offer.period.unit {
+        case .day: parts.day = count; unit = .day
+        case .week: parts.weekOfMonth = count; unit = .weekOfMonth
+        case .month: parts.month = count; unit = .month
+        case .year: parts.year = count; unit = .year
         @unknown default: return nil
         }
-
-        return (count, unit)
-    }
-
-    /// Compound-adjective form for headings: "14-day", "2-week".
-    private func trialDuration(for tier: ProPlan) -> String? {
-        guard let length = trialLength(for: tier) else { return nil }
-        return "\(length.count)-\(length.unit)"
-    }
-
-    /// Noun-phrase form for sentences: "14 days", "2 weeks".
-    private func trialDurationPhrase(for tier: ProPlan) -> String? {
-        guard let length = trialLength(for: tier) else { return nil }
-        let noun = length.count == 1 ? length.unit : "\(length.unit)s"
-        return "\(length.count) \(noun)"
+        let formatter = DateComponentsFormatter()
+        formatter.unitsStyle = .full
+        formatter.allowedUnits = unit
+        return formatter.string(from: parts)
     }
 
     /// When the free trial turns into the first payment: today plus the offer's
@@ -293,14 +277,14 @@ struct GoProSheet: View {
     private var chargeDisclosureTitle: String {
         switch trialEligibilityState {
         case .checking, .unavailable:
-            return "Final details shown by App Store"
+            return String(localized: "Final details shown by App Store")
         case .eligible:
-            guard let duration = trialDuration(for: selectedTier) else {
-                return "Free trial included"
+            guard let duration = trialDurationPhrase(for: selectedTier) else {
+                return String(localized: "Free trial included")
             }
-            return "\(duration) free trial"
+            return String(localized: "Free for \(duration)", comment: "The charge terms' heading during a free trial, such as Free for 14 days")
         case .ineligible, .noOffer:
-            return "Subscribe anytime"
+            return String(localized: "Subscribe anytime")
         case .oneTime:
             return String(localized: "One-time purchase")
         }
@@ -309,38 +293,34 @@ struct GoProSheet: View {
     private var paywallTitle: String {
         switch trialEligibilityState {
         case .eligible:
-            guard let duration = trialDuration(for: selectedTier) else {
-                return "Start your free trial"
+            guard let duration = trialDurationPhrase(for: selectedTier) else {
+                return String(localized: "Start your free trial")
             }
-            return "Start your \(duration) free trial"
-        case .checking:
+            return String(localized: "Try free for \(duration)", comment: "The paywall's title during a free trial, such as Try free for 14 days")
+        case .checking, .oneTime:
             return String(localized: "Get \(AppInfo.proName)")
-        case .unavailable:
-            return "Subscribe to \(AppInfo.proName)"
-        case .ineligible, .noOffer:
-            return "Subscribe to \(AppInfo.proName)"
-        case .oneTime:
-            return String(localized: "Get \(AppInfo.proName)")
+        case .unavailable, .ineligible, .noOffer:
+            return String(localized: "Subscribe to \(AppInfo.proName)")
         }
     }
 
     private var chargeDisclosureDetail: String {
         // No real price means no terms can be stated. The unavailable notice
         // replaces this banner entirely, so this is a belt-and-braces guard.
-        guard let price = pricePerPeriod(for: selectedTier) else {
-            return "Review the price and terms before confirming with the App Store."
-        }
+        let review = String(localized: "Review the price and terms before confirming with the App Store.")
+        guard let price = pricePerPeriod(for: selectedTier) else { return review }
 
         switch trialEligibilityState {
         case .checking, .unavailable:
-            return "Review the price and terms before confirming with the App Store."
+            return review
         case .eligible:
             guard let phrase = trialDurationPhrase(for: selectedTier) else {
-                return "Nothing due today. After your free trial, you'll be charged \(price), auto-renewing unless canceled."
+                return String(localized: "Nothing due today. After your free trial, you'll be charged \(price), auto-renewing unless canceled.")
             }
-            return "Nothing due today. After \(phrase), you'll be charged \(price), auto-renewing unless canceled."
+            return String(localized: "Nothing due today. After \(phrase), you'll be charged \(price), auto-renewing unless canceled.",
+                          comment: "The first value is the trial's length, such as 14 days; the second the price, such as $2.99/month")
         case .ineligible, .noOffer:
-            return "\(price), auto-renewing. Cancel anytime in App Store settings."
+            return String(localized: "\(price), auto-renewing. Cancel anytime in App Store settings.")
         case .oneTime:
             return String(localized: "\(price), paid once. Nothing renews.")
         }
@@ -455,7 +435,7 @@ struct GoProSheet: View {
 
     private func handleSubscribeTap() {
         guard let selectedProduct = product(for: selectedTier) else {
-            paywallMessage = "Plan is unavailable right now. Please try again."
+            paywallMessage = String(localized: "Plan is unavailable right now. Please try again.")
             return
         }
         
@@ -467,7 +447,7 @@ struct GoProSheet: View {
                 dismiss()
                 NotificationScheduler.askAfterProStarts(in: modelContext) // 6.10a
             case .pending:
-                paywallMessage = "Purchase is pending approval."
+                paywallMessage = String(localized: "Purchase is pending approval.")
             case .userCancelled:
                 paywallMessage = nil
             case .failed(let message):
@@ -477,9 +457,9 @@ struct GoProSheet: View {
     }
     
     private var primaryButtonTitle: String {
-        if storeKit.isPurchasing { return "Processing..." }
-        if isUnavailable { return storeKit.isLoadingProducts ? "Loading..." : "Try Again" }
-        return "Continue"
+        if storeKit.isPurchasing { return String(localized: "Processing…") }
+        if isUnavailable { return storeKit.isLoadingProducts ? String(localized: "Loading…") : String(localized: "Try Again") }
+        return String(localized: "Continue")
     }
 
     private var isPrimaryButtonDisabled: Bool {
@@ -513,13 +493,13 @@ struct GoProSheet: View {
                 // Unlike a purchase, a restore has no App Store confirmation of
                 // its own — closing instantly would leave the user unsure
                 // anything happened, so the confirmation gets a beat to be read.
-                paywallMessage = "Subscription restored successfully."
+                paywallMessage = String(localized: "Subscription restored successfully.")
                 try? await Task.sleep(for: .seconds(1.2))
                 dismiss()
                 NotificationScheduler.askAfterProStarts(in: modelContext)
 
             case .nothingToRestore:
-                paywallMessage = "No active subscription found to restore."
+                paywallMessage = String(localized: "No active subscription found to restore.")
 
             case .cancelled:
                 paywallMessage = nil

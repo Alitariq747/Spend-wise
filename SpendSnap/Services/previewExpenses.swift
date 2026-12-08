@@ -14,7 +14,7 @@ let previewCategoriesByEnum: [Category: CategoryEntity] = {
     var dict: [Category: CategoryEntity] = [:]
     for cat in Category.allCases {
         dict[cat] = CategoryEntity(
-            name: cat.name,
+            name: DefaultCategories.name(of: cat),
             emoji: cat.emoji,
             monthlyBudget: .zero,
             colorHex: cat.colorHex

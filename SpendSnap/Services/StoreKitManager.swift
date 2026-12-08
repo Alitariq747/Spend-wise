@@ -97,12 +97,12 @@ final class StoreKitManager: ObservableObject {
                 sortIndex(for: lhs.id) < sortIndex(for: rhs.id)
             }
             if products.isEmpty {
-                lastErrorMessage = "No subscription products were returned."
+                lastErrorMessage = String(localized: "No subscription products were returned.")
             } else {
                 lastErrorMessage = nil
             }
         } catch {
-            lastErrorMessage = "Failed to load subscription products."
+            lastErrorMessage = String(localized: "Failed to load subscription products.")
         }
     }
 
@@ -138,7 +138,7 @@ final class StoreKitManager: ObservableObject {
             switch result {
             case .success(let verification):
                 guard let transaction = verified(from: verification) else {
-                    return .failed(message: "Purchase verification failed.")
+                    return .failed(message: String(localized: "Purchase verification failed."))
                 }
 
                 await transaction.finish()
@@ -152,10 +152,10 @@ final class StoreKitManager: ObservableObject {
                 return .userCancelled
 
             @unknown default:
-                return .failed(message: "Unknown purchase result.")
+                return .failed(message: String(localized: "Unknown purchase result."))
             }
         } catch {
-            return .failed(message: "Purchase request failed.")
+            return .failed(message: String(localized: "Purchase request failed."))
         }
     }
 
@@ -186,9 +186,9 @@ final class StoreKitManager: ObservableObject {
             // it as a failure invites the user to retry something that worked.
             return .cancelled
         } catch StoreKitError.networkError {
-            return .failed(message: "Couldn't reach the App Store. Check your connection and try again.")
+            return .failed(message: String(localized: "Couldn't reach the App Store. Check your connection and try again."))
         } catch {
-            return .failed(message: "Restore failed. Please try again.")
+            return .failed(message: String(localized: "Restore failed. Please try again."))
         }
     }
 

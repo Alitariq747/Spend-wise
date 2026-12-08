@@ -489,10 +489,10 @@ struct SettingsView: View {
     private func restorePurchasesFromSettings() async {
         switch await storeKit.restorePurchases() {
         case .restored:
-            restoreAlertMessage = "Your subscription was restored successfully."
+            restoreAlertMessage = String(localized: "Your subscription was restored successfully.")
 
         case .nothingToRestore:
-            restoreAlertMessage = "No active purchases were found to restore."
+            restoreAlertMessage = String(localized: "No active purchases were found to restore.")
 
         // The user closed the sign-in sheet themselves; an alert confirming that
         // would be a second dialog they also have to dismiss.
@@ -520,12 +520,12 @@ struct SettingsView: View {
             DefaultCategories.reseed(in: modelContext)
             WidgetRefresh.reloadAll()
 
-            deleteResultTitle = "All Data Deleted"
+            deleteResultTitle = String(localized: "All Data Deleted")
             deleteResultMessage = String(localized: "Your expenses, income, categories, budgets, cards, bills and savings goals have been removed. If iCloud sync is on, your other devices will update the next time they sync.")
         } catch {
             // DataWipe has already rolled the context back.
-            deleteResultTitle = "Couldn't Delete Your Data"
-            deleteResultMessage = "Something went wrong and your data wasn't deleted. Please try again, or contact us from the General section if the problem continues."
+            deleteResultTitle = String(localized: "Couldn't Delete Your Data")
+            deleteResultMessage = String(localized: "Something went wrong and your data wasn't deleted. Please try again, or contact us from the General section if the problem continues.")
             #if DEBUG
             print("❌ Failed to delete all data: \(error)")
             #endif

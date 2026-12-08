@@ -250,7 +250,7 @@ Dropped from 2.4 on 2026-11-22; the reasons are in D37. The section number stays
 
 ### 6.6 Localization (Arabic, German)
 - [ ] **String Catalog** for the app and widget targets, **set up first** so every new string is localizable from day one.
-- [ ] Convert the 56 computed/enum strings to `String(localized:)` / `LocalizedStringResource`. Replace `Text(verbatim:)` interpolations with formatted values.
+- [x] Convert the 56 computed/enum strings to `String(localized:)` / `LocalizedStringResource`. Replace `Text(verbatim:)` interpolations with formatted values. Done 2026-12-08 in BUILD_ORDER 11.1 (most had been converted as the screens were rebuilt; the VoiceOver labels joined with ", " move to 11.3).
 - [ ] **Right-to-left QA in Arabic:** the tab bar, the Insights charts (donut, day bars, pace line; a first look in 4.4a–c found them mirrored), progress bars, card visuals and onboarding.
 - [x] **Onboarding images have baked-in English text** (`problem1–3`, `solution`). Replace them with text-free art and native text. Done 2026-12-05 in BUILD_ORDER 6.8: the intro is three pages drawn from the app's own components, and the images are deleted.
 - [ ] AI draft translations, then **native-speaker review** for AR and DE (who reviews is open question Q4).

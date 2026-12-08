@@ -14,20 +14,7 @@ enum Category: String, CaseIterable, Identifiable, Codable {
 
   var id: String { rawValue }
 
-  var name: String {
-    switch self {
-      case .food: "Dine out"
-      case .groceries: "Groceries"
-      case .transport: "Transport"
-      case .health: "Health"
-      case .bills: "Bills"
-      case .shopping: "Shopping"
-      case .entertainment: "Entertainment"
-      case .education: "Education"
-      case .utilities: "Utilities"
-    
-    }
-  }
+  // Its names are `DefaultCategories.name(of:)`, in the user's language (11.1).
 
   
   var color: Color {

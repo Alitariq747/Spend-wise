@@ -9,18 +9,11 @@ import Foundation
 
 import SwiftData
 
+/// Its names are `SettingsView.appearanceName(_:)`.
 enum AppAppearance: String, CaseIterable {
     case system
     case light
     case dark
-
-    var label: String {
-        switch self {
-        case .system: return "System"
-        case .light:  return "Light"
-        case .dark:   return "Dark"
-        }
-    }
 }
 
 

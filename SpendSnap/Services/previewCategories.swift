@@ -12,7 +12,7 @@ import SwiftData
 let previewCategories: [CategoryEntity] = {
     Category.allCases.map { cat in
         CategoryEntity(
-            name: cat.name,
+            name: DefaultCategories.name(of: cat),
             emoji: cat.emoji,
             monthlyBudget: .zero,
             colorHex: cat.colorHex

@@ -26,9 +26,10 @@ enum NotificationScheduler {
     /// install still finds the reminders it scheduled. A level uses at most 4.
     private static let reminderIDs = (0..<10).map { "expense-reminder-\($0)" }
 
+    /// Looked up when scheduled (11.1), so a reminder is in the language the app had then.
     private struct ReminderMessage {
-        let title: String
-        let body: String
+        let title: LocalizedStringResource
+        let body: LocalizedStringResource
     }
 
     private static let reminderMessages: [ReminderMessage] = [
@@ -53,8 +54,8 @@ enum NotificationScheduler {
         return zip(reminderIDs, times).enumerated().map { index, pair in
             let message = messages[index % messages.count]
             let content = UNMutableNotificationContent()
-            content.title = message.title
-            content.body = message.body
+            content.title = String(localized: message.title)
+            content.body = String(localized: message.body)
             content.sound = .default
             let trigger = UNCalendarNotificationTrigger(dateMatching: pair.1, repeats: true)
             return UNNotificationRequest(identifier: pair.0, content: content, trigger: trigger)

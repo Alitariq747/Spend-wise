@@ -159,6 +159,9 @@
         }
       }
     },
+    "%@, auto-renewing. Cancel anytime in App Store settings." : {
+
+    },
     "%@, close to the limit" : {
 
     },
@@ -177,6 +180,12 @@
           }
         }
       }
+    },
+    "%@/month" : {
+      "comment" : "A monthly plan's price in the charge terms"
+    },
+    "%@/year" : {
+      "comment" : "A yearly plan's price in the charge terms"
     },
     "%lld days before" : {
 
@@ -340,6 +349,9 @@
     "Add the shortcut" : {
 
     },
+    "Add what you spent today and stay on top of your goals." : {
+
+    },
     "Add your rent, subscriptions or salary once, and they're logged when due." : {
 
     },
@@ -350,6 +362,9 @@
 
     },
     "Airplane" : {
+
+    },
+    "All Data Deleted" : {
 
     },
     "All categories" : {
@@ -475,6 +490,9 @@
     "Cancel" : {
 
     },
+    "Capture today’s spend before it fades. Your insights stay sharp." : {
+
+    },
     "Car" : {
 
     },
@@ -574,6 +592,9 @@
     "Couldn't Delete Income" : {
 
     },
+    "Couldn't Delete Your Data" : {
+
+    },
     "Couldn't Save" : {
 
     },
@@ -607,6 +628,9 @@
     "Couldn't Save Setting" : {
 
     },
+    "Couldn't reach the App Store. Check your connection and try again." : {
+
+    },
     "Credit card" : {
 
     },
@@ -617,6 +641,9 @@
 
     },
     "Custom" : {
+
+    },
+    "Daily money moment" : {
 
     },
     "Daily share" : {
@@ -853,10 +880,16 @@
     "Export as CSV or PDF" : {
 
     },
+    "Failed to load subscription products." : {
+
+    },
     "Family" : {
 
     },
     "Film" : {
+
+    },
+    "Final details shown by App Store" : {
 
     },
     "First aid kit" : {
@@ -883,7 +916,13 @@
     "Format" : {
 
     },
+    "Free for %@" : {
+      "comment" : "The charge terms' heading during a free trial, such as Free for 14 days"
+    },
     "Free forever: logging, history, your monthly budget, cards with due dates and mark as paid, where your money went, widgets and iCloud sync." : {
+
+    },
+    "Free trial included" : {
 
     },
     "Freelance" : {
@@ -1029,6 +1068,9 @@
     "It’s your budget for every month. You can change it any time from Home." : {
 
     },
+    "Keep the streak alive" : {
+
+    },
     "Know where you stand" : {
 
     },
@@ -1068,6 +1110,9 @@
     "Loading plans..." : {
 
     },
+    "Loading…" : {
+
+    },
     "Lock Screen" : {
 
     },
@@ -1078,6 +1123,12 @@
 
     },
     "Log an expense without opening %@. Siri asks what you spent: say or type it, like “1500 for lunch on HBL”." : {
+
+    },
+    "Log today’s expenses in 20 seconds. Keep your budget honest." : {
+
+    },
+    "Log today’s expenses so your trends stay accurate." : {
 
     },
     "Logged %@ · %@ · %@" : {
@@ -1218,6 +1269,12 @@
     "Next statement" : {
 
     },
+    "No active purchases were found to restore." : {
+
+    },
+    "No active subscription found to restore." : {
+
+    },
     "No budget" : {
 
     },
@@ -1248,6 +1305,9 @@
     "No spending in %@." : {
 
     },
+    "No subscription products were returned." : {
+
+    },
     "Not active" : {
 
     },
@@ -1258,6 +1318,20 @@
 
     },
     "Nothing due in the next 2 weeks." : {
+
+    },
+    "Nothing due today. After %@, you'll be charged %@, auto-renewing unless canceled." : {
+      "comment" : "The first value is the trial's length, such as 14 days; the second the price, such as $2.99/month",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Nothing due today. After %1$@, you'll be charged %2$@, auto-renewing unless canceled."
+          }
+        }
+      }
+    },
+    "Nothing due today. After your free trial, you'll be charged %@, auto-renewing unless canceled." : {
 
     },
     "Nothing is due on %@ now." : {
@@ -1291,6 +1365,9 @@
 
     },
     "Only for %@." : {
+
+    },
+    "Open %@ and drop today’s expenses. Future you will thank you." : {
 
     },
     "Open %@ to finish setting up first." : {
@@ -1411,6 +1488,9 @@
     "Plan ahead, automate your bills and see how your spending moves." : {
 
     },
+    "Plan is unavailable right now. Please try again." : {
+
+    },
     "Plans couldn't be loaded" : {
 
     },
@@ -1435,7 +1515,22 @@
     "Pro" : {
 
     },
+    "Processing…" : {
+
+    },
     "Progress" : {
+
+    },
+    "Purchase is pending approval." : {
+
+    },
+    "Purchase request failed." : {
+
+    },
+    "Purchase verification failed." : {
+
+    },
+    "Quick money check‑in" : {
 
     },
     "Quiet" : {
@@ -1474,6 +1569,9 @@
     "Restore Purchases" : {
 
     },
+    "Restore failed. Please try again." : {
+
+    },
     "Restoring..." : {
 
     },
@@ -1487,6 +1585,9 @@
 
     },
     "Resume income" : {
+
+    },
+    "Review the price and terms before confirming with the App Store." : {
 
     },
     "Rising chart" : {
@@ -1639,6 +1740,9 @@
     "Sofa" : {
 
     },
+    "Something went wrong and your data wasn't deleted. Please try again, or contact us from the General section if the problem continues." : {
+
+    },
     "Source" : {
 
     },
@@ -1652,6 +1756,9 @@
 
     },
     "Spending pace" : {
+
+    },
+    "Spending snapshot" : {
 
     },
     "Spending trends" : {
@@ -1676,6 +1783,9 @@
 
     },
     "Start tracking" : {
+
+    },
+    "Start your free trial" : {
 
     },
     "Starts %@" : {
@@ -1725,7 +1835,16 @@
     "Stroller" : {
 
     },
+    "Subscribe anytime" : {
+
+    },
+    "Subscribe to %@" : {
+
+    },
     "Subscription" : {
+
+    },
+    "Subscription restored successfully." : {
 
     },
     "Subscriptions" : {
@@ -1850,6 +1969,9 @@
     "Ticket" : {
 
     },
+    "Tiny habit, big clarity" : {
+
+    },
     "To" : {
 
     },
@@ -1886,6 +2008,9 @@
     "Try Again" : {
 
     },
+    "Try free for %@" : {
+      "comment" : "The paywall's title during a free trial, such as Try free for 14 days"
+    },
     "Unavailable for now" : {
 
     },
@@ -1896,6 +2021,9 @@
 
     },
     "Under **Shortcuts**, tap **Log Expense**." : {
+
+    },
+    "Unknown purchase result." : {
 
     },
     "Unlimited savings goals" : {
@@ -2061,6 +2189,9 @@
 
     },
     "Your plan is ready" : {
+
+    },
+    "Your subscription was restored successfully." : {
 
     },
     "Your whole budget is assigned." : {

@@ -40,10 +40,10 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 7 Everyday tools | 8 | Dec 1 | 8 |
 | 8 Fast logging | 9 | Dec 3 | 9 |
 | 9 Receipt scanning: dropped (D37) | 0 | — | — |
-| 10 Polish | 5 | Dec 4 | 4 |
-| 11 Languages and rename | 7 | Dec 4 | 0 |
+| 10 Polish | 5 | Dec 4 | 5 |
+| 11 Languages and rename | 7 | Dec 4 | 1 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **101** | Freeze Dec 4, submit Dec 7 | **89** |
+| **Total** | **101** | Freeze Dec 4, submit Dec 7 | **91** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -892,15 +892,17 @@ Dropped on 2026-11-22, with its six steps (9.1–9.6), the camera permission and
 
 ## Phase 11 — Languages and rename
 
-- [ ] **11.1 Computed strings localizable** · ~120 lines
+- [x] **11.1 Computed strings localizable** · ~120 lines (66, estimated 90)
   - About 45 enum and computed display strings (categories, reminder levels, appearance, plans, paywall features…) move to `LocalizedStringResource`.
   - Also the 5 logging-reminder titles and bodies in `NotificationScheduler`, which are plain `String`s today.
   - *Done when:* switching the simulator to German shows no English in those places, once 11.5 has filled the catalog.
+  - Built in 11.1 (66 lines; 122 lost). An audit on 2026-12-08 found most of the 45 already localized as the screens were rebuilt (income sources, plans, Pro features, tones, card colours, frequencies, reminder names, default categories, card and bill alerts); about 35 were left, all now `String(localized:)` or `LocalizedStringResource`: `GoProSheet`'s charge-terms title and detail, title, button title ("Processing…", "Loading…" with an ellipsis character), and purchase and restore messages; `StoreKitManager`'s 7 load, purchase and restore errors, which the paywall shows; `SettingsView`'s restore and delete-all-data alert texts; and the 5 logging-reminder titles and bodies, now resources looked up when scheduled. `ProPlan.period` is gone: the price is "\(price)/month" and "\(price)/year" as whole strings, so a translator can reorder them. The trial length was put together in English ("14-day", "2 weeks"); it is now `DateComponentsFormatter` (`.full`, in the offer's own unit only, so 14 days never reads "2 weeks": "14 Tage", "14 يومًا"), and the two headings were reworded to take it (Ahmad, 2026-12-08): "Free for 14 days" (it was "14-day free trial") and "Try free for 14 days" (it was "Start your 14-day free trial"). Deleted as unused and English-only: `Category.name` (previews now use `DefaultCategories.name(of:)`), `AppAppearance.label`, `PaymentMethod.title`, and `dueLabel(for:)` with its fixed "MMM d" formatter. Left: the boot error screen's two lines are DEBUG only and stay verbatim; the VoiceOver labels that join localized pieces with ", " (`BillsList`, `HistoryRows`, `SpendingBreakdownCard`) want "،" in Arabic and go to 11.3. Checked: both targets build, the catalog sync added every new key with none stale; in a scratch build with a few German entries, launched with `-AppleLanguages "(de)"`, the paywall's title read "Try free for 14 Tage" (the phrase in German, the title untranslated as expected) and a reminder title and the restore message printed in German; in English the title read "Try free for 14 days". The real build was reinstalled after.
 - [ ] **11.2 Widgets and Siri phrases localizable** · ~60 lines
   - Widget names and descriptions, and the App Shortcut phrases. The widget names and descriptions are already in the widget catalog (their APIs extract them; checked in 0.3), so this is mainly the Siri phrases and any widget text held in plain `String`s. Also `NSFaceIDUsageDescription` (7.1), which needs an `InfoPlist.xcstrings` in the app target.
   - *Done when:* they appear in the catalogs ready for translation.
 - [ ] **11.3 Right-to-left pass** · ~100 lines
   - The tab bar, charts, progress bars, card visuals, chevrons and onboarding, checked in Arabic.
+  - Also (from 11.1) the VoiceOver labels that join localized pieces with ", " (`BillsList`, `HistoryRows`, `SpendingBreakdownCard`): Arabic wants "،", e.g. through `.formatted(.list(type: .unit))`.
   - *Done when:* every screen mirrors correctly in Arabic.
 - [ ] **11.4 Arabic draft**
   - Catalog data, reviewed by a native speaker (Q4).
