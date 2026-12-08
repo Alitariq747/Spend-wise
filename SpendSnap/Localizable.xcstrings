@@ -271,25 +271,22 @@
     "A budget for each category, every month or just this one." : {
 
     },
+    "A nudge to log what you spent, so nothing slips by." : {
+
+    },
     "Action Button" : {
 
     },
     "Active" : {
 
     },
-    "Add %@ widgets to quickly see budgets, weekly spend, and card due dates." : {
-
-    },
-    "Add Category" : {
-
-    },
     "Add Expense" : {
 
     },
-    "Add a card to see its statement and due date." : {
+    "Add Expense opens a new expense from anywhere." : {
 
     },
-    "Add a category first" : {
+    "Add a card to see its statement and due date." : {
 
     },
     "Add a category to see where your money goes." : {
@@ -377,6 +374,9 @@
 
     },
     "Ask Siri" : {
+
+    },
+    "At %@" : {
 
     },
     "At this payment it never clears. Pay more each month." : {
@@ -557,6 +557,9 @@
 
     },
     "Continue" : {
+
+    },
+    "Control Center" : {
 
     },
     "Couldn't Delete" : {
@@ -841,9 +844,6 @@
     "Expense" : {
 
     },
-    "Expenses must belong to a category so your totals and insights stay organized." : {
-
-    },
     "Export" : {
 
     },
@@ -952,6 +952,9 @@
     "Hide amounts" : {
 
     },
+    "Home Screen" : {
+
+    },
     "House" : {
 
     },
@@ -962,9 +965,6 @@
 
     },
     "How often" : {
-
-    },
-    "How to add" : {
 
     },
     "Includes %@ left on part-paid statements." : {
@@ -1044,6 +1044,9 @@
     "Last month" : {
 
     },
+    "Left This Month." : {
+
+    },
     "Lifetime" : {
 
     },
@@ -1063,6 +1066,9 @@
 
     },
     "Loading plans..." : {
+
+    },
+    "Lock Screen" : {
 
     },
     "Log ${text}" : {
@@ -1152,6 +1158,9 @@
     "Money in and out" : {
 
     },
+    "Month Overview, Weekly Spending and Credit Cards." : {
+
+    },
     "Monthly" : {
 
     },
@@ -1180,9 +1189,6 @@
 
     },
     "Never miss a due date" : {
-
-    },
-    "Never over-spend!" : {
 
     },
     "New Category" : {
@@ -1236,13 +1242,13 @@
     "No reminder" : {
 
     },
+    "No reminders" : {
+
+    },
     "No spending in %@." : {
 
     },
     "Not active" : {
-
-    },
-    "Not now" : {
 
     },
     "Not set" : {
@@ -1391,12 +1397,6 @@
 
     },
     "Period" : {
-
-    },
-    "Pick a currency" : {
-
-    },
-    "Pick how chatty your expense coach should be — stay quiet, get gentle nudges, or let us really keep you on track." : {
 
     },
     "Pie chart" : {
@@ -1555,7 +1555,13 @@
     "Search" : {
 
     },
+    "Search for **%@** and tap **Add Expense**." : {
+
+    },
     "Search for **%@** and tap **Log Expense**." : {
+
+    },
+    "Search for **%@**, choose a widget and tap **Add Widget**." : {
 
     },
     "Security" : {
@@ -1574,6 +1580,9 @@
 
     },
     "See where the money goes, and which categories are close to their limit." : {
+
+    },
+    "See your month without opening %@. Tap a widget to add an expense." : {
 
     },
     "See your spending by week and day, your pace against your budget, and income against spending, with Pro." : {
@@ -1707,9 +1716,6 @@
     "Statement payment" : {
 
     },
-    "Stay on track at a glance" : {
-
-    },
     "Stethoscope" : {
 
     },
@@ -1741,6 +1747,9 @@
     "Suitcase" : {
 
     },
+    "Swipe down from the top-right corner of the screen." : {
+
+    },
     "Swipe to **Shortcut** and tap **Choose a Shortcut**." : {
 
     },
@@ -1759,10 +1768,22 @@
     "Tag" : {
 
     },
+    "Tap **%@**, then **Left This Month**." : {
+
+    },
+    "Tap **+** in the top-left corner, then **Add a Control**." : {
+
+    },
     "Tap **Back Tap**, then **Double Tap**." : {
 
     },
     "Tap **Done**, or **‹** on iOS 26, to save it." : {
+
+    },
+    "Tap **Edit**, then **Add Widget**. On iOS 17, tap **+**." : {
+
+    },
+    "Tap **Lock Screen**, then **Add Widgets**." : {
 
     },
     "Tap **New Shortcut** below." : {
@@ -1829,9 +1850,6 @@
     "Ticket" : {
 
     },
-    "Tips" : {
-
-    },
     "To" : {
 
     },
@@ -1848,6 +1866,12 @@
 
     },
     "Total paid on this statement so far" : {
+
+    },
+    "Touch and hold an empty spot on the Home Screen." : {
+
+    },
+    "Touch and hold the Lock Screen, then tap **Customize**." : {
 
     },
     "Train" : {
@@ -1938,9 +1962,6 @@
 
     },
     "Widgets and Siri still show amounts." : {
-
-    },
-    "Widgets auto-refresh, but you can tap a card to refresh inside the app after changes." : {
 
     },
     "Wine glass" : {

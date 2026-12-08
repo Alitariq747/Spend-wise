@@ -45,9 +45,6 @@ struct RootTabView: View {
 
     @State private var addMonth = Date()
     @State private var showAddExpense = false
-    @State private var showCategoryPrompt = false
-    @State private var addCategoryAfterPrompt = false
-    @State private var showAddCategory = false
     /// Expenses logged on this device when the form opened (6.11).
     @State private var loggedAtOpen = 0
 
@@ -117,30 +114,18 @@ struct RootTabView: View {
         }) {
             ExpenseForm(month: addMonth)
         }
-        .sheet(isPresented: $showCategoryPrompt, onDismiss: {
-            if addCategoryAfterPrompt {
-                addCategoryAfterPrompt = false
-                showAddCategory = true
-            }
-        }) {
-            AddCategoryPromptSheet(
-                onAddCategory: {
-                    addCategoryAfterPrompt = true
-                    showCategoryPrompt = false
-                },
-                onDismiss: { showCategoryPrompt = false }
-            )
-        }
-        .sheet(isPresented: $showAddCategory) {
-            AddCategorySheet(activeMonth: addMonth)
-        }
     }
 
-    /// A category first, then the form for that month. Logging is free (D44).
+    /// The form for that month. Logging is free (D44). Every store has Other
+    /// once onboarding is done (6.4); a device that has synced that flag but not
+    /// yet the categories makes Other here rather than stopping the user (10.3).
     private func startAddExpense(in month: Date) {
         addMonth = month
         loggedAtOpen = ReviewPrompt.logged
-        if categories.isEmpty { showCategoryPrompt = true } else { showAddExpense = true }
+        if categories.isEmpty, (try? DefaultCategories.other(in: modelContext)) != nil {
+            WidgetRefresh.reloadAll()
+        }
+        showAddExpense = true
     }
 
     /// After a new expense, once its sheet has gone (6.11): the 5th, or any

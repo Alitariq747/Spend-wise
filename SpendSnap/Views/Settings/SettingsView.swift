@@ -99,14 +99,6 @@ struct SettingsView: View {
         }
     }
 
-    private func reminderName(_ level: ReminderLevel) -> Text {
-        switch level {
-        case .quiet: Text("Quiet")
-        case .subtle: Text("Subtle & gentle")
-        case .aggressive: Text("Aggressive")
-        }
-    }
-
     private func leadName(_ lead: CardAlertPlan.Lead) -> Text {
         switch lead {
         case .oneDay: Text("1 day before")
@@ -180,7 +172,6 @@ struct SettingsView: View {
                 // the old one until their next scheduled timeline refresh.
                 if saveSetting(\.currencyCode, newCode) { WidgetRefresh.reloadAll() }
             }
-            .presentationDetents([.medium])
         }
         .sheet(isPresented: $showRemindersSheet) {
             RemindersSelectionView(selectedReminderLevel: settings?.reminderLevel ?? .quiet) { newLevel in
@@ -193,7 +184,6 @@ struct SettingsView: View {
                     }
                 }
             }
-            .presentationDetents([.medium])
         }
         .sheet(isPresented: $showGoProSheet) {
             GoProSheet()
@@ -286,7 +276,7 @@ struct SettingsView: View {
         }
         .buttonStyle(.pressable)
         SettingsDivider()
-        SettingsRow(title: Text("Reminders"), value: reminderName(settings?.reminderLevel ?? .quiet)) {
+        SettingsRow(title: Text("Reminders"), value: Text((settings?.reminderLevel ?? .quiet).name)) {
             showRemindersSheet = true
         }
     }

@@ -73,8 +73,9 @@ struct QuickLogGuideSheet: View {
     }
 }
 
-/// One way to log: a symbol, a title and a note, then its steps on a surface.
-private struct GuideCard<Content: View>: View {
+/// A symbol, a title and a note, then steps on a surface. Shared with the
+/// widgets sheet (10.3).
+struct GuideCard<Content: View>: View {
     let symbol: String
     let title: LocalizedStringKey
     let note: LocalizedStringKey
@@ -111,7 +112,7 @@ private struct GuideCard<Content: View>: View {
 }
 
 /// Numbered steps; each reads as one sentence to VoiceOver.
-private struct GuideSteps: View {
+struct GuideSteps: View {
     let steps: [LocalizedStringKey]
     /// The number's circle grows with the text, so a large number stays inside it.
     @ScaledMetric(relativeTo: .footnote) private var badge: CGFloat = 24

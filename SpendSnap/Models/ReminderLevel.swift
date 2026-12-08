@@ -7,8 +7,6 @@
 
 import Foundation
 
-import Foundation
-
 enum ReminderLevel: String, Codable, CaseIterable, Identifiable {
     case quiet
     case subtle
@@ -16,31 +14,6 @@ enum ReminderLevel: String, Codable, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    var emoji: String {
-        switch self {
-        case .quiet:      return "😌"
-        case .subtle:     return "🔔"
-        case .aggressive: return "⏰"
-        }
-    }
-
-    var title: String {
-        switch self {
-        case .quiet:      return "Quiet"
-        case .subtle:     return "Subtle & gentle"
-        case .aggressive: return "Aggressive"
-        }
-    }
-
-    // optional: short description you can show in the sheet
-    var description: String {
-        switch self {
-        case .quiet:      return "No reminders"
-        case .subtle:     return "1–2 reminders per day"
-        case .aggressive: return "3–5 reminders per day"
-        }
-    }
-    
     var times: [DateComponents] {
         switch self {
         case .quiet:
