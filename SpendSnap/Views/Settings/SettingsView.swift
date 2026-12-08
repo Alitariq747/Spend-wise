@@ -35,6 +35,7 @@ struct SettingsView: View {
     @State private var showGoProSheet: Bool = false
     @State private var showDeleteConfirmation: Bool = false
     @State private var showWidgetInfoSheet: Bool = false
+    @State private var showQuickLogGuide = false
     @State private var showExportSheet = false
     @State private var showRestoreAlert: Bool = false
     @State private var restoreAlertMessage: String = ""
@@ -125,8 +126,9 @@ struct SettingsView: View {
                         : "Widgets and Siri still show amounts.") { securityRows }
                 section("Bills & alerts") { alertRows }
                 section("Widgets & Shortcuts") {
-                    // 8.10 adds the Back Tap and Action Button guide here.
                     SettingsRow(title: Text("Widgets")) { showWidgetInfoSheet = true }
+                    SettingsDivider()
+                    SettingsRow(title: Text("Back Tap & Action Button")) { showQuickLogGuide = true } // 8.10
                 }
                 section("Data") { dataRows }
                 section("General") { generalRows }
@@ -198,6 +200,9 @@ struct SettingsView: View {
         }
         .sheet(isPresented: $showWidgetInfoSheet) {
             WidgetInfoSheet()
+        }
+        .sheet(isPresented: $showQuickLogGuide) {
+            QuickLogGuideSheet()
         }
         .sheet(isPresented: $showExportSheet) {
             ExportSheet()

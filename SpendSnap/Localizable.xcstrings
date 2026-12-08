@@ -271,6 +271,9 @@
     "A budget for each category, every month or just this one." : {
 
     },
+    "Action Button" : {
+
+    },
     "Active" : {
 
     },
@@ -337,6 +340,9 @@
     "Add subscription" : {
 
     },
+    "Add the shortcut" : {
+
+    },
     "Add your rent, subscriptions or salary once, and they're logged when due." : {
 
     },
@@ -358,6 +364,9 @@
     "Amount" : {
 
     },
+    "Any iPhone, once the shortcut is added." : {
+
+    },
     "Any period's expenses and income, as a spreadsheet or a statement." : {
 
     },
@@ -367,10 +376,22 @@
     "Applies to" : {
 
     },
+    "Ask Siri" : {
+
+    },
     "At this payment it never clears. Pay more each month." : {
 
     },
     "Back" : {
+
+    },
+    "Back Tap" : {
+
+    },
+    "Back Tap & Action Button" : {
+
+    },
+    "Back Tap needs it. Do this once." : {
 
     },
     "Bank" : {
@@ -1050,6 +1071,9 @@
     "Log Expense" : {
 
     },
+    "Log an expense without opening %@. Siri asks what you spent: say or type it, like “1500 for lunch on HBL”." : {
+
+    },
     "Logged %@ · %@ · %@" : {
       "localizations" : {
         "en" : {
@@ -1164,6 +1188,9 @@
     "New Category" : {
 
     },
+    "New Shortcut" : {
+
+    },
     "New card" : {
 
     },
@@ -1261,6 +1288,15 @@
 
     },
     "Open %@ to finish setting up first." : {
+
+    },
+    "Open **Settings**, then **Accessibility**, then **Touch**." : {
+
+    },
+    "Open **Settings**, then **Action Button**." : {
+
+    },
+    "Opens the Shortcuts app." : {
 
     },
     "Opens the app on a new expense." : {
@@ -1498,6 +1534,9 @@
     "Saved so far: %@" : {
 
     },
+    "Say “Log an expense in %@”." : {
+
+    },
     "Says how much of this month’s budget is left." : {
 
     },
@@ -1514,6 +1553,9 @@
 
     },
     "Search" : {
+
+    },
+    "Search for **%@** and tap **Log Expense**." : {
 
     },
     "Security" : {
@@ -1699,6 +1741,9 @@
     "Suitcase" : {
 
     },
+    "Swipe to **Shortcut** and tap **Choose a Shortcut**." : {
+
+    },
     "Symbol and colour" : {
 
     },
@@ -1712,6 +1757,15 @@
 
     },
     "Tag" : {
+
+    },
+    "Tap **Back Tap**, then **Double Tap**." : {
+
+    },
+    "Tap **Done**, or **‹** on iOS 26, to save it." : {
+
+    },
+    "Tap **New Shortcut** below." : {
 
     },
     "Target" : {
@@ -1814,6 +1868,12 @@
     "Uncategorized" : {
 
     },
+    "Under **%@**, tap **Log Expense**." : {
+
+    },
+    "Under **Shortcuts**, tap **Log Expense**." : {
+
+    },
     "Unlimited savings goals" : {
 
     },
@@ -1890,6 +1950,9 @@
 
     },
     "Withdrawn" : {
+
+    },
+    "Works right away." : {
 
     },
     "Yearly" : {
@@ -2024,6 +2087,9 @@
       }
     },
     "iCloud Sync" : {
+
+    },
+    "iPhone 15 Pro and later." : {
 
     },
     "in %lld days" : {
