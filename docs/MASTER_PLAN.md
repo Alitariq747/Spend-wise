@@ -254,7 +254,7 @@ Dropped from 2.4 on 2026-11-22; the reasons are in D37. The section number stays
 - [x] Convert the 56 computed/enum strings to `String(localized:)` / `LocalizedStringResource`. Replace `Text(verbatim:)` interpolations with formatted values. Done 2026-12-08 in BUILD_ORDER 11.1 (most had been converted as the screens were rebuilt; the VoiceOver labels joined with ", " move to 11.3).
 - [x] **Right-to-left QA in Arabic:** the tab bar, the Insights charts (donut, day bars, pace line; a first look in 4.4a–c found them mirrored), progress bars, card visuals and onboarding. Done 2026-12-08 in BUILD_ORDER 11.3: every screen, the PDF and the widgets in real Arabic, with seven fixes (amount entry, signed amounts, symbols, number fields, letter-spacing, separators).
 - [x] **Onboarding images have baked-in English text** (`problem1–3`, `solution`). Replace them with text-free art and native text. Done 2026-12-05 in BUILD_ORDER 6.8: the intro is three pages drawn from the app's own components, and the images are deleted.
-- [ ] AI draft translations, then review for AR and DE: agent passes, and a native speaker reads the store set (D50, BUILD_ORDER 11.4a–c and 11.5).
+- [ ] AI draft translations, then review for AR and DE: agent passes, and a native speaker reads the store set (D50, BUILD_ORDER 11.4a–c and 11.5). Arabic done 2026-12-09 (11.4a–c, record in `docs/localization/ar-review.md`); German is 11.5.
 - *Done when:* the app runs fully in each language with no truncation, and Arabic mirrors correctly.
 
 ### 6.7 Rename

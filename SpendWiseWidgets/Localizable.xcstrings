@@ -6,7 +6,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "متبقٍ %@ هذا الشهر"
+            "value" : "يتبقى %@ هذا الشهر"
           }
         }
       }
@@ -56,7 +56,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@، قريب من الحد"
+            "value" : "‏%@، قريب من الحد"
           }
         }
       }
@@ -66,7 +66,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@، تجاوز الميزانية"
+            "value" : "‏%@، تجاوز الميزانية"
           }
         }
       }
@@ -152,7 +152,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الميزانية المستخدمة"
+            "value" : "المستخدم من الميزانية"
           }
         }
       }
@@ -446,7 +446,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يفتح مصروفًا جديدًا."
+            "value" : "يفتح نموذج مصروف جديد."
           }
         }
       }
@@ -496,7 +496,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اطّلع على ميزانية هذا الشهر وإنفاقه في لمحة."
+            "value" : "اطّلع بنظرة سريعة على ميزانية هذا الشهر وإنفاقه."
           }
         }
       }
@@ -642,7 +642,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "متبقٍ من %@"
+            "value" : "المتبقي من أصل %@"
           }
         }
       }
@@ -662,7 +662,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "فوق ميزانيتك البالغة %@"
+            "value" : "تجاوز ميزانيتك البالغة %@"
           }
         }
       }

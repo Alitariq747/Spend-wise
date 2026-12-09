@@ -4,6 +4,7 @@
   python3 docs/localization/catalog.py export ar OUT.json   keys still without Arabic, with context
   python3 docs/localization/catalog.py merge ar FILE.json   write translations (state Needs Review)
   python3 docs/localization/catalog.py check ar             the checks every draft must pass
+  python3 docs/localization/catalog.py mark ar              add the right-to-left mark where a string needs it
 
 A merge file maps each English key to one of:
   "text"                                    a plain translation
@@ -22,9 +23,22 @@ CATALOGS = ["SpendSnap/Localizable.xcstrings", "SpendWiseWidgets/Localizable.xcs
 FORMS = ["zero", "one", "two", "few", "many", "other"]
 SPEC = re.compile(r"%(?:(\d+)\$)?(#@\w+@|lld|ld|d|@|f|\.\d+f|%)")
 LATIN_OK = {"SpendWise", "Pro", "iCloud", "Siri", "iPhone", "PDF", "CSV", "Face", "ID", "Touch", "App", "Store",
-            "lld", "arg", "applicationName", "card", "text", "Rs", "Wi", "Fi", "TV", "PKR", "iOS", "HBL", "Netflix"}
+            "lld", "arg", "applicationName", "card", "text", "Rs", "Wi", "Fi", "TV", "PKR", "iOS", "HBL", "Netflix", "Visa"}
 # Flags looked at and kept, with why: (language, key) → reason.
-ACCEPTED = {("ar", "Get Pro"): "1.33 × on a full-width button in Insights; Apple keeps Pro Latin"}
+ACCEPTED = {("ar", "Get Pro"): "1.33 × on a full-width button in Insights; Apple keeps Pro Latin",
+            ("ar", "Target"): "1.42 × as the label under the goal form's amount, centred with the full width free"}
+
+RTL = {"ar"}
+RLM = "\u200f"
+LEADS_LATIN = re.compile(r"(%|\$\{|[A-Za-z$])")
+
+def needs_mark(lang, text):
+    """A right-to-left string that starts with a placeholder or a Latin word lays out left to right
+    ("Groceries، نقدًا" reads backwards), unless it starts with a right-to-left mark, as Apple's own do."""
+    return lang in RTL and bool(LEADS_LATIN.match(text))
+
+def marked(lang, text):
+    return RLM + text if needs_mark(lang, text) else text
 
 def load(path):
     return json.load(open(os.path.join(ROOT, path), encoding="utf-8"))
@@ -57,14 +71,14 @@ def specs(text):
 def unit(value):
     return {"stringUnit": {"state": "needs_review", "value": value}}
 
-def localization(value):
+def localization(value, lang):
     if isinstance(value, str):
-        return unit(value)
+        return unit(marked(lang, value))
     if isinstance(value, list):
         return {"stringSet": {"state": "needs_review", "values": value}}
     if "forms" in value:
-        return {"variations": {"plural": {f: unit(v) for f, v in value["forms"].items()}}}
-    loc = unit(value["format"])
+        return {"variations": {"plural": {f: unit(marked(lang, v)) for f, v in value["forms"].items()}}}
+    loc = unit(marked(lang, value["format"]))
     loc["substitutions"] = {name: {"argNum": s["arg"], "formatSpecifier": s["spec"],
                                    "variations": {"plural": {f: unit(v) for f, v in s["forms"].items()}}}
                             for name, s in value["subs"].items()}
@@ -104,12 +118,26 @@ def merge(lang, path):
                 e["shouldTranslate"] = False
                 seen.add(key); changed = True
             elif key in data:
-                e.setdefault("localizations", {})[lang] = localization(data[key])
+                e.setdefault("localizations", {})[lang] = localization(data[key], lang)
                 seen.add(key); changed = True
         if changed:
             save(cat, c)
     missing = (set(data) | dont) - seen
     print(f"merged {len(seen)}" + (f"; not in any catalog: {sorted(missing)}" if missing else ""))
+
+def mark(lang):
+    n = 0
+    for cat in CATALOGS:
+        c = load(cat)
+        for e in c["strings"].values():
+            loc = e.get("localizations", {}).get(lang, {})
+            units = [loc["stringUnit"]] if "stringUnit" in loc else \
+                [v["stringUnit"] for v in loc.get("variations", {}).get("plural", {}).values()]
+            for u in units:
+                if needs_mark(lang, u["value"]):
+                    u["value"] = RLM + u["value"]; n += 1
+        save(cat, c)
+    print(f"marked {n}")
 
 def texts(loc):
     if "stringUnit" in loc:
@@ -158,6 +186,11 @@ def check(lang):
                     got = specs(v["stringUnit"]["value"])
                     if got and got != want:
                         problems.append((cat, key, f"{f}: arguments {want} became {got}"))
+            heads = [loc["stringUnit"]["value"]] if "stringUnit" in loc else \
+                [v["stringUnit"]["value"] for v in loc.get("variations", {}).get("plural", {}).values()]
+            for h in heads:
+                if needs_mark(lang, h):
+                    problems.append((cat, key, f"starts with a placeholder or Latin and no right-to-left mark: {h}"))
             for t in texts(loc):
                 bare = re.sub(r"%#@\w+@|%(\d+\$)?(lld|ld|d|@|f)|%arg|\$\{\w+\}|\*\*|https?://\S+", "", t)
                 latin = [w for w in re.findall(r"[A-Za-z]+", bare) if w not in LATIN_OK]
@@ -200,4 +233,4 @@ def counts_noun(src):
 if __name__ == "__main__":
     cmd, lang = sys.argv[1], sys.argv[2]
     {"export": lambda: export(lang, sys.argv[3]), "merge": lambda: merge(lang, sys.argv[3]),
-     "check": lambda: check(lang)}[cmd]()
+     "check": lambda: check(lang), "mark": lambda: mark(lang)}[cmd]()

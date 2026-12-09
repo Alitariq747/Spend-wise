@@ -13,7 +13,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ شهريًا"
+            "value" : "‏%@ شهريًا"
           }
         }
       }
@@ -24,7 +24,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ سنويًا"
+            "value" : "‏%@ سنويًا"
           }
         }
       }
@@ -60,7 +60,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ مستحق بعد %#@days@، في %3$@."
+            "value" : "‏%1$@ مستحق بعد %#@days@، في %3$@."
           },
           "substitutions" : {
             "days" : {
@@ -122,7 +122,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ مستحق غدًا."
+            "value" : "‏%@ مستحق غدًا."
           }
         }
       }
@@ -132,7 +132,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ كل شهر"
+            "value" : "‏%@ كل شهر"
           }
         }
       }
@@ -142,7 +142,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ مقفل"
+            "value" : "‏%@ مقفل"
           }
         }
       }
@@ -152,7 +152,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "متبقٍ %@"
+            "value" : "يتبقى %@"
           }
         }
       }
@@ -162,7 +162,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "متبقٍ %1$@ من %2$@. %3$@"
+            "value" : "يتبقى %1$@ من أصل %2$@. %3$@"
           }
         },
         "en" : {
@@ -178,7 +178,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "خُصص %@ أكثر من ميزانيتك"
+            "value" : "المخصَّص يزيد على ميزانيتك بـ %@"
           }
         }
       }
@@ -188,7 +188,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ غير مخصص"
+            "value" : "‏%@ غير مُخصَّص"
           }
         }
       }
@@ -198,7 +198,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ من %2$@"
+            "value" : "‏%1$@ من %2$@"
           }
         },
         "en" : {
@@ -214,7 +214,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ من الحد"
+            "value" : "‏%@ من الحد"
           }
         }
       }
@@ -286,7 +286,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ هذا الشهر"
+            "value" : "‏%@ هذا الشهر"
           }
         }
       }
@@ -364,7 +364,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@، شراء لمرة واحدة"
+            "value" : "‏%@، شراء لمرة واحدة"
           }
         }
       }
@@ -374,7 +374,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ – %2$@، %3$@، أُنشئ في %4$@"
+            "value" : "‏%1$@ – %2$@، %3$@، أُنشئ في %4$@"
           }
         },
         "en" : {
@@ -390,7 +390,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@، يتجدد تلقائيًا. يمكنك الإلغاء في أي وقت من إعدادات App Store."
+            "value" : "‏%@، يتجدد تلقائيًا. يمكنك الإلغاء في أي وقت من إعدادات App Store."
           }
         }
       }
@@ -400,7 +400,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@، قريب من الحد"
+            "value" : "‏%@، قريب من الحد"
           }
         }
       }
@@ -410,7 +410,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@، تجاوز الميزانية"
+            "value" : "‏%@، تجاوز الميزانية"
           }
         }
       }
@@ -420,7 +420,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@، يُدفع مرة واحدة. لا شيء يتجدد."
+            "value" : "‏%@، يُدفع مرة واحدة دون تجديد."
           }
         }
       }
@@ -430,7 +430,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ شهريًا، وفّر %2$@"
+            "value" : "‏%1$@ شهريًا، وفّر %2$@"
           }
         },
         "en" : {
@@ -447,7 +447,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ شهريًا"
+            "value" : "‏%@ شهريًا"
           }
         }
       }
@@ -458,7 +458,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ سنويًا"
+            "value" : "‏%@ سنويًا"
           }
         }
       }
@@ -733,37 +733,37 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld إدخالات"
+                  "value" : "‏%lld معاملات"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld إدخالًا"
+                  "value" : "‏%lld معاملةً"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "إدخال واحد"
+                  "value" : "معاملة واحدة"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld إدخال"
+                  "value" : "‏%lld معاملة"
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "إدخالان"
+                  "value" : "معاملتان"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld إدخال"
+                  "value" : "‏%lld معاملة"
                 }
               }
             }
@@ -795,7 +795,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$lld، %2$@ شهريًا"
+            "value" : "‏%1$lld، %2$@ شهريًا"
           }
         },
         "en" : {
@@ -811,7 +811,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$lld–%2$lld"
+            "value" : "‏%1$lld–%2$lld"
           }
         },
         "en" : {
@@ -921,7 +921,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يفتح «إضافة مصروف» مصروفًا جديدًا من أي مكان."
+            "value" : "يتيح لك «إضافة مصروف» تسجيل مصروف جديد من أي مكان."
           }
         }
       }
@@ -961,7 +961,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أضف تاريخًا"
+            "value" : "إضافة تاريخ"
           }
         }
       }
@@ -1131,7 +1131,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أُضيف"
+            "value" : "مُضاف"
           }
         }
       }
@@ -1231,7 +1231,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ينطبق على"
+            "value" : "تُطبَّق على"
           }
         }
       }
@@ -1472,7 +1472,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الميزانية المستخدمة"
+            "value" : "المستخدم من الميزانية"
           }
         }
       }
@@ -1482,7 +1482,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الميزانية المستخدمة. الوتيرة المتوازنة اليوم: %@"
+            "value" : "المستخدم من الميزانية. الوتيرة المتوازنة اليوم: %@"
           }
         }
       }
@@ -1502,7 +1502,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الأعمال"
+            "value" : "تجارة"
           }
         }
       }
@@ -1553,7 +1553,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حسب الأسبوع واليوم، ووتيرتك، والدخل مقارنةً بالإنفاق."
+            "value" : "حسب الأسبوع واليوم، ووتيرة إنفاقك، والدخل مقارنةً بالإنفاق."
           }
         }
       }
@@ -1783,7 +1783,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختر عملة أخرى"
+            "value" : "اختيار عملة أخرى"
           }
         }
       }
@@ -2155,7 +2155,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اليوم"
+            "value" : "يوم"
           }
         }
       }
@@ -2165,7 +2165,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اليوم %lld"
+            "value" : "يوم %lld"
           }
         }
       }
@@ -2175,7 +2175,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الأيام %1$lld إلى %2$lld، %3$@"
+            "value" : "الأيام من %1$lld إلى %2$lld، %3$@"
           }
         },
         "en" : {
@@ -2637,7 +2637,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يُستحق في الشهر التالي للكشف."
+            "value" : "الاستحقاق في الشهر التالي للكشف."
           }
         }
       }
@@ -2697,7 +2697,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "كل شهر"
+            "value" : "الدفعة الشهرية"
           }
         }
       }
@@ -2779,7 +2779,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تبقى الإدخالات المسجلة في السجل."
+            "value" : "تبقى الإدخالات المسجَّلة سابقًا في السجل."
           }
         }
       }
@@ -2839,7 +2839,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "كل الفئات في لمحة"
+            "value" : "كل الفئات بنظرة سريعة"
           }
         }
       }
@@ -2860,7 +2860,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "بطاقة يومية"
+            "value" : "بطاقة الاستخدام اليومي"
           }
         }
       }
@@ -2870,7 +2870,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "غير ذلك"
+            "value" : "فئات أخرى"
           }
         }
       }
@@ -2880,7 +2880,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مصروف"
+            "value" : "المصروف"
           }
         }
       }
@@ -2930,7 +2930,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "العائلة"
+            "value" : "عائلة"
           }
         }
       }
@@ -2970,7 +2970,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الدفعة الأولى %@، ثم كل شهر حتى تلغي. ألغِ قبل هذا التاريخ ولن تدفع شيئًا."
+            "value" : "أول دفعة بقيمة %@، ثم كل شهر حتى تُلغي الاشتراك. ألغِه قبل هذا التاريخ ولن تدفع شيئًا."
           }
         }
       }
@@ -2980,7 +2980,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الدفعة الأولى %@، ثم كل عام حتى تلغي. ألغِ قبل هذا التاريخ ولن تدفع شيئًا."
+            "value" : "أول دفعة بقيمة %@، ثم كل عام حتى تُلغي الاشتراك. ألغِه قبل هذا التاريخ ولن تدفع شيئًا."
           }
         }
       }
@@ -3051,7 +3051,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مجاني دائمًا: التسجيل، والسجل، وميزانيتك الشهرية، والبطاقات بمواعيد استحقاقها وتمييزها كمدفوعة، وأين ذهبت أموالك، والأدوات، ومزامنة iCloud."
+            "value" : "مجاني دائمًا: التسجيل، والسجل، وميزانيتك الشهرية، والبطاقات بمواعيد استحقاقها وتمييزها كمدفوعة، وأين ذهبت أموالك، وأدوات الشاشة الرئيسية، ومزامنة iCloud."
           }
         }
       }
@@ -3061,7 +3061,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تشمل تجربة مجانية"
+            "value" : "مع تجربة مجانية"
           }
         }
       }
@@ -3101,7 +3101,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "وصول كامل إلى Pro، دون أي دفع."
+            "value" : "وصول كامل إلى Pro، دون أي رسوم."
           }
         }
       }
@@ -3432,7 +3432,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%#@expenses@ إلى %2$@."
+            "value" : "‏%#@expenses@ إلى %2$@."
           },
           "substitutions" : {
             "expenses" : {
@@ -3443,13 +3443,13 @@
                   "few" : {
                     "stringUnit" : {
                       "state" : "needs_review",
-                      "value" : "ستُنقل مصروفاتها الـ %arg"
+                      "value" : "ستُنقل %arg مصروفات"
                     }
                   },
                   "many" : {
                     "stringUnit" : {
                       "state" : "needs_review",
-                      "value" : "ستُنقل مصروفاتها الـ %arg"
+                      "value" : "سيُنقل %arg مصروفًا"
                     }
                   },
                   "one" : {
@@ -3461,7 +3461,7 @@
                   "other" : {
                     "stringUnit" : {
                       "state" : "needs_review",
-                      "value" : "ستُنقل مصروفاتها الـ %arg"
+                      "value" : "سيُنقل %arg مصروف"
                     }
                   },
                   "two" : {
@@ -3473,7 +3473,7 @@
                   "zero" : {
                     "stringUnit" : {
                       "state" : "needs_review",
-                      "value" : "ستُنقل مصروفاتها الـ %arg"
+                      "value" : "لن يُنقل أي مصروف"
                     }
                   }
                 }
@@ -3506,7 +3506,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ستُسجَّل فواتيرها في %@ من الآن."
+            "value" : "ستُسجَّل فواتيرها في %@ من الآن فصاعدًا."
           }
         }
       }
@@ -3516,7 +3516,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تبقى مصروفاتها مسجلة كنقد، وتُحذف دفعاتها وخطة سدادها معها."
+            "value" : "تبقى مصروفاتها مسجلة كمدفوعة نقدًا، وتُحذف دفعاتها وخطة سدادها معها."
           }
         }
       }
@@ -3536,7 +3536,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حافظ على استمراريتك"
+            "value" : "حافظ على عادتك اليومية"
           }
         }
       }
@@ -3546,7 +3546,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اعرف أين أنت"
+            "value" : "اعرف وضعك المالي"
           }
         }
       }
@@ -3657,7 +3657,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الخط"
+            "value" : "خط بياني"
           }
         }
       }
@@ -3717,7 +3717,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "سجّل مصروفًا دون فتح %@. يسألك Siri عمّا أنفقته: قله أو اكتبه، مثل «1500 غداء بـHBL»."
+            "value" : "سجّل مصروفًا دون فتح %@. يسألك Siri عمّا أنفقته: قله أو اكتبه، مثل «45 غداء بـVisa»."
           }
         }
       }
@@ -3861,7 +3861,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يسجّل مصروفًا من جملة مثل «1500 في ماكدونالدز بـHBL»."
+            "value" : "يسجّل مصروفًا من جملة مثل «45 في ماكدونالدز بـVisa»."
           }
         }
       }
@@ -3891,7 +3891,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حدّد الفاتورة كاشتراك لترى تكلفة اشتراكاتك معًا."
+            "value" : "ميّز فاتورة كاشتراك لترى تكلفة اشتراكاتك معًا."
           }
         }
       }
@@ -3993,7 +3993,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الإيداعات والسحوبات"
+            "value" : "الإضافات والسحوبات"
           }
         }
       }
@@ -4344,7 +4344,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "غير محدد"
+            "value" : "غير محددة"
           }
         }
       }
@@ -4375,7 +4375,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا شيء مستحق اليوم. بعد %1$@، ستُحاسب بمبلغ %2$@، ويتجدد تلقائيًا ما لم تُلغه."
+            "value" : "لا شيء مستحق اليوم. بعد %1$@، سيتم تحصيل %2$@ منك، ويتجدد الاشتراك تلقائيًا ما لم تُلغِه."
           }
         },
         "en" : {
@@ -4391,7 +4391,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا شيء مستحق اليوم. بعد انتهاء التجربة المجانية، ستُحاسب بمبلغ %@، ويتجدد تلقائيًا ما لم تُلغه."
+            "value" : "لا شيء مستحق اليوم. بعد انتهاء التجربة المجانية، سيتم تحصيل %@ منك، ويتجدد الاشتراك تلقائيًا ما لم تُلغِه."
           }
         }
       }
@@ -4401,7 +4401,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا شيء مستحق على %@ الآن."
+            "value" : "لا يوجد مبلغ مستحق على %@ حاليًا."
           }
         }
       }
@@ -4411,7 +4411,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا شيء مستحق على هذه البطاقة."
+            "value" : "لا رصيد مستحق على هذه البطاقة."
           }
         }
       }
@@ -4632,7 +4632,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "المستحق"
+            "value" : "المبلغ المستحق"
           }
         }
       }
@@ -4642,7 +4642,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مستحق من قبل"
+            "value" : "المستحق سابقًا"
           }
         }
       }
@@ -4652,7 +4652,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "المستحق من قبل. يُضاف لك %@ متبقٍ من كشوف مدفوعة جزئيًا."
+            "value" : "المستحق سابقًا. يُضاف تلقائيًا المتبقي من الكشوف المدفوعة جزئيًا، وقدره %@."
           }
         }
       }
@@ -4672,7 +4672,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "صفحة %1$lld من %2$lld"
+            "value" : "الصفحة %1$lld من %2$lld"
           }
         },
         "en" : {
@@ -4800,7 +4800,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أثر مخلب"
+            "value" : "أثر قدم حيوان"
           }
         }
       }
@@ -4890,7 +4890,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "خطّط مسبقًا، وأتمت فواتيرك، وتابع حركة إنفاقك."
+            "value" : "خطّط مسبقًا، واجعل فواتيرك تُسجَّل تلقائيًا، وتابع حركة إنفاقك."
           }
         }
       }
@@ -4981,7 +4981,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pro"
+            "value" : "‏Pro"
           }
         }
       }
@@ -5295,7 +5295,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مريمي"
+            "value" : "أخضر مريمي"
           }
         }
       }
@@ -5396,7 +5396,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "قل «سجّل مصروف في %@»."
+            "value" : "قل «سجّل مصروفًا في %@»."
           }
         }
       }
@@ -5526,7 +5526,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اعرف متى يُغلق كشفها ومتى يُستحق. يمكنك إضافة المزيد من الفواتير والبطاقات."
+            "value" : "اعرف متى يُغلق كشفها ومتى يحين موعد استحقاقها. يمكنك إضافة المزيد من البطاقات في «الفواتير والبطاقات»."
           }
         }
       }
@@ -5748,7 +5748,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حدث خطأ ولم تُحذف بياناتك. يُرجى المحاولة مرة أخرى، أو تواصل معنا من قسم «عام» إذا استمرت المشكلة."
+            "value" : "حدث خطأ ولم تُحذف بياناتك. يُرجى المحاولة مرة أخرى، أو التواصل معنا من قسم «عام» إذا استمرت المشكلة."
           }
         }
       }
@@ -5888,7 +5888,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ابدأ التتبع"
+            "value" : "بدء التتبع"
           }
         }
       }
@@ -5974,7 +5974,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الكشف في يوم %1$lld، والاستحقاق في يوم %2$lld."
+            "value" : "الكشف في اليوم %1$lld، والاستحقاق في اليوم %2$lld."
           }
         },
         "en" : {
@@ -6217,7 +6217,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اضغط على **تم**، أو **›** في iOS 26، لحفظه."
+            "value" : "اضغط على **تم**، أو **›** في iOS 26، لحفظه."
           }
         }
       }
@@ -6227,7 +6227,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اضغط على **تعديل**، ثم **إضافة أداة**. في iOS 17، اضغط على **+**."
+            "value" : "اضغط على **تعديل**، ثم **إضافة أداة**. في iOS 17، اضغط على **+**."
           }
         }
       }
@@ -6257,7 +6257,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الهدف"
+            "value" : "المبلغ المستهدف"
           }
         }
       }
@@ -6267,7 +6267,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "دبدوب"
+            "value" : "دمية دب"
           }
         }
       }
@@ -6317,7 +6317,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يُحذف المصروف. تأكد من وجود مساحة تخزين فارغة على iPhone، ثم حاول مرة أخرى."
+            "value" : "لم يُحذف المصروف. تأكد من توفر مساحة تخزين على iPhone، ثم حاول مرة أخرى."
           }
         }
       }
@@ -6327,7 +6327,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يُحفظ المصروف. تأكد من وجود مساحة تخزين فارغة على iPhone، ثم حاول مرة أخرى."
+            "value" : "لم يُحفظ المصروف. تأكد من توفر مساحة تخزين على iPhone، ثم حاول مرة أخرى."
           }
         }
       }
@@ -6367,7 +6367,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الدورة الحالية حتى الآن: %1$@. تُغلق في %2$@ وتُستحق في %3$@."
+            "value" : "الدورة الحالية حتى الآن: %1$@. تُغلق في %2$@ ويحين استحقاقها في %3$@."
           }
         },
         "en" : {
@@ -6383,7 +6383,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يحتوي هذا الهدف على %@."
+            "value" : "رصيد هذا الهدف %@."
           }
         }
       }
@@ -6483,7 +6483,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أدوات"
+            "value" : "عُدّة"
           }
         }
       }
@@ -6575,7 +6575,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "جرّبه مجانًا لمدة %@"
+            "value" : "جرّب مجانًا لمدة %@"
           }
         }
       }
@@ -6737,7 +6737,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ماذا أنفقت؟"
+            "value" : "كم أنفقت وعلى ماذا؟"
           }
         }
       }
@@ -6757,7 +6757,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ما كان مستحقًا عليك قبل كشوفك في التطبيق. تُضاف الكشوف المدفوعة جزئيًا لك."
+            "value" : "ما كان مستحقًا عليك قبل كشوفك في التطبيق. تُضاف الكشوف المدفوعة جزئيًا تلقائيًا."
           }
         }
       }
@@ -6777,7 +6777,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "متى يُستحق ${card}؟"
+            "value" : "متى موعد استحقاق ${card}؟"
           }
         }
       }
@@ -6817,7 +6817,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wi-Fi"
+            "value" : "‏Wi-Fi"
           }
         }
       }
@@ -6847,7 +6847,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تظل الأدوات وSiri تعرض المبالغ."
+            "value" : "تبقى المبالغ ظاهرة في الأدوات وفي Siri."
           }
         }
       }
@@ -6857,7 +6857,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "كأس"
+            "value" : "كأس مشروب"
           }
         }
       }
@@ -7017,7 +7017,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أنفقت %@ أكثر من دخلك."
+            "value" : "أنفقت أكثر من دخلك بمقدار %@."
           }
         }
       }
@@ -7095,7 +7095,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يُحفظ التغيير. تأكد من وجود مساحة تخزين فارغة على iPhone، ثم حاول مرة أخرى."
+            "value" : "لم يُحفظ التغيير. تأكد من توفر مساحة تخزين على iPhone، ثم حاول مرة أخرى."
           }
         }
       }
@@ -7105,7 +7105,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم تُحفظ تغييراتك. تأكد من وجود مساحة تخزين فارغة على iPhone، ثم حاول مرة أخرى."
+            "value" : "لم تُحفظ تغييراتك. تأكد من توفر مساحة تخزين على iPhone، ثم حاول مرة أخرى."
           }
         }
       }
@@ -7184,13 +7184,13 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld مصروفات"
+                  "value" : "‏%lld مصروفات"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld مصروفًا"
+                  "value" : "‏%lld مصروفًا"
                 }
               },
               "one" : {
@@ -7202,7 +7202,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld مصروف"
+                  "value" : "‏%lld مصروف"
                 }
               },
               "two" : {
@@ -7214,7 +7214,7 @@
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld مصروف"
+                  "value" : "‏%lld مصروف"
                 }
               }
             }
@@ -7227,7 +7227,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%#@payments@، فائدة %2$@"
+            "value" : "‏%#@payments@، فائدة %2$@"
           },
           "substitutions" : {
             "payments" : {
@@ -7292,13 +7292,13 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld دفعات، بلا فائدة"
+                  "value" : "‏%lld دفعات، بلا فائدة"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld دفعة، بلا فائدة"
+                  "value" : "‏%lld دفعة، بلا فائدة"
                 }
               },
               "one" : {
@@ -7310,7 +7310,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld دفعة، بلا فائدة"
+                  "value" : "‏%lld دفعة، بلا فائدة"
                 }
               },
               "two" : {
@@ -7322,7 +7322,7 @@
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld دفعة، بلا فائدة"
+                  "value" : "‏%lld دفعة، بلا فائدة"
                 }
               }
             }
@@ -7363,7 +7363,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iPhone 15 Pro والأحدث."
+            "value" : "في iPhone 15 Pro والطرز الأحدث."
           }
         }
       }
@@ -7419,7 +7419,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "متبقٍ من %@"
+            "value" : "المتبقي من أصل %@"
           }
         }
       }
@@ -7439,7 +7439,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "فوق ميزانيتك البالغة %@"
+            "value" : "تجاوز ميزانيتك البالغة %@"
           }
         }
       }
@@ -7449,7 +7449,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مدّخر من %@"
+            "value" : "مدّخر من أصل %@"
           }
         }
       }
@@ -7497,7 +7497,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مُنفَق من %@"
+            "value" : "مُنفَق من أصل %@"
           }
         }
       }

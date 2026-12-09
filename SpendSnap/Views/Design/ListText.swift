@@ -31,7 +31,10 @@ enum ListText {
         return parts.dropFirst().reduce(first) { $0 + Text(verbatim: comma) + $1 }
     }
 
+    /// Starts with a right-to-left mark in right-to-left languages, so a line whose
+    /// first part is Latin ("Groceries، نقدًا") still reads from the right (11.4c).
     static func shown(_ parts: [String]) -> String {
-        parts.joined(separator: dot)
+        let line = parts.joined(separator: dot)
+        return Locale.current.language.characterDirection == .rightToLeft ? "\u{200F}" + line : line
     }
 }

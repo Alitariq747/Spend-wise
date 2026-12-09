@@ -61,9 +61,11 @@
           "stringSet" : {
             "state" : "needs_review",
             "values" : [
-              "سجّل مصروف في ${applicationName}",
               "سجّل مصروفًا في ${applicationName}",
-              "أضف مصروف في ${applicationName}"
+              "سجّل مصروف في ${applicationName}",
+              "أضف مصروفًا في ${applicationName}",
+              "أضف مصروف في ${applicationName}",
+              "${applicationName} تسجيل مصروف"
             ]
           }
         },
@@ -87,9 +89,10 @@
           "stringSet" : {
             "state" : "needs_review",
             "values" : [
-              "متى يُستحق ${card} في ${applicationName}",
-              "متى موعد سداد ${card} في ${applicationName}",
-              "متى تُستحق بطاقتي في ${applicationName}"
+              "متى موعد استحقاق ${card} في ${applicationName}",
+              "متى موعد سداد بطاقة ${card} في ${applicationName}",
+              "متى موعد سداد بطاقتي في ${applicationName}",
+              "موعد استحقاق البطاقة في ${applicationName}"
             ]
           }
         },

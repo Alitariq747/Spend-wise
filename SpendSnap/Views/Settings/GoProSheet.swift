@@ -586,7 +586,7 @@ struct GoProSheet: View {
             Button("Terms of Service") {
                 openURL(AppInfo.termsURL)
             }
-            Text(verbatim: "·")
+            Text(verbatim: ListText.dot.trimmingCharacters(in: .whitespaces))
                 .accessibilityHidden(true)
             Button("Privacy Policy") {
                 openURL(AppInfo.privacyURL)
