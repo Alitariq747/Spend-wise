@@ -96,6 +96,7 @@ Initial targets for **2027-01-31**. Reset them after two weeks of 2.4 data.
 | D47 | 2026-12-07 | **Siri picks the category from the sentence, then history, then asks; no merchant list.** The order is: a category the sentence names (matched against the user's own category names, so it works in any language and for custom categories), then the category of the merchant's most recent expense, then Siri asks with the user's categories as a list, and the answer is remembered through history. Never a silent Other. A bundled brand list was dropped: it would always miss local names in every market, while history learns them after one question. Tappy, by Ahmad's check on 2026-12-07, asks amount, category and an optional note on every log, with no memory; SpendWise asks one question when the merchant is known or the category is said, two the first time for a new merchant. Amends D31. |
 | D48 | 2026-12-07 | **No "next card due" Lock Screen widget.** One Lock Screen widget, "Left this month", is enough: more widgets would confuse users. Card due dates already show in Home's "Coming up", the Credit Cards widget, the card alerts and Siri's "When is my card due?". BUILD_ORDER 8.9 is dropped. Amends D21's widget list. |
 | D49 | 2026-12-08 | **No Siri confirmation buttons in 2.4.** Siri answers with the spoken reply only ("Logged Rs 1,500 · McDonald's · Dining · HBL card"). The iOS 26 card with *Change category* and *Undo* moves to 2.5: while the app supports iOS 17, Log Expense can only reach it by handing off to a second intent, and on the iOS 26.5 simulator the system never ran that hand-off, and the card itself showed empty. Ahmad: a stable experience over a feature that may not show. BUILD_ORDER 8.11 is dropped. |
+| D50 | 2026-12-09 | **Translations are reviewed by agents, not a paid reviewer.** A paid review (about $100–250 for Arabic) is too much for 2.4. Each language gets a glossary checked against Apple's own translations, a draft, script checks, and separate agent passes (blind back-translation, a reviewer, screenshots in context). A native speaker reads only the store set, about 600 words, before submitting: recommended, not blocking. Closes Q4. BUILD_ORDER 11.4 is split into 11.4a–11.4c; 11.5 follows the same way. |
 
 ---
 
@@ -253,7 +254,7 @@ Dropped from 2.4 on 2026-11-22; the reasons are in D37. The section number stays
 - [x] Convert the 56 computed/enum strings to `String(localized:)` / `LocalizedStringResource`. Replace `Text(verbatim:)` interpolations with formatted values. Done 2026-12-08 in BUILD_ORDER 11.1 (most had been converted as the screens were rebuilt; the VoiceOver labels joined with ", " move to 11.3).
 - [x] **Right-to-left QA in Arabic:** the tab bar, the Insights charts (donut, day bars, pace line; a first look in 4.4a–c found them mirrored), progress bars, card visuals and onboarding. Done 2026-12-08 in BUILD_ORDER 11.3: every screen, the PDF and the widgets in real Arabic, with seven fixes (amount entry, signed amounts, symbols, number fields, letter-spacing, separators).
 - [x] **Onboarding images have baked-in English text** (`problem1–3`, `solution`). Replace them with text-free art and native text. Done 2026-12-05 in BUILD_ORDER 6.8: the intro is three pages drawn from the app's own components, and the images are deleted.
-- [ ] AI draft translations, then **native-speaker review** for AR and DE (who reviews is open question Q4).
+- [ ] AI draft translations, then review for AR and DE: agent passes, and a native speaker reads the store set (D50, BUILD_ORDER 11.4a–c and 11.5).
 - *Done when:* the app runs fully in each language with no truncation, and Arabic mirrors correctly.
 
 ### 6.7 Rename
@@ -529,7 +530,7 @@ Built-in and private (no SDKs, D7). Review every **Monday**.
 | Q1 | Final app name | Ahmad (Claude shortlists) | **Nov 21** (overdue; was Nov 13) |
 | Q2 | Raise Yearly in US/UK/AU/CA? Lower local prices in PK/IN? (No general price cut: D45.) | Ahmad | Nov 27, before `sw_lifetime` is created in App Store Connect |
 | Q3 | Currency for the shared en-GB screenshot set (GBP vs neutral/multi) | Ahmad | screenshot production |
-| Q4 | Who reviews the Arabic and German translations | Ahmad | Nov 23 |
+| ~~Q4~~ | ~~Who reviews the Arabic and German translations~~ **Resolved by D50:** agent review, and a native speaker reads the store set. | Ahmad | done Dec 9 |
 | ~~Q5~~ | ~~Lock Screen widgets: Pro or Free?~~ **Resolved by D21:** all widgets are free. | Ahmad | done Nov 10 |
 | ~~Q6~~ | ~~Spanish keyword set~~ **Resolved by D36:** Spanish is dropped from 2.4. | Claude | done Nov 22 |
 | ~~Q7~~ | ~~Savings goals: one free, or fully free?~~ **Resolved by D24:** one goal free, unlimited in Pro. | Ahmad | done Nov 11 |

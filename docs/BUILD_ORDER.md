@@ -2,7 +2,7 @@
 
 > [MASTER_PLAN.md](MASTER_PLAN.md) says **what** ships in 2.4. This file says **in what order** we build it, as small numbered steps done one at a time.
 > Created 2026-11-18. It replaces the week-by-week table in MASTER_PLAN §7, whose dates are stale: no 2.4 code had landed by Nov 18.
-> On 2026-11-22, D36 and D37 dropped Spanish and receipt scanning: step 11.6 and all of Phase 9 are gone, leaving 85 steps. On 2026-11-24, step 1.4 (CloudKit schema in Development) was added, making 86, and step 11.7 (month labels on the Islamic calendar), making 87. On 2026-11-25, step 2.5a (one budget row per month) was added, making 88. On 2026-11-27, the design work (D38–D41) added steps 3.4a and 3.4b (category symbols) and split 3.5 into 3.5a and 3.5b (the keypad), and D42 added step 7.2a (hide amounts), making 92. On 2026-12-01, step 3.5c (Save in the expense form's header) was added, making 93, and step 3.9a (the Categories screen), making 94. On 2026-12-02, step 4.4 was split into 4.4a–4.4c (about 380 lines, not 130), making 96. Later that day, step 5.2 was split into 5.2a and 5.2b (about 250 lines, not 120), making 97. On 2026-12-05, D45 added steps 6.2a (Insights split) and 6.2b (category budgets in Pro), making 99. Later that day, step 6.10a (notification permission when Pro starts) was added, making 100. On 2026-12-06, step 7.4a (goals on the income card) was added, making 101. Later that day, D46 added a PDF statement and a period to export, and 7.5 was split into 7.5a (sheet and CSV) and 7.5b (PDF), making 102. On 2026-12-07, D47 replaced 8.2's bundled merchant list with the sentence's category word and a question. 8.3 came to about 225 lines, not 110 (one step, Ahmad's call). Later that day, step 10.1a (the category detail sheet, missed by 10.1) was added, making 103. Later that day, D48 dropped step 8.9 (the next card due Lock Screen widget), making 102. On 2026-12-08, D49 dropped step 8.11 (Siri's confirmation buttons) after a simulator test, making 101.
+> On 2026-11-22, D36 and D37 dropped Spanish and receipt scanning: step 11.6 and all of Phase 9 are gone, leaving 85 steps. On 2026-11-24, step 1.4 (CloudKit schema in Development) was added, making 86, and step 11.7 (month labels on the Islamic calendar), making 87. On 2026-11-25, step 2.5a (one budget row per month) was added, making 88. On 2026-11-27, the design work (D38–D41) added steps 3.4a and 3.4b (category symbols) and split 3.5 into 3.5a and 3.5b (the keypad), and D42 added step 7.2a (hide amounts), making 92. On 2026-12-01, step 3.5c (Save in the expense form's header) was added, making 93, and step 3.9a (the Categories screen), making 94. On 2026-12-02, step 4.4 was split into 4.4a–4.4c (about 380 lines, not 130), making 96. Later that day, step 5.2 was split into 5.2a and 5.2b (about 250 lines, not 120), making 97. On 2026-12-05, D45 added steps 6.2a (Insights split) and 6.2b (category budgets in Pro), making 99. Later that day, step 6.10a (notification permission when Pro starts) was added, making 100. On 2026-12-06, step 7.4a (goals on the income card) was added, making 101. Later that day, D46 added a PDF statement and a period to export, and 7.5 was split into 7.5a (sheet and CSV) and 7.5b (PDF), making 102. On 2026-12-07, D47 replaced 8.2's bundled merchant list with the sentence's category word and a question. 8.3 came to about 225 lines, not 110 (one step, Ahmad's call). Later that day, step 10.1a (the category detail sheet, missed by 10.1) was added, making 103. Later that day, D48 dropped step 8.9 (the next card due Lock Screen widget), making 102. On 2026-12-08, D49 dropped step 8.11 (Siri's confirmation buttons) after a simulator test, making 101. On 2026-12-09, D50 split 11.4 into 11.4a–11.4c (glossary, draft, review), making 103.
 > Tick a step when it lands. The rules for step size and workflow are in [CLAUDE.md → Working in steps](../CLAUDE.md#working-in-steps).
 
 **Contents:** How a step works · Status board · Decisions this order builds on · Phases 0–12 · Ahmad's track · Slip order · Schedule check
@@ -41,9 +41,9 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 8 Fast logging | 9 | Dec 3 | 9 |
 | 9 Receipt scanning: dropped (D37) | 0 | — | — |
 | 10 Polish | 5 | Dec 4 | 5 |
-| 11 Languages and rename | 7 | Dec 4 | 3 |
+| 11 Languages and rename | 9 | Dec 4 | 3 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **101** | Freeze Dec 4, submit Dec 7 | **93** |
+| **Total** | **103** | Freeze Dec 4, submit Dec 7 | **93** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -916,13 +916,25 @@ Dropped on 2026-11-22, with its six steps (9.1–9.6), the camera permission and
     - VoiceOver labels joined with ", " in six places (`BillsList`, `HistoryRows`, `SpendingBreakdownCard`, `GoalsSection`, `HomeCategoryTile`, `CCView`) now use `ListText.spoken` with a translatable `spoken.separator` (Foundation's list format has only "and" and "or" lists). On-screen " · " joins hard-coded in five places (the bill row, History's detail, the currency rows in the picker and onboarding, Month Overview's caption) use a translatable `shown.separator`: beside Arabic-Indic digits "·" reads as the zero "٠" ("Rs ١٥٠,٠٠٠ · متبقي"), so Arabic should use another mark (11.4).
   - Checked after: both targets build, the catalogs hold both separators with nothing stale; on the real build in English, Home, the expense form's amount, the card limit field and the Coming up card's "DEC" are as before; a `swiftc` harness over `Money.swift` gave the same English strings, "+150.000 ₨" and "150.000 ₨" in German, and isolated symbols only in Arabic.
   - Found, left: iOS's font draws the Arabic thousands mark ٬ and decimal mark ٫ alike at text sizes ("٤,٠٠٠,٢٥"); the strings are right (U+066C, U+066B), and macOS draws them apart. For the Arabic reviewer (11.4). The guide's "Tap **Done**, or **‹** on iOS 26" names the back chevron, which points › in Arabic: the translation should say so.
-- [ ] **11.4 Arabic draft**
-  - Catalog data, reviewed by a native speaker (Q4).
-  - Mark keys that are not words as "Don't translate", for example `X`, `0.00` and `💸` (unless 3.2 has removed them already).
-  - From 11.3: give `shown.separator` and every string with " · " beside an amount or date another mark than "·", which reads as the zero "٠" beside Arabic-Indic digits; `spoken.separator` is "، "; the Back Tap guide's "‹ on iOS 26" is "›" in Arabic; ask the reviewer whether ٬ and ٫ looking alike in iOS's font ("٤,٠٠٠,٢٥") is a problem.
-  - *Done when:* the app runs fully in Arabic with no truncation.
+- 11.4 was split on 2026-12-09 (D50): no paid reviewer, so the review is done by separate agent passes and script checks, and a human reads only the store set (Ahmad's track). It was one step, "Arabic draft, reviewed by a native speaker (Q4)". Every step is catalog data and docs; Swift only if a check finds a string still outside a catalog.
+- [ ] **11.4a Arabic glossary**
+  - `docs/localization/ar-glossary.md`: about 60 core terms (expense, income, budget, statement, due date, bill, subscription, goal, category, the tab names, Pro…) with the Arabic chosen, where it is used and why. Modern Standard Arabic aimed at Saudi Arabia and the UAE, short as Apple's own UI text; "SpendWise" stays in Latin script (it reaches the strings through `AppInfo.name`, so 11.6 changes no translation).
+  - Apple's own Arabic is the reference: where Apple's apps (Wallet, Reminders, Settings, Shortcuts) have a term, the glossary uses it. `docs/localization/apple_terms.py` looks terms up in the `.strings` of the installed iOS simulator runtime (about 290,000 English–Arabic pairs from iOS 26.5), so no glossary download is needed.
+  - Also the style rules every string follows: the separators (`spoken.separator` and `shown.separator` "، ", decided 2026-12-09, as "·" reads as the zero "٠"), digits left to the locale, arrows "←" for "→" in menu paths, the guide's "‹ on iOS 26" as "›", no letter-spacing, the plural forms.
+  - *Done when:* Ahmad has approved the glossary and style rules.
+- [ ] **11.4b Arabic draft**
+  - Every key in the four catalogs (`Localizable` for app and widgets, `AppShortcuts`, `InfoPlist`) gets Arabic, written per area as JSON in the scratchpad and merged by a script, each saved as "Needs Review". Keys that are not words (`%@`, `<%@`, `•••• %@`, the empty key) are marked "Don't translate", for every language.
+  - The counted strings (about 25: "%lld days left", "Due in %lld days", "Page %lld of %lld"…) get Arabic's six plural forms; the three `^[…](inflect: true)` keys get plain plural forms, as automatic agreement may not cover Arabic. The Siri phrases: 2–3 per shortcut, as a Saudi user would say them, each with `${applicationName}`. The menu names in the Back Tap and widget guides are read off the simulator's own Settings in Arabic.
+  - Script checks, run on the catalogs: every placeholder kept in number and type, `${applicationName}` in every phrase, all six plural forms where a count is, no Latin letters except names and symbols, the separators, and tab, button and pill strings at most about 1.3 × the English.
+  - *Done when:* both targets build, the catalog sync leaves nothing stale, every key has Arabic or is "Don't translate", and the script checks pass.
+- [ ] **11.4c Arabic review**
+  - Separate fresh agents, none shown the drafting: a blind back-translation (Arabic only, into English; drift from the source is flagged); a reviewer pass against the glossary and a checklist (grammar, plurals, gender, register, natural UI wording); a review of simulator screenshots of every screen in Arabic (truncation, wording wrong in place). Fixes merged, each flagged string fixed or answered in a review table for Ahmad, which also lists the back-translations of the store set.
+  - Then the app walked as in 11.3: `-AppleLanguages "(ar)"` on `ar_AE` and on `ar_SA`, every tab and sheet, the paywall, onboarding, a PDF statement, the four widgets with the simulator in Arabic, at Large and the largest accessibility size; plurals at 0, 1, 2, 3, 11 and 100.
+  - From 11.3: ask (here, and the human reader) whether ٬ and ٫ looking alike in iOS's font ("٤,٠٠٠,٢٥") is a problem.
+  - *Done when:* the app runs fully in Arabic with no truncation, and every flagged string is fixed or answered.
 - [ ] **11.5 German draft**
   - Catalog data, reviewed by a native speaker (Q4). The "Don't translate" marks from 11.4 apply to every language.
+  - Decided 2026-12-09 (D50): done as Arabic was, a glossary, a draft and an agent review, split into 11.5a–11.5c when reached.
   - *Done when:* the app runs fully in German with no truncation.
 - [ ] **11.6 Rename** · ~20 lines · needs Q1
   - `AppInfo.name`, the app and widget display names, and the StoreKit display names.
@@ -961,7 +973,8 @@ Work only Ahmad can do, and what it holds up.
 |---|---|---|
 | **Q1** Final app name (overdue since Nov 13) | Nov 21 | 11.6, screenshots, metadata, saying the name to Siri before locking it |
 | Featuring nomination in App Store Connect | Nov 21 | MASTER_PLAN §12 |
-| **Q4** Translation reviewers for AR and DE | Nov 23 | 11.4–11.5 |
+| ~~**Q4** Translation reviewers for AR and DE~~ Closed by D50: agent review, and a human reads the store set | Nov 23 | — |
+| A native speaker reads the Arabic store set (about 600 words: App Store listing, onboarding, paywall, Home, notifications, Siri phrases), free if possible (a language exchange, a contact); German the same | before submit | nothing (recommended) |
 | ~~**Q9** Show card due dates in the free widgets to free users?~~ Closed by D44: yes | Nov 28 | — |
 | **Q2** Final prices, and `sw_lifetime` created in App Store Connect | Nov 27 | sandbox test of 6.2 |
 | TestFlight internal group, with two devices on one iCloud account | Nov 28 | TestFlight 1 |
