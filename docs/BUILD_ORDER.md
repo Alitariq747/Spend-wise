@@ -41,9 +41,9 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 8 Fast logging | 9 | Dec 3 | 9 |
 | 9 Receipt scanning: dropped (D37) | 0 | — | — |
 | 10 Polish | 5 | Dec 4 | 5 |
-| 11 Languages and rename | 9 | Dec 4 | 3 |
+| 11 Languages and rename | 9 | Dec 4 | 4 |
 | 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **103** | Freeze Dec 4, submit Dec 7 | **93** |
+| **Total** | **103** | Freeze Dec 4, submit Dec 7 | **94** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -917,11 +917,12 @@ Dropped on 2026-11-22, with its six steps (9.1–9.6), the camera permission and
   - Checked after: both targets build, the catalogs hold both separators with nothing stale; on the real build in English, Home, the expense form's amount, the card limit field and the Coming up card's "DEC" are as before; a `swiftc` harness over `Money.swift` gave the same English strings, "+150.000 ₨" and "150.000 ₨" in German, and isolated symbols only in Arabic.
   - Found, left: iOS's font draws the Arabic thousands mark ٬ and decimal mark ٫ alike at text sizes ("٤,٠٠٠,٢٥"); the strings are right (U+066C, U+066B), and macOS draws them apart. For the Arabic reviewer (11.4). The guide's "Tap **Done**, or **‹** on iOS 26" names the back chevron, which points › in Arabic: the translation should say so.
 - 11.4 was split on 2026-12-09 (D50): no paid reviewer, so the review is done by separate agent passes and script checks, and a human reads only the store set (Ahmad's track). It was one step, "Arabic draft, reviewed by a native speaker (Q4)". Every step is catalog data and docs; Swift only if a check finds a string still outside a catalog.
-- [ ] **11.4a Arabic glossary**
+- [x] **11.4a Arabic glossary**
   - `docs/localization/ar-glossary.md`: about 60 core terms (expense, income, budget, statement, due date, bill, subscription, goal, category, the tab names, Pro…) with the Arabic chosen, where it is used and why. Modern Standard Arabic aimed at Saudi Arabia and the UAE, short as Apple's own UI text; "SpendWise" stays in Latin script (it reaches the strings through `AppInfo.name`, so 11.6 changes no translation).
   - Apple's own Arabic is the reference: where Apple's apps (Wallet, Reminders, Settings, Shortcuts) have a term, the glossary uses it. `docs/localization/apple_terms.py` looks terms up in the `.strings` of the installed iOS simulator runtime (about 290,000 English–Arabic pairs from iOS 26.5), so no glossary download is needed.
   - Also the style rules every string follows: the separators (`spoken.separator` and `shown.separator` "، ", decided 2026-12-09, as "·" reads as the zero "٠"), digits left to the locale, arrows "←" for "→" in menu paths, the guide's "‹ on iOS 26" as "›", no letter-spacing, the plural forms.
   - *Done when:* Ahmad has approved the glossary and style rules.
+  - Built in 11.4a (no Swift). `docs/localization/ar-glossary.md`: about 90 terms in five groups (money, cards and bills, categories and goals, screens and settings, Pro) plus iOS's own names and common buttons, each marked Apple (with the app it comes from) or Ours (with the reason), and nine style rules, among them the six plural forms worked for "days". Most terms are Apple's exact wording (الفئة, تاريخ الاستحقاق, كشف الحساب, الدخل, الإنفاق, متأخر, and the Back Tap path تسهيلات الاستخدام ← اللمس ← الضغط من الخلف). No glossary download was needed: `docs/localization/apple_terms.py` reads the 290,000 English–Arabic pairs in the iOS 26.5 simulator runtime and caches them in `.derivedData/`. Found: Apple's Arabic keeps " · " in 165 strings; Ahmad kept "، " (2026-12-09), with مصروف for expense and أنت ضمن الميزانية for "You're on track."
 - [ ] **11.4b Arabic draft**
   - Every key in the four catalogs (`Localizable` for app and widgets, `AppShortcuts`, `InfoPlist`) gets Arabic, written per area as JSON in the scratchpad and merged by a script, each saved as "Needs Review". Keys that are not words (`%@`, `<%@`, `•••• %@`, the empty key) are marked "Don't translate", for every language.
   - The counted strings (about 25: "%lld days left", "Due in %lld days", "Page %lld of %lld"…) get Arabic's six plural forms; the three `^[…](inflect: true)` keys get plain plural forms, as automatic agreement may not cover Arabic. The Siri phrases: 2–3 per shortcut, as a Saudi user would say them, each with `${applicationName}`. The menu names in the Back Tap and widget guides are read off the simulator's own Settings in Arabic.

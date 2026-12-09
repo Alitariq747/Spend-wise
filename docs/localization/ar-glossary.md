@@ -141,15 +141,15 @@ Today اليوم · Yesterday أمس · Tomorrow غدًا · This week هذا ا
    | ٠ يوم | يوم واحد | يومان | %lld أيام | %lld يومًا | %lld يوم |
 
    "one" and "two" drop the number, as Arabic does ("يومان", not "٢ يومان"). The three `^[…](inflect: true)` keys get the same six forms in plain text.
-4. **Separators.** `spoken.separator` is "، " (Arabic comma, for VoiceOver). `shown.separator`: see open question 1.
+4. **Separators.** `spoken.separator` and `shown.separator` are both "، " (decided below), and so is every " · " written inside a string.
 5. **Menu paths** use "←", as Apple's Arabic does, and the guide's "**‹** on iOS 26" becomes "**›**".
 6. **Digits** are never written into a string: the locale picks Latin (`ar_AE`) or Arabic-Indic (`ar_SA`, `ar_EG`).
 7. **No letter-spacing** (`.tracking`), and no exclamation marks where the English has none.
 8. **Length.** Tab labels, buttons, chips and pills at most about 1.3 × the English. If a string can't fit, shorten the Arabic, never the font.
 9. **Gender.** Address the user in the masculine singular, as Apple's Arabic UI does (أنفقت, أضف), and keep it consistent.
 
-## Open questions for Ahmad
+## Decided 2026-12-09 (Ahmad)
 
-1. **The on-screen separator.** Apple's own Arabic keeps " · " in 165 strings (often with a right-to-left mark before it), so Apple doesn't treat it as a problem. 11.3 saw it look like the zero ٠ beside Arabic-Indic digits ("Rs ١٥٠,٠٠٠ · متبقي"). Recommendation: keep "، " as agreed, because our " · " sits beside amounts more often than Apple's does.
-2. **Expense: مصروف or نفقة?** Recommendation: مصروف (the usual word in Gulf banking apps; نفقة reads formal, even legal).
-3. **The headline "You're on track."** Recommendation: أنت ضمن الميزانية ("you're within budget"), plainer than أنت على المسار الصحيح.
+1. **The on-screen separator** is "، ", like `spoken.separator`. Apple's own Arabic keeps " · " in 165 strings (often after a right-to-left mark), but ours sits beside amounts far more often, where 11.3 saw it read as the zero ٠ ("Rs ١٥٠,٠٠٠ · متبقي").
+2. **Expense** is مصروف / المصروفات, the usual word in Gulf banking apps; نفقة reads formal, even legal.
+3. **"You're on track."** is أنت ضمن الميزانية ("you're within budget"), plainer than أنت على المسار الصحيح.
