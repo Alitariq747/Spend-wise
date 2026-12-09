@@ -2,20 +2,41 @@
   "sourceLanguage" : "en",
   "strings" : {
     "" : {
-
+      "shouldTranslate" : false
     },
     "%@" : {
       "comment" : "Siri and Shortcuts: a card's or category's own name, as the user wrote it.",
       "shouldTranslate" : false
     },
     "%@ a month" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ شهريًا"
+          }
+        }
+      }
     },
     "%@ a year" : {
-      "comment" : "Subscriptions' yearly total, such as Rs6,000 a year"
+      "comment" : "Subscriptions' yearly total, such as Rs6,000 a year",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ سنويًا"
+          }
+        }
+      }
     },
     "%@ added on %@." : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أُضيف %1$@ في %2$@."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -25,10 +46,69 @@
       }
     },
     "%@ card" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بطاقة %@"
+          }
+        }
+      }
     },
     "%@ due in %lld days, on %@." : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ مستحق بعد %#@days@، في %3$@."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg أيام"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg يومًا"
+                    }
+                  },
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "يوم واحد"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg يوم"
+                    }
+                  },
+                  "two" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "يومين"
+                    }
+                  },
+                  "zero" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg يوم"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -38,19 +118,53 @@
       }
     },
     "%@ due tomorrow." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ مستحق غدًا."
+          }
+        }
+      }
     },
     "%@ every month" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ كل شهر"
+          }
+        }
+      }
     },
     "%@ is locked" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ مقفل"
+          }
+        }
+      }
     },
     "%@ left" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "متبقٍ %@"
+          }
+        }
+      }
     },
     "%@ left of %@. %@" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "متبقٍ %1$@ من %2$@. %3$@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -60,13 +174,33 @@
       }
     },
     "%@ more assigned than your budget" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "خُصص %@ أكثر من ميزانيتك"
+          }
+        }
+      }
     },
     "%@ not assigned" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ غير مخصص"
+          }
+        }
+      }
     },
     "%@ of %@" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ من %2$@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -76,10 +210,23 @@
       }
     },
     "%@ of the limit" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ من الحد"
+          }
+        }
+      }
     },
     "%@ of your %@ %@ statement is left to pay, due on %@, %@." : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يتبقى %1$@ للدفع من كشف %3$@ البالغ %2$@، المستحق في %4$@، %5$@."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -89,13 +236,33 @@
       }
     },
     "%@ over" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تجاوز بـ %@"
+          }
+        }
+      }
     },
     "%@ over the limit" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تجاوز الحد بـ %@"
+          }
+        }
+      }
     },
     "%@ paid of %@" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "دُفع %1$@ من %2$@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -105,16 +272,43 @@
       }
     },
     "%@ spent" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أنفقت %@"
+          }
+        }
+      }
     },
     "%@ this month" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ هذا الشهر"
+          }
+        }
+      }
     },
     "%@ to go" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يتبقى %@"
+          }
+        }
+      }
     },
     "%@ to go. Save %@ a month to reach it by %@." : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يتبقى %1$@. ادّخر %2$@ شهريًا لتبلغه بحلول %3$@."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -125,6 +319,12 @@
     },
     "%@ to go. Save it by %@." : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يتبقى %1$@. ادّخره بحلول %2$@."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -134,10 +334,23 @@
       }
     },
     "%@ to go. The date you set has passed." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يتبقى %@. مضى التاريخ الذي حددته."
+          }
+        }
+      }
     },
     "%@ withdrawn on %@." : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سُحب %1$@ في %2$@."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -147,10 +360,23 @@
       }
     },
     "%@ · One-time purchase" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@، شراء لمرة واحدة"
+          }
+        }
+      }
     },
     "%@ – %@ · %@ · made %@" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ – %2$@، %3$@، أُنشئ في %4$@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -160,19 +386,53 @@
       }
     },
     "%@, auto-renewing. Cancel anytime in App Store settings." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@، يتجدد تلقائيًا. يمكنك الإلغاء في أي وقت من إعدادات App Store."
+          }
+        }
+      }
     },
     "%@, close to the limit" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@، قريب من الحد"
+          }
+        }
+      }
     },
     "%@, over budget" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@، تجاوز الميزانية"
+          }
+        }
+      }
     },
     "%@, paid once. Nothing renews." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@، يُدفع مرة واحدة. لا شيء يتجدد."
+          }
+        }
+      }
     },
     "%@/mo · save %@" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ شهريًا، وفّر %2$@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -182,19 +442,173 @@
       }
     },
     "%@/month" : {
-      "comment" : "A monthly plan's price in the charge terms"
+      "comment" : "A monthly plan's price in the charge terms",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ شهريًا"
+          }
+        }
+      }
     },
     "%@/year" : {
-      "comment" : "A yearly plan's price in the charge terms"
+      "comment" : "A yearly plan's price in the charge terms",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ سنويًا"
+          }
+        }
+      }
     },
     "%lld days before" : {
-
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "قبل %lld أيام"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "قبل %lld يومًا"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "قبل يوم واحد"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "قبل %lld يوم"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "قبل يومين"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "قبل %lld يوم"
+                }
+              }
+            }
+          }
+        }
+      }
     },
     "%lld days left" : {
-
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "يتبقى %lld أيام"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "يتبقى %lld يومًا"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "يتبقى يوم واحد"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "يتبقى %lld يوم"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "يتبقى يومان"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "يتبقى %lld يوم"
+                }
+              }
+            }
+          }
+        }
+      }
     },
     "%lld days left · about %@ a day" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يتبقى %#@days@، نحو %2$@ يوميًا"
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg أيام"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg يومًا"
+                    }
+                  },
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "يوم واحد"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg يوم"
+                    }
+                  },
+                  "two" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "يومان"
+                    }
+                  },
+                  "zero" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg يوم"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -205,6 +619,58 @@
     },
     "%lld days left, about %@ a day." : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يتبقى %#@days@، نحو %2$@ يوميًا."
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg أيام"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg يومًا"
+                    }
+                  },
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "يوم واحد"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg يوم"
+                    }
+                  },
+                  "two" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "يومان"
+                    }
+                  },
+                  "zero" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg يوم"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -214,10 +680,95 @@
       }
     },
     "%lld days left." : {
-
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "يتبقى %lld أيام."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "يتبقى %lld يومًا."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "يتبقى يوم واحد."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "يتبقى %lld يوم."
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "يتبقى يومان."
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "يتبقى %lld يوم."
+                }
+              }
+            }
+          }
+        }
+      }
     },
     "%lld entries" : {
       "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld إدخالات"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld إدخالًا"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "إدخال واحد"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld إدخال"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "إدخالان"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld إدخال"
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -241,6 +792,12 @@
     "%lld · %@ a month" : {
       "comment" : "How many subscriptions and their monthly total, such as 3 · Rs4,170 a month",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$lld، %2$@ شهريًا"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -251,6 +808,12 @@
     },
     "%lld–%lld" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$lld–%2$lld"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -260,412 +823,1361 @@
       }
     },
     "(continued)" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "(تابع)"
+          }
+        }
+      }
     },
     "1 day before" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "قبل يوم واحد"
+          }
+        }
+      }
     },
     "1 week and 1 day before" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "قبل أسبوع وقبل يوم"
+          }
+        }
+      }
     },
     "3 days and 1 day before" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "قبل ثلاثة أيام وقبل يوم"
+          }
+        }
+      }
     },
     "<%@" : {
-      "comment" : "Insights: a share under 1% (of the month's spending, or of income kept)."
+      "comment" : "Insights: a share under 1% (of the month's spending, or of income kept).",
+      "shouldTranslate" : false
     },
     "A budget for each category, every month or just this one." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ميزانية لكل فئة، لكل شهر أو لهذا الشهر فقط."
+          }
+        }
+      }
     },
     "A nudge to log what you spent, so nothing slips by." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تذكير لتسجيل ما أنفقته، حتى لا يفوتك شيء."
+          }
+        }
+      }
     },
     "Action Button" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "زر الإجراءات"
+          }
+        }
+      }
     },
     "Active" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "نشط"
+          }
+        }
+      }
     },
     "Add Expense" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إضافة مصروف"
+          }
+        }
+      }
     },
     "Add Expense opens a new expense from anywhere." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يفتح «إضافة مصروف» مصروفًا جديدًا من أي مكان."
+          }
+        }
+      }
     },
     "Add a card to see its statement and due date." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أضف بطاقة لترى كشفها وتاريخ استحقاقه."
+          }
+        }
+      }
     },
     "Add a category to see where your money goes." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أضف فئة لترى أين تذهب أموالك."
+          }
+        }
+      }
     },
     "Add a credit card" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إضافة بطاقة ائتمان"
+          }
+        }
+      }
     },
     "Add a date" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أضف تاريخًا"
+          }
+        }
+      }
     },
     "Add a merchant or note" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أضف تاجرًا أو ملاحظة"
+          }
+        }
+      }
     },
     "Add a note" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أضف ملاحظة"
+          }
+        }
+      }
     },
     "Add bill" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إضافة فاتورة"
+          }
+        }
+      }
     },
     "Add card" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إضافة بطاقة"
+          }
+        }
+      }
     },
     "Add cards in Bills & Cards." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أضف البطاقات من الفواتير والبطاقات."
+          }
+        }
+      }
     },
     "Add category" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إضافة فئة"
+          }
+        }
+      }
     },
     "Add expense" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إضافة مصروف"
+          }
+        }
+      }
     },
     "Add expense or income" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إضافة مصروف أو دخل"
+          }
+        }
+      }
     },
     "Add goal" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إضافة هدف"
+          }
+        }
+      }
     },
     "Add income" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إضافة دخل"
+          }
+        }
+      }
     },
     "Add money" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إضافة مبلغ"
+          }
+        }
+      }
     },
     "Add regular income" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إضافة دخل منتظم"
+          }
+        }
+      }
     },
     "Add subscription" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إضافة اشتراك"
+          }
+        }
+      }
     },
     "Add the shortcut" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أضف الاختصار"
+          }
+        }
+      }
     },
     "Add what you spent today and stay on top of your goals." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أضف ما أنفقته اليوم وابقَ متابعًا لأهدافك."
+          }
+        }
+      }
     },
     "Add your rent, subscriptions or salary once, and they're logged when due." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أضف الإيجار أو الاشتراكات أو الراتب مرة واحدة، وستُسجَّل عند استحقاقها."
+          }
+        }
+      }
     },
     "Added" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أُضيف"
+          }
+        }
+      }
     },
     "Aggressive" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مكثّف"
+          }
+        }
+      }
     },
     "Airplane" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "طائرة"
+          }
+        }
+      }
     },
     "All Data Deleted" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حُذفت كل البيانات"
+          }
+        }
+      }
     },
     "All categories" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كل الفئات"
+          }
+        }
+      }
     },
     "All time" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كل الأوقات"
+          }
+        }
+      }
     },
     "Amount" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المبلغ"
+          }
+        }
+      }
     },
     "Any iPhone, once the shortcut is added." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أي iPhone، بعد إضافة الاختصار."
+          }
+        }
+      }
     },
     "Any period's expenses and income, as a spreadsheet or a statement." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مصروفات ودخل أي فترة، كجدول بيانات أو كشف."
+          }
+        }
+      }
     },
     "Appearance" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المظهر"
+          }
+        }
+      }
     },
     "Applies to" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ينطبق على"
+          }
+        }
+      }
     },
     "Ask Siri" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اسأل Siri"
+          }
+        }
+      }
     },
     "At %@" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "في %@"
+          }
+        }
+      }
     },
     "At this payment it never clears. Pay more each month." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بهذه الدفعة لن يُسدَّد الرصيد أبدًا. ادفع أكثر كل شهر."
+          }
+        }
+      }
     },
     "Back" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "رجوع"
+          }
+        }
+      }
     },
     "Back Tap" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الضغط من الخلف"
+          }
+        }
+      }
     },
     "Back Tap & Action Button" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الضغط من الخلف وزر الإجراءات"
+          }
+        }
+      }
     },
     "Back Tap needs it. Do this once." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يحتاج إليه الضغط من الخلف. افعل هذا مرة واحدة."
+          }
+        }
+      }
     },
     "Bank" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بنك"
+          }
+        }
+      }
     },
     "Banknote" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ورقة نقدية"
+          }
+        }
+      }
     },
     "Basket" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سلة"
+          }
+        }
+      }
     },
     "Beach umbrella" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مظلة شاطئ"
+          }
+        }
+      }
     },
     "Bed" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سرير"
+          }
+        }
+      }
     },
     "Before a card is due, and before its statement closes." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "قبل استحقاق البطاقة، وقبل إغلاق كشفها."
+          }
+        }
+      }
     },
     "Bicycle" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "دراجة"
+          }
+        }
+      }
     },
     "Bills" : {
-      "comment" : "A default category: invoices and subscriptions."
+      "comment" : "A default category: invoices and subscriptions.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الفواتير"
+          }
+        }
+      }
     },
     "Bills & Cards" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الفواتير والبطاقات"
+          }
+        }
+      }
     },
     "Bills & alerts" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الفواتير والتنبيهات"
+          }
+        }
+      }
     },
     "Bills and subscriptions" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الفواتير والاشتراكات"
+          }
+        }
+      }
     },
     "Book" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كتاب"
+          }
+        }
+      }
     },
     "Briefcase" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حقيبة عمل"
+          }
+        }
+      }
     },
     "Budget" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الميزانية"
+          }
+        }
+      }
     },
     "Budget (optional)" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الميزانية (اختياري)"
+          }
+        }
+      }
     },
     "Budget Left" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الميزانية المتبقية"
+          }
+        }
+      }
     },
     "Budget used" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الميزانية المستخدمة"
+          }
+        }
+      }
     },
     "Budget used. Even pace today: %@" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الميزانية المستخدمة. الوتيرة المتوازنة اليوم: %@"
+          }
+        }
+      }
     },
     "Bus" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حافلة"
+          }
+        }
+      }
     },
     "Business" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الأعمال"
+          }
+        }
+      }
     },
     "Butter" : {
-      "comment" : "Category colour tone"
+      "comment" : "Category colour tone",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "زبدي"
+          }
+        }
+      }
     },
     "By %@" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بحلول %@"
+          }
+        }
+      }
     },
     "By day" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حسب اليوم"
+          }
+        }
+      }
     },
     "By week" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حسب الأسبوع"
+          }
+        }
+      }
     },
     "By week and day, your pace, and income against spending." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حسب الأسبوع واليوم، ووتيرتك، والدخل مقارنةً بالإنفاق."
+          }
+        }
+      }
     },
     "Cake" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كعكة"
+          }
+        }
+      }
     },
     "Cancel" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إلغاء"
+          }
+        }
+      }
     },
     "Capture today’s spend before it fades. Your insights stay sharp." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سجّل إنفاق اليوم قبل أن تنساه، لتبقى تحليلاتك دقيقة."
+          }
+        }
+      }
     },
     "Car" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سيارة"
+          }
+        }
+      }
     },
     "Card" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "البطاقة"
+          }
+        }
+      }
     },
     "Card Alerts" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تنبيهات البطاقات"
+          }
+        }
+      }
     },
     "Card Due Date" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "موعد استحقاق البطاقة"
+          }
+        }
+      }
     },
     "Card alerts" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تنبيهات البطاقات"
+          }
+        }
+      }
     },
     "Card name" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اسم البطاقة"
+          }
+        }
+      }
     },
     "Card payments and bills show up on Home before they’re due." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تظهر دفعات البطاقات والفواتير في الرئيسية قبل استحقاقها."
+          }
+        }
+      }
     },
     "Carrot" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جزرة"
+          }
+        }
+      }
     },
     "Cash" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "نقدًا"
+          }
+        }
+      }
     },
     "Categories" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الفئات"
+          }
+        }
+      }
     },
     "Category" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الفئة"
+          }
+        }
+      }
     },
     "Category budgets" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ميزانيات الفئات"
+          }
+        }
+      }
     },
     "Category name" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اسم الفئة"
+          }
+        }
+      }
     },
     "Change budget with Pro" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تغيير الميزانية مع Pro"
+          }
+        }
+      }
     },
     "Change payment" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تغيير الدفعة"
+          }
+        }
+      }
     },
     "Changes apply from the next entry." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تسري التغييرات من الإدخال التالي."
+          }
+        }
+      }
     },
     "Check your internet connection and try again. Prices and subscription terms appear once plans load." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تحقق من اتصالك بالإنترنت وحاول مرة أخرى. تظهر الأسعار وشروط الاشتراك بعد تحميل الخطط."
+          }
+        }
+      }
     },
     "Checking…" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يجري التحقق…"
+          }
+        }
+      }
     },
     "Choose a card" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اختر بطاقة"
+          }
+        }
+      }
     },
     "Choose another currency" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اختر عملة أخرى"
+          }
+        }
+      }
     },
     "Close" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إغلاق"
+          }
+        }
+      }
     },
     "Closes %@" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُغلق في %@"
+          }
+        }
+      }
     },
     "Cocoa" : {
-      "comment" : "Category colour tone"
+      "comment" : "Category colour tone",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كاكاو"
+          }
+        }
+      }
     },
     "Colour" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اللون"
+          }
+        }
+      }
     },
     "Coming up" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "القادم"
+          }
+        }
+      }
     },
     "Confirm it's you to turn on the lock." : {
-      "comment" : "Shown with Touch ID and the passcode when turning on the app lock in Settings."
+      "comment" : "Shown with Touch ID and the passcode when turning on the app lock in Settings.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أكّد هويتك لتشغيل القفل."
+          }
+        }
+      }
     },
     "Contact Us" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تواصل معنا"
+          }
+        }
+      }
     },
     "Continue" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "متابعة"
+          }
+        }
+      }
     },
     "Control Center" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مركز التحكم"
+          }
+        }
+      }
     },
     "Couldn't Delete" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر الحذف"
+          }
+        }
+      }
     },
     "Couldn't Delete Category" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر حذف الفئة"
+          }
+        }
+      }
     },
     "Couldn't Delete Expense" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر حذف المصروف"
+          }
+        }
+      }
     },
     "Couldn't Delete Income" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر حذف الدخل"
+          }
+        }
+      }
     },
     "Couldn't Delete Your Data" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر حذف بياناتك"
+          }
+        }
+      }
     },
     "Couldn't Save" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر الحفظ"
+          }
+        }
+      }
     },
     "Couldn't Save Bill" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر حفظ الفاتورة"
+          }
+        }
+      }
     },
     "Couldn't Save Budget" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر حفظ الميزانية"
+          }
+        }
+      }
     },
     "Couldn't Save Card" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر حفظ البطاقة"
+          }
+        }
+      }
     },
     "Couldn't Save Category" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر حفظ الفئة"
+          }
+        }
+      }
     },
     "Couldn't Save Expense" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر حفظ المصروف"
+          }
+        }
+      }
     },
     "Couldn't Save Goal" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر حفظ الهدف"
+          }
+        }
+      }
     },
     "Couldn't Save Income" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر حفظ الدخل"
+          }
+        }
+      }
     },
     "Couldn't Save Payment" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر حفظ الدفعة"
+          }
+        }
+      }
     },
     "Couldn't Save Plan" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر حفظ الخطة"
+          }
+        }
+      }
     },
     "Couldn't Save Setting" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر حفظ الإعداد"
+          }
+        }
+      }
     },
     "Couldn't reach the App Store. Check your connection and try again." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر الوصول إلى App Store. تحقق من اتصالك وحاول مرة أخرى."
+          }
+        }
+      }
     },
     "Credit card" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بطاقة ائتمان"
+          }
+        }
+      }
     },
     "Cup" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كوب"
+          }
+        }
+      }
     },
     "Currency" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "العملة"
+          }
+        }
+      }
     },
     "Custom" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مخصص"
+          }
+        }
+      }
     },
     "Daily money moment" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لحظتك المالية اليومية"
+          }
+        }
+      }
     },
     "Daily share" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الحصة اليومية"
+          }
+        }
+      }
     },
     "Daily share of your budget" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الحصة اليومية من ميزانيتك"
+          }
+        }
+      }
     },
     "Dark" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "داكن"
+          }
+        }
+      }
     },
     "Data" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "البيانات"
+          }
+        }
+      }
     },
     "Date" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "التاريخ"
+          }
+        }
+      }
     },
     "Day" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اليوم"
+          }
+        }
+      }
     },
     "Day %lld" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اليوم %lld"
+          }
+        }
+      }
     },
     "Days %lld to %lld, %@" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الأيام %1$lld إلى %2$lld، %3$@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -675,97 +2187,315 @@
       }
     },
     "Decimal point" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الفاصلة العشرية"
+          }
+        }
+      }
     },
     "Deep purple" : {
-      "comment" : "Card colour"
+      "comment" : "Card colour",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بنفسجي داكن"
+          }
+        }
+      }
     },
     "Default Payment" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "طريقة الدفع الافتراضية"
+          }
+        }
+      }
     },
     "Delete" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف"
+          }
+        }
+      }
     },
     "Delete All Data" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف كل البيانات"
+          }
+        }
+      }
     },
     "Delete All Data?" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف كل البيانات؟"
+          }
+        }
+      }
     },
     "Delete Bill" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف الفاتورة"
+          }
+        }
+      }
     },
     "Delete Card" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف البطاقة"
+          }
+        }
+      }
     },
     "Delete Category" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف الفئة"
+          }
+        }
+      }
     },
     "Delete Expense" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف المصروف"
+          }
+        }
+      }
     },
     "Delete Goal" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف الهدف"
+          }
+        }
+      }
     },
     "Delete Income" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف الدخل"
+          }
+        }
+      }
     },
     "Delete bill" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف الفاتورة"
+          }
+        }
+      }
     },
     "Delete card" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف البطاقة"
+          }
+        }
+      }
     },
     "Delete category" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف الفئة"
+          }
+        }
+      }
     },
     "Delete expense" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف المصروف"
+          }
+        }
+      }
     },
     "Delete goal" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف الهدف"
+          }
+        }
+      }
     },
     "Delete income" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف الدخل"
+          }
+        }
+      }
     },
     "Delete this bill?" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف هذه الفاتورة؟"
+          }
+        }
+      }
     },
     "Delete this card?" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف هذه البطاقة؟"
+          }
+        }
+      }
     },
     "Delete this entry?" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف هذا الإدخال؟"
+          }
+        }
+      }
     },
     "Delete this expense?" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف هذا المصروف؟"
+          }
+        }
+      }
     },
     "Delete this goal?" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف هذا الهدف؟"
+          }
+        }
+      }
     },
     "Delete this income?" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف هذا الدخل؟"
+          }
+        }
+      }
     },
     "Delete this regular income?" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف هذا الدخل المنتظم؟"
+          }
+        }
+      }
     },
     "Delete “%@”?" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف «%@»؟"
+          }
+        }
+      }
     },
     "Dine out" : {
-      "comment" : "A default category: restaurants and takeaway."
+      "comment" : "A default category: restaurants and takeaway.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المطاعم"
+          }
+        }
+      }
     },
     "Document" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مستند"
+          }
+        }
+      }
     },
     "Done" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تم"
+          }
+        }
+      }
     },
     "Due %@" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مستحق في %@"
+          }
+        }
+      }
     },
     "Due %@ · %@" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مستحق في %1$@، %2$@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -775,16 +2505,125 @@
       }
     },
     "Due day" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يوم الاستحقاق"
+          }
+        }
+      }
     },
     "Due day %lld" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يوم الاستحقاق %lld"
+          }
+        }
+      }
     },
     "Due in %lld days" : {
-
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "مستحق بعد %lld أيام"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "مستحق بعد %lld يومًا"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "مستحق بعد يوم واحد"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "مستحق بعد %lld يوم"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "مستحق بعد يومين"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "مستحق بعد %lld يوم"
+                }
+              }
+            }
+          }
+        }
+      }
     },
     "Due in %lld days · %@" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مستحق بعد %#@days@، %2$@"
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg أيام"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg يومًا"
+                    }
+                  },
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "يوم واحد"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg يوم"
+                    }
+                  },
+                  "two" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "يومين"
+                    }
+                  },
+                  "zero" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg يوم"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -794,229 +2633,761 @@
       }
     },
     "Due the month after the statement." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُستحق في الشهر التالي للكشف."
+          }
+        }
+      }
     },
     "Due today" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مستحق اليوم"
+          }
+        }
+      }
     },
     "Due today · %@" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مستحق اليوم، %@"
+          }
+        }
+      }
     },
     "Due tomorrow" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مستحق غدًا"
+          }
+        }
+      }
     },
     "Due tomorrow · %@" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مستحق غدًا، %@"
+          }
+        }
+      }
     },
     "Dumbbell" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "دمبل"
+          }
+        }
+      }
     },
     "Each month" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كل شهر"
+          }
+        }
+      }
     },
     "Edit" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعديل"
+          }
+        }
+      }
     },
     "Edit budget" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعديل الميزانية"
+          }
+        }
+      }
     },
     "Edit card" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعديل البطاقة"
+          }
+        }
+      }
     },
     "Edit category" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعديل الفئة"
+          }
+        }
+      }
     },
     "Edit goal" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعديل الهدف"
+          }
+        }
+      }
     },
     "Education" : {
-      "comment" : "A default category: courses and books."
+      "comment" : "A default category: courses and books.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "التعليم"
+          }
+        }
+      }
     },
     "Entertainment" : {
-      "comment" : "A default category: films, games, outings."
+      "comment" : "A default category: films, games, outings.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الترفيه"
+          }
+        }
+      }
     },
     "Entries already logged stay in History." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تبقى الإدخالات المسجلة في السجل."
+          }
+        }
+      }
     },
     "Entry type" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "نوع الإدخال"
+          }
+        }
+      }
     },
     "Even pace" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الوتيرة المتوازنة"
+          }
+        }
+      }
     },
     "Even pace today" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الوتيرة المتوازنة اليوم"
+          }
+        }
+      }
     },
     "Every 2 weeks" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كل أسبوعين"
+          }
+        }
+      }
     },
     "Every amount in the app is shown in it. You can change it later in Settings." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تظهر بها كل المبالغ في التطبيق. يمكنك تغييرها لاحقًا من الإعدادات."
+          }
+        }
+      }
     },
     "Every category at a glance" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كل الفئات في لمحة"
+          }
+        }
+      }
     },
     "Every month" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كل شهر"
+          }
+        }
+      }
     },
     "Everyday card" : {
-      "comment" : "Onboarding sample: a credit card's name."
+      "comment" : "Onboarding sample: a credit card's name.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بطاقة يومية"
+          }
+        }
+      }
     },
     "Everything else" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "غير ذلك"
+          }
+        }
+      }
     },
     "Expense" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مصروف"
+          }
+        }
+      }
     },
     "Export" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تصدير"
+          }
+        }
+      }
     },
     "Export Data" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تصدير البيانات"
+          }
+        }
+      }
     },
     "Export as CSV or PDF" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "التصدير بصيغة CSV أو PDF"
+          }
+        }
+      }
     },
     "Failed to load subscription products." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر تحميل منتجات الاشتراك."
+          }
+        }
+      }
     },
     "Family" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "العائلة"
+          }
+        }
+      }
     },
     "Film" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "فيلم"
+          }
+        }
+      }
     },
     "Final details shown by App Store" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يعرض App Store التفاصيل النهائية"
+          }
+        }
+      }
     },
     "First aid kit" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حقيبة إسعافات أولية"
+          }
+        }
+      }
     },
     "First payment of %@, then every month until you cancel. Cancel before this date and you pay nothing." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الدفعة الأولى %@، ثم كل شهر حتى تلغي. ألغِ قبل هذا التاريخ ولن تدفع شيئًا."
+          }
+        }
+      }
     },
     "First payment of %@, then every year until you cancel. Cancel before this date and you pay nothing." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الدفعة الأولى %@، ثم كل عام حتى تلغي. ألغِ قبل هذا التاريخ ولن تدفع شيئًا."
+          }
+        }
+      }
     },
     "Flame" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لهب"
+          }
+        }
+      }
     },
     "Folder" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مجلد"
+          }
+        }
+      }
     },
     "For every month that doesn't have its own budget." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لكل شهر ليست له ميزانية خاصة."
+          }
+        }
+      }
     },
     "Fork and knife" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "شوكة وسكين"
+          }
+        }
+      }
     },
     "Format" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الصيغة"
+          }
+        }
+      }
     },
     "Free for %@" : {
-      "comment" : "The charge terms' heading during a free trial, such as Free for 14 days"
+      "comment" : "The charge terms' heading during a free trial, such as Free for 14 days",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مجانًا لمدة %@"
+          }
+        }
+      }
     },
     "Free forever: logging, history, your monthly budget, cards with due dates and mark as paid, where your money went, widgets and iCloud sync." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مجاني دائمًا: التسجيل، والسجل، وميزانيتك الشهرية، والبطاقات بمواعيد استحقاقها وتمييزها كمدفوعة، وأين ذهبت أموالك، والأدوات، ومزامنة iCloud."
+          }
+        }
+      }
     },
     "Free trial included" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تشمل تجربة مجانية"
+          }
+        }
+      }
     },
     "Freelance" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عمل حر"
+          }
+        }
+      }
     },
     "From" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "من"
+          }
+        }
+      }
     },
     "Fuel pump" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مضخة وقود"
+          }
+        }
+      }
     },
     "Full access to Pro. Nothing to pay." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "وصول كامل إلى Pro، دون أي دفع."
+          }
+        }
+      }
     },
     "Game controller" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يد تحكم"
+          }
+        }
+      }
     },
     "General" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عام"
+          }
+        }
+      }
     },
     "Get %@" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "احصل على %@"
+          }
+        }
+      }
     },
     "Get Pro" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "احصل على Pro"
+          }
+        }
+      }
     },
     "Get started" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "البدء"
+          }
+        }
+      }
     },
     "Gift" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هدية"
+          }
+        }
+      }
     },
     "Goal reached" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تحقق الهدف"
+          }
+        }
+      }
     },
     "Goals" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الأهداف"
+          }
+        }
+      }
     },
     "Gold" : {
-      "comment" : "Card colour"
+      "comment" : "Card colour",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ذهبي"
+          }
+        }
+      }
     },
     "Graduation cap" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "قبعة تخرج"
+          }
+        }
+      }
     },
     "Graphite" : {
-      "comment" : "Card colour"
+      "comment" : "Card colour",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "رمادي داكن"
+          }
+        }
+      }
     },
     "Grid" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "شبكة"
+          }
+        }
+      }
     },
     "Groceries" : {
-      "comment" : "A default category."
+      "comment" : "A default category.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "البقالة"
+          }
+        }
+      }
     },
     "Headphones" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سماعات رأس"
+          }
+        }
+      }
     },
     "Health" : {
-      "comment" : "A default category: doctors, pharmacy."
+      "comment" : "A default category: doctors, pharmacy.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الصحة"
+          }
+        }
+      }
     },
     "Heart" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "قلب"
+          }
+        }
+      }
     },
     "Here’s what you set up. You can change any of it later." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هذا ما أعددته. يمكنك تغيير أي منه لاحقًا."
+          }
+        }
+      }
     },
     "Hide amounts" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إخفاء المبالغ"
+          }
+        }
+      }
     },
     "Home Screen" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الشاشة الرئيسية"
+          }
+        }
+      }
     },
     "House" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "منزل"
+          }
+        }
+      }
     },
     "How much did you spend?" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كم أنفقت؟"
+          }
+        }
+      }
     },
     "How much you want to spend on it in each statement." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المبلغ الذي تريد إنفاقه بها في كل كشف."
+          }
+        }
+      }
     },
     "How often" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "التكرار"
+          }
+        }
+      }
     },
     "Includes %@ left on part-paid statements." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يشمل %@ متبقيًا من كشوف مدفوعة جزئيًا."
+          }
+        }
+      }
     },
     "Income" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الدخل"
+          }
+        }
+      }
     },
     "Income %@" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الدخل %@"
+          }
+        }
+      }
     },
     "Income and spending" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الدخل والإنفاق"
+          }
+        }
+      }
     },
     "Income in %@: %@" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الدخل في %1$@: %2$@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -1026,16 +3397,90 @@
       }
     },
     "Income: %@" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الدخل: %@"
+          }
+        }
+      }
     },
     "Internet" : {
-      "comment" : "Onboarding sample: a monthly bill's name."
+      "comment" : "Onboarding sample: a monthly bill's name.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الإنترنت"
+          }
+        }
+      }
     },
     "It has no expenses." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا توجد فيها مصروفات."
+          }
+        }
+      }
     },
     "Its %lld expenses move to %@." : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%#@expenses@ إلى %2$@."
+          },
+          "substitutions" : {
+            "expenses" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "ستُنقل مصروفاتها الـ %arg"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "ستُنقل مصروفاتها الـ %arg"
+                    }
+                  },
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "سيُنقل مصروفها الوحيد"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "ستُنقل مصروفاتها الـ %arg"
+                    }
+                  },
+                  "two" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "سيُنقل مصروفاها"
+                    }
+                  },
+                  "zero" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "ستُنقل مصروفاتها الـ %arg"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -1057,79 +3502,254 @@
       }
     },
     "Its bills log to %@ from now on." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ستُسجَّل فواتيرها في %@ من الآن."
+          }
+        }
+      }
     },
     "Its expenses stay, marked as cash. Its payments and payoff plan go with it." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تبقى مصروفاتها مسجلة كنقد، وتُحذف دفعاتها وخطة سدادها معها."
+          }
+        }
+      }
     },
     "It’s your budget for every month. You can change it any time from Home." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هذه ميزانيتك لكل شهر. يمكنك تغييرها في أي وقت من الرئيسية."
+          }
+        }
+      }
     },
     "Keep the streak alive" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حافظ على استمراريتك"
+          }
+        }
+      }
     },
     "Know where you stand" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اعرف أين أنت"
+          }
+        }
+      }
     },
     "Laptop" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حاسوب محمول"
+          }
+        }
+      }
     },
     "Last day of the month" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "آخر يوم في الشهر"
+          }
+        }
+      }
     },
     "Last day of the month." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "آخر يوم في الشهر."
+          }
+        }
+      }
     },
     "Last month" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الشهر الماضي"
+          }
+        }
+      }
     },
     "Left This Month." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المتبقي هذا الشهر."
+          }
+        }
+      }
     },
     "Lifetime" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مدى الحياة"
+          }
+        }
+      }
     },
     "Light" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "فاتح"
+          }
+        }
+      }
     },
     "Light bulb" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مصباح"
+          }
+        }
+      }
     },
     "Lightning bolt" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "برق"
+          }
+        }
+      }
     },
     "Lilac" : {
-      "comment" : "Category colour tone"
+      "comment" : "Category colour tone",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ليلكي"
+          }
+        }
+      }
     },
     "Line" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الخط"
+          }
+        }
+      }
     },
     "Loading plans..." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يجري تحميل الخطط…"
+          }
+        }
+      }
     },
     "Loading…" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يجري التحميل…"
+          }
+        }
+      }
     },
     "Lock Screen" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "شاشة القفل"
+          }
+        }
+      }
     },
     "Log ${text}" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تسجيل ${text}"
+          }
+        }
+      }
     },
     "Log Expense" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تسجيل مصروف"
+          }
+        }
+      }
     },
     "Log an expense without opening %@. Siri asks what you spent: say or type it, like “1500 for lunch on HBL”." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سجّل مصروفًا دون فتح %@. يسألك Siri عمّا أنفقته: قله أو اكتبه، مثل «1500 غداء بـHBL»."
+          }
+        }
+      }
     },
     "Log today’s expenses in 20 seconds. Keep your budget honest." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سجّل مصروفات اليوم في عشرين ثانية، وحافظ على دقة ميزانيتك."
+          }
+        }
+      }
     },
     "Log today’s expenses so your trends stay accurate." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سجّل مصروفات اليوم لتبقى اتجاهاتك دقيقة."
+          }
+        }
+      }
     },
     "Logged %@ · %@ · %@" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سُجّل %1$@، %2$@، %3$@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -1140,6 +3760,12 @@
     },
     "Logged %@ · %@ · %@ · %@" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سُجّل %1$@، %2$@، %3$@، %4$@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -1149,10 +3775,69 @@
       }
     },
     "Logged when they're due, with reminders and yearly totals." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تُسجَّل عند استحقاقها، مع تذكيرات وإجماليات سنوية."
+          }
+        }
+      }
     },
     "Logs %lld entries, from %@ to %@." : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يسجّل %#@entries@، من %2$@ إلى %3$@."
+          },
+          "substitutions" : {
+            "entries" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg إدخالات"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg إدخالًا"
+                    }
+                  },
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "إدخالًا واحدًا"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg إدخال"
+                    }
+                  },
+                  "two" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "إدخالين"
+                    }
+                  },
+                  "zero" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg إدخال"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -1162,164 +3847,537 @@
       }
     },
     "Logs 1 entry, for %@." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يسجّل إدخالًا واحدًا، في %@."
+          }
+        }
+      }
     },
     "Logs an expense from a sentence such as “1500 at McDonald’s on HBL”." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يسجّل مصروفًا من جملة مثل «1500 في ماكدونالدز بـHBL»."
+          }
+        }
+      }
     },
     "Manage" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إدارة"
+          }
+        }
+      }
     },
     "Map" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "خريطة"
+          }
+        }
+      }
     },
     "Mark a bill as a subscription to see what they cost together." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حدّد الفاتورة كاشتراك لترى تكلفة اشتراكاتك معًا."
+          }
+        }
+      }
     },
     "Mark as Unpaid" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تمييز كغير مدفوع"
+          }
+        }
+      }
     },
     "Mark as paid" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تمييز كمدفوع"
+          }
+        }
+      }
     },
     "Mark as unpaid" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تمييز كغير مدفوع"
+          }
+        }
+      }
     },
     "Mark this statement as unpaid?" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تمييز هذا الكشف كغير مدفوع؟"
+          }
+        }
+      }
     },
     "Merchant" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "التاجر"
+          }
+        }
+      }
     },
     "Merchant, category or amount" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "التاجر أو الفئة أو المبلغ"
+          }
+        }
+      }
     },
     "Midnight blue" : {
-      "comment" : "Card colour"
+      "comment" : "Card colour",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أزرق داكن"
+          }
+        }
+      }
     },
     "Mist" : {
-      "comment" : "Category colour tone"
+      "comment" : "Category colour tone",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ضبابي"
+          }
+        }
+      }
     },
     "Mobile phone" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هاتف محمول"
+          }
+        }
+      }
     },
     "Money in and out" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الإيداعات والسحوبات"
+          }
+        }
+      }
     },
     "Month Overview, Weekly Spending and Credit Cards." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "نظرة على الشهر، والإنفاق الأسبوعي، وبطاقات الائتمان."
+          }
+        }
+      }
     },
     "Monthly" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "شهريًا"
+          }
+        }
+      }
     },
     "Monthly budget" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الميزانية الشهرية"
+          }
+        }
+      }
     },
     "Mountains" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جبال"
+          }
+        }
+      }
     },
     "Music" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "موسيقى"
+          }
+        }
+      }
     },
     "Name, like New car or Holiday" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الاسم، مثل سيارة جديدة أو عطلة"
+          }
+        }
+      }
     },
     "Name, like Rent or Netflix" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الاسم، مثل الإيجار أو Netflix"
+          }
+        }
+      }
     },
     "Name, like Salary" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الاسم، مثل الراتب"
+          }
+        }
+      }
     },
     "Needs a passcode" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يتطلب رمز دخول"
+          }
+        }
+      }
     },
     "Net" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الصافي"
+          }
+        }
+      }
     },
     "Never miss a due date" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا تفوّت أي موعد استحقاق"
+          }
+        }
+      }
     },
     "New Category" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "فئة جديدة"
+          }
+        }
+      }
     },
     "New Shortcut" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اختصار جديد"
+          }
+        }
+      }
     },
     "New card" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بطاقة جديدة"
+          }
+        }
+      }
     },
     "New category" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "فئة جديدة"
+          }
+        }
+      }
     },
     "New expenses" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المصروفات الجديدة"
+          }
+        }
+      }
     },
     "New goal" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هدف جديد"
+          }
+        }
+      }
     },
     "Next" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "التالي"
+          }
+        }
+      }
     },
     "Next %@" : {
-      "comment" : "A bill's next date, such as Next 5 Dec"
+      "comment" : "A bill's next date, such as Next 5 Dec",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "التالي: %@"
+          }
+        }
+      }
     },
     "Next statement" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الكشف التالي"
+          }
+        }
+      }
     },
     "No active purchases were found to restore." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لم يُعثر على مشتريات نشطة لاستعادتها."
+          }
+        }
+      }
     },
     "No active subscription found to restore." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لم يُعثر على اشتراك نشط لاستعادته."
+          }
+        }
+      }
     },
     "No budget" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بلا ميزانية"
+          }
+        }
+      }
     },
     "No budget is set. You’ve spent %@ this month." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لم تُحدَّد ميزانية. أنفقت %@ هذا الشهر."
+          }
+        }
+      }
     },
     "No budget set." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لم تُحدَّد ميزانية."
+          }
+        }
+      }
     },
     "No budget was set." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لم تُحدَّد ميزانية."
+          }
+        }
+      }
     },
     "No card spending in this statement." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا إنفاق بالبطاقة في هذا الكشف."
+          }
+        }
+      }
     },
     "No date" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بلا تاريخ"
+          }
+        }
+      }
     },
     "No expenses in %@." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا مصروفات في %@."
+          }
+        }
+      }
     },
     "No reminder" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بلا تذكير"
+          }
+        }
+      }
     },
     "No reminders" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بلا تذكيرات"
+          }
+        }
+      }
     },
     "No spending in %@." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا إنفاق في %@."
+          }
+        }
+      }
     },
     "No subscription products were returned." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لم يُعثر على منتجات اشتراك."
+          }
+        }
+      }
     },
     "Not active" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "غير نشط"
+          }
+        }
+      }
     },
     "Not set" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "غير محدد"
+          }
+        }
+      }
     },
     "Nothing due" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا شيء مستحق"
+          }
+        }
+      }
     },
     "Nothing due in the next 2 weeks." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا شيء مستحق خلال الأسبوعين القادمين."
+          }
+        }
+      }
     },
     "Nothing due today. After %@, you'll be charged %@, auto-renewing unless canceled." : {
       "comment" : "The first value is the trial's length, such as 14 days; the second the price, such as $2.99/month",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا شيء مستحق اليوم. بعد %1$@، ستُحاسب بمبلغ %2$@، ويتجدد تلقائيًا ما لم تُلغه."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -1329,91 +4387,294 @@
       }
     },
     "Nothing due today. After your free trial, you'll be charged %@, auto-renewing unless canceled." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا شيء مستحق اليوم. بعد انتهاء التجربة المجانية، ستُحاسب بمبلغ %@، ويتجدد تلقائيًا ما لم تُلغه."
+          }
+        }
+      }
     },
     "Nothing is due on %@ now." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا شيء مستحق على %@ الآن."
+          }
+        }
+      }
     },
     "Nothing owed on this card." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا شيء مستحق على هذه البطاقة."
+          }
+        }
+      }
     },
     "Nothing to export in this period." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا شيء للتصدير في هذه الفترة."
+          }
+        }
+      }
     },
     "Nothing was deleted. Please try again." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لم يُحذف شيء. يُرجى المحاولة مرة أخرى."
+          }
+        }
+      }
     },
     "Notifications are off, so card alerts can't arrive. Turn them on in iPhone Settings." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الإشعارات متوقفة، لذا لن تصلك تنبيهات البطاقات. شغّلها من إعدادات iPhone."
+          }
+        }
+      }
     },
     "Notifications are off. Enable them in iPhone Settings to receive reminders." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الإشعارات متوقفة. شغّلها من إعدادات iPhone لتصلك التذكيرات."
+          }
+        }
+      }
     },
     "OK" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حسنًا"
+          }
+        }
+      }
     },
     "Off" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إيقاف"
+          }
+        }
+      }
     },
     "On" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تشغيل"
+          }
+        }
+      }
     },
     "One-time purchase" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "شراء لمرة واحدة"
+          }
+        }
+      }
     },
     "Only for %@." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لشهر %@ فقط."
+          }
+        }
+      }
     },
     "Open %@ and drop today’s expenses. Future you will thank you." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "افتح %@ وسجّل مصروفات اليوم. ستشكر نفسك لاحقًا."
+          }
+        }
+      }
     },
     "Open %@ to finish setting up first." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "افتح %@ لإكمال الإعداد أولًا."
+          }
+        }
+      }
     },
     "Open **Settings**, then **Accessibility**, then **Touch**." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "افتح **الإعدادات**، ثم **تسهيلات الاستخدام**، ثم **اللمس**."
+          }
+        }
+      }
     },
     "Open **Settings**, then **Action Button**." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "افتح **الإعدادات**، ثم **زر الإجراءات**."
+          }
+        }
+      }
     },
     "Opens the Shortcuts app." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يفتح تطبيق الاختصارات."
+          }
+        }
+      }
     },
     "Opens the app on a new expense." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يفتح التطبيق على مصروف جديد."
+          }
+        }
+      }
     },
     "Opens the bill" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يفتح الفاتورة"
+          }
+        }
+      }
     },
     "Opens the expense" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يفتح المصروف"
+          }
+        }
+      }
     },
     "Opens the income" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يفتح الدخل"
+          }
+        }
+      }
     },
     "Opens the regular income" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يفتح الدخل المنتظم"
+          }
+        }
+      }
     },
     "Other" : {
-      "comment" : "An income source: money from anywhere else."
+      "comment" : "An income source: money from anywhere else.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أخرى"
+          }
+        }
+      }
     },
     "Overdue · %@" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "متأخر، %@"
+          }
+        }
+      }
     },
     "Owed" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المستحق"
+          }
+        }
+      }
     },
     "Owed from before" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مستحق من قبل"
+          }
+        }
+      }
     },
     "Owed from before. %@ left on part-paid statements is added for you." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المستحق من قبل. يُضاف لك %@ متبقٍ من كشوف مدفوعة جزئيًا."
+          }
+        }
+      }
     },
     "PDF statement" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كشف PDF"
+          }
+        }
+      }
     },
     "Page %lld of %lld" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "صفحة %1$lld من %2$lld"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -1423,376 +4684,1253 @@
       }
     },
     "Paid" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مدفوع"
+          }
+        }
+      }
     },
     "Paid each month" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المدفوع كل شهر"
+          }
+        }
+      }
     },
     "Paid each month, from %@" : {
-      "comment" : "When the plan's payments start, such as from 9 Dec"
+      "comment" : "When the plan's payments start, such as from 9 Dec",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المدفوع كل شهر، بدءًا من %@"
+          }
+        }
+      }
     },
     "Paid in full" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مدفوع بالكامل"
+          }
+        }
+      }
     },
     "Paid off by %@" : {
-      "comment" : "The month a card's last planned payment falls in"
+      "comment" : "The month a card's last planned payment falls in",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُسدَّد بالكامل بحلول %@"
+          }
+        }
+      }
     },
     "Parking" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "موقف سيارات"
+          }
+        }
+      }
     },
     "Pause" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إيقاف مؤقت"
+          }
+        }
+      }
     },
     "Pause bill" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إيقاف الفاتورة مؤقتًا"
+          }
+        }
+      }
     },
     "Pause income" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إيقاف الدخل مؤقتًا"
+          }
+        }
+      }
     },
     "Paused" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "متوقف مؤقتًا"
+          }
+        }
+      }
     },
     "Paused subscriptions aren't counted." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا تُحتسب الاشتراكات المتوقفة مؤقتًا."
+          }
+        }
+      }
     },
     "Paw print" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أثر مخلب"
+          }
+        }
+      }
     },
     "Payment" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "طريقة الدفع"
+          }
+        }
+      }
     },
     "Payoff plan" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "خطة السداد"
+          }
+        }
+      }
     },
     "Pencil" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "قلم رصاص"
+          }
+        }
+      }
     },
     "Percent" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "النسبة المئوية"
+          }
+        }
+      }
     },
     "Period" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الفترة"
+          }
+        }
+      }
     },
     "Pie chart" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مخطط دائري"
+          }
+        }
+      }
     },
     "Pills" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أدوية"
+          }
+        }
+      }
     },
     "Plan" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الخطة"
+          }
+        }
+      }
     },
     "Plan ahead, automate your bills and see how your spending moves." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "خطّط مسبقًا، وأتمت فواتيرك، وتابع حركة إنفاقك."
+          }
+        }
+      }
     },
     "Plan is unavailable right now. Please try again." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الخطة غير متاحة حاليًا. يُرجى المحاولة مرة أخرى."
+          }
+        }
+      }
     },
     "Plans couldn't be loaded" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر تحميل الخطط"
+          }
+        }
+      }
     },
     "Platinum" : {
-      "comment" : "Card colour"
+      "comment" : "Card colour",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بلاتيني"
+          }
+        }
+      }
     },
     "Please try again. If this keeps happening, reinstall the app or contact support." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُرجى المحاولة مرة أخرى. إذا تكرر ذلك، فأعد تثبيت التطبيق أو تواصل مع الدعم."
+          }
+        }
+      }
     },
     "Preferences" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "التفضيلات"
+          }
+        }
+      }
     },
     "Preparing your data…" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يجري تجهيز بياناتك…"
+          }
+        }
+      }
     },
     "Previous statement" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الكشف السابق"
+          }
+        }
+      }
     },
     "Privacy Policy" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سياسة الخصوصية"
+          }
+        }
+      }
     },
     "Pro" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pro"
+          }
+        }
+      }
     },
     "Processing…" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تجري المعالجة…"
+          }
+        }
+      }
     },
     "Progress" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "التقدم"
+          }
+        }
+      }
     },
     "Purchase is pending approval." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عملية الشراء بانتظار الموافقة."
+          }
+        }
+      }
     },
     "Purchase request failed." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "فشل طلب الشراء."
+          }
+        }
+      }
     },
     "Purchase verification failed." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "فشل التحقق من الشراء."
+          }
+        }
+      }
     },
     "Quick money check‑in" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مراجعة مالية سريعة"
+          }
+        }
+      }
     },
     "Quiet" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هادئ"
+          }
+        }
+      }
     },
     "Rate %@" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تقييم %@"
+          }
+        }
+      }
     },
     "Remind Me" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ذكّرني"
+          }
+        }
+      }
     },
     "Reminder" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "التذكير"
+          }
+        }
+      }
     },
     "Reminders" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "التذكيرات"
+          }
+        }
+      }
     },
     "Remove Plan" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إزالة الخطة"
+          }
+        }
+      }
     },
     "Remove plan" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إزالة الخطة"
+          }
+        }
+      }
     },
     "Remove this payoff plan?" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إزالة خطة السداد هذه؟"
+          }
+        }
+      }
     },
     "Require Face ID" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المطالبة ببصمة الوجه"
+          }
+        }
+      }
     },
     "Require Passcode" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المطالبة برمز الدخول"
+          }
+        }
+      }
     },
     "Require Touch ID" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المطالبة ببصمة الإصبع"
+          }
+        }
+      }
     },
     "Restore Purchases" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "استعادة المشتريات"
+          }
+        }
+      }
     },
     "Restore failed. Please try again." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "فشلت الاستعادة. يُرجى المحاولة مرة أخرى."
+          }
+        }
+      }
     },
     "Restoring..." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تجري الاستعادة…"
+          }
+        }
+      }
     },
     "Restricted" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مقيّد"
+          }
+        }
+      }
     },
     "Resume" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "استئناف"
+          }
+        }
+      }
     },
     "Resume bill" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "استئناف الفاتورة"
+          }
+        }
+      }
     },
     "Resume income" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "استئناف الدخل"
+          }
+        }
+      }
     },
     "Review the price and terms before confirming with the App Store." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "راجع السعر والشروط قبل التأكيد في App Store."
+          }
+        }
+      }
     },
     "Rising chart" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مخطط صاعد"
+          }
+        }
+      }
     },
     "Rose" : {
-      "comment" : "Category colour tone"
+      "comment" : "Category colour tone",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "وردي"
+          }
+        }
+      }
     },
     "Rose gold" : {
-      "comment" : "Card colour"
+      "comment" : "Card colour",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ذهبي وردي"
+          }
+        }
+      }
     },
     "Royal blue" : {
-      "comment" : "Card colour"
+      "comment" : "Card colour",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أزرق ملكي"
+          }
+        }
+      }
     },
     "Runner" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عدّاء"
+          }
+        }
+      }
     },
     "Sage" : {
-      "comment" : "Category colour tone"
+      "comment" : "Category colour tone",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مريمي"
+          }
+        }
+      }
     },
     "Salary" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الراتب"
+          }
+        }
+      }
     },
     "Sand" : {
-      "comment" : "Category colour tone"
+      "comment" : "Category colour tone",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "رملي"
+          }
+        }
+      }
     },
     "Save budget" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حفظ الميزانية"
+          }
+        }
+      }
     },
     "Save changes" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حفظ التغييرات"
+          }
+        }
+      }
     },
     "Save payment" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حفظ الدفعة"
+          }
+        }
+      }
     },
     "Save plan" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حفظ الخطة"
+          }
+        }
+      }
     },
     "Save toward as many things as you like, each with its own target." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ادّخر لما تشاء من الأهداف، ولكلٍّ منها مبلغه المستهدف."
+          }
+        }
+      }
     },
     "Save toward something" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ادّخر لهدف ما"
+          }
+        }
+      }
     },
     "Saved so far: %@" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المدّخر حتى الآن: %@"
+          }
+        }
+      }
     },
     "Say “Log an expense in %@”." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "قل «سجّل مصروف في %@»."
+          }
+        }
+      }
     },
     "Says how much of this month’s budget is left." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يخبرك بالمتبقي من ميزانية هذا الشهر."
+          }
+        }
+      }
     },
     "Says how much you’ve spent this month." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يخبرك بما أنفقته هذا الشهر."
+          }
+        }
+      }
     },
     "Says when a card’s statement is due, how much, and whether it’s paid." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يخبرك بموعد استحقاق كشف البطاقة، ومبلغه، وهل دُفع."
+          }
+        }
+      }
     },
     "Scissors" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مقص"
+          }
+        }
+      }
     },
     "Scooter" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سكوتر"
+          }
+        }
+      }
     },
     "Search" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بحث"
+          }
+        }
+      }
     },
     "Search for **%@** and tap **Add Expense**." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ابحث عن **%@** واضغط على **إضافة مصروف**."
+          }
+        }
+      }
     },
     "Search for **%@** and tap **Log Expense**." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ابحث عن **%@** واضغط على **تسجيل مصروف**."
+          }
+        }
+      }
     },
     "Search for **%@**, choose a widget and tap **Add Widget**." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ابحث عن **%@**، واختر أداة، ثم اضغط على **إضافة أداة**."
+          }
+        }
+      }
     },
     "Security" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الأمن"
+          }
+        }
+      }
     },
     "See all" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عرض الكل"
+          }
+        }
+      }
     },
     "See what’s left this month, and whether you’re spending faster than an even pace." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اعرف المتبقي هذا الشهر، وهل تنفق أسرع من الوتيرة المتوازنة."
+          }
+        }
+      }
     },
     "See when its statement closes and when it’s due. You can add more on Bills & Cards." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اعرف متى يُغلق كشفها ومتى يُستحق. يمكنك إضافة المزيد من الفواتير والبطاقات."
+          }
+        }
+      }
     },
     "See when this card will be paid off, and what it costs in interest." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اعرف متى تُسدَّد هذه البطاقة بالكامل، وكم تكلّفك من الفائدة."
+          }
+        }
+      }
     },
     "See where the money goes, and which categories are close to their limit." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اعرف أين تذهب الأموال، وأي الفئات تقترب من حدها."
+          }
+        }
+      }
     },
     "See your month without opening %@. Tap a widget to add an expense." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اطّلع على شهرك دون فتح %@. اضغط على أداة لإضافة مصروف."
+          }
+        }
+      }
     },
     "See your spending by week and day, your pace against your budget, and income against spending, with Pro." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اطّلع على إنفاقك حسب الأسبوع واليوم، ووتيرتك مقارنةً بميزانيتك، والدخل مقارنةً بالإنفاق، مع Pro."
+          }
+        }
+      }
     },
     "Set a budget" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تحديد ميزانية"
+          }
+        }
+      }
     },
     "Set a budget with Pro" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تحديد ميزانية مع Pro"
+          }
+        }
+      }
     },
     "Set a passcode in iPhone Settings to lock the app." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عيّن رمز دخول في إعدادات iPhone لقفل التطبيق."
+          }
+        }
+      }
     },
     "Set up plan" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إعداد خطة"
+          }
+        }
+      }
     },
     "Settings" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الإعدادات"
+          }
+        }
+      }
     },
     "Share of the budget" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "النسبة من الميزانية"
+          }
+        }
+      }
     },
     "Share of the limit" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "النسبة من الحد"
+          }
+        }
+      }
     },
     "Shoe" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذاء"
+          }
+        }
+      }
     },
     "Shopping" : {
-      "comment" : "A default category: clothes and other buys."
+      "comment" : "A default category: clothes and other buys.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "التسوق"
+          }
+        }
+      }
     },
     "Shopping bag" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حقيبة تسوق"
+          }
+        }
+      }
     },
     "Shopping cart" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عربة تسوق"
+          }
+        }
+      }
     },
     "Shows another month" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يعرض شهرًا آخر"
+          }
+        }
+      }
     },
     "Sign in" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تسجيل الدخول"
+          }
+        }
+      }
     },
     "Sign in to iCloud in Settings to sync your %@ data across devices." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سجّل الدخول إلى iCloud في الإعدادات لمزامنة بيانات %@ بين أجهزتك."
+          }
+        }
+      }
     },
     "Silver" : {
-      "comment" : "Card colour"
+      "comment" : "Card colour",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "فضي"
+          }
+        }
+      }
     },
     "Skip" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تخطٍ"
+          }
+        }
+      }
     },
     "Sofa" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أريكة"
+          }
+        }
+      }
     },
     "Something went wrong and your data wasn't deleted. Please try again, or contact us from the General section if the problem continues." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حدث خطأ ولم تُحذف بياناتك. يُرجى المحاولة مرة أخرى، أو تواصل معنا من قسم «عام» إذا استمرت المشكلة."
+          }
+        }
+      }
     },
     "Source" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المصدر"
+          }
+        }
+      }
     },
     "Sparkles" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بريق"
+          }
+        }
+      }
     },
     "Spending by category" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الإنفاق حسب الفئة"
+          }
+        }
+      }
     },
     "Spending limit (optional)" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حد الإنفاق (اختياري)"
+          }
+        }
+      }
     },
     "Spending pace" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "وتيرة الإنفاق"
+          }
+        }
+      }
     },
     "Spending snapshot" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لمحة عن إنفاقك"
+          }
+        }
+      }
     },
     "Spending trends" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اتجاهات الإنفاق"
+          }
+        }
+      }
     },
     "Spent" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المُنفَق"
+          }
+        }
+      }
     },
     "Spent %@" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المُنفَق %@"
+          }
+        }
+      }
     },
     "Spent This Month" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المُنفَق هذا الشهر"
+          }
+        }
+      }
     },
     "Spent so far" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المُنفَق حتى الآن"
+          }
+        }
+      }
     },
     "Spent: %@" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المُنفَق: %@"
+          }
+        }
+      }
     },
     "Spreadsheet" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جدول بيانات"
+          }
+        }
+      }
     },
     "Start tracking" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ابدأ التتبع"
+          }
+        }
+      }
     },
     "Start your free trial" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بدء التجربة المجانية"
+          }
+        }
+      }
     },
     "Starts %@" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يبدأ في %@"
+          }
+        }
+      }
     },
     "Statement" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كشف الحساب"
+          }
+        }
+      }
     },
     "Statement %@ – %@" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الكشف %1$@ – %2$@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -1802,16 +5940,43 @@
       }
     },
     "Statement closes tomorrow: %@ this cycle." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُغلق الكشف غدًا: %@ في هذه الدورة."
+          }
+        }
+      }
     },
     "Statement day" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يوم الكشف"
+          }
+        }
+      }
     },
     "Statement day %lld" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يوم الكشف %lld"
+          }
+        }
+      }
     },
     "Statement on day %lld, due on day %lld." : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الكشف في يوم %1$lld، والاستحقاق في يوم %2$lld."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -1821,34 +5986,104 @@
       }
     },
     "Statement payment" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "دفعة الكشف"
+          }
+        }
+      }
     },
     "Stethoscope" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سماعة طبيب"
+          }
+        }
+      }
     },
     "Stone" : {
-      "comment" : "Category colour tone"
+      "comment" : "Category colour tone",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حجري"
+          }
+        }
+      }
     },
     "Stroller" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عربة أطفال"
+          }
+        }
+      }
     },
     "Subscribe anytime" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اشترك في أي وقت"
+          }
+        }
+      }
     },
     "Subscribe to %@" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الاشتراك في %@"
+          }
+        }
+      }
     },
     "Subscription" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اشتراك"
+          }
+        }
+      }
     },
     "Subscription restored successfully." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تمت استعادة الاشتراك بنجاح."
+          }
+        }
+      }
     },
     "Subscriptions" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الاشتراكات"
+          }
+        }
+      }
     },
     "Subscriptions cost %@ a month, %@ a year" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تكلفة الاشتراكات %1$@ شهريًا، و%2$@ سنويًا"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -1858,88 +6093,283 @@
       }
     },
     "Subtle & gentle" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "خفيف ولطيف"
+          }
+        }
+      }
     },
     "Suitcase" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حقيبة سفر"
+          }
+        }
+      }
     },
     "Swipe down from the top-right corner of the screen." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اسحب إلى الأسفل من زاوية الشاشة العلوية التي تظهر فيها البطارية."
+          }
+        }
+      }
     },
     "Swipe to **Shortcut** and tap **Choose a Shortcut**." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اسحب إلى **اختصار** واضغط على **اختيار اختصار**."
+          }
+        }
+      }
     },
     "Symbol and colour" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الرمز واللون"
+          }
+        }
+      }
     },
     "System" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "النظام"
+          }
+        }
+      }
     },
     "T-shirt" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "قميص"
+          }
+        }
+      }
     },
     "TV" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تلفاز"
+          }
+        }
+      }
     },
     "Tag" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "علامة"
+          }
+        }
+      }
     },
     "Tap **%@**, then **Left This Month**." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اضغط على **%@**، ثم **المتبقي هذا الشهر**."
+          }
+        }
+      }
     },
     "Tap **+** in the top-left corner, then **Add a Control**." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اضغط على **+** أعلى الشاشة، ثم **إضافة عنصر تحكم**."
+          }
+        }
+      }
     },
     "Tap **Back Tap**, then **Double Tap**." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اضغط على **الضغط من الخلف**، ثم **الضغط مرتين**."
+          }
+        }
+      }
     },
     "Tap **Done**, or **‹** on iOS 26, to save it." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اضغط على **تم**، أو **›** في iOS 26، لحفظه."
+          }
+        }
+      }
     },
     "Tap **Edit**, then **Add Widget**. On iOS 17, tap **+**." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اضغط على **تعديل**، ثم **إضافة أداة**. في iOS 17، اضغط على **+**."
+          }
+        }
+      }
     },
     "Tap **Lock Screen**, then **Add Widgets**." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اضغط على **شاشة القفل**، ثم **إضافة أدوات**."
+          }
+        }
+      }
     },
     "Tap **New Shortcut** below." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اضغط على **اختصار جديد** أدناه."
+          }
+        }
+      }
     },
     "Target" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الهدف"
+          }
+        }
+      }
     },
     "Teddy bear" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "دبدوب"
+          }
+        }
+      }
     },
     "Telephone" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هاتف"
+          }
+        }
+      }
     },
     "Terms of Service" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "شروط الخدمة"
+          }
+        }
+      }
     },
     "Terms of Use" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "شروط الاستخدام"
+          }
+        }
+      }
     },
     "The %@ recorded for it will be removed." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ستُزال الدفعة المسجلة له وقدرها %@."
+          }
+        }
+      }
     },
     "The expense wasn't deleted. Make sure your iPhone has free storage, then try again." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لم يُحذف المصروف. تأكد من وجود مساحة تخزين فارغة على iPhone، ثم حاول مرة أخرى."
+          }
+        }
+      }
     },
     "The expense wasn’t saved. Make sure your iPhone has free storage, then try again." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لم يُحفظ المصروف. تأكد من وجود مساحة تخزين فارغة على iPhone، ثم حاول مرة أخرى."
+          }
+        }
+      }
     },
     "The money recorded in it goes too. Your spending doesn't change." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ستُحذف المبالغ المسجلة فيه أيضًا، ولن يتغير إنفاقك."
+          }
+        }
+      }
     },
     "This can't be undone." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يمكن التراجع عن هذا الإجراء."
+          }
+        }
+      }
     },
     "This cycle so far" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الدورة الحالية حتى الآن"
+          }
+        }
+      }
     },
     "This cycle so far: %@. It closes on %@ and is due on %@." : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الدورة الحالية حتى الآن: %1$@. تُغلق في %2$@ وتُستحق في %3$@."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -1949,205 +6379,677 @@
       }
     },
     "This goal holds %@." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يحتوي هذا الهدف على %@."
+          }
+        }
+      }
     },
     "This month" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هذا الشهر"
+          }
+        }
+      }
     },
     "This permanently removes your expenses, income, categories, budgets, cards, bills and savings goals from this device — and from your other devices once iCloud finishes syncing. Your currency, appearance, and reminder preferences are kept. This can't be undone." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سيؤدي هذا إلى إزالة مصروفاتك ودخلك وفئاتك وميزانياتك وبطاقاتك وفواتيرك وأهداف ادخارك نهائيًا من هذا الجهاز، ومن أجهزتك الأخرى بعد اكتمال مزامنة iCloud. ستبقى تفضيلات العملة والمظهر والتذكيرات. لا يمكن التراجع عن هذا الإجراء."
+          }
+        }
+      }
     },
     "This week" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هذا الأسبوع"
+          }
+        }
+      }
     },
     "This year" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هذا العام"
+          }
+        }
+      }
     },
     "Ticket" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تذكرة"
+          }
+        }
+      }
     },
     "Tiny habit, big clarity" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عادة صغيرة، ووضوح كبير"
+          }
+        }
+      }
     },
     "To" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إلى"
+          }
+        }
+      }
     },
     "Today" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اليوم"
+          }
+        }
+      }
     },
     "Tomorrow" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "غدًا"
+          }
+        }
+      }
     },
     "Tools" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أدوات"
+          }
+        }
+      }
     },
     "Total %@" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الإجمالي %@"
+          }
+        }
+      }
     },
     "Total paid on this statement so far" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إجمالي المدفوع لهذا الكشف حتى الآن"
+          }
+        }
+      }
     },
     "Touch and hold an empty spot on the Home Screen." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المس مطولًا مكانًا فارغًا في الشاشة الرئيسية."
+          }
+        }
+      }
     },
     "Touch and hold the Lock Screen, then tap **Customize**." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المس شاشة القفل مطولًا، ثم اضغط على **تخصيص**."
+          }
+        }
+      }
     },
     "Train" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "قطار"
+          }
+        }
+      }
     },
     "Transport" : {
-      "comment" : "A default category: fuel, taxis, fares."
+      "comment" : "A default category: fuel, taxis, fares.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المواصلات"
+          }
+        }
+      }
     },
     "Trends" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الاتجاهات"
+          }
+        }
+      }
     },
     "Try Again" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إعادة المحاولة"
+          }
+        }
+      }
     },
     "Try free for %@" : {
-      "comment" : "The paywall's title during a free trial, such as Try free for 14 days"
+      "comment" : "The paywall's title during a free trial, such as Try free for 14 days",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جرّبه مجانًا لمدة %@"
+          }
+        }
+      }
     },
     "Unavailable for now" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "غير متاح حاليًا"
+          }
+        }
+      }
     },
     "Uncategorized" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بلا فئة"
+          }
+        }
+      }
     },
     "Under **%@**, tap **Log Expense**." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ضمن **%@**، اضغط على **تسجيل مصروف**."
+          }
+        }
+      }
     },
     "Under **Shortcuts**, tap **Log Expense**." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ضمن **الاختصارات**، اضغط على **تسجيل مصروف**."
+          }
+        }
+      }
     },
     "Unknown purchase result." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "نتيجة شراء غير معروفة."
+          }
+        }
+      }
     },
     "Unlimited savings goals" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أهداف ادخار غير محدودة"
+          }
+        }
+      }
     },
     "Unlock" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "فتح القفل"
+          }
+        }
+      }
     },
     "Unlock to see your spending." : {
-      "comment" : "Shown with Touch ID and the passcode when unlocking the app."
+      "comment" : "Shown with Touch ID and the passcode when unlocking the app.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "افتح القفل لرؤية إنفاقك."
+          }
+        }
+      }
     },
     "Upgrade" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ترقية"
+          }
+        }
+      }
     },
     "Use for new expenses" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "استخدامها للمصروفات الجديدة"
+          }
+        }
+      }
     },
     "Utilities" : {
-      "comment" : "A default category: electricity, gas, water, internet."
+      "comment" : "A default category: electricity, gas, water, internet.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المرافق"
+          }
+        }
+      }
     },
     "Water drop" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "قطرة ماء"
+          }
+        }
+      }
     },
     "We couldn’t open your data" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر فتح بياناتك"
+          }
+        }
+      }
     },
     "Weekly" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أسبوعيًا"
+          }
+        }
+      }
     },
     "What Pro adds" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ما يضيفه Pro"
+          }
+        }
+      }
     },
     "What did you spend?" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ماذا أنفقت؟"
+          }
+        }
+      }
     },
     "What do you want to spend each month?" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كم تريد أن تنفق كل شهر؟"
+          }
+        }
+      }
     },
     "What you owed before your statements in the app. Part-paid statements are added for you." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ما كان مستحقًا عليك قبل كشوفك في التطبيق. تُضاف الكشوف المدفوعة جزئيًا لك."
+          }
+        }
+      }
     },
     "When each card will be paid off, and what it costs in interest." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "متى تُسدَّد كل بطاقة بالكامل، وكم تكلّف من الفائدة."
+          }
+        }
+      }
     },
     "When is ${card} due?" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "متى يُستحق ${card}؟"
+          }
+        }
+      }
     },
     "Which card?" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أي بطاقة؟"
+          }
+        }
+      }
     },
     "Which category?" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أي فئة؟"
+          }
+        }
+      }
     },
     "Which currency do you use?" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ما العملة التي تستخدمها؟"
+          }
+        }
+      }
     },
     "Wi-Fi" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wi-Fi"
+          }
+        }
+      }
     },
     "Widgets" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الأدوات"
+          }
+        }
+      }
     },
     "Widgets & Shortcuts" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الأدوات والاختصارات"
+          }
+        }
+      }
     },
     "Widgets and Siri still show amounts." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تظل الأدوات وSiri تعرض المبالغ."
+          }
+        }
+      }
     },
     "Wine glass" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كأس"
+          }
+        }
+      }
     },
     "Withdraw" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سحب"
+          }
+        }
+      }
     },
     "Withdrawn" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مسحوب"
+          }
+        }
+      }
     },
     "Works right away." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يعمل فورًا."
+          }
+        }
+      }
     },
     "Yearly" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سنويًا"
+          }
+        }
+      }
     },
     "Yearly interest rate. Leave it at 0 if the card charges none." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "نسبة الفائدة السنوية. اتركها صفرًا إن كانت البطاقة بلا فائدة."
+          }
+        }
+      }
     },
     "Yearly rate" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الفائدة السنوية"
+          }
+        }
+      }
     },
     "Yesterday" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أمس"
+          }
+        }
+      }
     },
     "You haven’t added a card to %@ yet." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لم تُضف بطاقة إلى %@ بعد."
+          }
+        }
+      }
     },
     "You stayed within budget." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بقيت ضمن الميزانية."
+          }
+        }
+      }
     },
     "You went over budget." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تجاوزت الميزانية."
+          }
+        }
+      }
     },
     "You're on track." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أنت ضمن الميزانية."
+          }
+        }
+      }
     },
     "You're spending a little fast." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إنفاقك أسرع قليلًا من اللازم."
+          }
+        }
+      }
     },
     "You've gone over this month." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تجاوزت ميزانية هذا الشهر."
+          }
+        }
+      }
     },
     "You've kept %@ of your income." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "احتفظت بـ %@ من دخلك."
+          }
+        }
+      }
     },
     "You've put %@ into your goals." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "وضعت %@ في أهدافك."
+          }
+        }
+      }
     },
     "You've spent %@ more than came in." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أنفقت %@ أكثر من دخلك."
+          }
+        }
+      }
     },
     "You've spent exactly what came in." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أنفقت مبلغ دخلك بالضبط."
+          }
+        }
+      }
     },
     "You've taken %@ out of your goals." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سحبت %@ من أهدافك."
+          }
+        }
+      }
     },
     "Your %@ %@ statement due on %@ is paid." : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كشف %2$@ البالغ %1$@ المستحق في %3$@ مدفوع."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -2158,6 +7060,12 @@
     },
     "Your %@ statement of %@ is due on %@, %@." : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كشف %1$@ البالغ %2$@ مستحق في %3$@، %4$@."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -2168,6 +7076,12 @@
     },
     "Your %@ statement was due on %@. %@ is still to pay." : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كان كشف %1$@ مستحقًا في %2$@. لا يزال %3$@ بانتظار الدفع."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -2177,25 +7091,73 @@
       }
     },
     "Your change wasn't saved. Make sure your iPhone has free storage, then try again." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لم يُحفظ التغيير. تأكد من وجود مساحة تخزين فارغة على iPhone، ثم حاول مرة أخرى."
+          }
+        }
+      }
     },
     "Your changes weren't saved. Make sure your iPhone has free storage, then try again." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لم تُحفظ تغييراتك. تأكد من وجود مساحة تخزين فارغة على iPhone، ثم حاول مرة أخرى."
+          }
+        }
+      }
     },
     "Your expenses, income, categories, budgets, cards, bills and savings goals have been removed. If iCloud sync is on, your other devices will update the next time they sync." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أُزيلت مصروفاتك ودخلك وفئاتك وميزانياتك وبطاقاتك وفواتيرك وأهداف ادخارك. إذا كانت مزامنة iCloud مفعّلة، فستُحدَّث أجهزتك الأخرى في المزامنة التالية."
+          }
+        }
+      }
     },
     "Your plan is ready" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "خطتك جاهزة"
+          }
+        }
+      }
     },
     "Your subscription was restored successfully." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تمت استعادة اشتراكك بنجاح."
+          }
+        }
+      }
     },
     "Your whole budget is assigned." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "خُصصت ميزانيتك بالكامل."
+          }
+        }
+      }
     },
     "You’re %@ over your %@ budget." : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تجاوزت ميزانيتك البالغة %2$@ بمبلغ %1$@."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -2205,13 +7167,115 @@
       }
     },
     "You’ve spent %@ this month." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أنفقت %@ هذا الشهر."
+          }
+        }
+      }
     },
     "^[%lld expense](inflect: true)" : {
-
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld مصروفات"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld مصروفًا"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "مصروف واحد"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld مصروف"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "مصروفان"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld مصروف"
+                }
+              }
+            }
+          }
+        }
+      }
     },
     "^[%lld payment](inflect: true) · %@ interest" : {
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%#@payments@، فائدة %2$@"
+          },
+          "substitutions" : {
+            "payments" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg دفعات"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg دفعة"
+                    }
+                  },
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "دفعة واحدة"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg دفعة"
+                    }
+                  },
+                  "two" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "دفعتان"
+                    }
+                  },
+                  "zero" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg دفعة"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -2221,12 +7285,61 @@
       }
     },
     "^[%lld payment](inflect: true) · no interest" : {
-
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld دفعات، بلا فائدة"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld دفعة، بلا فائدة"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "دفعة واحدة، بلا فائدة"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld دفعة، بلا فائدة"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "دفعتان، بلا فائدة"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld دفعة، بلا فائدة"
+                }
+              }
+            }
+          }
+        }
+      }
     },
     "category.other" : {
       "comment" : "A default category: anything that fits no other category.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أخرى"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -2236,30 +7349,121 @@
       }
     },
     "iCloud Sync" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مزامنة iCloud"
+          }
+        }
+      }
     },
     "iPhone 15 Pro and later." : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iPhone 15 Pro والأحدث."
+          }
+        }
+      }
     },
     "in %lld days" : {
-
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "بعد %lld أيام"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "بعد %lld يومًا"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "بعد يوم واحد"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "بعد %lld يوم"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "بعد يومين"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "بعد %lld يوم"
+                }
+              }
+            }
+          }
+        }
+      }
     },
     "left of %@" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "متبقٍ من %@"
+          }
+        }
+      }
     },
     "of %@" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "من %@"
+          }
+        }
+      }
     },
     "over your %@ budget" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "فوق ميزانيتك البالغة %@"
+          }
+        }
+      }
     },
     "saved of %@" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مدّخر من %@"
+          }
+        }
+      }
     },
     "shown.separator" : {
       "comment" : "Joins short facts on screen, such as Groceries · Cash or Monthly · Next 5 Dec. In Arabic, · looks like the zero ٠, so use another mark.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "، "
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -2269,24 +7473,65 @@
       }
     },
     "spent" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مُنفَق"
+          }
+        }
+      }
     },
     "spent in %@" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مُنفَق في %@"
+          }
+        }
+      }
     },
     "spent of %@" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مُنفَق من %@"
+          }
+        }
+      }
     },
     "spent this month" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مُنفَق هذا الشهر"
+          }
+        }
+      }
     },
     "spent · no budget" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مُنفَق، بلا ميزانية"
+          }
+        }
+      }
     },
     "spoken.separator" : {
       "comment" : "Joins the parts of a VoiceOver label, such as: Groceries, Rs1,500, Today. Arabic uses its own comma.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "، "
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -2299,6 +7544,12 @@
       "comment" : "Tab bar label, a quarter of the width: keep it short. The screen keeps its full title.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الفواتير والبطاقات"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -2311,6 +7562,12 @@
       "comment" : "Tab bar label, a quarter of the width: keep it short. The screen keeps its full title.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "السجل"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -2323,6 +7580,12 @@
       "comment" : "Tab bar label, a quarter of the width: keep it short. The screen keeps its full title.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الرئيسية"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -2335,6 +7598,12 @@
       "comment" : "Tab bar label, a quarter of the width: keep it short. The screen keeps its full title.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "التحليلات"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -2344,13 +7613,28 @@
       }
     },
     "today" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اليوم"
+          }
+        }
+      }
     },
     "tomorrow" : {
-
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "غدًا"
+          }
+        }
+      }
     },
     "•••• %@" : {
-      "comment" : "Siri and Shortcuts: a card's last 4 digits, under its name."
+      "comment" : "Siri and Shortcuts: a card's last 4 digits, under its name.",
+      "shouldTranslate" : false
     }
   },
   "version" : "1.0"

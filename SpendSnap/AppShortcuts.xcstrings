@@ -2,8 +2,19 @@
   "sourceLanguage" : "en",
   "strings" : {
     "How much budget is left in ${applicationName}" : {
+      "comment" : "Siri phrases for asking how much budget is left. Every phrase must contain ${applicationName}, or iOS ignores it; a language may have more or fewer phrases than English.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "كم تبقى من ميزانيتي في ${applicationName}",
+              "كم بقي من الميزانية في ${applicationName}",
+              "ميزانيتي المتبقية في ${applicationName}"
+            ]
+          }
+        },
         "en" : {
           "stringSet" : {
             "state" : "new",
@@ -14,12 +25,22 @@
             ]
           }
         }
-      },
-      "comment" : "Siri phrases for asking how much budget is left. Every phrase must contain ${applicationName}, or iOS ignores it; a language may have more or fewer phrases than English."
+      }
     },
     "How much have I spent this month in ${applicationName}" : {
+      "comment" : "Siri phrases for asking what was spent this month. Every phrase must contain ${applicationName}, or iOS ignores it; a language may have more or fewer phrases than English.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "كم أنفقت هذا الشهر في ${applicationName}",
+              "كم صرفت هذا الشهر في ${applicationName}",
+              "كم أنفقت في ${applicationName}"
+            ]
+          }
+        },
         "en" : {
           "stringSet" : {
             "state" : "new",
@@ -30,12 +51,22 @@
             ]
           }
         }
-      },
-      "comment" : "Siri phrases for asking what was spent this month. Every phrase must contain ${applicationName}, or iOS ignores it; a language may have more or fewer phrases than English."
+      }
     },
     "Log an expense in ${applicationName}" : {
+      "comment" : "Siri phrases for logging an expense. Every phrase must contain ${applicationName}, or iOS ignores it; a language may have more or fewer phrases than English.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "سجّل مصروف في ${applicationName}",
+              "سجّل مصروفًا في ${applicationName}",
+              "أضف مصروف في ${applicationName}"
+            ]
+          }
+        },
         "en" : {
           "stringSet" : {
             "state" : "new",
@@ -46,12 +77,22 @@
             ]
           }
         }
-      },
-      "comment" : "Siri phrases for logging an expense. Every phrase must contain ${applicationName}, or iOS ignores it; a language may have more or fewer phrases than English."
+      }
     },
     "When is my ${card} due in ${applicationName}" : {
+      "comment" : "Siri phrases for asking when a card is due; ${card} is the card's own name. Every phrase must contain ${applicationName}, or iOS ignores it; a language may have more or fewer phrases than English.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "ar" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "متى يُستحق ${card} في ${applicationName}",
+              "متى موعد سداد ${card} في ${applicationName}",
+              "متى تُستحق بطاقتي في ${applicationName}"
+            ]
+          }
+        },
         "en" : {
           "stringSet" : {
             "state" : "new",
@@ -63,8 +104,7 @@
             ]
           }
         }
-      },
-      "comment" : "Siri phrases for asking when a card is due; ${card} is the card's own name. Every phrase must contain ${applicationName}, or iOS ignores it; a language may have more or fewer phrases than English."
+      }
     }
   },
   "version" : "1.0"

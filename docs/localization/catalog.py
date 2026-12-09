@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""Fill and check a language in the String Catalogs (11.4b, D50).
+
+  python3 docs/localization/catalog.py export ar OUT.json   keys still without Arabic, with context
+  python3 docs/localization/catalog.py merge ar FILE.json   write translations (state Needs Review)
+  python3 docs/localization/catalog.py check ar             the checks every draft must pass
+
+A merge file maps each English key to one of:
+  "text"                                    a plain translation
+  ["phrase 1", "phrase 2"]                  Siri phrases (AppShortcuts)
+  {"forms": {"zero": …, "one": …, "two": …, "few": …, "many": …, "other": …}}
+                                            plural forms, when the count is the string's only argument
+  {"format": "… %#@n@ …", "subs": {"n": {"arg": 2, "spec": "lld", "forms": {…}}}}
+                                            plural forms for one argument among several; forms use %arg
+and "__dont_translate__" to a list of keys. Catalogs are written as Xcode writes them.
+"""
+import json, os, re, subprocess, sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+CATALOGS = ["SpendSnap/Localizable.xcstrings", "SpendWiseWidgets/Localizable.xcstrings",
+            "SpendSnap/AppShortcuts.xcstrings", "SpendSnap/InfoPlist.xcstrings"]
+FORMS = ["zero", "one", "two", "few", "many", "other"]
+SPEC = re.compile(r"%(?:(\d+)\$)?(#@\w+@|lld|ld|d|@|f|\.\d+f|%)")
+LATIN_OK = {"SpendWise", "Pro", "iCloud", "Siri", "iPhone", "PDF", "CSV", "Face", "ID", "Touch", "App", "Store",
+            "lld", "arg", "applicationName", "card", "text", "Rs", "Wi", "Fi", "TV", "PKR", "iOS", "HBL", "Netflix"}
+# Flags looked at and kept, with why: (language, key) → reason.
+ACCEPTED = {("ar", "Get Pro"): "1.33 × on a full-width button in Insights; Apple keeps Pro Latin"}
+
+def load(path):
+    return json.load(open(os.path.join(ROOT, path), encoding="utf-8"))
+
+def save(path, data):
+    s = json.dumps(data, indent=2, ensure_ascii=False, separators=(",", " : "), sort_keys=True)
+    s = re.sub(r"^( *)(.*)\{\}", lambda m: f"{m.group(1)}{m.group(2)}{{\n\n{m.group(1)}}}", s, flags=re.M)
+    open(os.path.join(ROOT, path), "w", encoding="utf-8").write(s)
+
+def english(key, entry):
+    en = entry.get("localizations", {}).get("en", {})
+    if "stringUnit" in en:
+        return en["stringUnit"]["value"]
+    if "stringSet" in en:
+        return en["stringSet"]["values"]
+    if "variations" in en:
+        return {k: v["stringUnit"]["value"] for k, v in en["variations"]["plural"].items()}
+    return key
+
+def specs(text):
+    """Argument types in order of argument number: '%2$lld' and '%lld' both count."""
+    out, n = {}, 0
+    for pos, spec in SPEC.findall(text):
+        if spec == "%":
+            continue
+        n += 1
+        out[int(pos) if pos else n] = "lld" if spec in ("lld", "ld", "d") or spec.startswith("#@") else spec
+    return [out[k] for k in sorted(out)]
+
+def unit(value):
+    return {"stringUnit": {"state": "needs_review", "value": value}}
+
+def localization(value):
+    if isinstance(value, str):
+        return unit(value)
+    if isinstance(value, list):
+        return {"stringSet": {"state": "needs_review", "values": value}}
+    if "forms" in value:
+        return {"variations": {"plural": {f: unit(v) for f, v in value["forms"].items()}}}
+    loc = unit(value["format"])
+    loc["substitutions"] = {name: {"argNum": s["arg"], "formatSpecifier": s["spec"],
+                                   "variations": {"plural": {f: unit(v) for f, v in s["forms"].items()}}}
+                            for name, s in value["subs"].items()}
+    return loc
+
+def usage(key):
+    """Swift files that hold the key's longest literal piece."""
+    piece = max(re.split(r"%(?:\d+\$)?(?:lld|ld|d|@|f)|\$\{\w+\}|\^\[|\]\(inflect: true\)", key), key=len).strip()
+    if len(piece) < 3:
+        return []
+    r = subprocess.run(["grep", "-rlF", "--include=*.swift", piece, "SpendSnap", "SpendWiseWidgets"],
+                       cwd=ROOT, capture_output=True, text=True)
+    return sorted(r.stdout.split())[:4]
+
+def export(lang, out):
+    rows = []
+    for path in CATALOGS:
+        for key, e in load(path)["strings"].items():
+            if e.get("shouldTranslate") is False or lang in e.get("localizations", {}):
+                continue
+            en = english(key, e)
+            rows.append({"catalog": path.split("/")[0] + "/" + os.path.basename(path), "key": key,
+                         **({"en": en} if en != key else {}), **({"comment": e["comment"]} if e.get("comment") else {}),
+                         "args": specs(key if isinstance(en, (list, dict)) else en), "used": usage(key)})
+    json.dump(rows, open(out, "w"), ensure_ascii=False, indent=1)
+    print(f"{len(rows)} keys without {lang}")
+
+def merge(lang, path):
+    data = json.load(open(path, encoding="utf-8"))
+    dont = set(data.pop("__dont_translate__", []))
+    seen = set()
+    for cat in CATALOGS:
+        c = load(cat)
+        changed = False
+        for key, e in c["strings"].items():
+            if key in dont:
+                e["shouldTranslate"] = False
+                seen.add(key); changed = True
+            elif key in data:
+                e.setdefault("localizations", {})[lang] = localization(data[key])
+                seen.add(key); changed = True
+        if changed:
+            save(cat, c)
+    missing = (set(data) | dont) - seen
+    print(f"merged {len(seen)}" + (f"; not in any catalog: {sorted(missing)}" if missing else ""))
+
+def texts(loc):
+    if "stringUnit" in loc:
+        yield loc["stringUnit"]["value"]
+        for s in loc.get("substitutions", {}).values():
+            yield from (v["stringUnit"]["value"] for v in s["variations"]["plural"].values())
+    elif "stringSet" in loc:
+        yield from loc["stringSet"]["values"]
+    else:
+        yield from (v["stringUnit"]["value"] for v in loc["variations"]["plural"].values())
+
+def check(lang):
+    problems, short, total, done = [], [], 0, 0
+    for cat in CATALOGS:
+        for key, e in load(cat)["strings"].items():
+            total += 1
+            if e.get("shouldTranslate") is False:
+                done += 1; continue
+            loc = e.get("localizations", {}).get(lang)
+            if not loc:
+                problems.append((cat, key, "no translation")); continue
+            done += 1
+            en = english(key, e)
+            if isinstance(en, list):
+                for p in loc["stringSet"]["values"]:
+                    if "${applicationName}" not in p:
+                        problems.append((cat, key, f"phrase without ${{applicationName}}: {p}"))
+                continue
+            src = key if isinstance(en, dict) else en
+            want = specs(src)
+            if "stringUnit" in loc:
+                got = specs(loc["stringUnit"]["value"])
+                subs = loc.get("substitutions", {})
+                for name, s in subs.items():
+                    if set(s["variations"]["plural"]) != set(FORMS):
+                        problems.append((cat, key, f"substitution {name} lacks forms {sorted(set(FORMS) - set(s['variations']['plural']))}"))
+                if want != got:
+                    problems.append((cat, key, f"arguments {want} became {got}"))
+                if "lld" in want and not subs and re.search(r"%(\d+\$)?lld", src) and counts_noun(src):
+                    problems.append((cat, key, "a count with no plural forms"))
+            else:
+                forms = loc["variations"]["plural"]
+                if set(forms) != set(FORMS):
+                    problems.append((cat, key, f"plural lacks forms {sorted(set(FORMS) - set(forms))}"))
+                for f, v in forms.items():
+                    got = specs(v["stringUnit"]["value"])
+                    if got and got != want:
+                        problems.append((cat, key, f"{f}: arguments {want} became {got}"))
+            for t in texts(loc):
+                bare = re.sub(r"%#@\w+@|%(\d+\$)?(lld|ld|d|@|f)|%arg|\$\{\w+\}|\*\*|https?://\S+", "", t)
+                latin = [w for w in re.findall(r"[A-Za-z]+", bare) if w not in LATIN_OK]
+                if latin:
+                    problems.append((cat, key, f"Latin words {latin}: {t}"))
+                if "·" in t:
+                    problems.append((cat, key, f"' · ' left: {t}"))
+                if ("→" in t) or ("‹" in t and "›" not in t):
+                    problems.append((cat, key, f"arrow not mirrored: {t}"))
+            if isinstance(en, str) and len(en) <= 14 and "stringUnit" in loc and not loc.get("substitutions"):
+                short.append((cat, key, en, loc["stringUnit"]["value"]))
+    for (cat, key, en, a), ratio in zip(short, widths([(en, a) for _, _, en, a in short])):
+        if ratio > 1.3 and (lang, key) not in ACCEPTED:
+            problems.append((cat, key, f"{ratio:.2f} × as wide: {en!r} → {a!r}"))
+    for cat, key, msg in problems:
+        print(f"{cat.split('/')[0]:<16} {key!r}: {msg}")
+    print(f"\n{done} of {total} keys translated or not to translate; {len(problems)} flagged")
+
+MEASURE = """
+import AppKit
+let font = NSFont.systemFont(ofSize: 17)
+func w(_ s: String) -> CGFloat { (s as NSString).size(withAttributes: [.font: font]).width }
+while let e = readLine(), let a = readLine() { print(w(a) / max(w(e), 1)) }
+"""
+
+def widths(pairs):
+    """Rendered width of each translation over its English, in the system font at 17 points."""
+    fill = lambda t: re.sub(r"%(\d+\$)?@", "Rs1,500", re.sub(r"%(\d+\$)?lld", "12", t))
+    text = "".join(f"{fill(e)}\n{fill(a)}\n" for e, a in pairs)
+    script = os.path.join(ROOT, ".derivedData", "measure.swift")
+    os.makedirs(os.path.dirname(script), exist_ok=True)
+    open(script, "w").write(MEASURE)
+    r = subprocess.run(["xcrun", "swift", script], input=text, text=True, capture_output=True)
+    return [float(x) for x in r.stdout.split()]
+
+def counts_noun(src):
+    """True when a number counts something ('%lld days'), not when it is a day of the month or a page."""
+    return bool(re.search(r"%(\d+\$)?lld (days?|entries|expenses?|payments?)", src))
+
+if __name__ == "__main__":
+    cmd, lang = sys.argv[1], sys.argv[2]
+    {"export": lambda: export(lang, sys.argv[3]), "merge": lambda: merge(lang, sys.argv[3]),
+     "check": lambda: check(lang)}[cmd]()

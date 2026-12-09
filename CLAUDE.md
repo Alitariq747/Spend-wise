@@ -59,7 +59,7 @@ for p in SpendSnap/Localizable.xcstrings:SpendSnap SpendSnap/AppShortcuts.xcstri
 done'
 ```
 
-Building once in Xcode does the same. Info.plist keys are extracted only by an Xcode build, never by `xcodebuild`: `NSFaceIDUsageDescription` was written into `InfoPlist.xcstrings` by hand, and a new Info.plist string needs the same. If Xcode adds `CFBundleDisplayName` or `CFBundleName` there, an entry overrides the build setting, so mark them Don't translate and change them with the rename (11.6).
+Building once in Xcode does the same. Translations (D50) follow `docs/localization/<lang>-glossary.md` and go in through `python3 docs/localization/catalog.py merge <lang> FILE.json`, which writes the catalogs as Xcode does and saves each string as Needs Review; `catalog.py check <lang>` must pass (placeholders, plural forms, `${applicationName}`, no stray Latin or " · ", rendered width). `docs/localization/apple_terms.py` looks up how iOS itself translates a term, from the simulator runtime. Arabic is in every catalog since 11.4b: a new string needs its Arabic too, or the check fails. Info.plist keys are extracted only by an Xcode build, never by `xcodebuild`: `NSFaceIDUsageDescription` was written into `InfoPlist.xcstrings` by hand, and a new Info.plist string needs the same. If Xcode adds `CFBundleDisplayName` or `CFBundleName` there, an entry overrides the build setting, so mark them Don't translate and change them with the rename (11.6).
 
 ## Data layer
 

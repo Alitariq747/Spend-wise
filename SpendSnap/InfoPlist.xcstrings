@@ -4,6 +4,12 @@
     "NSFaceIDUsageDescription" : {
       "comment" : "The Face ID permission prompt, shown when the app lock is turned on in Settings → Security.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تفتح بصمة الوجه التطبيق عند تشغيل القفل في الإعدادات."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
