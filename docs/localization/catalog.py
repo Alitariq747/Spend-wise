@@ -36,7 +36,7 @@ ACCEPTED = {("ar", "Get Pro"): "1.33 × on a full-width button in Insights; Appl
 for _reason, _keys in {
     "only spoken (an icon button's title, a VoiceOver label or hint, a symbol's name) or laid out by iOS (Shortcuts)": [
         "Add Expense", "Add category", "Add goal", "Add income", "Budget Left", "Close", "Decimal point", "Edit card",
-        "Edit category", "Edit goal", "Entry type", "Grid", "Opens the bill", "Paw print", "Pie chart", "Pills",
+        "Edit category", "Edit goal", "Entry type", "Grid", "Map", "Opens the bill", "Paw print", "Pie chart", "Pills",
         "Rising chart", "Settings", "Stroller", "Tag", "Tools"],
     "has room: a full-width button or field, a Settings row, an alert, a menu, a title, a legend or a sentence": [
         "Add a note", "Add bill", "Add card", "Add expense", "Added", "Back Tap", "Bills & Cards", "Bills & alerts",
@@ -44,8 +44,9 @@ for _reason, _keys in {
         "Export Data", "Mark as Unpaid", "Mark as paid", "Mark as unpaid", "Net", "No budget set.", "Not set",
         "Paid in full", "Pause", "Pause bill", "Privacy Policy", "Restoring...", "Resume bill", "See all", "Sign in",
         "Skip", "Spent", "Spent %@", "Spent so far", "Target", "Terms of Use", "Try Again", "Unlock", "Weekly",
-        "iCloud Sync", "spent"],
-    "tight (a chip, pill, tile, widget caption or tab), seen on screen in 11.5c; the tabs measured in 11.5a": [
+        "figure.income", "iCloud Sync", "spent"],
+    "tight (a chip, pill, tile, widget caption or tab): seen fitting in 11.5c's screenshots, or (seeded category names, "
+    "the Lock Screen widget) no wider than a string seen fitting in the same place; the tabs measured in 11.5a": [
         "Add a date", "Bills", "Closes %@", "Due day", "Gift", "Health", "No budget set", "Other", "Paid", "Utilities",
         "category.other", "tab.home", "tab.insights"],
 }.items():

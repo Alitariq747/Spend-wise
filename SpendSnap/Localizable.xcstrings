@@ -266,7 +266,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ mehr verteilt als dein Budget"
+            "value" : "%@ mehr verteilt, als dein Budget hat"
           }
         }
       }
@@ -336,7 +336,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Von deiner Abrechnung %3$@ über %2$@ sind noch %1$@ offen, fällig am %4$@, %5$@."
+            "value" : "Von deiner Abrechnung für %3$@ über %2$@ sind noch %1$@ offen, fällig am %4$@, %5$@."
           }
         },
         "en" : {
@@ -460,7 +460,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Noch %1$@. Spare %2$@ pro Monat, um es bis %3$@ zu erreichen."
+            "value" : "Noch %1$@ offen. Spare %2$@ pro Monat, um dein Ziel bis %3$@ zu erreichen."
           }
         },
         "en" : {
@@ -612,7 +612,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@, über dem Budget"
+            "value" : "%@, Budget überschritten"
           }
         }
       }
@@ -628,7 +628,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@, einmal bezahlt. Nichts verlängert sich."
+            "value" : "%@, einmalige Zahlung. Keine automatische Verlängerung."
           }
         }
       }
@@ -1667,7 +1667,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Trag Miete, Abos oder Gehalt einmal ein, und sie werden erfasst, wenn sie fällig sind."
+            "value" : "Trag Miete, Abos oder Gehalt einmal ein – sie werden dann automatisch zum Termin erfasst."
           }
         }
       }
@@ -1955,7 +1955,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Für „Auf Rückseite tippen“ nötig. Nur einmal."
+            "value" : "Für „Auf Rückseite tippen“ nötig. Einmal reicht."
           }
         }
       }
@@ -2228,7 +2228,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Budget verbraucht"
+            "value" : "Budgetverbrauch"
           }
         }
       }
@@ -2244,7 +2244,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Budget verbraucht. Gleichmäßiges Tempo heute: %@"
+            "value" : "Budgetverbrauch. Gleichmäßiges Tempo heute: %@"
           }
         }
       }
@@ -2325,7 +2325,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nach Tag"
+            "value" : "Pro Tag"
           }
         }
       }
@@ -2341,7 +2341,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nach Woche"
+            "value" : "Pro Woche"
           }
         }
       }
@@ -2357,7 +2357,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nach Woche und Tag, dein Tempo und Einnahmen gegenüber Ausgaben."
+            "value" : "Pro Woche und Tag, dein Tempo und Einnahmen gegenüber Ausgaben."
           }
         }
       }
@@ -2517,7 +2517,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kartenzahlungen und Rechnungen erscheinen in der Übersicht, bevor sie fällig sind."
+            "value" : "Kartenabrechnungen und Rechnungen erscheinen in der Übersicht, bevor sie fällig sind."
           }
         }
       }
@@ -4369,7 +4369,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alle Beträge in der App werden darin angezeigt. Du kannst sie später in den Einstellungen ändern."
+            "value" : "Alle Beträge in der App werden in dieser Währung angezeigt. Du kannst sie später in den Einstellungen ändern."
           }
         }
       }
@@ -4723,7 +4723,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Für immer kostenlos: Erfassen, Verlauf, dein Monatsbudget, Karten mit Fälligkeiten und „Als bezahlt markieren“, wohin dein Geld geflossen ist, Widgets und iCloud-Synchronisierung."
+            "value" : "Für immer kostenlos: Erfassen, Verlauf, dein Monatsbudget, Karten mit Fälligkeiten und „Als bezahlt markieren“, Ausgaben nach Kategorie, Widgets und iCloud-Synchronisierung."
           }
         }
       }
@@ -4755,7 +4755,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Freiberuflich"
+            "value" : "Honorar"
           }
         }
       }
@@ -4803,7 +4803,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Voller Zugriff auf Pro. Nichts zu zahlen."
+            "value" : "Voller Zugriff auf Pro. Du zahlst nichts."
           }
         }
       }
@@ -5444,7 +5444,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Ausgaben bleiben, als bar bezahlt. Zahlungen und Tilgungsplan der Karte werden mitgelöscht."
+            "value" : "Die Ausgaben bleiben erhalten und gelten als bar bezahlt. Zahlungen und Tilgungsplan der Karte werden mitgelöscht."
           }
         }
       }
@@ -5492,7 +5492,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wisse, wo du stehst"
+            "value" : "Immer wissen, wo du stehst"
           }
         }
       }
@@ -5781,7 +5781,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Erfasse die heutigen Ausgaben in 20 Sekunden. So bleibt dein Budget ehrlich."
+            "value" : "Erfasse die heutigen Ausgaben in 20 Sekunden. So bleibt dein Budget realistisch."
           }
         }
       }
@@ -5857,7 +5857,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Erfasst, wenn sie fällig sind, mit Erinnerungen und Jahressummen."
+            "value" : "Automatisch erfasst, wenn sie fällig sind, mit Erinnerungen und Jahressummen."
           }
         }
       }
@@ -5963,7 +5963,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Am %@ wird 1 Eintrag erfasst."
+            "value" : "Für den %@ wird 1 Eintrag erfasst."
           }
         }
       }
@@ -6011,7 +6011,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Karte"
+            "value" : "Landkarte"
           }
         }
       }
@@ -6285,7 +6285,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Name, etwa Neues Auto oder Urlaub"
+            "value" : "Name, z. B. Neues Auto oder Urlaub"
           }
         }
       }
@@ -6365,7 +6365,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Verpasse keine Fälligkeit"
+            "value" : "Verpasse keinen Zahlungstermin"
           }
         }
       }
@@ -6622,7 +6622,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keine Kartenausgaben in dieser Abrechnung."
+            "value" : "Keine Kartenausgaben in diesem Zeitraum."
           }
         }
       }
@@ -6799,7 +6799,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Heute zahlst du nichts. Nach %1$@ werden %2$@ berechnet, mit automatischer Verlängerung bis zur Kündigung."
+            "value" : "Heute zahlst du nichts. %1$@ kostenlos, danach werden %2$@ berechnet, mit automatischer Verlängerung bis zur Kündigung."
           }
         },
         "en" : {
@@ -6837,7 +6837,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Auf %@ ist gerade nichts fällig."
+            "value" : "Für %@ ist gerade nichts fällig."
           }
         }
       }
@@ -7061,7 +7061,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Öffne **Einstellungen**, dann **Aktionstaste**."
+            "value" : "Öffne **Einstellungen** und tippe auf **Aktionstaste**."
           }
         }
       }
@@ -7238,7 +7238,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bereits offen. Der Rest von %@ aus teilweise bezahlten Abrechnungen wird automatisch hinzugerechnet."
+            "value" : "Bereits offen. Dazu kommen automatisch %@ aus teilweise bezahlten Abrechnungen."
           }
         }
       }
@@ -7358,7 +7358,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Getilgt bis %@"
+            "value" : "Getilgt im %@"
           }
         }
       }
@@ -7679,7 +7679,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bitte versuche es erneut. Wenn das weiter passiert, installiere die App neu oder kontaktiere den Support."
+            "value" : "Bitte versuche es erneut. Wenn das Problem weiterhin auftritt, installiere die App neu oder kontaktiere den Support."
           }
         }
       }
@@ -7695,7 +7695,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Präferenzen"
+            "value" : "Voreinstellungen"
           }
         }
       }
@@ -7999,7 +7999,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Face ID verlangen"
+            "value" : "Face ID anfordern"
           }
         }
       }
@@ -8015,7 +8015,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Code verlangen"
+            "value" : "Code anfordern"
           }
         }
       }
@@ -8031,7 +8031,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Touch ID verlangen"
+            "value" : "Touch ID anfordern"
           }
         }
       }
@@ -8372,7 +8372,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Spare auf so viele Dinge, wie du willst, jedes mit eigenem Ziel."
+            "value" : "Spare auf so viele Dinge, wie du willst, jedes mit eigenem Zielbetrag."
           }
         }
       }
@@ -8628,7 +8628,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sieh, wann ihre Abrechnung erstellt wird und wann sie fällig ist. Weitere Karten fügst du im Tab „Rechnungen“ hinzu."
+            "value" : "Sieh, wann die Abrechnung der Karte erstellt wird und wann sie fällig ist. Weitere Karten fügst du im Tab „Rechnungen“ hinzu."
           }
         }
       }
@@ -8644,7 +8644,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sieh, wann diese Karte getilgt ist und was sie an Zinsen kostet."
+            "value" : "Sieh dir an, wann diese Karte getilgt ist und was sie an Zinsen kostet."
           }
         }
       }
@@ -8660,7 +8660,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sieh, wohin das Geld geht und welche Kategorien nah an ihrem Limit sind."
+            "value" : "Sieh, wohin das Geld geht und welche Kategorien ihr Budget fast erreicht haben."
           }
         }
       }
@@ -8676,7 +8676,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sieh deinen Monat, ohne %@ zu öffnen. Tippe auf ein Widget, um eine Ausgabe hinzuzufügen."
+            "value" : "Behalte deinen Monat im Blick, ohne %@ zu öffnen. Tippe auf ein Widget, um eine Ausgabe hinzuzufügen."
           }
         }
       }
@@ -9014,7 +9014,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Funkeln"
+            "value" : "Glitzer"
           }
         }
       }
@@ -9561,7 +9561,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Streiche vom oberen rechten Bildschirmrand nach unten."
+            "value" : "Streiche von der oberen rechten Ecke des Bildschirms nach unten."
           }
         }
       }
@@ -9737,7 +9737,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tippe auf **Bearbeiten** und dann auf **Widget hinzufügen**. Unter iOS 17 tippe auf **+**."
+            "value" : "Tippe auf **Bearbeiten** und dann auf **Widget hinzufügen**. Tippe unter iOS 17 auf **+**."
           }
         }
       }
@@ -9865,7 +9865,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die dafür erfassten %@ werden entfernt."
+            "value" : "Die dafür erfasste Zahlung von %@ wird entfernt."
           }
         }
       }
@@ -9983,7 +9983,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "In diesem Ziel sind %@."
+            "value" : "Dieses Ziel enthält %@."
           }
         }
       }
@@ -10305,7 +10305,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Derzeit nicht verfügbar"
+            "value" : "Nicht verfügbar"
           }
         }
       }
@@ -10579,7 +10579,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Was du vor deinen Abrechnungen in der App schon offen hattest. Teilweise bezahlte Abrechnungen werden automatisch hinzugerechnet."
+            "value" : "Was auf der Karte schon offen war, bevor du sie in der App erfasst hast. Teilweise bezahlte Abrechnungen werden automatisch hinzugerechnet."
           }
         }
       }
@@ -10867,7 +10867,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Du hast %@ noch keine Karte hinzugefügt."
+            "value" : "Du hast in %@ noch keine Karte hinzugefügt."
           }
         }
       }
@@ -10979,7 +10979,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Du hast %@ in deine Ziele gesteckt."
+            "value" : "Du hast %@ in deine Ziele eingezahlt."
           }
         }
       }
@@ -11027,7 +11027,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Du hast %@ aus deinen Zielen entnommen."
+            "value" : "Du hast %@ von deinen Zielen abgehoben."
           }
         }
       }
@@ -11043,7 +11043,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Abrechnung %2$@ über %1$@, fällig am %3$@, ist bezahlt."
+            "value" : "Deine Abrechnung für %2$@ über %1$@, fällig am %3$@, ist bezahlt."
           }
         },
         "en" : {
@@ -11065,7 +11065,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Abrechnung %1$@ über %2$@ ist am %3$@ fällig, %4$@."
+            "value" : "Deine Abrechnung für %1$@ über %2$@ ist am %3$@ fällig, %4$@."
           }
         },
         "en" : {
@@ -11087,7 +11087,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Abrechnung %1$@ war am %2$@ fällig. %3$@ sind noch offen."
+            "value" : "Deine Abrechnung für %1$@ war am %2$@ fällig. Noch offen: %3$@."
           }
         },
         "en" : {
@@ -11141,7 +11141,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Ausgaben, Einnahmen, Kategorien, Budgets, Karten, Rechnungen und Sparziele wurden entfernt. Ist die iCloud-Synchronisierung an, werden deine anderen Geräte bei der nächsten Synchronisierung aktualisiert."
+            "value" : "Deine Ausgaben, Einnahmen, Kategorien, Budgets, Karten, Rechnungen und Sparziele wurden entfernt. Ist die iCloud-Synchronisierung aktiviert, werden deine anderen Geräte bei der nächsten Synchronisierung aktualisiert."
           }
         }
       }
@@ -11470,6 +11470,30 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Other"
+          }
+        }
+      }
+    },
+    "figure.income" : {
+      "comment" : "Label over a month's total income, beside Spent and Net (Home, Insights, the PDF statement). Plural where the language needs it.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الدخل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Einnahmen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Income"
           }
         }
       }

@@ -108,7 +108,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@, über dem Budget"
+            "value" : "%@, Budget überschritten"
           }
         }
       }
@@ -236,7 +236,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Budget verbraucht"
+            "value" : "Budgetverbrauch"
           }
         }
       }
@@ -812,7 +812,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zeigt, wie viel du diese Woche ausgegeben hast"
+            "value" : "Zeigt, wie viel du diese Woche ausgegeben hast."
           }
         }
       }
@@ -844,7 +844,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abrechnung %1$@ – %2$@"
+            "value" : "%1$@ – %2$@"
           }
         },
         "en" : {

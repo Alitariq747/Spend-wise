@@ -15,10 +15,10 @@ Step 11.5a (D50). Every German string in the app follows this file. The draft (1
 | Log (an expense) | erfassen | Ours | The usual verb in German finance apps; Siri's action is Ausgabe erfassen. |
 | Spending | Ausgaben | Apple (PassKit) | "Spending by category" Ausgaben nach Kategorie. |
 | Spent | ausgegeben | Ours | "You've spent %@" Du hast %@ ausgegeben. As a label beside a figure: Ausgegeben. |
-| Income | Einnahmen / Einnahme | Ours | Apple's FinanceKit has Einkünfte, which reads as tax wording. Einnahmen und Ausgaben is the household-book pair. Regular income: regelmäßige Einnahme. |
+| Income | Einnahmen / Einnahme | Ours | Apple's FinanceKit has Einkünfte, which reads as tax wording. Einnahmen und Ausgaben is the household-book pair. Regular income: regelmäßige Einnahme. A month's total (Home, Insights, the PDF) is Einnahmen, its own key `figure.income` (11.5c); the switch and History's rows say Einnahme. |
 | Budget | Budget | Apple (Shortcuts example) | Monthly budget: Monatsbudget. |
 | Left (remaining) | übrig / verbleibend | Apple (Workout: Verbleiben) | Beside an amount: %@ übrig. "Left of %@": übrig von %@. |
-| Over (budget, limit) | über | Ours | "Over budget" Budget überschritten; "%@ over" %@ drüber. |
+| Over (budget, limit) | über | Ours | "Over budget" Budget überschritten, except the Lock Screen widget's title, Über dem Budget, for room (11.5c); "%@ over" %@ drüber. "Budget used" (a bar's label) is Budgetverbrauch, never verbraucht, which says it is used up (11.5c). |
 | On track | im Plan | Ours | The headline "You're on track." Du liegst im Plan. |
 | Spending pace / even pace | Ausgabentempo / gleichmäßiges Tempo | Ours | |
 | Net | Saldo | Ours | Income less spending. Apple's Saldo is a card's balance, which the app never names. |
@@ -36,7 +36,7 @@ Step 11.5a (D50). Every German string in the app follows this file. The draft (1
 |---|---|---|---|
 | Card / cards | Karte / Karten | Apple (PassKit) | |
 | Credit card | Kreditkarte | Apple | |
-| Statement | Abrechnung | Apple (Wallet: Abrechnungen) | Statement day: Abrechnungstag; statement date: Abrechnungsdatum. |
+| Statement | Abrechnung | Apple (Wallet: Abrechnungen) | Statement day: Abrechnungstag; statement date: Abrechnungsdatum. A card named in a sentence takes für: deine Abrechnung für Visa (11.5c). The Credit Cards widget shows only the range, 1. Nov. – 1. Dez., for room. |
 | Closes (statement) | Abrechnung am %@ | Ours | "Closes %@" Abrechnung am %@. |
 | Cycle | Abrechnungszeitraum | Ours | "This cycle so far" Aktueller Zeitraum bisher. |
 | Due / due date / due day | fällig / Fälligkeitsdatum / Fälligkeitstag | Apple (PassKit, Reminders) | "Due today" Heute fällig (Apple). "Due in 3 days" In 3 Tagen fällig. |
@@ -73,7 +73,7 @@ Step 11.5a (D50). Every German string in the app follows this file. The draft (1
 | Entertainment | Unterhaltung | Apple | |
 | Education | Bildung | Apple | |
 | Utilities | Nebenkosten | Ours | Electricity, water, heating, internet. Apple's Dienstprogramme is the App Store's "Utilities" genre, wrong here. |
-| Salary / freelance / business / gift | Gehalt / Freiberuflich / Gewerbe / Geschenk | Apple for Geschenk | Income sources. |
+| Salary / freelance / business / gift | Gehalt / Honorar / Gewerbe / Geschenk | Apple for Geschenk | Income sources, all nouns. Freiberuflich was shrunk to fit its tile (11.5c). |
 
 ## Screens, tabs and settings
 
@@ -156,3 +156,12 @@ Save is Sichern, as Apple's German button is (102 times; the Save button is neve
 2. **Bills are Rechnungen**, Apple's word, which has a singular (eine Rechnung) and reads well for rent, electricity and phone. The other choice is Fixkosten, common in German budget apps for regular costs, but it has no singular, so "Add bill" and "Bill reminder" would need other words.
 3. **Tab labels Übersicht · Verlauf · Rechnungen · Auswertung.** Home as Übersicht, the usual word in German banking apps (Apple's Home tab is Home or Startseite). Insights as Auswertung, the household-book word (Apple's Einblicke reads as a calque). All four are no wider than the English Bills & Cards at tab size. Their screens keep the full title: Rechnungen & Karten.
 4. **Income is Einnahmen**, the pair with Ausgaben, not Apple's FinanceKit word Einkünfte.
+
+## Settled in 11.5c (review)
+
+- **Require Face ID / Touch ID / Passcode:** Face ID anfordern, Touch ID anfordern, Code anfordern, as Apple's own app lock writes it.
+- **Preferences** (the Settings section): Voreinstellungen. Apple's Einstellungen is the screen's title.
+- **By week / By day** (Insights): Pro Woche / Pro Tag.
+- **Due date as a headline:** Zahlungstermin (Verpasse keinen Zahlungstermin); Fälligkeit stays for the date on a card.
+- **For example:** z. B., with a no-break space.
+- **Every month** stays Jeden Monat: one key, also used as an adverb.

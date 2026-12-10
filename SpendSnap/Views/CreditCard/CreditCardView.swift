@@ -18,7 +18,6 @@ struct CardSnapShot: Identifiable {
 struct CreditCardView: View {
     @Environment(\.modelContext) private var modelContext
     @EnvironmentObject private var storeKit: StoreKitManager
-    @Environment(\.dynamicTypeSize) private var typeSize
     
     @Query(sort: \CreditCard.name) private var cards: [CreditCard]
     @Query(sort: \RecurringRule.createdAt) private var rules: [RecurringRule]
@@ -53,22 +52,36 @@ struct CreditCardView: View {
         await storeKit.requirePro({ showSubscriptions = true }, otherwise: { showGoProSheet = true })
     }
 
+    private var screenTitle: some View {
+        Text("Bills & Cards")
+            .font(.screenTitle)
+            .foregroundStyle(Color.ink)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    // In words: the + alone could mean a bill too. Free for everyone (D35).
+    private var addCardButton: some View {
+        Button { showAddCardSheet = true } label: { Label("Add card", systemImage: "plus") }
+            .buttonStyle(.chip)
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+            .accessibilityShowsLargeContentViewer()
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.s24) {
-                let header = AnyLayout.rowOrColumn(typeSize.isAccessibilitySize, spacing: Space.s8, alignment: .center)
-                header {
-                    Text("Bills & Cards")
-                        .font(.screenTitle)
-                        .foregroundStyle(Color.ink)
-                        .accessibilityAddTraits(.isHeader)
-                    if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
-                    // In words: the + alone could mean a bill too.
-                    // Free for everyone (D35).
-                    Button { showAddCardSheet = true } label: { Label("Add card", systemImage: "plus") }
-                        .buttonStyle(.chip)
-                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-                        .accessibilityShowsLargeContentViewer()
+                // Side by side when the title fits on one line beside the button, else the button under
+                // it, so a long title ("Rechnungen & Karten") never breaks mid-word (11.5c).
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: Space.s8) {
+                        screenTitle
+                        Spacer(minLength: 0)
+                        addCardButton
+                    }
+                    VStack(alignment: .leading, spacing: Space.s8) {
+                        screenTitle
+                        addCardButton
+                    }
                 }
 
                 if cards.isEmpty {

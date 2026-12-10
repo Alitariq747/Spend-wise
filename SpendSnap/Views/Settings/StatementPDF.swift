@@ -70,7 +70,7 @@ struct StatementPDF: Sendable {
             }
             .frame(height: Self.unit * 3, alignment: .top)
             HStack(spacing: 8) {
-                tile("Income", Money.signed(income, code: code, hideable: false), income > 0 ? .juniper : .ink)
+                tile(HomeFigure.incomeTotal, Money.signed(income, code: code, hideable: false), income > 0 ? .juniper : .ink)
                 tile("Spent", Money.format(spent, code: code, hideable: false), .ink)
                 tile("Net", net > 0 ? Money.signed(net, code: code, hideable: false) : Money.format(net, code: code, hideable: false), .ink)
             }
@@ -91,7 +91,7 @@ struct StatementPDF: Sendable {
         }
     }
 
-    private func tile(_ title: LocalizedStringKey, _ value: String, _ tint: Color) -> some View {
+    private func tile(_ title: LocalizedStringResource, _ value: String, _ tint: Color) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title).font(.system(size: 9)).foregroundStyle(Color.inkSecondary)
             Text(verbatim: value).font(.system(size: 13, weight: .semibold)).foregroundStyle(tint)

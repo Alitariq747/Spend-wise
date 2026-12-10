@@ -20,8 +20,8 @@
             "state" : "needs_review",
             "values" : [
               "Wie viel Budget ist in ${applicationName} übrig",
-              "Wie viel ist von meinem ${applicationName} Budget übrig",
-              "${applicationName} Budget übrig"
+              "Wie viel ist von meinem ${applicationName}-Budget übrig",
+              "${applicationName}-Budget übrig"
             ]
           }
         },
@@ -57,7 +57,7 @@
             "values" : [
               "Wie viel habe ich diesen Monat in ${applicationName} ausgegeben",
               "Wie viel habe ich in ${applicationName} ausgegeben",
-              "${applicationName} Ausgaben diesen Monat"
+              "${applicationName}-Ausgaben diesen Monat"
             ]
           }
         },
@@ -134,7 +134,7 @@
               "Wann ist meine ${card} in ${applicationName} fällig",
               "Wann ist meine Karte ${card} in ${applicationName} fällig",
               "Wann ist meine Karte in ${applicationName} fällig",
-              "${applicationName} Fälligkeit der Karte"
+              "Fälligkeit meiner Karte in ${applicationName}"
             ]
           }
         },
