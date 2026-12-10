@@ -15,6 +15,16 @@
             ]
           }
         },
+        "de" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Wie viel Budget ist in ${applicationName} übrig",
+              "Wie viel ist von meinem ${applicationName} Budget übrig",
+              "${applicationName} Budget übrig"
+            ]
+          }
+        },
         "en" : {
           "stringSet" : {
             "state" : "new",
@@ -38,6 +48,16 @@
               "كم أنفقت هذا الشهر في ${applicationName}",
               "كم صرفت هذا الشهر في ${applicationName}",
               "كم أنفقت في ${applicationName}"
+            ]
+          }
+        },
+        "de" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Wie viel habe ich diesen Monat in ${applicationName} ausgegeben",
+              "Wie viel habe ich in ${applicationName} ausgegeben",
+              "${applicationName} Ausgaben diesen Monat"
             ]
           }
         },
@@ -69,6 +89,17 @@
             ]
           }
         },
+        "de" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Ausgabe in ${applicationName} erfassen",
+              "Eine Ausgabe in ${applicationName} erfassen",
+              "Ausgabe zu ${applicationName} hinzufügen",
+              "${applicationName} Ausgabe erfassen"
+            ]
+          }
+        },
         "en" : {
           "stringSet" : {
             "state" : "new",
@@ -93,6 +124,17 @@
               "متى موعد سداد بطاقة ${card} في ${applicationName}",
               "متى موعد سداد بطاقتي في ${applicationName}",
               "موعد استحقاق البطاقة في ${applicationName}"
+            ]
+          }
+        },
+        "de" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Wann ist meine ${card} in ${applicationName} fällig",
+              "Wann ist meine Karte ${card} in ${applicationName} fällig",
+              "Wann ist meine Karte in ${applicationName} fällig",
+              "${applicationName} Fälligkeit der Karte"
             ]
           }
         },

@@ -26,7 +26,7 @@ Step 11.5a (D50). Every German string in the app follows this file. The draft (1
 | Total | Gesamt | Apple (FinanceKit) | |
 | Merchant | Händler | Apple (ContentKit) | |
 | Note | Notiz | Apple | |
-| Cash | Bargeld / bar | Apple (PassKit) | As a payment method: Bar; in a sentence: bar bezahlt. Siri already reads bar, Bargeld. |
+| Cash | Bar / Bargeld | Apple (PassKit) | As a payment method: Bar; in a sentence: bar bezahlt. Siri already reads bar, Bargeld. |
 | Payment method / default payment | Zahlungsmethode / Standardzahlungsmethode | Apple (PassKit) | |
 | Currency | Währung | Apple (Calculator) | |
 
@@ -44,9 +44,10 @@ Step 11.5a (D50). Every German string in the app follows this file. The draft (1
 | Paid / paid in full | Bezahlt / Vollständig bezahlt | Apple for Bezahlt (FinanceKit, PassKit) | |
 | Mark as paid / unpaid | Als bezahlt markieren / Als unbezahlt markieren | Apple pattern (Mail: Als gelesen markieren) | |
 | Payment / payments | Zahlung / Zahlungen | Apple (PassKit) | |
-| Owed | Offener Betrag | Ours | Never fällig, so it doesn't read as "due" on the same sheet. Owed before the app: bereits offen. |
+| Owed | Offener Betrag / Offen | Ours | Never fällig, so it doesn't read as "due" on the same sheet. The payoff plan's chip is Offen (11.5b); owed before the app: Bereits offen. |
 | Spending limit | Ausgabenlimit | Ours, from Apple's Kreditlimit | Ours is a cap the user sets, not the bank's credit limit. |
 | Interest / yearly rate | Zinsen / Jahreszins | Apple for Zinsen (PassKit) | |
+| Alerts (card alerts) | Hinweise / Kartenhinweise | Apple (Calendar, Settings: Hinweise) | Erinnerungen is already the logging reminders. Bills & alerts: Rechnungen & Hinweise (11.5b). |
 | Payoff plan | Tilgungsplan | Ours | The standard German term. |
 | Bill / bills | Rechnung / Rechnungen | Apple (PassKit) | Also the default category. See "Decided" 2. |
 | Subscription / subscriptions | Abo / Abos | Apple (Podcasts, SupportFlow) | Apple's settings say Abonnements; Abo is shorter and what people say. Pro's subscription is also Abo. |
@@ -129,7 +130,7 @@ These must match what the user sees in iOS, so they are always Apple's, exactly.
 
 Close Schließen · Done Fertig · Cancel Abbrechen · Delete Löschen · Edit Bearbeiten · Save Sichern · Add Hinzufügen · Next Weiter · Back Zurück · Continue Weiter · Skip Überspringen · Get started Los geht’s · Unlock Entsperren · Search Suchen · See all Alle anzeigen · Try again Erneut versuchen · Custom Eigene · Optional Optional · On / Off Ein / Aus · Loading… Laden …
 
-Today Heute · Yesterday Gestern · Tomorrow Morgen · This week Diese Woche · This month Dieser Monat · Last month Letzter Monat · This year Dieses Jahr · All time Gesamter Zeitraum (ours; Apple's Insgesamt is a total) · Weekly Wöchentlich · Every 2 weeks Alle 2 Wochen
+Today Heute · Yesterday Gestern · Tomorrow Morgen · This week Diese Woche · This month Dieser Monat · Last month Letzter Monat · This year Dieses Jahr · All time Insgesamt (Game Center's "All Time", 11.5b) · Weekly Wöchentlich · Every 2 weeks Alle 2 Wochen
 
 Save is Sichern, as Apple's German button is (102 times; the Save button is never Speichern, though the word appears in sentences). Continue is Weiter in setup flows and the paywall, as in Apple's account setup; Apple's Fortfahren is for confirmations, and the app has none.
 

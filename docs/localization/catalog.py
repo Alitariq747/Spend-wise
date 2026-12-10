@@ -31,6 +31,25 @@ LATIN_OK = {"SpendWise", "Pro", "iCloud", "Siri", "iPhone", "PDF", "CSV", "Face"
 # Flags looked at and kept, with why: (language, key) → reason.
 ACCEPTED = {("ar", "Get Pro"): "1.33 × on a full-width button in Insights; Apple keeps Pro Latin",
             ("ar", "Target"): "1.42 × as the label under the goal form's amount, centred with the full width free"}
+# German width flags (11.5b), each looked up where it is drawn. Over 1.5 × is the rule in German, so the
+# flag asks where a string sits, not whether it is too long.
+for _reason, _keys in {
+    "only spoken (an icon button's title, a VoiceOver label or hint, a symbol's name) or laid out by iOS (Shortcuts)": [
+        "Add Expense", "Add category", "Add goal", "Add income", "Budget Left", "Close", "Decimal point", "Edit card",
+        "Edit category", "Edit goal", "Entry type", "Grid", "Opens the bill", "Paw print", "Pie chart", "Pills",
+        "Rising chart", "Settings", "Stroller", "Tag", "Tools"],
+    "has room: a full-width button or field, a Settings row, an alert, a menu, a title, a legend or a sentence": [
+        "Add a note", "Add bill", "Add card", "Add expense", "Added", "Back Tap", "Bills & Cards", "Bills & alerts",
+        "By week", "Cancel", "Couldn't Save", "Delete Bill", "Delete bill", "Edit", "Edit budget", "Even pace", "Export",
+        "Export Data", "Mark as Unpaid", "Mark as paid", "Mark as unpaid", "Net", "No budget set.", "Not set",
+        "Paid in full", "Pause", "Pause bill", "Privacy Policy", "Restoring...", "Resume bill", "See all", "Sign in",
+        "Skip", "Spent", "Spent %@", "Spent so far", "Target", "Terms of Use", "Try Again", "Unlock", "Weekly",
+        "iCloud Sync", "spent"],
+    "tight (a chip, pill, tile, widget caption or tab), seen on screen in 11.5c; the tabs measured in 11.5a": [
+        "Add a date", "Bills", "Closes %@", "Due day", "Gift", "Health", "No budget set", "Other", "Paid", "Utilities",
+        "category.other", "tab.home", "tab.insights"],
+}.items():
+    ACCEPTED.update({("de", _k): _reason for _k in _keys})
 
 RTL = {"ar"}
 # A short string (a tab, button, chip or pill) wider than this × the English is flagged to look at.
@@ -67,13 +86,17 @@ def english(key, entry):
         return {k: v["stringUnit"]["value"] for k, v in en["variations"]["plural"].items()}
     return key
 
-def specs(text):
-    """Argument types in order of argument number: '%2$lld' and '%lld' both count."""
+def specs(text, subs=None):
+    """Argument types in order of argument number: '%2$lld' and '%lld' both count. A substitution
+    ('%#@days@') takes its argument number from `subs`, so a language may put it anywhere (11.5b)."""
     out, n = {}, 0
     for pos, spec in SPEC.findall(text):
         if spec == "%":
             continue
         n += 1
+        if spec.startswith("#@") and subs and spec[2:-1] in subs:
+            out[subs[spec[2:-1]]["argNum"]] = "lld"
+            continue
         out[int(pos) if pos else n] = "lld" if spec in ("lld", "ld", "d") or spec.startswith("#@") else spec
     return [out[k] for k in sorted(out)]
 
@@ -178,8 +201,8 @@ def check(lang):
             src = key if isinstance(en, dict) else en
             want = specs(src)
             if "stringUnit" in loc:
-                got = specs(loc["stringUnit"]["value"])
                 subs = loc.get("substitutions", {})
+                got = specs(loc["stringUnit"]["value"], subs)
                 for name, s in subs.items():
                     if set(s["variations"]["plural"]) != plural_forms(lang):
                         problems.append((cat, key, f"substitution {name} has forms {sorted(s['variations']['plural'])}, not {sorted(plural_forms(lang))}"))

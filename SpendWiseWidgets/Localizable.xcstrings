@@ -8,6 +8,12 @@
             "state" : "needs_review",
             "value" : "يتبقى %@ هذا الشهر"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ diesen Monat übrig"
+          }
         }
       }
     },
@@ -17,6 +23,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "تجاوز بـ %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ drüber"
           }
         }
       }
@@ -28,6 +40,12 @@
             "state" : "needs_review",
             "value" : "تجاوز الميزانية بـ %@"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ über dem Budget"
+          }
         }
       }
     },
@@ -37,6 +55,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "تجاوز الحد بـ %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ über dem Limit"
           }
         }
       }
@@ -48,6 +72,12 @@
             "state" : "needs_review",
             "value" : "أنفقت %@ هذا الشهر"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ diesen Monat ausgegeben"
+          }
         }
       }
     },
@@ -58,6 +88,12 @@
             "state" : "needs_review",
             "value" : "‏%@، قريب من الحد"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@, nahe am Limit"
+          }
         }
       }
     },
@@ -67,6 +103,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "‏%@، تجاوز الميزانية"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@, über dem Budget"
           }
         }
       }
@@ -114,6 +156,24 @@
               }
             }
           }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Noch %lld Tag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Noch %lld Tage"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -123,6 +183,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "إضافة مصروف"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ausgabe hinzufügen"
           }
         }
       }
@@ -134,6 +200,12 @@
             "state" : "needs_review",
             "value" : "أضف بطاقة في %@ لترى المستحق هنا."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Füge in %@ eine Karte hinzu, um hier zu sehen, was fällig ist."
+          }
         }
       }
     },
@@ -143,6 +215,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "إضافة مصروف"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ausgabe hinzufügen"
           }
         }
       }
@@ -154,6 +232,12 @@
             "state" : "needs_review",
             "value" : "المستخدم من الميزانية"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Budget verbraucht"
+          }
         }
       }
     },
@@ -163,6 +247,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "يُغلق في %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrechnung am %@"
           }
         }
       }
@@ -174,6 +264,12 @@
             "state" : "needs_review",
             "value" : "بطاقات الائتمان"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kreditkarten"
+          }
         }
       }
     },
@@ -183,6 +279,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "بطاقات الائتمان"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kreditkarten"
           }
         }
       }
@@ -194,6 +296,12 @@
             "state" : "needs_review",
             "value" : "مستحق في %@"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fällig am %@"
+          }
         }
       }
     },
@@ -203,6 +311,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "مستحق في %1$@، %2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fällig am %1$@ · %2$@"
           }
         },
         "en" : {
@@ -252,6 +366,24 @@
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "مستحق بعد %lld يوم"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "In %lld Tag fällig"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "In %lld Tagen fällig"
                 }
               }
             }
@@ -313,6 +445,34 @@
             }
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In %#@days@ fällig · %2$@"
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg Tag"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "needs_review",
+                      "value" : "%arg Tagen"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -328,6 +488,12 @@
             "state" : "needs_review",
             "value" : "مستحق اليوم"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Heute fällig"
+          }
         }
       }
     },
@@ -337,6 +503,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "مستحق اليوم، %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Heute fällig · %@"
           }
         }
       }
@@ -348,6 +520,12 @@
             "state" : "needs_review",
             "value" : "مستحق غدًا"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Morgen fällig"
+          }
         }
       }
     },
@@ -357,6 +535,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "مستحق غدًا، %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Morgen fällig · %@"
           }
         }
       }
@@ -368,6 +552,12 @@
             "state" : "needs_review",
             "value" : "آخر يوم في الشهر"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Letzter Tag des Monats"
+          }
         }
       }
     },
@@ -377,6 +567,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "المتبقي هذا الشهر"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diesen Monat übrig"
           }
         }
       }
@@ -388,6 +584,12 @@
             "state" : "needs_review",
             "value" : "المتبقي هذا الشهر"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diesen Monat übrig"
+          }
         }
       }
     },
@@ -397,6 +599,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "نظرة على الشهر"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Monatsübersicht"
           }
         }
       }
@@ -408,6 +616,12 @@
             "state" : "needs_review",
             "value" : "بلا ميزانية"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kein Budget"
+          }
         }
       }
     },
@@ -417,6 +631,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "لا توجد ميزانية"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kein Budget festgelegt"
           }
         }
       }
@@ -428,6 +648,12 @@
             "state" : "needs_review",
             "value" : "لم تُحدَّد ميزانية."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kein Budget festgelegt."
+          }
         }
       }
     },
@@ -437,6 +663,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "لا شيء مستحق"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nichts fällig"
           }
         }
       }
@@ -448,6 +680,12 @@
             "state" : "needs_review",
             "value" : "يفتح نموذج مصروف جديد."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öffnet eine neue Ausgabe."
+          }
         }
       }
     },
@@ -457,6 +695,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "يفتح التطبيق على مصروف جديد."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öffnet die App mit einer neuen Ausgabe."
           }
         }
       }
@@ -468,6 +712,12 @@
             "state" : "needs_review",
             "value" : "تجاوز الميزانية"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Über dem Budget"
+          }
         }
       }
     },
@@ -477,6 +727,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "متأخر، %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Überfällig · %@"
           }
         }
       }
@@ -488,6 +744,12 @@
             "state" : "needs_review",
             "value" : "مدفوع"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bezahlt"
+          }
         }
       }
     },
@@ -497,6 +759,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "اطّلع بنظرة سريعة على ميزانية هذا الشهر وإنفاقه."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Budget und Ausgaben dieses Monats auf einen Blick."
           }
         }
       }
@@ -508,6 +776,12 @@
             "state" : "needs_review",
             "value" : "اطّلع على أهم بطاقاتك مع الإنفاق والحدود والدورات ومواعيد الاستحقاق."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine wichtigsten Karten mit Ausgaben, Limits, Zeiträumen und Fälligkeiten."
+          }
         }
       }
     },
@@ -517,6 +791,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "النسبة من الحد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anteil am Limit"
           }
         }
       }
@@ -528,6 +808,12 @@
             "state" : "needs_review",
             "value" : "يعرض ما أنفقته هذا الأسبوع"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zeigt, wie viel du diese Woche ausgegeben hast"
+          }
         }
       }
     },
@@ -538,6 +824,12 @@
             "state" : "needs_review",
             "value" : "المُنفَق هذا الشهر"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diesen Monat ausgegeben"
+          }
         }
       }
     },
@@ -547,6 +839,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "الكشف %1$@ – %2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrechnung %1$@ – %2$@"
           }
         },
         "en" : {
@@ -564,6 +862,12 @@
             "state" : "needs_review",
             "value" : "الدورة الحالية حتى الآن"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aktueller Zeitraum bisher"
+          }
         }
       }
     },
@@ -573,6 +877,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "هذا الأسبوع"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Woche"
           }
         }
       }
@@ -584,6 +894,12 @@
             "state" : "needs_review",
             "value" : "المستخدم من ميزانية الأسبوع"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wochenbudget verbraucht"
+          }
         }
       }
     },
@@ -593,6 +909,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "الإنفاق الأسبوعي"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wochenausgaben"
           }
         }
       }
@@ -604,6 +926,12 @@
             "state" : "needs_review",
             "value" : "المتبقي من ميزانية هذا الشهر."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Was vom Budget dieses Monats übrig ist."
+          }
         }
       }
     },
@@ -613,6 +941,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "أنت ضمن الميزانية."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Du liegst im Plan."
           }
         }
       }
@@ -624,6 +958,12 @@
             "state" : "needs_review",
             "value" : "إنفاقك أسرع قليلًا من اللازم."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Du gibst etwas zu schnell aus."
+          }
         }
       }
     },
@@ -633,6 +973,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "تجاوزت ميزانية هذا الشهر."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Du bist diesen Monat über dem Budget."
           }
         }
       }
@@ -644,6 +990,12 @@
             "state" : "needs_review",
             "value" : "المتبقي من أصل %@"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "übrig von %@"
+          }
         }
       }
     },
@@ -654,6 +1006,12 @@
             "state" : "needs_review",
             "value" : "من %@"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "von %@"
+          }
         }
       }
     },
@@ -663,6 +1021,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "تجاوز ميزانيتك البالغة %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "über deinem Budget von %@"
           }
         }
       }
@@ -675,6 +1039,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "، "
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : " · "
           }
         },
         "en" : {
@@ -692,6 +1062,12 @@
             "state" : "needs_review",
             "value" : "مُنفَق هذا الشهر"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "diesen Monat ausgegeben"
+          }
         }
       }
     },
@@ -701,6 +1077,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "مُنفَق هذا الأسبوع"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "diese Woche ausgegeben"
           }
         }
       }
