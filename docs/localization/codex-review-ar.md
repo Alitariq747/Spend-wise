@@ -2,10 +2,10 @@
 
 ## For Ahmad: how to run it
 
-1. Claude prepares the inputs first (step 11.5d): `l10n-review/ar/strings.json` and the screenshots in `l10n-review/ar/screens/`. The folder is gitignored.
-2. Open Codex on this repo (in Terminal, `cd` here and run `codex`, or open the folder in the Codex app). Use the strongest model it offers, at high reasoning effort.
+1. Claude prepares the input first (step 11.5d): `l10n-review/ar/strings.json`, made with `catalog.py dump ar`. The folder is gitignored. Codex gets no screenshots: Claude takes and reviews them after Codex, once its fixes are in.
+2. In the Codex app, open this repo's folder (`SpendSnap`) as the project. Use the strongest model it offers, at high reasoning effort.
 3. Send it: *Read docs/localization/codex-review-ar.md and do all three jobs in it.*
-4. When it has finished, tell Claude. Claude checks that `git status` shows no change to a tracked file, sorts the findings, applies fixes through `catalog.py`, and records them as pass D in `ar-review.md`.
+4. When it has finished, tell Claude. Claude checks that `git status` shows no change to a tracked file, sorts the findings, applies fixes through `catalog.py`, and records them as pass D in `ar-review.md`. Then Claude takes the screenshots and has them reviewed.
 
 Everything below is for Codex.
 
@@ -32,7 +32,6 @@ Be selective. A finding is something a native speaker would notice: wrong, uncle
   - `{"forms": {"zero": …, "one": …, "two": …, "few": …, "many": …, "other": …}}`: plural forms, when the count is the only argument;
   - `{"format": "… %#@days@ …", "subs": {"days": {"arg": 2, "spec": "lld", "forms": {…}}}}`: plural forms for one argument among several; inside the forms `%arg` is the number.
 - Placeholders (`%@`, `%lld`, `%1$@`, `${applicationName}`, `${card}`) must survive every fix with the same number and type. Markdown (`**bold**`) marks iOS's own menu names in the guides. Some strings start with an invisible right-to-left mark (U+200F); leave it, and don't count it as an error.
-- `l10n-review/ar/screens/*.png`: screenshots of the app in Arabic. The file name says the screen; `sa-` is `ar_SA` (Arabic-Indic digits), the rest `ar_AE` (Latin digits), and `ax-` the largest accessibility text size (text is expected to wrap there). This is a test device: category names (Groceries, Dine OUT…), merchant, card and goal names, the currency Rs and the paywall's $ prices are test data, not translation.
 - `docs/localization/ar-glossary.md`, `docs/localization/ar-review.md` and `docs/localization/catalog.py` (the merge and the checks every string must pass).
 - Facts that look like errors but aren't: an amount is never written into a string (`Money.format` places the number and symbol for the locale); dates, weekday and month names, currency names and chart axis numbers come from iOS; ٬ and ٫ are drawn alike at small sizes in iOS's font, as in Apple's apps.
 
@@ -43,9 +42,9 @@ Read every row with `"store": true` (about 140 strings: onboarding, the paywall,
 Write `l10n-review/ar/codex-store.json`: an array of findings, each
 `{"id": …, "key": "…", "en": …, "ar": …, "severity": "high|medium|low", "flag": "<what a native reader notices, and why>", "fix": <Arabic in the row's shape>}`.
 
-## Job 2: every string, and the screenshots
+## Job 2: every string
 
-Review all of `strings.json` (the store set again is fine) and then every screenshot. Check:
+Review all of `strings.json` (the store set again is fine). You have no screenshots: read where a string sits and how much room it has from its comment and the Swift files in `used`. Check:
 
 1. **Meaning:** says what the English says, nothing lost or added, and fits where it is shown.
 2. **Grammar:** gender and number agreement (with the user, addressed in the masculine singular, and with whatever a placeholder holds: a card or category name, an amount, a date, "SpendWise"), case endings where written, the counted noun after a number, verb forms (active, not a stray passive).
@@ -55,10 +54,9 @@ Review all of `strings.json` (the store set again is fine) and then every screen
 6. **Spelling:** hamza, taa marbuta, alif maqsura, tanween where it matters for reading, no stray Latin punctuation, "، " as the separator.
 7. **Consistency:** one English term, one Arabic term, across the app.
 8. **Siri phrases:** what a Saudi or Emirati user would actually say to Siri; every phrase keeps `${applicationName}`.
-9. **On screen:** text cut off (…), a line laid out in the wrong direction (reads backwards), crowding or overlap, English left in the app's own text.
+9. **Length:** a label, button, chip, pill, tab or widget line much longer than the English where the code shows little room; offer a shorter wording. Don't shorten a sentence that has room.
 
-Write `l10n-review/ar/codex-strings.json` (same fields as Job 1, plus `"category"`: one of meaning, grammar, plural, register, apple-term, spelling, consistency, siri, length, direction) and `l10n-review/ar/codex-screens.json`, each finding
-`{"screen": "<file name>", "text": "<as shown>", "severity": "…", "flag": "…", "suggestion": "<better Arabic, or what to change>"}`.
+Write `l10n-review/ar/codex-strings.json` (same fields as Job 1, plus `"category"`: one of meaning, grammar, plural, register, apple-term, spelling, consistency, siri, length, direction).
 
 ## Job 3: the process
 

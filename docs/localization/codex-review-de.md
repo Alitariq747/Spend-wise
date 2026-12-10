@@ -2,10 +2,10 @@
 
 ## For Ahmad: how to run it
 
-1. Claude prepares the inputs first (step 11.5d): `l10n-review/de/strings.json` and the screenshots in `l10n-review/de/screens/`. The folder is gitignored.
-2. Open Codex on this repo (in Terminal, `cd` here and run `codex`, or open the folder in the Codex app). Use the strongest model it offers, at high reasoning effort.
+1. Claude prepares the input first (step 11.5d): `l10n-review/de/strings.json`, made with `catalog.py dump de`. The folder is gitignored. Codex gets no screenshots: Claude takes and reviews them after Codex, once its fixes are in.
+2. In the Codex app, open this repo's folder (`SpendSnap`) as the project. Use the strongest model it offers, at high reasoning effort.
 3. Send it: *Read docs/localization/codex-review-de.md and do all three jobs in it.*
-4. When it has finished, tell Claude. Claude checks that `git status` shows no change to a tracked file, sorts the findings, applies fixes through `catalog.py`, and records them as pass D in `de-review.md`.
+4. When it has finished, tell Claude. Claude checks that `git status` shows no change to a tracked file, sorts the findings, applies fixes through `catalog.py`, and records them as pass D in `de-review.md`. Then Claude takes the screenshots and has them reviewed.
 
 Everything below is for Codex.
 
@@ -32,7 +32,6 @@ Be selective. A finding is something a native speaker would notice: wrong, uncle
   - `{"forms": {"one": …, "other": …}}`: plural forms, when the count is the only argument;
   - `{"format": "… %#@days@ …", "subs": {"days": {"arg": 2, "spec": "lld", "forms": {…}}}}`: plural forms for one argument among several; inside the forms `%arg` is the number.
 - Placeholders (`%@`, `%lld`, `%1$@`, `${applicationName}`, `${card}`) must survive every fix with the same number and type. Markdown (`**bold**`) marks iOS's own menu names in the guides.
-- `l10n-review/de/screens/*.png`: screenshots of the app in German. The file name says the screen; `ax-` is the largest accessibility text size (text is expected to wrap there), `ch-` the Swiss locale (1'250.50). This is a test device: category names (Groceries, Dine OUT…), merchant, card and goal names, the currency Rs and the paywall's $ prices are test data, not translation.
 - `docs/localization/de-glossary.md`, `docs/localization/de-review.md` and `docs/localization/catalog.py` (the merge and the checks every string must pass).
 - Two facts that look like errors but aren't: an amount is never written into a string (`Money.format` gives "1.250,50 €" in the locale), and dates come from iOS in the user's locale. A sentence never ends on an abbreviated date ("am 6. Dez.."), so some sentences put the date earlier on purpose.
 
@@ -43,9 +42,9 @@ Read every row with `"store": true` (about 140 strings: onboarding, the paywall,
 Write `l10n-review/de/codex-store.json`: an array of findings, each
 `{"id": …, "key": "…", "en": …, "de": …, "severity": "high|medium|low", "flag": "<what a native reader notices, and why>", "fix": <German in the row's shape>}`.
 
-## Job 2: every string, and the screenshots
+## Job 2: every string
 
-Review all of `strings.json` (the store set again is fine) and then every screenshot. Check:
+Review all of `strings.json` (the store set again is fine). You have no screenshots: read where a string sits and how much room it has from its comment and the Swift files in `used`. Check:
 
 1. **Meaning:** says what the English says, nothing lost or added, and fits where it is shown.
 2. **Grammar:** case after prepositions (in 3 Tagen), adjective endings, verb position, and agreement with a count (1 Eintrag / 3 Einträge) and with whatever a placeholder holds: does the sentence still work with a card name, a category name, an amount, a date, "SpendWise"?
@@ -55,10 +54,9 @@ Review all of `strings.json` (the store set again is fine) and then every screen
 6. **Spelling:** compounds, hyphens joining a brand and a German word (iCloud-Synchronisierung), „…“ quotes, ß, no-break spaces where a name must not wrap.
 7. **Consistency:** one English term, one German term, across the app.
 8. **Siri phrases:** what a German speaker would actually say to Siri; every phrase keeps `${applicationName}`.
-9. **On screen:** text cut off (…), a word broken badly across lines, crowding or overlap caused by German length, English left in the app's own text.
+9. **Length:** a label, button, chip, pill, tab or widget line much longer than the English where the code shows little room; offer a shorter wording. Don't shorten a sentence that has room.
 
-Write `l10n-review/de/codex-strings.json` (same fields as Job 1, plus `"category"`: one of meaning, grammar, plural, register, apple-term, spelling, consistency, siri, length) and `l10n-review/de/codex-screens.json`, each finding
-`{"screen": "<file name>", "text": "<as shown>", "severity": "…", "flag": "…", "suggestion": "<better German, or what to change>"}`.
+Write `l10n-review/de/codex-strings.json` (same fields as Job 1, plus `"category"`: one of meaning, grammar, plural, register, apple-term, spelling, consistency, siri, length).
 
 ## Job 3: the process
 
