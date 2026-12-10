@@ -97,6 +97,7 @@ Initial targets for **2027-01-31**. Reset them after two weeks of 2.4 data.
 | D48 | 2026-12-07 | **No "next card due" Lock Screen widget.** One Lock Screen widget, "Left this month", is enough: more widgets would confuse users. Card due dates already show in Home's "Coming up", the Credit Cards widget, the card alerts and Siri's "When is my card due?". BUILD_ORDER 8.9 is dropped. Amends D21's widget list. |
 | D49 | 2026-12-08 | **No Siri confirmation buttons in 2.4.** Siri answers with the spoken reply only ("Logged Rs 1,500 · McDonald's · Dining · HBL card"). The iOS 26 card with *Change category* and *Undo* moves to 2.5: while the app supports iOS 17, Log Expense can only reach it by handing off to a second intent, and on the iOS 26.5 simulator the system never ran that hand-off, and the card itself showed empty. Ahmad: a stable experience over a feature that may not show. BUILD_ORDER 8.11 is dropped. |
 | D50 | 2026-12-09 | **Translations are reviewed by agents, not a paid reviewer.** A paid review (about $100–250 for Arabic) is too much for 2.4. Each language gets a glossary checked against Apple's own translations, a draft, script checks, and separate agent passes (blind back-translation, a reviewer, screenshots in context). A native speaker reads only the store set, about 600 words, before submitting: recommended, not blocking. Closes Q4. BUILD_ORDER 11.4 is split into 11.4a–11.4c; 11.5 follows the same way. |
+| D51 | 2026-12-10 | **A second model reviews the translations in place of a native reader.** No native Arabic or German speaker is available, and most apps ship machine translations reviewed by machine. So the native read of the store set (D50) is replaced by: a review by a different model (OpenAI's Codex, which didn't draft or review anything so far, so it doesn't share Claude's blind spots) of the store set, every string and the screenshots, plus the process itself, from `docs/localization/codex-review-<lang>.md`, with Codex writing only findings and Claude applying them; a Type to Siri test of every translated phrase on TestFlight 1, which no model can judge; and users' reviews and support email after launch. Once the second review is applied, the strings move from Needs Review to Translated (`catalog.py approve`). The App Store listing, when written, gets the same review. BUILD_ORDER 11.5d. |
 
 ---
 
@@ -254,7 +255,7 @@ Dropped from 2.4 on 2026-11-22; the reasons are in D37. The section number stays
 - [x] Convert the 56 computed/enum strings to `String(localized:)` / `LocalizedStringResource`. Replace `Text(verbatim:)` interpolations with formatted values. Done 2026-12-08 in BUILD_ORDER 11.1 (most had been converted as the screens were rebuilt; the VoiceOver labels joined with ", " move to 11.3).
 - [x] **Right-to-left QA in Arabic:** the tab bar, the Insights charts (donut, day bars, pace line; a first look in 4.4a–c found them mirrored), progress bars, card visuals and onboarding. Done 2026-12-08 in BUILD_ORDER 11.3: every screen, the PDF and the widgets in real Arabic, with seven fixes (amount entry, signed amounts, symbols, number fields, letter-spacing, separators).
 - [x] **Onboarding images have baked-in English text** (`problem1–3`, `solution`). Replace them with text-free art and native text. Done 2026-12-05 in BUILD_ORDER 6.8: the intro is three pages drawn from the app's own components, and the images are deleted.
-- [ ] AI draft translations, then review for AR and DE: agent passes, and a native speaker reads the store set (D50, BUILD_ORDER 11.4a–c and 11.5a–c). Arabic done 2026-12-09 (11.4a–c, record in `docs/localization/ar-review.md`); German done 2026-12-10 (11.5a–c, record in `docs/localization/de-review.md`). Left: the native readers of each store set (recommended, not blocking).
+- [ ] AI draft translations, then review for AR and DE: agent passes (D50), then a second model's review in place of a native reader (D51) (BUILD_ORDER 11.4a–c, 11.5a–c and 11.5d). Arabic done 2026-12-09 (11.4a–c, record in `docs/localization/ar-review.md`); German done 2026-12-10 (11.5a–c, record in `docs/localization/de-review.md`). Left: the Codex review of both (11.5d, D51).
 - *Done when:* the app runs fully in each language with no truncation, and Arabic mirrors correctly.
 
 ### 6.7 Rename
@@ -391,7 +392,7 @@ Character counts were checked on Oct 24. Keyword fields don't repeat title or su
 | en-GB | *Name*: Expense Tracker | Budget Planner & Money Manager (30) | `bill,organiser,reminder,expenses,spending,daily,subscription,savings,card,credit,finance,debt,cash` (98) |
 | en-AU | *Name*: Budget Planner | Expense, Bill & Money Tracker (29) | `savings,manager,spending,expenses,finance,card,credit,cash,daily,organiser,reminder,monthly,income` (98) |
 | en-CA | *Name*: Expense Tracker | Budget Planner, Bill Organizer (30) | `money,manager,spending,savings,card,credit,debt,reminder,monthly,finance,expenses,subscription` (94) |
-| ar | *Name*: تتبع المصاريف (draft) | built around ميزانية / فواتير | themes: مصاريف, ميزانية, فواتير, ادخار, مدير المال, بطاقة ائتمان. Native review required. |
+| ar | *Name*: تتبع المصاريف (draft) | built around ميزانية / فواتير | themes: مصاريف, ميزانية, فواتير, ادخار, مدير المال, بطاقة ائتمان. Reviewed by a second model (D51), as the app's strings are. |
 | de | *Name*: Ausgaben Tracker (draft) | built around Haushaltsbuch / Budget Planer | themes: Kassenbuch (41/d0), Fixkosten (30/d10), Rechnungen (27/d5), Finanzplaner, Kreditkarte. Native review required. |
 | es-MX (optional, D36) | English | English | Extra English keywords for the US store, not repeating en-US words. Chosen in the final keyword pass. |
 
@@ -514,7 +515,7 @@ Built-in and private (no SDKs, D7). Review every **Monday**.
 | CloudKit Production schema not deployed | Checklist item in §11. Sync breaks for live users without it. |
 | Notification limit (64 pending) | Schedule only the next occurrence. Priority order. Reschedule on foreground. |
 | Siri mishears the new name | Naming criterion 3. Test phrases on devices before locking the name. |
-| Arabic RTL layout bugs / weak translations | Dedicated RTL QA pass. Native reviewers. |
+| Arabic RTL layout bugs / weak translations | Dedicated RTL QA pass (11.3). Agent passes (D50) and a second model's review (D51); users' reviews after launch. |
 | App Review rejection (paywall clarity, Face ID string, keyword-stuffed titles) | §11 checklist. Keep titles natural. Detailed review notes. |
 | No 2.4 code had landed by Nov 22, so finishing 85 steps by Dec 4 needs about 6–7 a day | Riskiest sync work before the free tier (§7). Checkpoints on Nov 24 and Nov 30. Slip order in BUILD_ORDER.md. Fallback: freeze Dec 11 and submit Dec 14, still two weeks before Dec 28. |
 | Income leaks into spending totals | Low since D27: income is a separate model, so no spending total reads it. The TestFlight case in §11 stays. |
@@ -530,7 +531,7 @@ Built-in and private (no SDKs, D7). Review every **Monday**.
 | Q1 | Final app name | Ahmad (Claude shortlists) | **Nov 21** (overdue; was Nov 13) |
 | Q2 | Raise Yearly in US/UK/AU/CA? Lower local prices in PK/IN? (No general price cut: D45.) | Ahmad | Nov 27, before `sw_lifetime` is created in App Store Connect |
 | Q3 | Currency for the shared en-GB screenshot set (GBP vs neutral/multi) | Ahmad | screenshot production |
-| ~~Q4~~ | ~~Who reviews the Arabic and German translations~~ **Resolved by D50:** agent review, and a native speaker reads the store set. | Ahmad | done Dec 9 |
+| ~~Q4~~ | ~~Who reviews the Arabic and German translations~~ **Resolved by D50:** agent review, and a native speaker reads the store set; the native read replaced by a second model's review in D51. | Ahmad | done Dec 9 |
 | ~~Q5~~ | ~~Lock Screen widgets: Pro or Free?~~ **Resolved by D21:** all widgets are free. | Ahmad | done Nov 10 |
 | ~~Q6~~ | ~~Spanish keyword set~~ **Resolved by D36:** Spanish is dropped from 2.4. | Claude | done Nov 22 |
 | ~~Q7~~ | ~~Savings goals: one free, or fully free?~~ **Resolved by D24:** one goal free, unlimited in Pro. | Ahmad | done Nov 11 |

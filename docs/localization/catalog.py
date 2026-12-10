@@ -5,6 +5,9 @@
   python3 docs/localization/catalog.py merge ar FILE.json   write translations (state Needs Review)
   python3 docs/localization/catalog.py check ar             the checks every draft must pass
   python3 docs/localization/catalog.py mark ar              add the right-to-left mark where a string needs it
+  python3 docs/localization/catalog.py dump de OUT.json     every translated key with context, for an outside reviewer (D51)
+  python3 docs/localization/catalog.py dump de OUT.json --store   the store set only (store-set.json)
+  python3 docs/localization/catalog.py approve de           mark the language Translated, after its last review (D51)
 
 A merge file maps each English key to one of:
   "text"                                    a plain translation
@@ -172,6 +175,54 @@ def mark(lang):
         save(cat, c)
     print(f"marked {n}")
 
+def merge_shape(loc):
+    """A language's value in the shape a merge file takes, so a reviewer's fix can be merged as given."""
+    if "stringSet" in loc:
+        return loc["stringSet"]["values"]
+    forms = lambda v: {f: x["stringUnit"]["value"] for f, x in v["plural"].items()}
+    if "variations" in loc:
+        return {"forms": forms(loc["variations"])}
+    if "substitutions" in loc:
+        return {"format": loc["stringUnit"]["value"],
+                "subs": {n: {"arg": s["argNum"], "spec": s["formatSpecifier"], "forms": forms(s["variations"])}
+                         for n, s in loc["substitutions"].items()}}
+    return loc["stringUnit"]["value"]
+
+def dump(lang, out, store_only=False):
+    """Every translated key with its English, translation, comment and the Swift files that use it,
+    for a reviewer outside this repo's tools (D51). `store` marks the store set (store-set.json)."""
+    store = {(s["catalog"], s["key"]) for s in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "store-set.json")))}
+    rows = []
+    for path in CATALOGS:
+        for key, e in load(path)["strings"].items():
+            loc = e.get("localizations", {}).get(lang)
+            if e.get("shouldTranslate") is False or not loc or (store_only and (path, key) not in store):
+                continue
+            en = english(key, e)
+            rows.append({"id": len(rows) + 1, "catalog": path, "key": key, "en": en, lang: merge_shape(loc),
+                         **({"comment": e["comment"]} if e.get("comment") else {}),
+                         "used": usage(key), "store": (path, key) in store})
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    json.dump(rows, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"{len(rows)} keys with {lang}" + (" (store set)" if store_only else ""))
+
+def approve(lang):
+    """Mark every string in a language Translated, once its last review has been applied (D51)."""
+    n = 0
+    def walk(node):
+        nonlocal n
+        if isinstance(node, dict):
+            if node.get("state") == "needs_review":
+                node["state"] = "translated"; n += 1
+            for v in node.values():
+                walk(v)
+    for cat in CATALOGS:
+        c = load(cat)
+        for e in c["strings"].values():
+            walk(e.get("localizations", {}).get(lang, {}))
+        save(cat, c)
+    print(f"approved {n}")
+
 def texts(loc):
     if "stringUnit" in loc:
         yield loc["stringUnit"]["value"]
@@ -273,4 +324,5 @@ def counts_noun(src):
 if __name__ == "__main__":
     cmd, lang = sys.argv[1], sys.argv[2]
     {"export": lambda: export(lang, sys.argv[3]), "merge": lambda: merge(lang, sys.argv[3]),
-     "check": lambda: check(lang), "mark": lambda: mark(lang)}[cmd]()
+     "check": lambda: check(lang), "mark": lambda: mark(lang),
+     "dump": lambda: dump(lang, sys.argv[3], "--store" in sys.argv[4:]), "approve": lambda: approve(lang)}[cmd]()

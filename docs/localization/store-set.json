@@ -1,0 +1,554 @@
+[
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "%@ of your %@ %@ statement is left to pay, due on %@, %@."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Nothing is due on %@ now."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Says when a card’s statement is due, how much, and whether it’s paid."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "This cycle so far: %@. It closes on %@ and is due on %@."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "You haven’t added a card to %@ yet."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Your %@ %@ statement due on %@ is paid."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Your %@ statement of %@ is due on %@, %@."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Your %@ statement was due on %@. %@ is still to pay."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Coming up"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "in %lld days"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Statement %@ – %@"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Which card?"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "%@ over"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Card Due Date"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Due %@"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Due %@ · %@"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "%@ left"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "%@ spent"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Day %lld"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "This cycle so far"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "%@ · One-time purchase"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "%@, auto-renewing. Cancel anytime in App Store settings."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "%@, paid once. Nothing renews."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "%@/mo · save %@"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "A budget for each category, every month or just this one."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Any period's expenses and income, as a spreadsheet or a statement."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Before a card is due, and before its statement closes."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Bills and subscriptions"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "By week and day, your pace, and income against spending."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Category budgets"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Check your internet connection and try again. Prices and subscription terms appear once plans load."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Export as CSV or PDF"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Final details shown by App Store"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "First payment of %@, then every month until you cancel. Cancel before this date and you pay nothing."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "First payment of %@, then every year until you cancel. Cancel before this date and you pay nothing."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Free forever: logging, history, your monthly budget, cards with due dates and mark as paid, where your money went, widgets and iCloud sync."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Free trial included"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Full access to Pro. Nothing to pay."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Loading plans..."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Logged when they're due, with reminders and yearly totals."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "No active subscription found to restore."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Nothing due today. After %@, you'll be charged %@, auto-renewing unless canceled."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Nothing due today. After your free trial, you'll be charged %@, auto-renewing unless canceled."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Plan ahead, automate your bills and see how your spending moves."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Plan is unavailable right now. Please try again."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Plans couldn't be loaded"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Purchase is pending approval."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Review the price and terms before confirming with the App Store."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Save toward as many things as you like, each with its own target."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Spending trends"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Start your free trial"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Subscribe anytime"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Subscribe to %@"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Subscription restored successfully."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Terms of Service"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Try free for %@"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Unlimited savings goals"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "What Pro adds"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "When each card will be paid off, and what it costs in interest."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Privacy Policy"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Restore Purchases"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Budget used. Even pace today: %@"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Edit budget"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Even pace today"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "No budget was set."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "You stayed within budget."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "You went over budget."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "This week"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Budget used"
+ },
+ {
+  "catalog": "SpendWiseWidgets/Localizable.xcstrings",
+  "key": "No budget set"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "No budget set."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "You're spending a little fast."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "You've gone over this month."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "%lld days left · about %@ a day"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "You're on track."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Even pace"
+ },
+ {
+  "catalog": "SpendSnap/InfoPlist.xcstrings",
+  "key": "NSFaceIDUsageDescription"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "How much did you spend?"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Logs an expense from a sentence such as “1500 at McDonald’s on HBL”."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Open %@ to finish setting up first."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "The expense wasn’t saved. Make sure your iPhone has free storage, then try again."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "What did you spend?"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Which category?"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Logged %@ · %@ · %@"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Logged %@ · %@ · %@ · %@"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Hide amounts"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "%@ due in %lld days, on %@."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "%@ due tomorrow."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Add what you spent today and stay on top of your goals."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Capture today’s spend before it fades. Your insights stay sharp."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Daily money moment"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Keep the streak alive"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Log today’s expenses in 20 seconds. Keep your budget honest."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Log today’s expenses so your trends stay accurate."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Open %@ and drop today’s expenses. Future you will thank you."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Quick money check‑in"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Spending snapshot"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Statement closes tomorrow: %@ this cycle."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Tiny habit, big clarity"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Card alerts"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Starts %@"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Card Alerts"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Add a credit card"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Here’s what you set up. You can change any of it later."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Not set"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "See when its statement closes and when it’s due. You can add more on Bills & Cards."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Start tracking"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Statement on day %lld, due on day %lld."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Use for new expenses"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Your plan is ready"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Card payments and bills show up on Home before they’re due."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Every category at a glance"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Everyday card"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Know where you stand"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Never miss a due date"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "See what’s left this month, and whether you’re spending faster than an even pace."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "See where the money goes, and which categories are close to their limit."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Choose another currency"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Every amount in the app is shown in it. You can change it later in Settings."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "It’s your budget for every month. You can change it any time from Home."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "What do you want to spend each month?"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Which currency do you use?"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Get started"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "%lld days left, about %@ a day."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Last day of the month."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "No budget is set. You’ve spent %@ this month."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Says how much of this month’s budget is left."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Says how much you’ve spent this month."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "You’ve spent %@ this month."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "%lld days left"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "This month"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "Last day of the month"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "You’re %@ over your %@ budget."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "over your %@ budget"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "%@ left of %@. %@"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "left of %@"
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "%lld days left."
+ },
+ {
+  "catalog": "SpendSnap/Localizable.xcstrings",
+  "key": "No budget"
+ }
+]
