@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fill and check a language in the String Catalogs (11.4b, D50).
+"""Fill and check a language in the String Catalogs (11.4b, D50; per language from 11.5a).
 
   python3 docs/localization/catalog.py export ar OUT.json   keys still without Arabic, with context
   python3 docs/localization/catalog.py merge ar FILE.json   write translations (state Needs Review)
@@ -11,6 +11,7 @@ A merge file maps each English key to one of:
   ["phrase 1", "phrase 2"]                  Siri phrases (AppShortcuts)
   {"forms": {"zero": …, "one": …, "two": …, "few": …, "many": …, "other": …}}
                                             plural forms, when the count is the string's only argument
+                                            (the language's own forms: Arabic six, German one and other)
   {"format": "… %#@n@ …", "subs": {"n": {"arg": 2, "spec": "lld", "forms": {…}}}}
                                             plural forms for one argument among several; forms use %arg
 and "__dont_translate__" to a list of keys. Catalogs are written as Xcode writes them.
@@ -20,7 +21,10 @@ import json, os, re, subprocess, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 CATALOGS = ["SpendSnap/Localizable.xcstrings", "SpendWiseWidgets/Localizable.xcstrings",
             "SpendSnap/AppShortcuts.xcstrings", "SpendSnap/InfoPlist.xcstrings"]
-FORMS = ["zero", "one", "two", "few", "many", "other"]
+PLURAL_FORMS = {"ar": ["zero", "one", "two", "few", "many", "other"], "de": ["one", "other"]}
+
+def plural_forms(lang):
+    return set(PLURAL_FORMS[lang])
 SPEC = re.compile(r"%(?:(\d+)\$)?(#@\w+@|lld|ld|d|@|f|\.\d+f|%)")
 LATIN_OK = {"SpendWise", "Pro", "iCloud", "Siri", "iPhone", "PDF", "CSV", "Face", "ID", "Touch", "App", "Store",
             "lld", "arg", "applicationName", "card", "text", "Rs", "Wi", "Fi", "TV", "PKR", "iOS", "HBL", "Netflix", "Visa"}
@@ -29,6 +33,11 @@ ACCEPTED = {("ar", "Get Pro"): "1.33 × on a full-width button in Insights; Appl
             ("ar", "Target"): "1.42 × as the label under the goal form's amount, centred with the full width free"}
 
 RTL = {"ar"}
+# A short string (a tab, button, chip or pill) wider than this × the English is flagged to look at.
+# German runs about 30% longer than English as a rule, so it is flagged from 1.5 (11.5a).
+MAX_WIDTH = {"ar": 1.3, "de": 1.5}
+# Second-person forms a German string must not use: Apple's German says "du" (11.5a).
+FORMAL_DE = re.compile(r"\b(Sie|Ihr|Ihre|Ihren|Ihrem|Ihrer|Ihres|Ihnen)\b")
 RLM = "\u200f"
 LEADS_LATIN = re.compile(r"(%|\$\{|[A-Za-z$])")
 
@@ -172,16 +181,16 @@ def check(lang):
                 got = specs(loc["stringUnit"]["value"])
                 subs = loc.get("substitutions", {})
                 for name, s in subs.items():
-                    if set(s["variations"]["plural"]) != set(FORMS):
-                        problems.append((cat, key, f"substitution {name} lacks forms {sorted(set(FORMS) - set(s['variations']['plural']))}"))
+                    if set(s["variations"]["plural"]) != plural_forms(lang):
+                        problems.append((cat, key, f"substitution {name} has forms {sorted(s['variations']['plural'])}, not {sorted(plural_forms(lang))}"))
                 if want != got:
                     problems.append((cat, key, f"arguments {want} became {got}"))
                 if "lld" in want and not subs and re.search(r"%(\d+\$)?lld", src) and counts_noun(src):
                     problems.append((cat, key, "a count with no plural forms"))
             else:
                 forms = loc["variations"]["plural"]
-                if set(forms) != set(FORMS):
-                    problems.append((cat, key, f"plural lacks forms {sorted(set(FORMS) - set(forms))}"))
+                if set(forms) != plural_forms(lang):
+                    problems.append((cat, key, f"plural has forms {sorted(forms)}, not {sorted(plural_forms(lang))}"))
                 for f, v in forms.items():
                     got = specs(v["stringUnit"]["value"])
                     if got and got != want:
@@ -192,6 +201,13 @@ def check(lang):
                 if needs_mark(lang, h):
                     problems.append((cat, key, f"starts with a placeholder or Latin and no right-to-left mark: {h}"))
             for t in texts(loc):
+                if lang == "de":
+                    if FORMAL_DE.search(t):
+                        problems.append((cat, key, f"formal address (Sie), not du: {t}"))
+                    if '"' in t or ("“" in t and "„" not in t):
+                        problems.append((cat, key, f"quotes not „…“: {t}"))
+                if lang not in RTL:
+                    continue
                 bare = re.sub(r"%#@\w+@|%(\d+\$)?(lld|ld|d|@|f)|%arg|\$\{\w+\}|\*\*|https?://\S+", "", t)
                 latin = [w for w in re.findall(r"[A-Za-z]+", bare) if w not in LATIN_OK]
                 if latin:
@@ -203,7 +219,7 @@ def check(lang):
             if isinstance(en, str) and len(en) <= 14 and "stringUnit" in loc and not loc.get("substitutions"):
                 short.append((cat, key, en, loc["stringUnit"]["value"]))
     for (cat, key, en, a), ratio in zip(short, widths([(en, a) for _, _, en, a in short])):
-        if ratio > 1.3 and (lang, key) not in ACCEPTED:
+        if ratio > MAX_WIDTH[lang] and (lang, key) not in ACCEPTED:
             problems.append((cat, key, f"{ratio:.2f} × as wide: {en!r} → {a!r}"))
     for cat, key, msg in problems:
         print(f"{cat.split('/')[0]:<16} {key!r}: {msg}")
