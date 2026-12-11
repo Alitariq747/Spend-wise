@@ -6,13 +6,13 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "تُستخدم بصمة الوجه لفتح قفل التطبيق عند تشغيل القفل في الإعدادات."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Face ID entsperrt die App, wenn du die Sperre in den Einstellungen einschaltest."
           }
         },

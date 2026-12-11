@@ -2,7 +2,7 @@
 
 The record of 11.4c (D50): every string an agent pass flagged, and what was done with it. The passes were run by fresh agents that never saw the drafting: **A** a blind back-translation of all 693 unique strings (Arabic only, no English), **A′** a comparison of those back-translations with the English (no Arabic), **B** three reviewers with the English, the screen, the glossary and a checklist, and **C** two reviewers of 55 screenshots of the app in Arabic (`ar_AE` and `ar_SA`, Large and the largest accessibility size, the widgets on an Arabic Home Screen).
 
-Passes A′ and B flagged 87 findings on 79 strings; 9 were kept with a reason and the rest fixed. Pass C is below. Every Arabic string is still marked Needs Review in the catalogs for the human reader (Ahmad's track).
+Passes A′ and B flagged 87 findings on 79 strings; 9 were kept with a reason and the rest fixed. Pass C is below. Every Arabic string stayed Needs Review until 11.5d, when a second model's review (pass D) and a last screenshot pass (E) were applied and `catalog.py approve ar` marked them Translated. The questions at the end are still for a native reader.
 
 ## Findings from passes A′ and B
 
@@ -121,6 +121,73 @@ Passes A′ and B flagged 87 findings on 79 strings; 9 were kept with a reason a
 | 52-ax-home-3.png | Dine OUT (under the clock and Dynamic Island) | low: At the largest accessibility size, scrolled content on Home runs under the status bar with no material behind it, so large text overlaps the clock, the Dynamic Island and the status icons (also 51-ax-home-2: "Rs 0" over the battery). Not specific to Arabic. | Not a translation issue: Home's scrolled content under the status bar at the largest text size; left for Ahmad to look at in English. |
 | 43-paywall-2.png | شروط الخدمة · سياسة الخصوصية | low: The footer still uses the middle dot " · " between the two links, while glossary rule 4 makes every on-screen separator "، ". It's harmless here (no digits nearby) but inconsistent with the rest of the app. | Fixed in code: the footer uses ListText.dot (، in Arabic). |
 
+## Findings from pass D (second model, 11.5d)
+
+**D** is a second model (Codex, D51) reading every Arabic string with its English, comment and Swift files, the glossary and this record, with no screenshots: the store set as a native reader, then every string, then the process. Numbers are rows of `catalog.py dump ar` (2026-12-10). It flagged 35 findings on 33 strings; 33 were fixed (7 in Claude's own wording) and 2 kept. Eight were the glossary's own rules not yet applied everywhere: من أصل for "of" a total (13, 654, 721) and معاملة for an entry (134, 227, 228, 319, 320); "Delete this entry?" (حذف هذه المعاملة؟), which Codex didn't list, was changed with them.
+
+Three findings changed the English (356, 537, 641): Restore Purchases also brings back Lifetime, so its messages no longer say subscription. The paywall's and Settings' successes are one key, "Your purchases were restored.", and the paywall's "nothing found" reuses Settings' "No active purchases were found to restore." (لم يُعثر على مشتريات نشطة لاستعادتها.).
+
+| # | English | Flag | Outcome |
+|---|---|---|---|
+| 13 | %1$@ of %2$@ | D medium: GoalsSection places the amount saved beside the target. With two currency amounts, من alone can suggest the money came from the second amount. The goal detail already uses من أصل for the same comparison. | Fixed: ‏%1$@ من أصل %2$@ |
+| 57 | Add a merchant or note | D low: This is a free-text field on the expense form. أضف تاجرًا sounds like creating a merchant record. The user enters a name or a note. | Fixed: أدخل اسم التاجر أو ملاحظة |
+| 71 | Add what you spent today and stay on top of your goals. | D low: وابقَ متابعًا لأهدافك is a literal rendering of “stay on top of” in a short reminder. A direct verb makes the action clear. | Fixed: سجّل ما أنفقته اليوم وتابع تقدّمك نحو أهدافك. |
+| 90 | Back Tap needs it. Do this once. | D low: يحتاج إليه الضغط من الخلف makes the gesture itself sound like a person needing something. The guide is explaining why the user must create a shortcut once. | Fixed: أضف الاختصار مرة واحدة لاستخدامه مع الضغط من الخلف. |
+| 96 | Before a card is due, and before its statement closes. | D medium: استحقاق البطاقة can sound like eligibility for the card. This paywall feature sends two alerts, one for a payment deadline and one for the statement closing date. | Fixed: قبل موعد سداد البطاقة وقبل إغلاق كشفها. |
+| 115 | By week and day, your pace, and income against spending. | D low: The paywall detail begins with حسب الأسبوع واليوم and then abruptly changes to a list of nouns. Naming spending makes the weekly and daily breakdown intelligible on first reading. | Fixed: إنفاقك حسب الأسبوع واليوم، ووتيرة إنفاقك، ومقارنة بين دخلك وإنفاقك. |
+| 134 | Changes apply from the next entry. | D low: The recurring bill or income form calls a financial transaction an إدخال, the word for a data input. This hint is about the next transaction recorded. | Fixed: تسري التغييرات بدءًا من المعاملة التالية. |
+| 169 | Daily money moment | D low: لحظتك المالية اليومية sounds like a literal slogan. A Saudi or Egyptian reader seeing the notification in isolation needs to know it is a moment to review spending. | Fixed: لحظة لمراجعة مصروفاتك |
+| 227 | Entries already logged stay in History. | D low: The deletion confirmation calls earlier expenses and income إدخالات, although the export count calls the same records معاملات. Keep the reassurance that earlier transactions remain in History. | Fixed: تبقى المعاملات المسجّلة سابقًا في السجل. |
+| 228 | Entry type | D low: The Expense/Income picker selects the kind of financial transaction. نوع الإدخال sounds like a choice of input method. | Fixed: نوع المعاملة |
+| 253 | Free for %@ | D medium: The configured two-week offer supplies the standalone duration أسبوعان. The heading becomes مجانًا لمدة أسبوعان, where لمدة requires أسبوعين. A separate duration label accepts the formatter output unchanged. | Fixed so the nominative length needs no other case: ‏%@ مجانًا |
+| 254 | Free forever: logging, history, your monthly budget, cards with due dates and mark as paid, where your money went, widgets and iCloud sync. | D medium: تمييزها كمدفوعة refers to the cards themselves. Users mark individual statements as paid. التسجيل at the start can also sound like account registration on a purchase screen. | Fixed: مجاني دائمًا: تسجيل المعاملات، والسجل، والميزانية الشهرية، ومواعيد سداد البطاقات وتمييز كشوفها كمدفوعة، والإنفاق حسب الفئة، وأدوات الشاشة الرئيسية، ومزامنة iCloud. |
+| 281 | How much you want to spend on it in each statement. | D medium: في كل كشف describes spending inside a statement. The field sets the cap for purchases during each billing cycle. | Fixed: المبلغ الذي تريد إنفاقه بالبطاقة خلال كل دورة كشف حساب. |
+| 315 | Log today’s expenses so your trends stay accurate. | D medium: اتجاهاتك in a standalone notification reads as your personal inclinations. The data kept accurate by logging are the trends in spending. | Fixed: سجّل مصروفات اليوم لتظلّ اتجاهات إنفاقك دقيقة. |
+| 319 | Logs %1$lld entries, from %2$@ to %3$@. | D medium: The backdated schedule preview counts the financial transactions that saving will create. إدخالات sounds like data inputs, and the export count names the same records معاملات. The dual takes معاملتين after سيسجّل. | Fixed: سيسجّل التطبيق %#@entries@، من %2$@ إلى %3$@. [%#@entries@ = few: %arg معاملات; many: %arg معاملة; one: معاملة واحدة; other: %arg معاملة; two: معاملتين; zero: %arg معاملة] |
+| 320 | Logs 1 entry, for %@. | D medium: In this backdated preview, في followed by a past date can sound like the day the logging takes place. The transaction will be created on save and assigned that earlier date. | Fixed: سيسجّل التطبيق معاملة واحدة بتاريخ %@. |
+| 356 | No active subscription found to restore. | D medium: The paywall restore action checks the lifetime purchase as well as subscriptions. The English shares this problem. اشتراك نشط leaves a lifetime buyer unsure whether their purchase was checked. | Fixed in the English too: the paywall now uses Settings' "No active purchases were found to restore.": لم يُعثر على مشتريات نشطة لاستعادتها. |
+| 372 | Nothing due today. After %1$@, you'll be charged %2$@, auto-renewing unless canceled. | D medium: The live phrase is a standalone duration. The two-week offer gives بعد أسبوعان, where بعد requires أسبوعين. Give the duration its own label before stating the first charge. | Fixed, the length as a predicate in the nominative: لا شيء مستحق اليوم. مدة التجربة المجانية %1$@، وبعدها يُخصم منك %2$@، ويتجدد الاشتراك تلقائيًا ما لم تُلغِه. |
+| 390 | Opens the app on a new expense. | D medium: The shortcut opens the form for adding an expense. يفتح التطبيق على مصروف جديد suggests an expense record already exists when the app opens. | Fixed: يفتح التطبيق لإضافة مصروف جديد. |
+| 411 | Paused | D low: The same status follows both a bill name and regular income. متوقف مؤقتًا agrees with دخل but jars beside فاتورة. The action that has paused is automatic logging in both cases. | Kept. متوقف مؤقتًا is Apple's own status label for Paused; it stands alone after the separator, not as a predicate of the bill's name. |
+| 452 | Restricted | D low: This status is displayed beside مزامنة iCloud in Settings. مقيّد has masculine agreement while مزامنة is feminine. | Fixed: مقيّدة |
+| 488 | See your month without opening %@. Tap a widget to add an expense. | D medium: اطّلع على شهرك translates “see your month” literally and leaves the widget guide sounding like a calendar feature. The widgets show spending and budget figures. | Fixed: تابع إنفاقك هذا الشهر دون فتح %@. اضغط على أداة لإضافة مصروف. |
+| 523 | Starts %@ | D low: This date chip is shared by a bill and regular income. يبدأ works with الدخل but gives the bill a masculine verb. A date label works for both. | Kept. The chip's implicit subject is the schedule, not the bill, and يبدأ في reads naturally for both bills and income. |
+| 537 | Subscription restored successfully. | D medium: A lifetime-only owner also reaches this paywall confirmation after Restore Purchases. تمت استعادة الاشتراك tells them they restored a subscription, which can suggest future charges. The English has the same scope issue. | Fixed in the English too: the paywall and Settings both say "Your purchases were restored.": تمت استعادة مشترياتك. |
+| 567 | This cycle so far: %1$@. It closes on %2$@ and is due on %3$@. | D medium: Siri makes الدورة the subject of both closing and becoming due. CardDueIntent supplies the running spend, the statement closing date and its payment due date. A billing cycle itself is never payable. | Fixed: أنفقت %1$@ في هذه الدورة حتى الآن. يُغلق الكشف في %2$@ ويحين موعد سداده في %3$@. |
+| 574 | Tiny habit, big clarity | D low: عادة صغيرة، ووضوح كبير translates the slogan word for word. On a notification, وضوح كبير gives the reader no idea what becomes clearer. | Fixed: عادة بسيطة توضّح لك أين تنفق |
+| 587 | Try free for %@ | D medium: The paywall title becomes جرّب مجانًا لمدة أسبوعان for the two-week offer. Put the standalone duration in a separate phrase so the formatter can keep its nominative dual. | Fixed so the nominative length needs no other case: جرّب مجانًا: %@ |
+| 588 | Unavailable for now | D low: This value appears on the مزامنة iCloud row. Use the feminine form for the temporarily unavailable sync operation, as for its restricted state. | Fixed: غير متاحة حاليًا |
+| 605 | What you owed before your statements in the app. Part-paid statements are added for you. | D high: تُضاف الكشوف المدفوعة جزئيًا says the statements themselves are added. A user entering prior debt could understand that their full face values enter the payoff plan. PayoffPlanSheet adds only each unpaid remainder to the balance entered. | Fixed: أدخل المبلغ الذي كان مستحقًا عليك قبل أول كشف في التطبيق. يُضاف إليه تلقائيًا ما تبقّى من الكشوف المدفوعة جزئيًا. |
+| 614 | Widgets and Siri still show amounts. | D medium: ظاهرة في الأدوات وفي Siri describes visual disclosure only. SpendingQuestionIntents also speaks unhidden amounts. This is the privacy explanation in Settings, so explicitly cover spoken replies. | Fixed, saying Siri does speak them: تبقى المبالغ ظاهرة في الأدوات، ويعرضها Siri وينطق بها. |
+| 634 | Your %1$@ %2$@ statement due on %3$@ is paid. | D medium: Siri postpones مدفوع until after the card name, total and due date. The listener must retain all three before learning the answer. Lead with payment status, then give the amount and date. | Fixed: سُدّد كشف %2$@ بالكامل. مبلغه %1$@ وتاريخ استحقاقه %3$@. |
+| 641 | Your subscription was restored successfully. | D medium: Settings shows the same success message for a restored lifetime purchase. اشتراكك suggests the lifetime owner has a subscription. The English message also needs the broader purchase wording. | Fixed in the English too, as 537: تمت استعادة مشترياتك. |
+| 654 | of %@ | D medium: The caption follows an amount already spent and introduces the full budget or card limit. من alone can read as a source of funds. These tiles and widgets need the glossary’s part-of-total wording. | Fixed: من أصل %@ |
+| 702 | Opens the app on a new expense. | D medium: The shortcut opens the form for adding an expense. يفتح التطبيق على مصروف جديد suggests an expense record already exists when the app opens. | Fixed: يفتح التطبيق لإضافة مصروف جديد. |
+| 721 | of %@ | D medium: The caption follows an amount already spent and introduces the full budget or card limit. من alone can read as a source of funds. These tiles and widgets need the glossary’s part-of-total wording. | Fixed: من أصل %@ |
+
+### Pass D: the process
+
+- **The trial's length.** iOS gives it in the nominative (أسبوعان), so it never follows لمدة or بعد (253, 372, 587, glossary). A rendering of the three paywall sentences with the real offer is part of the screenshot pass.
+- **Plurals and arguments.** Done in `catalog.py check`: arguments are compared as (number, type) with repeats kept, a substitution takes its number and type from its declaration and an undeclared one never matches, every substitution must be used, and every plural form shows its count except zero, one and two, which may spell it (يوم واحد, يومان).
+- **Siri coverage.** Done: Siri phrases get the typography checks, and a card's phrases must keep one with `${card}` and one without, as the English does. Trying them aloud in Saudi, Emirati and Egyptian Arabic stays with the human reader.
+- **Screen fit.** Done: `check` stops with an error when the width measurement fails or measures fewer strings than it was given. من أصل in the tiles' and widgets' captions (1.34 × the English) is looked at in the screenshot pass.
+- **Glossary.** من أصل now names its two-amount and caption uses, معاملة covers every record of money (the bill form and History's delete included), restore messages say مشتريات, and the trial's length has its rule. Retained items stay as they were, as Codex agreed.
+- **The payoff sheet (605).** It now tells the user what to enter and that only what's left on part-paid statements is added.
+
+## Findings from pass E (screenshots after pass D)
+
+**E** is a fresh agent reviewing 27 screenshots of the app with pass D's fixes in (`ar_AE` at Large and the largest accessibility size, `ar_SA`, onboarding, the paywall with Pro off, the bill form's backdated line, the payoff sheet, the two guides, Settings, and the Home Screen widgets with the simulator in Arabic). The new strings fit where they're drawn: جرّب مجانًا: 14 يومًا on the paywall, من أصل under the card tiles and in both widgets, غير متاحة حاليًا on the iCloud row. E flagged 7: 3 fixed, 3 kept, and 1 not about the translation.
+
+| Screen | Text | Flag | Outcome |
+|---|---|---|---|
+| ar-23-card-detail.png | Transport، Meezan Visa / Dine OUT، Meezan Visa | medium: When both parts of the line are Latin, the Arabic comma between them takes the Latin direction and the whole line becomes one left-to-right run. The category then sits on the left and the card on the right, the opposite of History ("Groceries، نقدًا", category on the right), so an Arabic reader starting from the right reads the card first. | Fixed in the catalog: the on-screen separator is now ، followed by a right-to-left mark, so a line of two Latin parts lays out from the right, category first (checked: „Meezan Visa ،Transport“ in the card sheet). `ListText.shown` already starts the line with one. |
+| ar-47-sa-bills.png | شهريًا، التالي: ٣١ ديسمبر | medium: On the Saudi screen the card pills and statement ranges use Hijri dates (مستحق في ١٩ رجب، الكشف ٢٥ جمادى الأولى – ٢٥ جمادى الآخرة), but the bill row just below gives its next date in Gregorian. Two calendars on one screen, with nothing saying which is which, is confusing. Home (ar-45) also mixes them: the title is ديسمبر and the Coming up card says ١٢ رجب. | Not a translation issue: the bill row pins its next date to the Gregorian calendar (`BillsList`) while card pills use the user's. Left for 11.7, which settles calendars on `ar_SA`. |
+| ar-25-payoff.png | المبلغ المستحق / الفائدة السنوية / الدفعة الشهرية | low: The three chips that choose what the keypad edits don't fit on one row in Arabic, so they stack into a centred column. That reads like a vertical list, not a segmented choice, and pushes the amount down. | Kept. The chips fall back to a column through the sheet's own `ViewThatFits` when they don't fit one row, which is the designed layout, and المبلغ المستحق is the glossary's choice so it never reads as "due". |
+| ar-43-paywall-2.png | شروط الخدمة ، سياسة الخصوصية | low: The separator between the two links floats with a space on both sides. An Arabic comma always attaches to the word before it, so a free-standing "،" looks like a stray mark. | Kept. The separator sits between two buttons, so it can't be attached to the first link's text without becoming part of that link. |
+| ar-34-onboarding-1.png | اعرف وضعك المالي / اعرف المتبقي هذا الشهر، وهل تنفق أسرع من الوتيرة المتوازنة. | low: Both the title and the body start with اعرف, and page 2's body starts with it again (اعرف أين تذهب الأموال). The repetition reads like a careless draft. | Fixed: the first two pages' bodies now start شاهد ما يتبقى لك هذا الشهر… and تابع أين تذهب أموالك…, so only the first page's title says اعرف. |
+| ar-01-home.png | القادم | low: As a section header, the bare masculine adjective القادم ("the next one") sounds unfinished: it doesn't say what is coming, and the section holds bills and card dues (plural). | Fixed: المواعيد القادمة (checked on Home beside عرض الكل). |
+| ar-47-sa-bills.png | Rs ٤,٠٠٠,٢٥ | low: At this resolution, the decimal mark and the thousands separator in Arabic-Indic amounts look the same, so 4,000.25 can read as ٤,٠٠٠,٢٥. Foundation does give the distinct ٫ (U+066B) and ٬ (U+066C), so this may be how the rounded amount font draws them. | Kept, and a question for the human reader: Foundation writes the distinct ٬ (U+066C) and ٫ (U+066B), but the system font draws them almost alike (seen at full resolution on ar_SA: ٤٬٠٠٠٫٢٥). Not something the strings can change. |
+
 ## For the human reader: the store set (138 strings, about 868 English words)
 
 What a new user meets first: onboarding, the paywall, Home's headline, notifications, Siri and the Face ID prompt. A native speaker reads the Arabic column; the back-translation column is a literal English reading of the Arabic by an agent that never saw the English, so Ahmad can follow along. Rows marked *changed* were rewritten after the back-translation, which is then of the earlier draft and left out.
@@ -130,9 +197,9 @@ What a new user meets first: onboarding, the paywall, Home's headline, notificat
 | %1$@ of your %2$@ %3$@ statement is left to pay, due on %4$@, %5$@. | يتبقى %1$@ للدفع من كشف %3$@ البالغ %2$@، المستحق في %4$@، %5$@. | There remains %1$@ to pay from the %3$@ statement amounting to %2$@, due on %4$@, %5$@. |
 | Nothing is due on %@ now. | لا يوجد مبلغ مستحق على %@ حاليًا. | *changed* |
 | Says when a card’s statement is due, how much, and whether it’s paid. | يخبرك بموعد استحقاق كشف البطاقة، ومبلغه، وهل دُفع. | Tells you when the card statement is due, its amount, and whether it was paid. |
-| This cycle so far: %1$@. It closes on %2$@ and is due on %3$@. | الدورة الحالية حتى الآن: %1$@. تُغلق في %2$@ ويحين استحقاقها في %3$@. | *changed* |
+| This cycle so far: %1$@. It closes on %2$@ and is due on %3$@. | أنفقت %1$@ في هذه الدورة حتى الآن. يُغلق الكشف في %2$@ ويحين موعد سداده في %3$@. | *changed* |
 | You haven’t added a card to %@ yet. | لم تُضف بطاقة إلى %@ بعد. | No card has been added to %@ yet. |
-| Your %1$@ %2$@ statement due on %3$@ is paid. | كشف %2$@ البالغ %1$@ المستحق في %3$@ مدفوع. | The %2$@ statement amounting to %1$@, due on %3$@, is paid. |
+| Your %1$@ %2$@ statement due on %3$@ is paid. | سُدّد كشف %2$@ بالكامل. مبلغه %1$@ وتاريخ استحقاقه %3$@. | *changed* |
 | Your %1$@ statement of %2$@ is due on %3$@, %4$@. | كشف %1$@ البالغ %2$@ مستحق في %3$@، %4$@. | The %1$@ statement amounting to %2$@ is due on %3$@, %4$@. |
 | Your %1$@ statement was due on %2$@. %3$@ is still to pay. | كان كشف %1$@ مستحقًا في %2$@. لا يزال %3$@ بانتظار الدفع. | The %1$@ statement was due on %2$@. %3$@ is still awaiting payment. |
 | Coming up | القادم | Upcoming |
@@ -153,22 +220,22 @@ What a new user meets first: onboarding, the paywall, Home's headline, notificat
 | %1$@/mo · save %2$@ | ‏%1$@ شهريًا، وفّر %2$@ | *changed* |
 | A budget for each category, every month or just this one. | ميزانية لكل فئة، لكل شهر أو لهذا الشهر فقط. | A budget for each category, for every month or for this month only. |
 | Any period's expenses and income, as a spreadsheet or a statement. | مصروفات ودخل أي فترة، كجدول بيانات أو كشف. | Expenses and income of any period, as a spreadsheet or a statement. |
-| Before a card is due, and before its statement closes. | قبل استحقاق البطاقة، وقبل إغلاق كشفها. | Before the card is due, and before its statement closes. |
+| Before a card is due, and before its statement closes. | قبل موعد سداد البطاقة وقبل إغلاق كشفها. | *changed* |
 | Bills and subscriptions | الفواتير والاشتراكات | Bills and subscriptions |
-| By week and day, your pace, and income against spending. | حسب الأسبوع واليوم، ووتيرة إنفاقك، والدخل مقارنةً بالإنفاق. | *changed* |
+| By week and day, your pace, and income against spending. | إنفاقك حسب الأسبوع واليوم، ووتيرة إنفاقك، ومقارنة بين دخلك وإنفاقك. | *changed* |
 | Category budgets | ميزانيات الفئات | Category budgets |
 | Check your internet connection and try again. Prices and subscription terms appear once plans load. | تحقق من اتصالك بالإنترنت وحاول مرة أخرى. تظهر الأسعار وشروط الاشتراك بعد تحميل الخطط. | Check your internet connection and try again. Prices and subscription terms appear after the plans load. |
 | Export as CSV or PDF | التصدير بصيغة CSV أو PDF | Export in CSV or PDF format |
 | Final details shown by App Store | يعرض App Store التفاصيل النهائية | The App Store shows the final details |
 | First payment of %@, then every month until you cancel. Cancel before this date and you pay nothing. | أول دفعة بقيمة %@، ثم كل شهر حتى تُلغي الاشتراك. ألغِه قبل هذا التاريخ ولن تدفع شيئًا. | *changed* |
 | First payment of %@, then every year until you cancel. Cancel before this date and you pay nothing. | أول دفعة بقيمة %@، ثم كل عام حتى تُلغي الاشتراك. ألغِه قبل هذا التاريخ ولن تدفع شيئًا. | *changed* |
-| Free forever: logging, history, your monthly budget, cards with due dates and mark as paid, where your money went, widgets and iCloud sync. | مجاني دائمًا: التسجيل، والسجل، وميزانيتك الشهرية، والبطاقات بمواعيد استحقاقها وتمييزها كمدفوعة، وأين ذهبت أموالك، وأدوات الشاشة الرئيسية، ومزامنة iCloud. | *changed* |
+| Free forever: logging, history, your monthly budget, cards with due dates and mark as paid, where your money went, widgets and iCloud sync. | مجاني دائمًا: تسجيل المعاملات، والسجل، والميزانية الشهرية، ومواعيد سداد البطاقات وتمييز كشوفها كمدفوعة، والإنفاق حسب الفئة، وأدوات الشاشة الرئيسية، ومزامنة iCloud. | *changed* |
 | Free trial included | مع تجربة مجانية | *changed* |
 | Full access to Pro. Nothing to pay. | وصول كامل إلى Pro، دون أي رسوم. | *changed* |
 | Loading plans... | يجري تحميل الخطط… | Plans are loading… |
 | Logged when they're due, with reminders and yearly totals. | تُسجَّل عند استحقاقها، مع تذكيرات وإجماليات سنوية. | They are logged when due, with reminders and yearly totals. |
-| No active subscription found to restore. | لم يُعثر على اشتراك نشط لاستعادته. | No active subscription was found to restore. |
-| Nothing due today. After %1$@, you'll be charged %2$@, auto-renewing unless canceled. | لا شيء مستحق اليوم. بعد %1$@، سيتم تحصيل %2$@ منك، ويتجدد الاشتراك تلقائيًا ما لم تُلغِه. | *changed* |
+| No active purchases were found to restore. | لم يُعثر على مشتريات نشطة لاستعادتها. | *changed* |
+| Nothing due today. After %1$@, you'll be charged %2$@, auto-renewing unless canceled. | لا شيء مستحق اليوم. مدة التجربة المجانية %1$@، وبعدها يُخصم منك %2$@، ويتجدد الاشتراك تلقائيًا ما لم تُلغِه. | *changed* |
 | Nothing due today. After your free trial, you'll be charged %@, auto-renewing unless canceled. | لا شيء مستحق اليوم. بعد انتهاء التجربة المجانية، سيتم تحصيل %@ منك، ويتجدد الاشتراك تلقائيًا ما لم تُلغِه. | *changed* |
 | Plan ahead, automate your bills and see how your spending moves. | خطّط مسبقًا، واجعل فواتيرك تُسجَّل تلقائيًا، وتابع حركة إنفاقك. | *changed* |
 | Plan is unavailable right now. Please try again. | الخطة غير متاحة حاليًا. يُرجى المحاولة مرة أخرى. | The plan is not currently available. Please try again. |
@@ -180,9 +247,9 @@ What a new user meets first: onboarding, the paywall, Home's headline, notificat
 | Start your free trial | بدء التجربة المجانية | Start the free trial |
 | Subscribe anytime | اشترك في أي وقت | Subscribe at any time |
 | Subscribe to %@ | الاشتراك في %@ | Subscribing to %@ |
-| Subscription restored successfully. | تمت استعادة الاشتراك بنجاح. | The subscription was restored successfully. |
+| Your purchases were restored. | تمت استعادة مشترياتك. | *changed* |
 | Terms of Service | شروط الخدمة | Terms of Service |
-| Try free for %@ | جرّب مجانًا لمدة %@ | *changed* |
+| Try free for %@ | جرّب مجانًا: %@ | *changed* |
 | Unlimited savings goals | أهداف ادخار غير محدودة | Unlimited savings goals |
 | What Pro adds | ما يضيفه Pro | What Pro adds |
 | When each card will be paid off, and what it costs in interest. | متى تُسدَّد كل بطاقة بالكامل، وكم تكلّف من الفائدة. | When each card will be paid off in full, and how much it costs in interest. |
@@ -215,17 +282,17 @@ What a new user meets first: onboarding, the paywall, Home's headline, notificat
 | Hide amounts | إخفاء المبالغ | Hide amounts |
 | %1$@ due in %2$lld days, on %3$@. | ‏%1$@ مستحق بعد %#@days@، في %3$@. [%#@days@ = few: %arg أيام; many: %arg يومًا; one: يوم واحد; other: %arg يوم; two: يومين; zero: %arg يوم] | *changed* |
 | %@ due tomorrow. | ‏%@ مستحق غدًا. | *changed* |
-| Add what you spent today and stay on top of your goals. | أضف ما أنفقته اليوم وابقَ متابعًا لأهدافك. | Add what you spent today and stay following your goals. |
+| Add what you spent today and stay on top of your goals. | سجّل ما أنفقته اليوم وتابع تقدّمك نحو أهدافك. | *changed* |
 | Capture today’s spend before it fades. Your insights stay sharp. | سجّل إنفاق اليوم قبل أن تنساه، لتبقى تحليلاتك دقيقة. | Log today's spending before you forget it, so your analyses stay accurate. |
-| Daily money moment | لحظتك المالية اليومية | Your daily financial moment |
+| Daily money moment | لحظة لمراجعة مصروفاتك | *changed* |
 | Keep the streak alive | حافظ على عادتك اليومية | *changed* |
 | Log today’s expenses in 20 seconds. Keep your budget honest. | سجّل مصروفات اليوم في عشرين ثانية، وحافظ على دقة ميزانيتك. | Log today's expenses in twenty seconds, and keep your budget accurate. |
-| Log today’s expenses so your trends stay accurate. | سجّل مصروفات اليوم لتبقى اتجاهاتك دقيقة. | Log today's expenses so your trends stay accurate. |
+| Log today’s expenses so your trends stay accurate. | سجّل مصروفات اليوم لتظلّ اتجاهات إنفاقك دقيقة. | *changed* |
 | Open %@ and drop today’s expenses. Future you will thank you. | افتح %@ وسجّل مصروفات اليوم. ستشكر نفسك لاحقًا. | Open %@ and log today's expenses. You will thank yourself later. |
 | Quick money check‑in | مراجعة مالية سريعة | A quick financial review |
 | Spending snapshot | لمحة عن إنفاقك | A glimpse of your spending |
 | Statement closes tomorrow: %@ this cycle. | يُغلق الكشف غدًا: %@ في هذه الدورة. | The statement closes tomorrow: %@ in this cycle. |
-| Tiny habit, big clarity | عادة صغيرة، ووضوح كبير | A small habit, and great clarity |
+| Tiny habit, big clarity | عادة بسيطة توضّح لك أين تنفق | *changed* |
 | Card alerts | تنبيهات البطاقات | Card alerts |
 | Starts %@ | يبدأ في %@ | Starts on %@ |
 | Card Alerts | تنبيهات البطاقات | Card alerts |
@@ -270,4 +337,7 @@ What a new user meets first: onboarding, the paywall, Home's headline, notificat
 
 1. Siri's phrases ("سجّل مصروفًا في SpendWise" and the others): would you say them this way? A spoken form without the accusative is kept as a second phrase so Siri matches either.
 2. Anything in the store set that reads as translated rather than written in Arabic.
+3. On `ar_SA` amounts use ٬ for thousands and ٫ for decimals, which the system font draws almost alike (٤٬٠٠٠٫٢٥): does an amount read clearly to you? (11.5d)
+4. The card question to Siri, with a card’s name and without (متى موعد سداد بطاقة Visa…, متى موعد سداد بطاقتي…): try one of each aloud, in your own dialect. (11.5d)
+5. On the payoff sheet, a 1,000 statement has 400 paid: is it clear that you enter only debt from before the app, and the app adds the remaining 600 itself? (11.5d)
 

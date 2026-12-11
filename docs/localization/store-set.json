@@ -161,7 +161,7 @@
  },
  {
   "catalog": "SpendSnap/Localizable.xcstrings",
-  "key": "No active subscription found to restore."
+  "key": "No active purchases were found to restore."
  },
  {
   "catalog": "SpendSnap/Localizable.xcstrings",
@@ -213,7 +213,7 @@
  },
  {
   "catalog": "SpendSnap/Localizable.xcstrings",
-  "key": "Subscription restored successfully."
+  "key": "Your purchases were restored."
  },
  {
   "catalog": "SpendSnap/Localizable.xcstrings",

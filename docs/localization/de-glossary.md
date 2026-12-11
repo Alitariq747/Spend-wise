@@ -18,7 +18,7 @@ Step 11.5a (D50). Every German string in the app follows this file. The draft (1
 | Income | Einnahmen / Einnahme | Ours | Apple's FinanceKit has Einkünfte, which reads as tax wording. Einnahmen und Ausgaben is the household-book pair. Regular income: regelmäßige Einnahme. A month's total (Home, Insights, the PDF) is Einnahmen, its own key `figure.income` (11.5c); the switch and History's rows say Einnahme. |
 | Budget | Budget | Apple (Shortcuts example) | Monthly budget: Monatsbudget. |
 | Left (remaining) | übrig / verbleibend | Apple (Workout: Verbleiben) | Beside an amount: %@ übrig. "Left of %@": übrig von %@. |
-| Over (budget, limit) | über | Ours | "Over budget" Budget überschritten, except the Lock Screen widget's title, Über dem Budget, for room (11.5c); "%@ over" %@ drüber. "Budget used" (a bar's label) is Budgetverbrauch, never verbraucht, which says it is used up (11.5c). |
+| Over (budget, limit) | über | Ours | "Over budget" Budget überschritten, except the Lock Screen widget's title, Über dem Budget, for room (11.5c); "%@ over" %@ drüber. "Budget used" (a bar's label) is Budgetverbrauch, never verbraucht, which says it is used up (11.5c); "Week's budget used" Verbrauch des Wochenbudgets (11.5d). |
 | On track | im Plan | Ours | The headline "You're on track." Du liegst im Plan. |
 | Spending pace / even pace | Ausgabentempo / gleichmäßiges Tempo | Ours | |
 | Net | Saldo | Ours | Income less spending. Apple's Saldo is a card's balance, which the app never names. |
@@ -38,7 +38,7 @@ Step 11.5a (D50). Every German string in the app follows this file. The draft (1
 | Credit card | Kreditkarte | Apple | |
 | Statement | Abrechnung | Apple (Wallet: Abrechnungen) | Statement day: Abrechnungstag; statement date: Abrechnungsdatum. A card named in a sentence takes für: deine Abrechnung für Visa (11.5c). The Credit Cards widget shows only the range, 1. Nov. – 1. Dez., for room. |
 | Closes (statement) | Abrechnung am %@ | Ours | "Closes %@" Abrechnung am %@. |
-| Cycle | Abrechnungszeitraum | Ours | "This cycle so far" Aktueller Zeitraum bisher. |
+| Cycle | Abrechnungszeitraum | Ours | "This cycle so far" Laufender Zeitraum, one line in the widget (11.5d). |
 | Due / due date / due day | fällig / Fälligkeitsdatum / Fälligkeitstag | Apple (PassKit, Reminders) | "Due today" Heute fällig (Apple). "Due in 3 days" In 3 Tagen fällig. |
 | Overdue | Überfällig | Apple (PassKit, Reminders) | |
 | Paid / paid in full | Bezahlt / Vollständig bezahlt | Apple for Bezahlt (FinanceKit, PassKit) | |
@@ -48,7 +48,7 @@ Step 11.5a (D50). Every German string in the app follows this file. The draft (1
 | Spending limit | Ausgabenlimit | Ours, from Apple's Kreditlimit | Ours is a cap the user sets, not the bank's credit limit. |
 | Interest / yearly rate | Zinsen / Jahreszins | Apple for Zinsen (PassKit) | |
 | Alerts (card alerts) | Hinweise / Kartenhinweise | Apple (Calendar, Settings: Hinweise) | Erinnerungen is already the logging reminders. Bills & alerts: Rechnungen & Hinweise (11.5b). |
-| Payoff plan | Tilgungsplan | Ours | The standard German term. |
+| Payoff plan | Tilgungsplan | Ours | The standard German term. What is getilgt is the offener Betrag on a card, never the card: wann der offene Betrag auf dieser Karte getilgt ist (11.5d). |
 | Bill / bills | Rechnung / Rechnungen | Apple (PassKit) | Also the default category. See "Decided" 2. |
 | Subscription / subscriptions | Abo / Abos | Apple (Podcasts, SupportFlow) | Apple's settings say Abonnements; Abo is shorter and what people say. Pro's subscription is also Abo. |
 | Recurring / regular | wiederkehrend / regelmäßig | Apple (PassKit: Wiederkehrend) | |
@@ -149,6 +149,8 @@ Save is Sichern, as Apple's German button is (102 times; the Save button is neve
 11. **No-break spaces** inside names that must not wrap: Face ID, Touch ID, iOS 17, iOS 26.
 12. **Length.** German runs about 30% longer than English, and a compound noun can't wrap. Tab labels at most the width of the English Bills & Cards; buttons, chips and pills flagged from 1.5 × the English. If a string can't fit, use a shorter word or a phrase instead of a long compound, never a smaller font. Rather than shorten a sentence that has room, leave it.
 13. **No exclamation marks** where the English has none.
+14. **An amount is never a sentence's subject**, because the verb can't agree with every amount („1 € sind noch offen“, „50 € ist fällig“). Make a noun the subject (Der Restbetrag von %@ ist …) or put the amount after a colon (Morgen fällig: %@.) (11.5d).
+15. **Card, statement, amount.** A card only names the account; an Abrechnung is fällig; an offener Betrag or Restbetrag is getilgt. "Card due" in a title or Siri phrase is about the Abrechnung (Fälligkeit der Kartenabrechnung; Wann ist die Abrechnung für ${card} fällig), never the card, which would read as its expiry (11.5d).
 
 ## Decided 2026-12-10 (Ahmad)
 
@@ -165,3 +167,10 @@ Save is Sichern, as Apple's German button is (102 times; the Save button is neve
 - **Due date as a headline:** Zahlungstermin (Verpasse keinen Zahlungstermin); Fälligkeit stays for the date on a card.
 - **For example:** z. B., with a no-break space.
 - **Every month** stays Jeden Monat: one key, also used as an adverb.
+
+## Settled in 11.5d (second-model review)
+
+- **Custom** (Export's period chip): Frei wählen. The chip sits under Zeitraum, so a bare Eigene has the wrong ending.
+- **Purchase terms** give the subscription its own sentence: Dein Abo verlängert sich automatisch, bis du kündigst. Never „…, mit automatischer Verlängerung“ after a price.
+- **Bills on the paywall** are erfasst, not automatisiert: the app logs them, it never pays them (lass wiederkehrende Rechnungen automatisch erfassen).
+- **Restore purchases** messages say Käufe, never Abo: a restore also brings back Lifetime.

@@ -489,7 +489,7 @@ struct SettingsView: View {
     private func restorePurchasesFromSettings() async {
         switch await storeKit.restorePurchases() {
         case .restored:
-            restoreAlertMessage = String(localized: "Your subscription was restored successfully.")
+            restoreAlertMessage = String(localized: "Your purchases were restored.")
 
         case .nothingToRestore:
             restoreAlertMessage = String(localized: "No active purchases were found to restore.")

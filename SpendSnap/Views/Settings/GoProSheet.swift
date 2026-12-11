@@ -494,13 +494,13 @@ struct GoProSheet: View {
                 // Unlike a purchase, a restore has no App Store confirmation of
                 // its own — closing instantly would leave the user unsure
                 // anything happened, so the confirmation gets a beat to be read.
-                paywallMessage = String(localized: "Subscription restored successfully.")
+                paywallMessage = String(localized: "Your purchases were restored.")
                 try? await Task.sleep(for: .seconds(1.2))
                 dismiss()
                 NotificationScheduler.askAfterProStarts(in: modelContext)
 
             case .nothingToRestore:
-                paywallMessage = String(localized: "No active subscription found to restore.")
+                paywallMessage = String(localized: "No active purchases were found to restore.")
 
             case .cancelled:
                 paywallMessage = nil

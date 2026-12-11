@@ -2,7 +2,7 @@
 
 The record of 11.5c (D50), as `ar-review.md` is for Arabic: every string an agent pass flagged, and what was done with it. The passes were run by fresh agents that never saw the drafting: **A** a blind back-translation of all 672 unique German strings (three agents, German only, no English), **A′** a comparison of those back-translations with the English (no German), **B** four reviewers with the English, the German, each key's comment and Swift files, the glossary and a checklist (du, Apple's wording, case and agreement with what is substituted, hyphens, plurals, Siri phrases, length), and **C** two reviewers of 54 screenshots of the app in German (`de_DE` at Large and the largest accessibility size, `de_CH`, onboarding, the paywall, and the three Home Screen widgets with the simulator in German).
 
-Passes A′ and B flagged 60 findings on 58 strings; 45 were fixed and 15 kept with a reason. Pass C flagged 39; 23 were fixed, 14 kept with a reason, and 2 are not about the translation. Every German string is still marked Needs Review in the catalogs for the human reader.
+Passes A′ and B flagged 60 findings on 58 strings; 45 were fixed and 15 kept with a reason. Pass C flagged 39; 23 were fixed, 14 kept with a reason, and 2 are not about the translation. Every German string stayed Needs Review until 11.5d, when a second model's review (pass D) and a last screenshot pass (E) were applied and `catalog.py approve de` marked them Translated. The questions at the end are still for a native reader.
 
 Two code changes came out of the passes: Bills & Cards' header puts the Add card chip under the title when the two don't fit side by side (`ViewThatFits`), so „Rechnungen & Karten“ no longer breaks mid-word (found in 11.5b; it also fixes the two-line Arabic title kept in 11.4c); and a month's total income has its own key, `figure.income`, so German can say Einnahmen there while the switch says Einnahme.
 
@@ -115,16 +115,85 @@ Two code changes came out of the passes: Bills & Cards' header puts the Add card
 | 31-goal-form.png | Name, etwa Neues Auto oder Urlaub | low: "etwa" in a placeholder reads oddly; German placeholders use "z. B.". | Fixed: z. B., with a no-break space. |
 | 54-ax-insights.png | ausge- / geben | low: At accessibility size the label inside the donut hyphenates "ausgegeben" into "ausge-geben"; correct syllable-wise but cramped for a two-word centre label. | Kept. iOS hyphenates at the right syllable at the largest size, in a ring of fixed size; nothing is cut. |
 
+## Findings from pass D (second model, 11.5d)
+
+**D** is a second model (Codex, D51) reading every German string with its English, comment and Swift files, the glossary and this record, with no screenshots: the store set as a native reader, then every string, then the process. Numbers are rows of `catalog.py dump de` (2026-12-10). It flagged 38 findings on 36 strings; 36 were fixed (5 in Claude’s own wording) and 2 kept. Two earlier keeps were reopened with a new reason and fixed: Custom (168: the chip sits under Zeitraum, so a bare Eigene has the wrong ending) and the backdated bill preview (319: „vom … bis … werden … erfasst“ read as logging on those past dates).
+
+One finding (Arabic 356, 537, 641) changed the English: Restore Purchases also brings back Lifetime, so its messages no longer say subscription. The paywall's and Settings' successes are one key, "Your purchases were restored." (Deine Käufe wurden wiederhergestellt.), and the paywall's "nothing found" reuses Settings' "No active purchases were found to restore."
+
+| # | English | Flag | Outcome |
+|---|---|---|---|
+| 5 | %1$@ due in %2$lld days, on %3$@. | D low: The notification inserts an amount as the subject, which gives „50 Euro ist … fällig“. The earlier decision protected the abbreviated date at the end. Putting the amount last also keeps the date inside the sentence and works for one or many euros. | Fixed: In %#@days@ (am %3$@) fällig: %1$@. [%#@days@ = one: %arg Tag; other: %arg Tagen] |
+| 6 | %@ due tomorrow. | D low: The one-day notification uses the same amount slot as #5. „50 Euro ist morgen fällig“ sounds wrong when read aloud. A due-date label works at every amount. | Fixed: Morgen fällig: %@. |
+| 11 | %@ more assigned than your budget | D low: A budget does not idiomatically ‘have’ an amount in this comparison. CategoryGrid shows how far the assigned total exceeds the available budget. | Fixed: %@ mehr verteilt, als dein Budget hergibt. Hergibt keeps "than your budget", which Codex's „zu viel verteilt“ drops. |
+| 15 | %1$@ of your %2$@ %3$@ statement is left to pay, due on %4$@, %5$@. | D medium: Siri can speak a remaining balance of exactly one euro. „Sind noch ein Euro offen“ fails even though the earlier edit fixed the card name. Making Restbetrag the subject works for any amount. | Fixed: Deine Abrechnung für %3$@ beträgt %2$@. Der Restbetrag von %1$@ ist am %4$@ fällig, also %5$@. |
+| 28 | %@, auto-renewing. Cancel anytime in App Store settings. | D medium: The slot is a price per period. Read aloud, „2,99 €/Monat, verlängert sich automatisch“ makes the price sound like the thing that renews. Name the subscription in the purchase disclosure. | Fixed: %@. Dein Abo verlängert sich automatisch. Du kannst es jederzeit in den Einstellungen für den App Store kündigen. |
+| 45 | 1 week and 1 day before | D medium: „1 Woche und 1 Tag vorher“ is normally read as a single lead time of eight days. CardAlertPlan schedules two alerts, seven days and one day before the due date. | Fixed: 1 Woche vorher und am Vortag |
+| 46 | 3 days and 1 day before | D medium: The paired reminder option should be just as explicit as the week option. CardAlertPlan schedules two separate alerts, three days before the due date and again the day before. | Fixed: 3 Tage vorher und am Vortag |
+| 96 | Before a card is due, and before its statement closes. | D medium: „Fälligkeit einer Karte“ can suggest that the card itself expires. CardAlertPlan warns about two events, the statement closing and the payment falling due. | Fixed, as a phrase like the paywall's other lines rather than Codex's sentence: Vor der Fälligkeit der Abrechnung und vor dem Abrechnungstag. |
+| 108 | Budget used. Even pace today: %@ | D medium: HomeHeadline inserts a cumulative percentage here and the bar separately announces the actual percentage spent. „Gleichmäßiges Tempo heute“ sounds like a rate for today. A listener needs to know what the first percentage measures. | Fixed, shorter for VoiceOver than Codex's wording: Budgetverbrauch. Bei gleichmäßigem Tempo wären heute %@ verbraucht. |
+| 115 | By week and day, your pace, and income against spending. | D medium: Under Ausgabentrends, „Pro Woche und Tag, dein Tempo“ leaves the first two time units dangling and never says what the pace measures. Name the things the buyer can compare. | Fixed: Deine Ausgaben pro Woche und pro Tag, dein Ausgabentempo und der Vergleich von Einnahmen und Ausgaben. |
+| 118 | Capture today’s spend before it fades. Your insights stay sharp. | D low: „Die Ausgaben noch wissen“ is a literal way to describe remembering purchases. The reminder reads more naturally if it asks what the user spent while the purchases are fresh in mind. | Fixed: Trag ein, was du heute ausgegeben hast, solange du dich noch gut daran erinnerst. So bleibt deine Auswertung genau. |
+| 122 | Card Due Date | D medium: As a standalone Shortcuts title, „Fälligkeit der Karte“ leaves open whether this action reports the card’s expiry. CardDueIntent gives the payment date of its statement. | Fixed: Fälligkeit der Kartenabrechnung |
+| 168 | Custom | D low: ExportSheet places this chip under „Zeitraum“. The implicit noun is masculine, so „Eigene“ has the wrong ending. The earlier count of Apple uses does not establish agreement with this heading. | Fixed: Frei wählen |
+| 283 | Includes %@ left on part-paid statements. | D low: „Enthält 25 € Rest“ is an awkward amount–noun combination in the payoff plan. The displayed figure already includes this outstanding balance. A label can express that without agreement with a number. | Fixed: Darin enthalten ist ein Restbetrag von %@ aus teilweise bezahlten Abrechnungen. |
+| 319 | Logs %1$lld entries, from %2$@ to %3$@. | D medium: The earlier review established that the auxiliary is present. In RecurringRuleForm the user saves today and gets backdated entries immediately. „Vom … bis … werden … erfasst“ instead sounds like a schedule for doing the logging during those past dates. | Fixed, reordered so the sentence doesn't end on an abbreviated date (11.5b): Für den Zeitraum vom %2$@ bis zum %3$@ %#@entries@ beim Sichern nachgetragen. [%#@entries@ = one: wird %arg Eintrag; other: werden %arg Einträge] |
+| 353 | Next %@ | D low: On the recurring-rule row the German can read „Monatlich · Nächste: 5. Dez.“. There is no visible feminine noun to complete „Nächste“. Naming the date works for salary and subscription rows alike. | Fixed: Am %@. Codex's Nächster Termin: %@ was cut off beside the amount in the screenshot pass („Monatlich · Nächster Termin: 31…“); Am %@ names the date, as Heute and Morgen do in the same place. |
+| 372 | Nothing due today. After %1$@, you'll be charged %2$@, auto-renewing unless canceled. | D low: The trial duration now stands in the right case, but „werden … berechnet, mit automatischer Verlängerung“ attaches renewal to a charge. Give the subscription its own sentence so the renewal terms can be read aloud. | Fixed: Heute zahlst du nichts. Du testest %1$@ kostenlos. Danach zahlst du %2$@. Dein Abo verlängert sich automatisch, bis du kündigst. |
+| 373 | Nothing due today. After your free trial, you'll be charged %@, auto-renewing unless canceled. | D low: The duration-free purchase disclosure has the same dangling „mit automatischer Verlängerung“ after the price. A subject and verb make clear what renews. | Fixed: Heute zahlst du nichts. Nach dem kostenlosen Probeabo zahlst du %@. Dein Abo verlängert sich automatisch, bis du kündigst. |
+| 422 | Plan ahead, automate your bills and see how your spending moves. | D high: On the Pro paywall, „automatisiere deine Rechnungen“ can sound like an offer to issue or pay bills automatically. RecurringEntries creates expense entries when bills fall due. Say which step the customer is buying. | Fixed: Plane voraus, lass wiederkehrende Rechnungen automatisch erfassen und sieh, wie sich deine Ausgaben entwickeln. |
+| 446 | Require Face ID | D low: The settings switch uses an ordinary space inside Face ID, while the permission prompt and glossary rule 11 keep the name together. The wording itself matches the system. | Fixed: Face ID anfordern |
+| 448 | Require Touch ID | D low: The space inside Touch ID on this settings switch is breakable. Apply the same name-spacing rule as for Face ID. | Fixed: Touch ID anfordern |
+| 484 | See what’s left this month, and whether you’re spending faster than an even pace. | D medium: „Schneller ausgibst als im gleichmäßigen Tempo“ leaves out what is being spent and gives no reference for ‘faster’. BudgetPace compares spending to date with the share of the monthly budget for the elapsed days. | Fixed: Du siehst, wie viel diesen Monat übrig ist und ob du dein Monatsbudget zu schnell aufbrauchst. |
+| 486 | See when this card will be paid off, and what it costs in interest. | D medium: German tilgt a debt or balance. „Diese Karte getilgt“ makes the card itself sound like the debt. The payoff projection is about its outstanding amount. | Fixed: Sieh dir an, wann der offene Betrag auf dieser Karte getilgt ist und wie viel du bis dahin an Zinsen zahlst. |
+| 489 | See your spending by week and day, your pace against your budget, and income against spending, with Pro. | D medium: „Dein Tempo gegenüber dem Budget“ compares a speed with an amount. The chart actually compares cumulative spending with a line that distributes the budget evenly across the month. | Fixed: Mit Pro siehst du deine Ausgaben pro Woche und pro Tag. Du erfährst, ob du mit deinem Monatsbudget im Plan liegst, und kannst Einnahmen und Ausgaben vergleichen. |
+| 564 | The money recorded in it goes too. Your spending doesn't change. | D medium: In a deletion confirmation, „Das … Geld wird ebenfalls entfernt“ makes the money itself the object being removed. The app deletes this goal’s contribution records, including withdrawals. | Fixed: Auch die für dieses Sparziel erfassten Einzahlungen und Abhebungen werden gelöscht. Deine Ausgaben ändern sich nicht. |
+| 566 | This cycle so far | D low: The earlier decision kept one caption across the app and widget. The widget has a one-line constraint (#712), and CCView also reads this label straight after the amount in VoiceOver. „Laufender Zeitraum“ works in both places and distinguishes the open cycle from a closed date range. | Fixed: Laufender Zeitraum |
+| 567 | This cycle so far: %1$@. It closes on %2$@ and is due on %3$@. | D medium: In the spoken answer, „Aktueller Zeitraum bisher: 80 €“ never identifies the amount as spending. Unlike the tile considered in pass C, Siri has no adjacent visual figure or heading. CardDueIntent supplies spending in the open cycle. | Fixed: Im laufenden Abrechnungszeitraum hast du bisher %1$@ ausgegeben. Die Abrechnung wird am %2$@ erstellt und ist am %3$@ fällig. |
+| 570 | This permanently removes your expenses, income, categories, budgets, cards, bills and savings goals from this device — and from your other devices once iCloud finishes syncing. Your currency, appearance, and reminder preferences are kept. This can't be undone. | D high: The delete-all confirmation promises that reminders survive. DataWipe deletes recurring rules, including their bill reminders. The user keeps the reminder preferences, a narrower assurance that matters before confirming deletion. | Fixed: Damit werden deine Ausgaben, Einnahmen, Kategorien, Budgets, Karten, Rechnungen und Sparziele endgültig von diesem Gerät entfernt – und von deinen anderen Geräten, sobald iCloud synchronisiert hat. Deine Einstellungen für Währung, Erscheinungsbild und Erinnerungen bleiben erhalten. Dieser Vorgang kann nicht widerrufen werden. |
+| 595 | Unlock to see your spending. | D low: „Entsperre“ is missing its object in this authentication prompt. Naming the app also distinguishes the app lock from unlocking the iPhone. | Fixed: Entsperre die App, um deine Ausgaben zu sehen. |
+| 605 | What you owed before your statements in the app. Part-paid statements are added for you. | D medium: The payoff explanation says partially paid statements are added, which can suggest adding their entire original amounts. PayoffPlanSheet adds only the unpaid balances. The distinction tells the user how much to enter manually. | Fixed: Gib den Betrag an, der schon offen war, bevor du die Karte in der App erfasst hast. Restbeträge aus teilweise bezahlten Abrechnungen werden automatisch hinzugerechnet. |
+| 606 | When each card will be paid off, and what it costs in interest. | D medium: „Jede Karte getilgt“ describes paying off a card as an object. In the paywall’s Tilgungsplan description, the thing being repaid is the outstanding balance on each card. | Fixed: Wann der offene Betrag auf jeder Karte getilgt ist und wie viel du bis dahin an Zinsen zahlst. |
+| 607 | When is ${card} due? | D low: The Shortcuts action summary uses a freely named card as the thing that is due. With „Reisekonto“ as the name, „Wann ist Reisekonto fällig?“ gives no clue that the answer concerns a statement payment. | Fixed: Wann ist die Abrechnung für ${card} fällig? |
+| 627 | You're spending a little fast. | D low: In this standalone budget headline, „Du gibst etwas zu schnell aus“ leaves ausgeben without an object. Name the budget to make clear that the concern is how fast it is being used. | Kept. Ausgeben without an object is everyday German (Du gibst zu viel aus), and the headline sits under the month's budget. |
+| 712 | This cycle so far | D low: Pass C kept the shared wording on the card tile. The widget’s open-period caption has a different constraint: CreditCardsWidget uses one line beside a variable-width amount. The earlier screenshot finding concerned the closed range. This shorter caption names the open period without the trailing „bisher“. | Fixed: Laufender Zeitraum |
+| 714 | Week's budget used | D high: WeeklySpentWidget uses this VoiceOver label even at 30% of the week’s budget. „Wochenbudget verbraucht“ announces that the whole budget has been used, just before ProgressBar reads the actual percentage. | Fixed with the noun pass B chose for Budgetverbrauch (11.5c): Verbrauch des Wochenbudgets |
+| 718 | You're spending a little fast. | D low: In this standalone budget headline, „Du gibst etwas zu schnell aus“ leaves ausgeben without an object. Name the budget to make clear that the concern is how fast it is being used. | Kept, as 627 (the same headline in Month Overview). |
+| 726 | How much budget is left in ${applicationName} | D low: „SpendWise-Budget übrig“ sounds like search keywords. Keep the two questions and give the short alternative a verb a user could actually say. | Fixed: Wie viel Budget ist in ${applicationName} übrig / Wie viel ist von meinem ${applicationName}-Budget übrig / Was bleibt mir in ${applicationName} noch übrig |
+| 729 | When is my ${card} due in ${applicationName} | D medium: „Meine ${card}“ forces a feminine possessive onto any saved name, including „Urlaubskonto“. Some phrases also sound like questions about card expiry. Asking about the Abrechnung works with the actual name and the action’s reply. | Fixed: Wann ist die Abrechnung für ${card} in ${applicationName} fällig / Wann muss ich die Abrechnung für ${card} in ${applicationName} bezahlen / Wann ist meine Kartenabrechnung in ${applicationName} fällig / Wann muss ich laut ${applicationName} meine Kartenabrechnung bezahlen |
+
+### Pass D: the process
+
+- **Format arguments.** Done in `catalog.py check`: arguments are compared as (number, type) with repeats kept, a substitution takes its number and type from its declaration and an undeclared one never matches, every substitution must be used, and every plural form shows its count except zero, one and two, which may spell it.
+- **Siri and typography.** Done: Siri phrases get every typography check (quotes, du, no-break names), and a card's phrases must keep one with `${card}` and one without, as the English does. No-break spaces in Face ID, Touch ID, iOS 17 and iOS 26 are now checked (glossary rule 11); 446 and 448 had ordinary ones.
+- **Width.** Done: `check` stops with an error when the measurement fails or measures fewer strings than it was given, instead of skipping every width flag. "This cycle so far" is now Laufender Zeitraum, and the widget's caption is looked at in the screenshot pass.
+- **Fixtures read aloud** (1 €, a named card, both day forms). Not a script: glossary rule 14 now keeps an amount out of a sentence's subject, which is what made „1 € sind noch offen“ fail, and the screenshot pass and the reader's questions cover the rest.
+- **Glossary.** Added rule 14 (an amount is never the subject), rule 15 (a card names the account, an Abrechnung is fällig, an offener Betrag is getilgt), Verbrauch des Wochenbudgets, and a "Settled in 11.5d" list (Custom, purchase terms, bills on the paywall, restore messages). Diesen Monat übrig stays the widget's name; Nebenkosten stays a question for the reader.
+- **Delete all data.** 570 said reminders are kept; it now says the reminder settings are, as the English does, since bill reminders go with their bills.
+
+## Findings from pass E (screenshots after pass D)
+
+**E** is a fresh agent reviewing 36 screenshots of the app with pass D's fixes in (`de_DE` at Large and the largest accessibility size, `de_CH`, onboarding, the paywall with Pro off, the bill form's backdated line, the Delete all data and goal delete confirmations, Export's Frei wählen, and the Home Screen widgets). Before it, Claude's own pass over the screenshots found one: Codex's Nächster Termin: %@ was cut off in the bill row and is now Am %@ (row 353 above). E flagged 6: 3 fixed, 3 kept.
+
+| Screen | Text | Flag | Outcome |
+|---|---|---|---|
+| de-53-ax-bills.png | Fällig am 28. / Dez. | medium: At accessibility size the due pill breaks the date between the day and the month, leaving "Dez." alone on the second line; a German reader sees "28." and "Dez." as one unit. | Kept. The date comes from iOS's formatter and wraps only at the largest accessibility size, inside a pill that never cuts it; a no-break space would mean changing how every date is formatted, in every language. |
+| de-53-ax-bills.png | Abrechnung 5. / Nov. – 5. Dez. | low: The statement range wraps between "5." and "Nov.", splitting the first date across lines (same on de-53b: "Abrechnung 1. / Nov. – 1. Dez."). | Kept, as the pill above: iOS's date range at the largest size, nothing cut. |
+| de-27-bill-form.png | … werden 2 / Einträge beim Sichern nachgetragen. | low: The count sits at the end of one line and its noun starts the next, which reads badly in a short hint. | Fixed: a no-break space between the count and its noun in both forms (wird %arg Eintrag, werden %arg Einträge). |
+| de-27-bill-form.png | Name, etwa Miete oder Netflix | low: "etwa" here means "for example", but the glossary sets "z. B." for that, and Home uses "etwa" for "about" (etwa 6.812 Rs pro Tag), so the same word carries two meanings. | Fixed: Name, z. B. Miete oder Netflix, with a no-break space, as the glossary and the goal form (pass C) write it. |
+| de-42-paywall-1.png | $1.67/Monat · 44% sparen | low: German writes a space before the percent sign, as Insights does ("100 %"); the paywall's "44%" is inconsistent with it (also on de-43 and de-44). | Kept, as in pass C: the badge is formatted in the store's locale (11.3), and a German storefront gives „44 %“. The test store is American. |
+| de-37-setup-currency.png | Welche Währung nutzt / du? | low: The large title leaves "du?" alone on its second line, a widow that looks unbalanced on the setup screen. | Fixed: a no-break space in „nutzt du?“, so the title breaks as „Welche Währung / nutzt du?“. |
+
 ## For the human reader: the store set (138 strings, about 868 English words)
 
 The same set as the Arabic: what a new user meets first (onboarding, the paywall, Home's headline, notifications, Siri and the Face ID prompt). A native speaker reads the German column; the back-translation column is a literal English reading of the German by an agent that never saw the English, so Ahmad can follow along. Rows marked *changed* were rewritten after the back-translation, which is then of the earlier draft and left out.
 
 | English | German | Back-translation |
 |---|---|---|
-| %1$@ of your %2$@ %3$@ statement is left to pay, due on %4$@, %5$@. | Von deiner Abrechnung für %3$@ über %2$@ sind noch %1$@ offen, fällig am %4$@, %5$@. | *changed* |
+| %1$@ of your %2$@ %3$@ statement is left to pay, due on %4$@, %5$@. | Deine Abrechnung für %3$@ beträgt %2$@. Der Restbetrag von %1$@ ist am %4$@ fällig, also %5$@. | *changed* |
 | Nothing is due on %@ now. | Für %@ ist gerade nichts fällig. | *changed* |
 | Says when a card’s statement is due, how much, and whether it’s paid. | Sagt, wann die Abrechnung einer Karte fällig ist, wie hoch sie ist und ob sie bezahlt ist. | Tells you when a card's statement is due, how much it is, and whether it's paid. |
-| This cycle so far: %1$@. It closes on %2$@ and is due on %3$@. | Aktueller Zeitraum bisher: %1$@. Abrechnung am %2$@, fällig am %3$@. | Current period so far: %1$@. Statement on %2$@, due on %3$@. |
+| This cycle so far: %1$@. It closes on %2$@ and is due on %3$@. | Im laufenden Abrechnungszeitraum hast du bisher %1$@ ausgegeben. Die Abrechnung wird am %2$@ erstellt und ist am %3$@ fällig. | *changed* |
 | You haven’t added a card to %@ yet. | Du hast in %@ noch keine Karte hinzugefügt. | *changed* |
 | Your %1$@ %2$@ statement due on %3$@ is paid. | Deine Abrechnung für %2$@ über %1$@, fällig am %3$@, ist bezahlt. | *changed* |
 | Your %1$@ statement of %2$@ is due on %3$@, %4$@. | Deine Abrechnung für %1$@ über %2$@ ist am %3$@ fällig, %4$@. | *changed* |
@@ -134,22 +203,22 @@ The same set as the Arabic: what a new user meets first (onboarding, the paywall
 | Statement %1$@ – %2$@ | Abrechnung %1$@ – %2$@ | Statement %1$@ – %2$@ |
 | Which card? | Welche Karte? | Which card? |
 | %@ over | %@ drüber | %@ over |
-| Card Due Date | Fälligkeit der Karte | Card due date |
+| Card Due Date | Fälligkeit der Kartenabrechnung | *changed* |
 | Due %@ | Fällig am %@ | Due on %@ |
 | Due %1$@ · %2$@ | Fällig am %1$@ · %2$@ | Due on %1$@ · %2$@ |
 | %@ left | %@ übrig | %@ left |
 | %@ spent | %@ ausgegeben | %@ spent |
 | Day %lld | Tag %lld | Day %lld |
-| This cycle so far | Aktueller Zeitraum bisher | Current period so far |
+| This cycle so far | Laufender Zeitraum | *changed* |
 | %@ · One-time purchase | %@ · Einmalkauf | %@ · one-time purchase |
-| %@, auto-renewing. Cancel anytime in App Store settings. | %@, verlängert sich automatisch. Jederzeit in den App Store-Einstellungen kündbar. | %@, renews automatically. Can be cancelled at any time in the App Store settings. |
+| %@, auto-renewing. Cancel anytime in App Store settings. | %@. Dein Abo verlängert sich automatisch. Du kannst es jederzeit in den Einstellungen für den App Store kündigen. | *changed* |
 | %@, paid once. Nothing renews. | %@, einmalige Zahlung. Keine automatische Verlängerung. | *changed* |
 | %1$@/mo · save %2$@ | %1$@/Monat · %2$@ sparen | %1$@/month · save %2$@ |
 | A budget for each category, every month or just this one. | Ein Budget für jede Kategorie, für jeden Monat oder nur diesen. | A budget for each category, for every month or just this one. |
 | Any period's expenses and income, as a spreadsheet or a statement. | Ausgaben und Einnahmen eines beliebigen Zeitraums, als Tabelle oder Auszug. | Expenses and income for any period, as a spreadsheet or statement. |
-| Before a card is due, and before its statement closes. | Vor der Fälligkeit einer Karte und vor ihrem Abrechnungstag. | Before a card's due date and before its statement day. |
+| Before a card is due, and before its statement closes. | Vor der Fälligkeit der Abrechnung und vor dem Abrechnungstag. | *changed* |
 | Bills and subscriptions | Rechnungen und Abos | Bills and subscriptions |
-| By week and day, your pace, and income against spending. | Pro Woche und Tag, dein Tempo und Einnahmen gegenüber Ausgaben. | *changed* |
+| By week and day, your pace, and income against spending. | Deine Ausgaben pro Woche und pro Tag, dein Ausgabentempo und der Vergleich von Einnahmen und Ausgaben. | *changed* |
 | Category budgets | Kategoriebudgets | Category budgets |
 | Check your internet connection and try again. Prices and subscription terms appear once plans load. | Prüfe deine Internetverbindung und versuche es erneut. Preise und Abobedingungen erscheinen, sobald die Angebote geladen sind. | Check your internet connection and try again. Prices and subscription terms appear once the offers have loaded. |
 | Export as CSV or PDF | Als CSV oder PDF exportieren | Export as CSV or PDF |
@@ -161,10 +230,10 @@ The same set as the Arabic: what a new user meets first (onboarding, the paywall
 | Full access to Pro. Nothing to pay. | Voller Zugriff auf Pro. Du zahlst nichts. | *changed* |
 | Loading plans... | Angebote werden geladen … | Loading offers … |
 | Logged when they're due, with reminders and yearly totals. | Automatisch erfasst, wenn sie fällig sind, mit Erinnerungen und Jahressummen. | *changed* |
-| No active subscription found to restore. | Kein aktives Abo zum Wiederherstellen gefunden. | No active subscription found to restore. |
-| Nothing due today. After %1$@, you'll be charged %2$@, auto-renewing unless canceled. | Heute zahlst du nichts. %1$@ kostenlos, danach werden %2$@ berechnet, mit automatischer Verlängerung bis zur Kündigung. | *changed* |
-| Nothing due today. After your free trial, you'll be charged %@, auto-renewing unless canceled. | Heute zahlst du nichts. Nach dem kostenlosen Probeabo werden %@ berechnet, mit automatischer Verlängerung bis zur Kündigung. | You pay nothing today. After the free trial, %@ will be charged, renewing automatically until you cancel. |
-| Plan ahead, automate your bills and see how your spending moves. | Plane voraus, automatisiere deine Rechnungen und sieh, wie sich deine Ausgaben entwickeln. | Plan ahead, automate your bills and see how your spending develops. |
+| No active purchases were found to restore. | Es wurden keine aktiven Käufe zum Wiederherstellen gefunden. | *changed* |
+| Nothing due today. After %1$@, you'll be charged %2$@, auto-renewing unless canceled. | Heute zahlst du nichts. Du testest %1$@ kostenlos. Danach zahlst du %2$@. Dein Abo verlängert sich automatisch, bis du kündigst. | *changed* |
+| Nothing due today. After your free trial, you'll be charged %@, auto-renewing unless canceled. | Heute zahlst du nichts. Nach dem kostenlosen Probeabo zahlst du %@. Dein Abo verlängert sich automatisch, bis du kündigst. | *changed* |
+| Plan ahead, automate your bills and see how your spending moves. | Plane voraus, lass wiederkehrende Rechnungen automatisch erfassen und sieh, wie sich deine Ausgaben entwickeln. | *changed* |
 | Plan is unavailable right now. Please try again. | Dieses Angebot ist gerade nicht verfügbar. Bitte versuche es erneut. | This offer isn't available right now. Please try again. |
 | Plans couldn't be loaded | Angebote konnten nicht geladen werden | Offers couldn't be loaded |
 | Purchase is pending approval. | Der Kauf wartet auf Genehmigung. | The purchase is waiting for approval. |
@@ -174,15 +243,15 @@ The same set as the Arabic: what a new user meets first (onboarding, the paywall
 | Start your free trial | Kostenloses Probeabo starten | Start free trial |
 | Subscribe anytime | Jederzeit abonnierbar | Can be subscribed to at any time |
 | Subscribe to %@ | %@ abonnieren | Subscribe to %@ |
-| Subscription restored successfully. | Abo erfolgreich wiederhergestellt. | Subscription restored successfully. |
+| Your purchases were restored. | Deine Käufe wurden wiederhergestellt. | *changed* |
 | Terms of Service | Nutzungsbedingungen | Terms of Use |
 | Try free for %@ | %@ kostenlos testen | Try %@ for free |
 | Unlimited savings goals | Unbegrenzt viele Sparziele | Unlimited savings goals |
 | What Pro adds | Das bringt Pro | What Pro gives you |
-| When each card will be paid off, and what it costs in interest. | Wann jede Karte getilgt ist und was sie an Zinsen kostet. | When each card will be paid off and what it costs in interest. |
+| When each card will be paid off, and what it costs in interest. | Wann der offene Betrag auf jeder Karte getilgt ist und wie viel du bis dahin an Zinsen zahlst. | *changed* |
 | Privacy Policy | Datenschutzerklärung | Privacy Policy |
 | Restore Purchases | Käufe wiederherstellen | Restore purchases |
-| Budget used. Even pace today: %@ | Budgetverbrauch. Gleichmäßiges Tempo heute: %@ | *changed* |
+| Budget used. Even pace today: %@ | Budgetverbrauch. Bei gleichmäßigem Tempo wären heute %@ verbraucht. | *changed* |
 | Edit budget | Budget bearbeiten | Edit budget |
 | Even pace today | Gleichmäßiges Tempo heute | Even pace today |
 | No budget was set. | Es war kein Budget festgelegt. | No budget was set. |
@@ -207,10 +276,10 @@ The same set as the Arabic: what a new user meets first (onboarding, the paywall
 | Logged %1$@ · %2$@ · %3$@ | Erfasst: %1$@ · %2$@ · %3$@ | Logged: %1$@ · %2$@ · %3$@ |
 | Logged %1$@ · %2$@ · %3$@ · %4$@ | Erfasst: %1$@ · %2$@ · %3$@ · %4$@ | Logged: %1$@ · %2$@ · %3$@ · %4$@ |
 | Hide amounts | Beträge ausblenden | Hide amounts |
-| %1$@ due in %2$lld days, on %3$@. | %1$@ ist am %3$@ fällig, in %#@days@. [%#@days@ = one: %arg Tag; other: %arg Tagen] | %1$@ is due on %3$@, in %#@days@. |
-| %@ due tomorrow. | %@ ist morgen fällig. | %@ is due tomorrow. |
+| %1$@ due in %2$lld days, on %3$@. | In %#@days@ (am %3$@) fällig: %1$@. [%#@days@ = one: %arg Tag; other: %arg Tagen] | *changed* |
+| %@ due tomorrow. | Morgen fällig: %@. | *changed* |
 | Add what you spent today and stay on top of your goals. | Erfasse, was du heute ausgegeben hast, und behalte deine Ziele im Blick. | Record what you spent today and keep your goals in view. |
-| Capture today’s spend before it fades. Your insights stay sharp. | Halte die heutigen Ausgaben fest, solange du sie noch weißt. So bleibt deine Auswertung genau. | Record today's spending while you still remember it. That keeps your analysis accurate. |
+| Capture today’s spend before it fades. Your insights stay sharp. | Trag ein, was du heute ausgegeben hast, solange du dich noch gut daran erinnerst. So bleibt deine Auswertung genau. | *changed* |
 | Daily money moment | Täglicher Kassensturz | Daily cash check |
 | Keep the streak alive | Bleib dran | Stick with it |
 | Log today’s expenses in 20 seconds. Keep your budget honest. | Erfasse die heutigen Ausgaben in 20 Sekunden. So bleibt dein Budget realistisch. | *changed* |
@@ -236,7 +305,7 @@ The same set as the Arabic: what a new user meets first (onboarding, the paywall
 | Everyday card | Alltagskarte | Everyday card |
 | Know where you stand | Immer wissen, wo du stehst | *changed* |
 | Never miss a due date | Verpasse keinen Zahlungstermin | *changed* |
-| See what’s left this month, and whether you’re spending faster than an even pace. | Sieh, was diesen Monat übrig ist und ob du schneller ausgibst als im gleichmäßigen Tempo. | See what's left this month and whether you're spending faster than at an even pace. |
+| See what’s left this month, and whether you’re spending faster than an even pace. | Du siehst, wie viel diesen Monat übrig ist und ob du dein Monatsbudget zu schnell aufbrauchst. | *changed* |
 | See where the money goes, and which categories are close to their limit. | Sieh, wohin das Geld geht und welche Kategorien ihr Budget fast erreicht haben. | *changed* |
 | Choose another currency | Andere Währung auswählen | Choose another currency |
 | Every amount in the app is shown in it. You can change it later in Settings. | Alle Beträge in der App werden in dieser Währung angezeigt. Du kannst sie später in den Einstellungen ändern. | *changed* |
@@ -266,3 +335,4 @@ The same set as the Arabic: what a new user meets first (onboarding, the paywall
 2. Nebenkosten for Utilities (electricity, water, heating, internet): does it read as those, or only as a tenant's service charges?
 3. The Lock Screen widget's name, Diesen Monat übrig: natural as a name, or would you call it something else?
 4. Anything in the store set that reads as translated rather than written in German.
+5. Siri's replies with 1 € in them („Der Restbetrag von 1,00 € ist …“) and the card phrases („Wann ist die Abrechnung für Visa in SpendWise fällig“): do they sound right aloud? (11.5d)

@@ -33,14 +33,15 @@ LATIN_OK = {"SpendWise", "Pro", "iCloud", "Siri", "iPhone", "PDF", "CSV", "Face"
             "lld", "arg", "applicationName", "card", "text", "Rs", "Wi", "Fi", "TV", "PKR", "iOS", "HBL", "Netflix", "Visa"}
 # Flags looked at and kept, with why: (language, key) → reason.
 ACCEPTED = {("ar", "Get Pro"): "1.33 × on a full-width button in Insights; Apple keeps Pro Latin",
-            ("ar", "Target"): "1.42 × as the label under the goal form's amount, centred with the full width free"}
+            ("ar", "Target"): "1.42 × as the label under the goal form's amount, centred with the full width free",
+            ("ar", "of %@"): "1.34 × as من أصل (glossary rule 9), under a card tile's and the widgets' bars: seen fitting in 11.5d's screenshots"}
 # German width flags (11.5b), each looked up where it is drawn. Over 1.5 × is the rule in German, so the
 # flag asks where a string sits, not whether it is too long.
 for _reason, _keys in {
     "only spoken (an icon button's title, a VoiceOver label or hint, a symbol's name) or laid out by iOS (Shortcuts)": [
         "Add Expense", "Add category", "Add goal", "Add income", "Budget Left", "Close", "Decimal point", "Edit card",
         "Edit category", "Edit goal", "Entry type", "Grid", "Map", "Opens the bill", "Paw print", "Pie chart", "Pills",
-        "Rising chart", "Settings", "Stroller", "Tag", "Tools"],
+        "Rising chart", "Settings", "Stroller", "Tag", "Tools", "Card Due Date"],
     "has room: a full-width button or field, a Settings row, an alert, a menu, a title, a legend or a sentence": [
         "Add a note", "Add bill", "Add card", "Add expense", "Added", "Back Tap", "Bills & Cards", "Bills & alerts",
         "By week", "Cancel", "Couldn't Save", "Delete Bill", "Delete bill", "Edit", "Edit budget", "Even pace", "Export",
@@ -56,6 +57,10 @@ for _reason, _keys in {
     ACCEPTED.update({("de", _k): _reason for _k in _keys})
 
 RTL = {"ar"}
+# Plural forms that may spell their count as a word (إدخالًا واحدًا, معاملتين); every other form shows the number (11.5d).
+WORD_FORMS = {"zero", "one", "two"}
+# Names that must not wrap, so they take a no-break space (glossary rule 11 in German, 12 in Arabic).
+NO_BREAK = {"de": ["Face ID", "Touch ID", "iOS 17", "iOS 26"], "ar": ["iOS 17", "iOS 26"]}
 # A short string (a tab, button, chip or pill) wider than this × the English is flagged to look at.
 # German runs about 30% longer than English as a rule, so it is flagged from 1.5 (11.5a).
 MAX_WIDTH = {"ar": 1.3, "de": 1.5}
@@ -91,18 +96,21 @@ def english(key, entry):
     return key
 
 def specs(text, subs=None):
-    """Argument types in order of argument number: '%2$lld' and '%lld' both count. A substitution
-    ('%#@days@') takes its argument number from `subs`, so a language may put it anywhere (11.5b)."""
-    out, n = {}, 0
+    """Each argument as (number, type), sorted, repeats kept: '%2$lld' and '%lld' both count. A substitution
+    ('%#@days@') takes its number and type from `subs`, so a language may put it anywhere (11.5b); one that
+    `subs` doesn't declare is (0, 'undeclared …'), so it never matches (11.5d)."""
+    norm = lambda spec: "lld" if spec in ("lld", "ld", "d") else spec
+    out, n = [], 0
     for pos, spec in SPEC.findall(text):
         if spec == "%":
             continue
         n += 1
-        if spec.startswith("#@") and subs and spec[2:-1] in subs:
-            out[subs[spec[2:-1]]["argNum"]] = "lld"
+        if spec.startswith("#@"):
+            s = (subs or {}).get(spec[2:-1])
+            out.append((s["argNum"], norm(s["formatSpecifier"])) if s else (0, f"undeclared {spec}"))
             continue
-        out[int(pos) if pos else n] = "lld" if spec in ("lld", "ld", "d") or spec.startswith("#@") else spec
-    return [out[k] for k in sorted(out)]
+        out.append((int(pos) if pos else n, norm(spec)))
+    return sorted(out)
 
 def unit(value):
     return {"stringUnit": {"state": "needs_review", "value": value}}
@@ -233,6 +241,33 @@ def texts(loc):
     else:
         yield from (v["stringUnit"]["value"] for v in loc["variations"]["plural"].values())
 
+def text_problems(lang, t):
+    """Typography every text of a language must follow, Siri phrases included (11.5d)."""
+    out = [f"{name!r} with a breaking space: {t}" for name in NO_BREAK[lang] if name in t]
+    if lang == "de":
+        if FORMAL_DE.search(t):
+            out.append(f"formal address (Sie), not du: {t}")
+        if '"' in t or ("“" in t and "„" not in t):
+            out.append(f"quotes not „…“: {t}")
+    if lang in RTL:
+        bare = re.sub(r"%#@\w+@|%(\d+\$)?(lld|ld|d|@|f)|%arg|\$\{\w+\}|\*\*|https?://\S+", "", t)
+        latin = [w for w in re.findall(r"[A-Za-z]+", bare) if w not in LATIN_OK]
+        if latin:
+            out.append(f"Latin words {latin}: {t}")
+        if "·" in t:
+            out.append(f"' · ' left: {t}")
+        if ("→" in t) or ("‹" in t and "›" not in t):
+            out.append(f"arrow not mirrored: {t}")
+    return out
+
+def phrase_problems(en, phrases):
+    """Siri phrases: each names the app, and a card's phrases keep both kinds, with ${card} and without (11.5d)."""
+    out = [f"phrase without ${{applicationName}}: {p}" for p in phrases if "${applicationName}" not in p]
+    for has in (True, False):
+        if any(("${card}" in p) == has for p in en) and not any(("${card}" in p) == has for p in phrases):
+            out.append(f"no phrase {'with' if has else 'without'} ${{card}}, as English has")
+    return out
+
 def check(lang):
     problems, short, total, done = [], [], 0, 0
     for cat in CATALOGS:
@@ -245,10 +280,13 @@ def check(lang):
                 problems.append((cat, key, "no translation")); continue
             done += 1
             en = english(key, e)
+            flag = lambda msg: problems.append((cat, key, msg))
             if isinstance(en, list):
-                for p in loc["stringSet"]["values"]:
-                    if "${applicationName}" not in p:
-                        problems.append((cat, key, f"phrase without ${{applicationName}}: {p}"))
+                for msg in phrase_problems(en, loc["stringSet"]["values"]):
+                    flag(msg)
+                for t in texts(loc):
+                    for msg in text_problems(lang, t):
+                        flag(msg)
                 continue
             src = key if isinstance(en, dict) else en
             want = specs(src)
@@ -256,44 +294,37 @@ def check(lang):
                 subs = loc.get("substitutions", {})
                 got = specs(loc["stringUnit"]["value"], subs)
                 for name, s in subs.items():
-                    if set(s["variations"]["plural"]) != plural_forms(lang):
-                        problems.append((cat, key, f"substitution {name} has forms {sorted(s['variations']['plural'])}, not {sorted(plural_forms(lang))}"))
+                    forms = s["variations"]["plural"]
+                    if set(forms) != plural_forms(lang):
+                        flag(f"substitution {name} has forms {sorted(forms)}, not {sorted(plural_forms(lang))}")
+                    for f, v in forms.items():
+                        if f not in WORD_FORMS and "%arg" not in v["stringUnit"]["value"]:
+                            flag(f"substitution {name}, {f}: no %arg for the count")
+                    if f"%#@{name}@" not in loc["stringUnit"]["value"]:
+                        flag(f"substitution {name} is never used")
                 if want != got:
-                    problems.append((cat, key, f"arguments {want} became {got}"))
-                if "lld" in want and not subs and re.search(r"%(\d+\$)?lld", src) and counts_noun(src):
-                    problems.append((cat, key, "a count with no plural forms"))
+                    flag(f"arguments {want} became {got}")
+                if any(t == "lld" for _, t in want) and not subs and re.search(r"%(\d+\$)?lld", src) and counts_noun(src):
+                    flag("a count with no plural forms")
             else:
                 forms = loc["variations"]["plural"]
                 if set(forms) != plural_forms(lang):
-                    problems.append((cat, key, f"plural has forms {sorted(forms)}, not {sorted(plural_forms(lang))}"))
+                    flag(f"plural has forms {sorted(forms)}, not {sorted(plural_forms(lang))}")
                 for f, v in forms.items():
                     got = specs(v["stringUnit"]["value"])
-                    if got and got != want:
-                        problems.append((cat, key, f"{f}: arguments {want} became {got}"))
+                    if got != want and (got or f not in WORD_FORMS):
+                        flag(f"{f}: arguments {want} became {got}")
             heads = [loc["stringUnit"]["value"]] if "stringUnit" in loc else \
                 [v["stringUnit"]["value"] for v in loc.get("variations", {}).get("plural", {}).values()]
             for h in heads:
                 if needs_mark(lang, h):
-                    problems.append((cat, key, f"starts with a placeholder or Latin and no right-to-left mark: {h}"))
+                    flag(f"starts with a placeholder or Latin and no right-to-left mark: {h}")
             for t in texts(loc):
-                if lang == "de":
-                    if FORMAL_DE.search(t):
-                        problems.append((cat, key, f"formal address (Sie), not du: {t}"))
-                    if '"' in t or ("“" in t and "„" not in t):
-                        problems.append((cat, key, f"quotes not „…“: {t}"))
-                if lang not in RTL:
-                    continue
-                bare = re.sub(r"%#@\w+@|%(\d+\$)?(lld|ld|d|@|f)|%arg|\$\{\w+\}|\*\*|https?://\S+", "", t)
-                latin = [w for w in re.findall(r"[A-Za-z]+", bare) if w not in LATIN_OK]
-                if latin:
-                    problems.append((cat, key, f"Latin words {latin}: {t}"))
-                if "·" in t:
-                    problems.append((cat, key, f"' · ' left: {t}"))
-                if ("→" in t) or ("‹" in t and "›" not in t):
-                    problems.append((cat, key, f"arrow not mirrored: {t}"))
+                for msg in text_problems(lang, t):
+                    flag(msg)
             if isinstance(en, str) and len(en) <= 14 and "stringUnit" in loc and not loc.get("substitutions"):
                 short.append((cat, key, en, loc["stringUnit"]["value"]))
-    for (cat, key, en, a), ratio in zip(short, widths([(en, a) for _, _, en, a in short])):
+    for (cat, key, en, a), ratio in zip(short, widths([(en, a) for _, _, en, a in short]), strict=True):
         if ratio > MAX_WIDTH[lang] and (lang, key) not in ACCEPTED:
             problems.append((cat, key, f"{ratio:.2f} × as wide: {en!r} → {a!r}"))
     for cat, key, msg in problems:
@@ -315,7 +346,10 @@ def widths(pairs):
     os.makedirs(os.path.dirname(script), exist_ok=True)
     open(script, "w").write(MEASURE)
     r = subprocess.run(["xcrun", "swift", script], input=text, text=True, capture_output=True)
-    return [float(x) for x in r.stdout.split()]
+    out = r.stdout.split()
+    if r.returncode != 0 or len(out) != len(pairs):
+        sys.exit(f"width check failed (exit {r.returncode}, {len(out)} of {len(pairs)} measured): {r.stderr.strip()}")
+    return [float(x) for x in out]
 
 def counts_noun(src):
     """True when a number counts something ('%lld days'), not when it is a day of the month or a page."""

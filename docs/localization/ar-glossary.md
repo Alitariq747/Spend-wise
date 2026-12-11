@@ -11,7 +11,7 @@ Step 11.4a (D50). Every Arabic string in the app follows this file. The draft (1
 | English | Arabic | Source | Notes |
 |---|---|---|---|
 | Expense / expenses | مصروف / المصروفات | Ours | Apple has no term. مصروفات is the usual word in Gulf banking apps; مصاريف is colloquial. "Add expense" إضافة مصروف. The Expense / Income switch and Siri's parameter are المصروف / الدخل, both definite (11.4c). |
-| Entries (expenses and income together) | معاملة / المعاملات | Apple (FinanceKit) | "3 entries" in Export: ٣ معاملات (11.4c). |
+| Entries (expenses and income together) | معاملة / المعاملات | Apple (FinanceKit) | "3 entries" in Export: ٣ معاملات (11.4c). Everywhere an entry is a record of money, the bill form and History's delete included: نوع المعاملة, حذف هذه المعاملة؟ Never إدخال, which reads as typing data in (11.5d). |
 | Log (an expense) | تسجيل / سجّل | Ours | Siri's action is تسجيل مصروف. |
 | Spending | الإنفاق | Apple (PassKit) | The noun: "Spending by category" الإنفاق حسب الفئة. |
 | Spent (verb, figure) | أنفقت / مُنفَق | Apple (PassKit: أنفقت) | "You've spent %@" أنفقت %@. As a label beside a figure: المُنفَق. |
@@ -102,10 +102,10 @@ Step 11.4a (D50). Every Arabic string in the app follows this file. The draft (1
 | English | Arabic | Source | Notes |
 |---|---|---|---|
 | Pro | Pro | Apple (keeps "Pro" Latin) | A product name, never translated; `AppInfo.proName` is interpolated. |
-| Free trial / start free trial | تجربة مجانية / بدء التجربة المجانية | Apple (StoreKit, App Store) | |
+| Free trial / start free trial | تجربة مجانية / بدء التجربة المجانية | Apple (StoreKit, App Store) | The trial's length comes from iOS in the nominative (أسبوعان, شهر واحد), so it never follows a word that needs another case (لمدة, بعد): %@ مجانًا; جرّب مجانًا: %@; مدة التجربة المجانية %@ (11.5d). |
 | Monthly / yearly / lifetime | شهريًا / سنويًا / مدى الحياة | Apple for the first two | Plan names; "%@/month" %@ شهريًا. |
 | Subscribe / upgrade | اشتراك / ترقية | Apple | |
-| Restore purchases | استعادة المشتريات | Apple (استعادة) | |
+| Restore purchases | استعادة المشتريات | Apple (استعادة) | Its messages say مشتريات, never اشتراك, which belongs to a recurring plan: a restore also brings back Lifetime (11.5d). |
 | One-time purchase | شراء لمرة واحدة | Ours | |
 | Unlimited | غير محدود | Apple | |
 
@@ -147,7 +147,7 @@ Today اليوم · Yesterday أمس · Tomorrow غدًا · This week هذا ا
 6. **Digits** are never written into a string: the locale picks Latin (`ar_AE`) or Arabic-Indic (`ar_SA`, `ar_EG`).
 7. **No letter-spacing** (`.tracking`), and no exclamation marks where the English has none.
 8. **Length.** Tab labels, buttons, chips and pills at most about 1.3 × the English. If a string can't fit, shorten the Arabic, never the font.
-9. **"Of" a total** is من أصل, not من, which reads as "from": متبقٍ من أصل %@, مُنفَق من أصل %@, مدّخر من أصل %@ (11.4c).
+9. **"Of" a total** is من أصل, not من, which reads as "from": متبقٍ من أصل %@, مُنفَق من أصل %@, مدّخر من أصل %@ (11.4c). It covers two amounts side by side (a goal's ‏%1$@ من أصل %2$@) and a caption under an amount (a tile's or widget's من أصل %@) (11.5d). A page number or a percent keeps من.
 10. **Buttons** are verbal nouns, as Apple writes them (إضافة تاريخ, بدء التتبع, اختيار عملة أخرى); body text and instructions address the user directly (أضف, اضغط على).
 11. **Direction.** A string that starts with a placeholder or a Latin word starts with a right-to-left mark (U+200F), as Apple's own Arabic does, or the line lays out left to right and reads backwards ("Groceries، نقدًا", "SpendWise مقفل", "$2.99 شهريًا"). `catalog.py` adds it on merge and `check` flags it; `ListText.shown` adds it to the lines it joins. Amounts from `Money.format` are already isolated (11.3).
 12. **No-break spaces** inside names that must not wrap: "iOS 17", "iOS 26".
