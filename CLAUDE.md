@@ -190,4 +190,4 @@ A card is added and edited in `CardForm(editing:onDelete:)` (`Views/CreditCard/C
 
 The v2.4 relaunch (rename, freemium, Siri, bills & cards, income and savings goals, Arabic and German, ASO) is planned in `docs/MASTER_PLAN.md`. Read it before product or App Store work, and keep its decision log and checklists current.
 
-The order of work is `docs/BUILD_ORDER.md`: 106 numbered steps in phases 0–12 (Phase 9 and steps 8.9 and 8.11 were dropped), plus Ahmad's non-code tasks and the slip order. Take the first unticked step unless Ahmad names another.
+The order of work is `docs/BUILD_ORDER.md`: 121 numbered steps in phases 0–12 and R, the redesign (D52; Phase 9 and steps 8.9 and 8.11 were dropped), plus Ahmad's non-code tasks and the slip order. Take the first unticked step unless Ahmad names another.

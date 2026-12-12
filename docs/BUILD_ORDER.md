@@ -2,10 +2,10 @@
 
 > [MASTER_PLAN.md](MASTER_PLAN.md) says **what** ships in 2.4. This file says **in what order** we build it, as small numbered steps done one at a time.
 > Created 2026-11-18. It replaces the week-by-week table in MASTER_PLAN §7, whose dates are stale: no 2.4 code had landed by Nov 18.
-> On 2026-11-22, D36 and D37 dropped Spanish and receipt scanning: step 11.6 and all of Phase 9 are gone, leaving 85 steps. On 2026-11-24, step 1.4 (CloudKit schema in Development) was added, making 86, and step 11.7 (month labels on the Islamic calendar), making 87. On 2026-11-25, step 2.5a (one budget row per month) was added, making 88. On 2026-11-27, the design work (D38–D41) added steps 3.4a and 3.4b (category symbols) and split 3.5 into 3.5a and 3.5b (the keypad), and D42 added step 7.2a (hide amounts), making 92. On 2026-12-01, step 3.5c (Save in the expense form's header) was added, making 93, and step 3.9a (the Categories screen), making 94. On 2026-12-02, step 4.4 was split into 4.4a–4.4c (about 380 lines, not 130), making 96. Later that day, step 5.2 was split into 5.2a and 5.2b (about 250 lines, not 120), making 97. On 2026-12-05, D45 added steps 6.2a (Insights split) and 6.2b (category budgets in Pro), making 99. Later that day, step 6.10a (notification permission when Pro starts) was added, making 100. On 2026-12-06, step 7.4a (goals on the income card) was added, making 101. Later that day, D46 added a PDF statement and a period to export, and 7.5 was split into 7.5a (sheet and CSV) and 7.5b (PDF), making 102. On 2026-12-07, D47 replaced 8.2's bundled merchant list with the sentence's category word and a question. 8.3 came to about 225 lines, not 110 (one step, Ahmad's call). Later that day, step 10.1a (the category detail sheet, missed by 10.1) was added, making 103. Later that day, D48 dropped step 8.9 (the next card due Lock Screen widget), making 102. On 2026-12-08, D49 dropped step 8.11 (Siri's confirmation buttons) after a simulator test, making 101. On 2026-12-09, D50 split 11.4 into 11.4a–11.4c (glossary, draft, review), making 103, and 11.5 into 11.5a–11.5c the same way, making 105. On 2026-12-10, D51 added step 11.5d (a second model's review in place of a native reader), making 106.
+> On 2026-11-22, D36 and D37 dropped Spanish and receipt scanning: step 11.6 and all of Phase 9 are gone, leaving 85 steps. On 2026-11-24, step 1.4 (CloudKit schema in Development) was added, making 86, and step 11.7 (month labels on the Islamic calendar), making 87. On 2026-11-25, step 2.5a (one budget row per month) was added, making 88. On 2026-11-27, the design work (D38–D41) added steps 3.4a and 3.4b (category symbols) and split 3.5 into 3.5a and 3.5b (the keypad), and D42 added step 7.2a (hide amounts), making 92. On 2026-12-01, step 3.5c (Save in the expense form's header) was added, making 93, and step 3.9a (the Categories screen), making 94. On 2026-12-02, step 4.4 was split into 4.4a–4.4c (about 380 lines, not 130), making 96. Later that day, step 5.2 was split into 5.2a and 5.2b (about 250 lines, not 120), making 97. On 2026-12-05, D45 added steps 6.2a (Insights split) and 6.2b (category budgets in Pro), making 99. Later that day, step 6.10a (notification permission when Pro starts) was added, making 100. On 2026-12-06, step 7.4a (goals on the income card) was added, making 101. Later that day, D46 added a PDF statement and a period to export, and 7.5 was split into 7.5a (sheet and CSV) and 7.5b (PDF), making 102. On 2026-12-07, D47 replaced 8.2's bundled merchant list with the sentence's category word and a question. 8.3 came to about 225 lines, not 110 (one step, Ahmad's call). Later that day, step 10.1a (the category detail sheet, missed by 10.1) was added, making 103. Later that day, D48 dropped step 8.9 (the next card due Lock Screen widget), making 102. On 2026-12-08, D49 dropped step 8.11 (Siri's confirmation buttons) after a simulator test, making 101. On 2026-12-09, D50 split 11.4 into 11.4a–11.4c (glossary, draft, review), making 103, and 11.5 into 11.5a–11.5c the same way, making 105. On 2026-12-10, D51 added step 11.5d (a second model's review in place of a native reader), making 106. On 2026-12-11, D52 added Phase R, the redesign (steps R1–R15), making 121.
 > Tick a step when it lands. The rules for step size and workflow are in [CLAUDE.md → Working in steps](../CLAUDE.md#working-in-steps).
 
-**Contents:** How a step works · Status board · Decisions this order builds on · Phases 0–12 · Ahmad's track · Slip order · Schedule check
+**Contents:** How a step works · Status board · Decisions this order builds on · Phases 0–12 and R · Ahmad's track · Slip order · Schedule check
 
 ---
 
@@ -41,9 +41,10 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 8 Fast logging | 9 | Dec 3 | 9 |
 | 9 Receipt scanning: dropped (D37) | 0 | — | — |
 | 10 Polish | 5 | Dec 4 | 5 |
-| 11 Languages and rename | 11 | Dec 4 | 9 |
-| 12 Release prep | 4 | Dec 7 | 0 |
-| **Total** | **105** | Freeze Dec 4, submit Dec 7 | **98** |
+| **R The redesign (D52)** | 15 | Dec 13 | 0 |
+| 11 Languages and rename | 12 | Dec 14 | 10 |
+| 12 Release prep | 4 | Dec 14 | 0 |
+| **Total** | **121** | Freeze Dec 13, submit Dec 14 or 15 | **99** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -73,6 +74,7 @@ All of these are recorded in MASTER_PLAN §3. The ones added for this build:
 - **D43** One + opens the form on Expense; Expense / Income is a switch at the top of the form, not a menu on the +.
 - **D44** Free records and shows, Pro plans, automates and analyses. Every month in Home and History, and a card's due date and mark-as-paid, are free. Insights, card alerts, payoff, bills and subscriptions, unlimited goals and CSV export are Pro. No cap on logging.
 - **D45** The Pro list is final. Insights is split: where the money went (the category breakdown, any month) is free; weeks, days, pace, and income against spending are Pro. Setting or changing a category budget is Pro; the monthly budget stays free, and budgets already set keep showing. Sync stays free (D3). No price cut.
+- **D52** The dial: the 2.4 redesign. Home is a black dial with plain rows above it, adding uses round keys on the same dial, Insights compares the month with your usual, and every screen drops its cards and tinted circles. Amends D29, D38, D39, D41 and D45.
 
 **Closed:** **Q9** (card due dates in the free widgets), by D44 on 2026-12-05: yes, with no Pro check.
 
@@ -891,6 +893,66 @@ Dropped on 2026-11-22, with its six steps (9.1–9.6), the camera permission and
   - *Done when:* all three render in light and dark mode on the Home Screen.
   - Built in 10.4 (345 lines; the old widgets lost 405 and the 1.4 MB background picture). As planned above, with these changes from the Home Screen check. The large widget's content is 313 × 328 points on the iPhone 17 Pro, not the 332 × 350 a scratch board assumed: with a "Credit cards" title and hairlines three cards overflowed (the title went off the top), so the title is only on the empty state, cards are spaced instead of ruled, and `ViewThatFits` shows three, two or one. The pill sat beside the name in the app's layout and cut off ("Overdue · Rs30…", "Due in 2 days ·…"), so each row is name and range with the amount, the limit bar, then the limit and the pill, which is `.fixedSize()`. Month Overview's medium content is 128 points: the spent / days-left footer didn't fit, so the days left joined the caption ("left of Rs150,000 · 24 days left", dropped first when narrow) and "spent" went (it's the budget less what's left); the amount is `.title2`, and at the larger text sizes the sentence gives way rather than the amount shrinking below it. The three widgets stop text at `.xxxLarge`. The + is an ink circle with a canvas plus, as `FloatingAddButton` (white on dark-mode Juniper was faint). On a tinted Home Screen every bar read as full and the neutral pills as white blobs, and the + as a blank disc: `ProgressBar`'s track and `StatementPill`'s fill now go see-through when `widgetRenderingMode` isn't full colour (the app always is), and the + becomes `plus.circle.fill`. Checked on the simulator's Home Screen with its own data (Rs132 of Rs150,000, 24 days left; Faysal overdue Rs17,700, Meezan Visa Rs4,000.25 due 21 Dec, a second Faysal Rs4,100 due 28 Dec; the week Rs0 of Rs33,871): light, dark, tinted, the largest accessibility size (two cards, the sentence dropped); and in a scratch board at the measured sizes for on track, fast and close, over, no budget, the week under, close, over and with no budget, cards overdue, due in 2 days part-paid, paid with no limit, over the limit, an open cycle, and none, in light, dark and forced right to left (bars fill from the right). The three widgets are left on the simulator's Home Screen (Month Overview on the second page), which is back on Default, light and Large text.
 
+## Phase R — The redesign (D52)
+
+Before Phase 11's last steps and Phase 12. R1–R8 are Saturday's (Dec 12), R9–R15 Sunday's. The cut line is in the [slip order](#slip-order).
+
+What every step needs:
+- **The look** is MASTER_PLAN D52 and Appendix D. **The drawings** are the canvas linked there, and the SwiftUI they were made from, on Ahmad's Mac in `~/Library/Application Support/Claude/side-session-notes/`: `local_226369d2-d2b1-4300-a959-a0217d110789/` (`HANDOVER.md`, and `redesign-draft/src/`: `Road.swift` is Home, `Dial.swift` the Add screen) and `local_61bb3d5d-201a-4ef0-9c12-3e6308cb4bc6/` (`WHOLE-APP.md`, and `whole-app-draft/src/Screens.swift`: the other tabs). They are sketches with fixed sizes and made-up numbers: copy the look, not the code.
+- **Every screen** keeps Dynamic Type (stacked at accessibility sizes), VoiceOver, right to left, Reduce Motion, Hide amounts, other currencies and dark mode working. New strings get their Arabic and German, and `catalog.py check` passes for both.
+- **No model changes,** so no CloudKit deploy.
+- **iOS 17 and 18 can't be checked here** (only the iOS 26.5 simulator is installed, and the tab bar isn't glass there): the black dial behind the tab bar is first seen on TestFlight.
+- Never boot a second simulator, and never seed the real store.
+
+- [ ] **R1 New colours and lettering, and four faults** · ~70 lines
+  - Appendix D's values into the `Tokens` colour sets of **both** catalogs (the widgets' too), the two bar-track and Stone values included. Amounts in SF Pro instead of SF Rounded: `Tokens.swift`, `MoneyText`, `AmountKeypad` and the Lock Screen widget.
+  - Four faults: Home's missing canvas background; "₨" becomes "Rs" (`CurrencyHelpers`), as every font draws the sign differently; 20-point side margins on Home, Bills & Cards, Insights and the card sheet, which use 16; the top edge fades on the same three tabs, so text doesn't run through the clock.
+  - Found 2026-12-11: with a letter symbol, `Money.format` puts a space after it ("Rs 44,286") and `Money.signed` doesn't ("+Rs207,000"). `signed` becomes the negative amount with its minus swapped for a plus, so the two agree in every locale.
+  - *Done when:* all four tabs and a widget show the new colours in light and dark, no "₨" is left on screen, and scrolling any tab leaves the clock readable.
+- [ ] **R2 The dial's maths** · ~110 lines
+  - Foundation only, in `Services/`: a day's angle on the rim and the day under a finger (28–31 days, both directions, past either end); the arc's fraction (over budget fills it); what was left, spent and earned by the end of a day, on `MonthTrends.daily` and `running`.
+  - The month's dues by day, for the rim's dots and R7's coming days: every bill date in the month from `RecurrenceSchedule.occurrences`, plus card dues. `upcomingEntries` isn't enough: it stops 14 days ahead and gives each bill one date, so the 28th would read "Nothing due".
+  - *Done when:* a scratch check passes for months of 28, 29, 30 and 31 days, the first and last day, right to left, over budget, no budget, and a weekly bill with five dates.
+- [ ] **R3 The dial** · ~170 lines
+  - The view: dome, ticks, dots, needle, arc, what's left, income, the + and spent. Its states: on track, close, over, no budget, a past month, hidden amounts, a long amount, an iPhone SE. VoiceOver reads it as Home's headline was read. It mirrors in Arabic, as the HIG asks of progress controls. Colour sets for the dome and needle.
+  - *Done when:* a DEBUG preview board shows every state in light, dark and Arabic.
+- [ ] **R4 Home around the dial** · ~180 lines
+  - Header ("December ⌄", plain eye and gear), Coming up as rows, goals in two columns, one Categories row ("2 nearly used up"), and the dial pinned at the bottom, scrolling with the page at accessibility sizes. Tapping the amount opens the budget sheet. A past month shows its categories in place of coming up and goals. With no goals or nothing due, each section keeps today's empty words.
+  - `HomeHeadline` goes (its `AnyLayout.rowOrColumn`, used in 17 files, moves first). `HomeFigure` stays (the PDF statement), `HomeMoneyFlow` until R14, `UpcomingCard` until R15, `FloatingAddButton` until R12.
+  - *Done when:* Home fits an iPhone 17 Pro without scrolling, and every case above is checked.
+- [ ] **R5 The Add screen: round keys** · ~150 lines
+  - `ExpenseForm` only: the amount at 92, the Expense / Income switch as a menu in the title, the merchant, then the dome with round keys: digits, delete, date, payment and save. The date and payment keys open what their chips open now. Editing and deleting keep working, and the keyboard still stands in for the keys while a merchant is typed. The other seven forms keep `AmountKeypad`.
+  - *Done when:* an expense and an income can each be added, edited and deleted, in Arabic digits too, and the keys fit an iPhone SE.
+- [ ] **R6 The Add screen: categories on the rim** · ~150 lines
+  - Every category on the rim, most used first, under the needle with its name above it, so "All categories" isn't needed here; income shows its five sources. VoiceOver adjusts it like a picker.
+  - *Done when:* a category can be picked by sliding, by tapping and with VoiceOver, with 3 categories and with 25.
+- [ ] **R7 Sliding to a day** · ~150 lines
+  - A finger along the rim moves the needle, with a selection tap. A past day shows its entries, income in green, and what was left that evening; a coming day shows its dues or "Nothing due"; "Back to today" returns. Home fetches the month's income rows, not only their sum, and drops them on "Delete all data". VoiceOver adjusts the dial by a day.
+  - *Done when:* any day of this month can be reached and read by hand and with VoiceOver, and a past day's total matches History's.
+- [ ] **R8 The last two faults** · ~90 lines
+  - Motion and taps from Appendix D that were never built: amounts roll once a save's sheet has closed, a success tap on a save and on mark-as-paid, a warning tap when a save crosses 85% or 100%, a medium tap on delete.
+  - Onboarding's "Your plan is ready" gets another title when no budget was set, and its card's shadow is no longer cut off.
+  - *Done when:* each fires once, and Reduce Motion swaps the numbers instead.
+- [ ] **R9 The icon** · artwork
+  - The dial as a knob, in light, dark and tinted, from the draft's `DialIcon`. Ahmad picks from two or three on the canvas.
+  - *Done when:* it reads at every size on the Home Screen in all three modes.
+- [ ] **R10 Categories as a plain list** · ~120 lines
+  - `CategoriesView`: name, what's left, a bar; nearly used up first. `CategoryGrid` and `HomeCategoryTile` go; `attentionFirst` stays.
+- [ ] **R11 Bills & Cards** · ~170 lines
+  - What's left to pay by the month's end (card dues and bills, from R2), the cards as small real cards with their status in words, then bills and regular income on Home's date column, with Subscriptions last. Cards sort by their next date, overdue first.
+- [ ] **R12 History and Settings** · ~130 lines
+  - History: category symbols without their circles, a day's total only when it has more than one expense, and + beside search (`FloatingAddButton` goes). Settings: five groups (Preferences, Reminders, Shortcuts, Your data, About) as plain rows under a black Pro panel.
+- [ ] **R13 Insights: against your usual** · ~170 lines · Pro
+  - "Usual" is the average of the last three months up to the same day (Foundation only, scratch-checked), from as many of them as have data; with none, the screen shows the spending so far. The large number, the chart, and Where it went as bars with a green mark at usual. Free keeps the spending so far and the bars without marks.
+- [ ] **R14 Insights: what you keep, and where you spend most** · ~150 lines · Pro
+  - Six months of income, spent and kept; the top three shops or bills, by `ExpenseSentence.merchantKey`; the black Pro panel for free users. The old sections go (by week, by day, pace, the donut, the income card), and the paywall's "Spending trends" line says what's there now.
+- [ ] **R15 Welcome pages, and a last look** · ~60 lines
+  - Onboarding's pictures show the new Home. Then every screen in light, dark, Arabic, German and the largest text size.
+
+R10–R15 are done when the screen matches its drawing in light and dark, reads properly in Arabic and at the largest text size, and everything it could do before still works.
+
+---
+
 ## Phase 11 — Languages and rename
 
 - [x] **11.1 Computed strings localizable** · ~120 lines (66, estimated 90)
@@ -1014,6 +1076,8 @@ Work only Ahmad can do, and what it holds up.
 
 D9's rule: anything not solid at code freeze moves to 2.5. If we fall behind, cut from the top of this list first. When a feature is cut, remove the keyword that promises it before submitting.
 
+**The redesign (D52).** If R4 and R6 aren't both running by Saturday night (Dec 12), only R1–R6, R8 and R9 ship, and every other screen just takes R1's colours. R7 is the first of Saturday's to wait. If Sunday runs short, cut in this order: R14's "where you spend most", R12, R10, R15.
+
 1. 10.3 Pickers and info sheets restyle
 2. 5.13–5.14 Card payoff. Remove `debt` and `payoff`.
 3. 7.5b PDF statement
@@ -1030,3 +1094,4 @@ Everything else is the release: the fixes, free logging, paywall, onboarding, in
 - **The fallback.** At 4–5 steps a day, the work needs MASTER_PLAN's fallback dates: freeze Dec 11, submit Dec 14. That still leaves two weeks before Dec 28.
 - **Dec 2.** 36 of 96 steps done, with the Dec 4 freeze two days off, so it can't hold. The choice between the fallback dates (freeze Dec 11, submit Dec 14) and cutting from the slip order is Ahmad's. Splitting 4.4 added about 250 lines.
 - **Checkpoints.** Nov 24 (end of Phase 3) and Nov 30 (end of Phase 6). More than a day behind at a checkpoint means a choice: take the fallback dates, or cut from the slip order.
+- **Dec 11.** D52 adds about 1,870 lines of redesign: about 1,070 on Dec 12 (R1–R8) and 800 on Dec 13 (R9–R15). Dec 14: 11.6, 11.7, Phase 12, TestFlight and screenshots. Submit Dec 14 or 15.

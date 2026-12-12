@@ -1,7 +1,7 @@
 # SpendWise Growth Master Plan — v2.4 "Relaunch"
 
 > Single source of truth for the relaunch: decisions, scope, ASO, launch and metrics.
-> Started 2026-10-24. Scope widened on 2026-11-10 (D15–D24). Audit decisions and the step-by-step build order added on 2026-11-18 (D25–D35, [BUILD_ORDER.md](BUILD_ORDER.md)). Spanish and receipt scanning dropped on 2026-11-22 (D36, D37). Free vs Pro redrawn on 2026-12-05 (D44). Update the **Decision log** and tick the checklists as work lands.
+> Started 2026-10-24. Scope widened on 2026-11-10 (D15–D24). Audit decisions and the step-by-step build order added on 2026-11-18 (D25–D35, [BUILD_ORDER.md](BUILD_ORDER.md)). Spanish and receipt scanning dropped on 2026-11-22 (D36, D37). Free vs Pro redrawn on 2026-12-05 (D44). Redesign added on 2026-12-11 (D52). Update the **Decision log** and tick the checklists as work lands.
 
 **Contents:** 1. Where we are · 2. Goals · 3. Decision log · 4. Positioning · 5. Free vs Pro & pricing · 6. v2.4 scope · 7. Build order & timeline · 8. Naming · 9. ASO & metadata · 10. Screenshots & icon · 11. App Review & release checklist · 12. Launch & growth · 13. Measurement · 14. Risks · 15. Open questions · 16. Out of scope · Appendix A–D
 
@@ -98,6 +98,7 @@ Initial targets for **2027-01-31**. Reset them after two weeks of 2.4 data.
 | D49 | 2026-12-08 | **No Siri confirmation buttons in 2.4.** Siri answers with the spoken reply only ("Logged Rs 1,500 · McDonald's · Dining · HBL card"). The iOS 26 card with *Change category* and *Undo* moves to 2.5: while the app supports iOS 17, Log Expense can only reach it by handing off to a second intent, and on the iOS 26.5 simulator the system never ran that hand-off, and the card itself showed empty. Ahmad: a stable experience over a feature that may not show. BUILD_ORDER 8.11 is dropped. |
 | D50 | 2026-12-09 | **Translations are reviewed by agents, not a paid reviewer.** A paid review (about $100–250 for Arabic) is too much for 2.4. Each language gets a glossary checked against Apple's own translations, a draft, script checks, and separate agent passes (blind back-translation, a reviewer, screenshots in context). A native speaker reads only the store set, about 600 words, before submitting: recommended, not blocking. Closes Q4. BUILD_ORDER 11.4 is split into 11.4a–11.4c; 11.5 follows the same way. |
 | D51 | 2026-12-10 | **A second model reviews the translations in place of a native reader.** No native Arabic or German speaker is available, and most apps ship machine translations reviewed by machine. So the native read of the store set (D50) is replaced by: a review by a different model (OpenAI's Codex, which didn't draft or review anything so far, so it doesn't share Claude's blind spots) of the store set, every string and the process itself (the screenshots are reviewed again after its fixes), from `docs/localization/codex-review-<lang>.md`, with Codex writing only findings and Claude applying them; a Type to Siri test of every translated phrase on TestFlight 1, which no model can judge; and users' reviews and support email after launch. Once the second review is applied, the strings move from Needs Review to Translated (`catalog.py approve`). The App Store listing, when written, gets the same review. BUILD_ORDER 11.5d. |
+| D52 | 2026-12-11 | **The dial.** 2.4 ships a full redesign, so it goes to Apple on Monday 14 or Tuesday 15 December. **Home** is a black dial at the bottom, with coming up, goals and one line for categories as plain rows above it. The dial shows the month as a tick a day and the budget used as an arc on the same scale, so white past the green needle means spending is ahead of the month; it holds what's left, the month's income and spending, and the + button, and sliding along it shows any day. Today, This week, Net and the category tiles leave Home. **Adding** uses round keys on the same dial, with the categories on its rim. **Every other screen** shows at most one large number, then plain rows with no cards or tinted circles; black is only for the dial and the Pro panels. **Bills & Cards** leads with what's left to pay this month, then the cards as small real cards. **Insights** answers four questions: am I spending more than usual (this month against the last three, up to the same day), where did it go, what do I keep, and where do I spend most; the donut, by week, by day and the pace chart go. The free and Pro halves stay as D45 split them: free sees the spending so far and where it went. **History** keeps its layout, with + beside search. **Settings** goes from seven groups to five. The icon is redrawn from the dial. Amends D38 (palette, SF Pro for amounts), D29 and D39 (where + sits), D41 (the expense form's keys) and D45 (what Insights shows). Values in Appendix D, drawings on the canvas linked there, steps R1–R15 in BUILD_ORDER. |
 
 ---
 
@@ -126,7 +127,7 @@ Initial targets for **2027-01-31**. Reset them after two weeks of 2.4 data.
 
 | Free | Pro |
 |---|---|
-| Unlimited manual logging of expenses **and income**, with **no monthly cap** (D44) | **Spending trends** (D45): by week and day, the spending pace, and income against spending, any month |
+| Unlimited manual logging of expenses **and income**, with **no monthly cap** (D44) | **Spending trends** (D45, D52): this month against your usual, what you keep of your income, and where you spend most, any month |
 | Siri, Shortcuts & Control Center logging | **Category budgets** (D45): setting or changing one |
 | Default + custom categories | Card due-date & statement **alerts**, **payoff plan** |
 | Monthly budget | Recurring expenses, bill reminders & **Subscriptions view** (all of them; no free count) |
@@ -304,7 +305,8 @@ The checks for each fix are in [BUILD_ORDER.md](BUILD_ORDER.md), steps 2.1–2.7
   - Silver and platinum cards get readable text.
   - A long merchant name is capped as you type instead of silently blocking save.
 
-### 6.10 Design refresh (D29, D30, D38–D41)
+### 6.10 Design refresh (D29, D30, D38–D41, D52)
+- [ ] **The dial redesign (D52).** BUILD_ORDER R1–R15. Where it differs from the list below, D52 wins.
 - [ ] **Design kit (D38).**
   - Colour tokens for light and dark.
   - A type scale on the system text styles.
@@ -348,6 +350,7 @@ Re-planned on 2026-11-18 (D34), because no 2.4 code had landed by then. The work
 | Late Dec – Jan | Launch push (§12). |
 
 - **Pace.** None of the 85 steps had landed by Nov 22, so freezing on Dec 4 needs about 6–7 a day. At 4–5 a day, use the fallback: freeze Dec 11 and submit Dec 14, which still leaves two weeks before Dec 28.
+- **Dec 11.** The redesign (D52) joins 2.4: Dec 12–13 build, Dec 14 rename, TestFlight and screenshots, submit Dec 14 or 15. The cut line is in BUILD_ORDER's slip order.
 - **Checkpoints.** Being more than a day behind on Nov 24 or Nov 30 means choosing between the fallback dates and cutting from the slip order in BUILD_ORDER.md.
 
 ---
@@ -643,28 +646,28 @@ Volume is 0–100 (5 = AppTweak's floor, essentially no searches). d = difficult
 
 ---
 
-## Appendix D — Design tokens and feel (D38–D42)
+## Appendix D — Design tokens and feel (D38–D42, D52)
 
-The source of truth for step 3.1 onwards. Design canvases (Ahmad's claude.ai artifacts, private):
-- **SpendWise Redesign:** https://claude.ai/artifact/BAgFj4JUPoYLQJMWPVEPyc. Build to the rows "v2 · A quiet ledger" (tokens board, Home and Add in light and dark) and "v2.1 · Symbols, rings, date cards". The rows above them are the superseded first draft.
-- **SpendWise Inspiration:** https://claude.ai/artifact/BvPfSGVkqibxoDmv1PsiFX. Research method, directions A–D and the motion board. Background only; D38 replaced its directions.
+The source of truth for step R1 onwards. The design canvas (Ahmad's private claude.ai artifact): https://claude.ai/artifact/UXM7aPRsf5CoBJx4GXGV4t. Build to its pages "The whole app" and "Dial at the bottom"; on the first, "The other idea: months on a dial" was turned down. The other pages, and the two earlier canvases ([SpendWise Redesign](https://claude.ai/artifact/BAgFj4JUPoYLQJMWPVEPyc), [SpendWise Inspiration](https://claude.ai/artifact/BvPfSGVkqibxoDmv1PsiFX)), are history.
 
 **Colours**
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| canvas | `#F7F6F3` | `#111213` | screen background |
-| surface | `#FFFFFF` | `#1B1C1E` | grouped lists, tiles, cards |
-| sunken | `#EFEEEA` | `#242528` | fields, pills, icon buttons, segmented control |
-| hairline | `#E6E4DF` | `#2C2D30` | dividers, bar tracks (inside a surface: `#EEEDE9` / `#26272A`) |
-| ink | `#17181A` | `#F2F1EE` | text, primary buttons, the + button, on-track bars |
-| inkSecondary | `#6A6864` | `#A09E99` | labels, secondary text |
-| inkTertiary | `#8E8C87` | `#75736F` | currency symbol on large amounts, chevrons. Large text only (3:1). |
-| juniper | `#1F6F62` | `#63C7B2` | income, paid, links, selected tab, keypad caret |
+| canvas | `#F0F1F3` | `#08090A` | screen background. Cool on purpose: warm cream reads as AI-made. |
+| surface | `#FFFFFF` | `#141517` | the widgets, and cards on screens not yet redrawn |
+| sunken | `#E4E6EA` | `#1C1E21` | fields, pills, icon buttons, segmented control |
+| hairline | `#D9DCE1` | `#24262A` | dividers, bar tracks (inside a surface: `#E6E8EC` / `#222428`) |
+| ink | `#0E0F11` | `#F3F4F5` | text, primary buttons, on-track bars |
+| inkSecondary | `#63676E` | `#9A9EA6` | labels, secondary text |
+| inkTertiary | `#858A93` | `#6E737B` | currency symbol on large amounts, chevrons. Large text only (3:1). |
+| juniper | `#1F6F62` | `#4ED3AE` | income, paid, links, goal bars, the "usual" mark, selected tab in dark |
 | amber (text) | `#9A5B00` | `#F0B45A` | close to limit (from 85%), due within 3 days |
 | amber (fill) | `#E2A23B` | `#F0B45A` | bars and rings when close |
 | coral (text) | `#B3261E` | `#FF7B6E` | over budget, errors |
 | coral (fill) | `#D9483B` | `#FF7B6E` | bars and rings when over |
+| dome, top to bottom | `#26282B` → `#0C0D0E` | `#1F2124` → `#121315` | the dial and the Pro panels |
+| needle | `#4ED3AE` | `#4ED3AE` | the dial's needle, income on black, the save key |
 
 On track gets no colour. Every status also has words ("Rs800 left", "Rs400 over", "in 2 days", "Paid").
 
@@ -679,13 +682,15 @@ On track gets no colour. Every status also has words ("Rs800 left", "Rs400 over"
 | Lilac | `#ECE6F2` | `#5E4A80` | `rgb(170,150,205)` | `#BFAEDD` |
 | Butter | `#F4EDD3` | `#7A6516` | `rgb(215,195,120)` | `#D9C88A` |
 | Rose | `#F3E3E3` | `#8A3B3B` | `rgb(215,140,140)` | `#E0A6A6` |
-| Stone | `#ECEBE7` | `#5B5A56` | `rgb(170,168,160)` | `#B5B3AD` |
+| Stone | `#E6E8EC` | `#5A5E65` | `rgb(160,164,172)` | `#B3B6BC` |
 
-**Type:** SF Pro on the system text styles. Screen title `.largeTitle` semibold (32 at default size). Status sentence `.title2` medium. Section headers `.title3` semibold, or `.footnote` semibold in sentence case for small labels (never all caps). Amounts in SF Pro Rounded semibold with `.monospacedDigit()`; the hero amount is about 60, with the currency symbol at half size in inkTertiary.
+**Type:** SF Pro everywhere, amounts included, on the system text styles, with `.monospacedDigit()`. A screen's title is about 20 semibold; section heads 20 bold; rows 17 medium, with 14 regular beside or under; the one large number 64 semibold with its currency symbol at 26 (the Add screen's amount 92). Large numbers are tightened slightly (about −2), never in Arabic. Amounts in rows drop the currency symbol; large ones keep it.
 
 **Shape and space:** radii 14 (controls) and 22 (surfaces), `.continuous`; capsules for pills. Spacing in steps of 4 (4, 8, 12, 16, 20, 24, 32, 40), screen margins 20, 44-point touch targets. One shadow in light mode (`0 1 2 / 4%` plus `0 8 24 / 5%` of ink); dark mode uses hairlines instead.
 
-**Components on the boards:** progress bar (6 on the hero, 4 in rows) with an even-pace mark; progress ring (56, stroke 4) around a 40 symbol circle; date card (148 wide: month, day, symbol or card colour, name, amount, countdown); category symbol tile (58, selected fills with the tone's ink and turns the symbol white); floating tab bar with four tabs; ink + button (56) above it.
+**The dial (D52):** a black dome, radius 330, full width, 285 tall above the tab bar, pinned to the bottom of Home. On its rim, radius 296, a tick a day over 74°; past ticks white, coming ones 28% white; a white dot outside the rim on a day with something due; the green needle and its number on the chosen day, with a small green dot on today when that isn't it. Inside the rim, a 13-point arc of the budget used, white on 13% white. In the middle, what's left; below, income, the + (60, a white circle), spent. On a small iPhone the radius is 300 and the number 52. Over or close to the budget, the arc and number take the dark-mode coral or amber, as the dome is black in both modes; with no budget, the arc is empty and the number is the spending. On the Add screen the radius is 400, the rim holds the categories, and the keys are 80-point circles.
+
+**Rows:** 45–62 tall, no card and no tinted circle, hairlines between them; a date column 72 wide where a row has a date ("13 Sun"); cards as small real cards (64 wide, at a card's proportions, in the card's colour). Bars 7–8 tall. Category symbols stay in History, the Add screen and the pickers, plain.
 
 **Motion and haptics**
 - Numbers roll (`.contentTransition(.numericText())`) only when money actually moves, and only after the sheet that changed them has closed. While typing on the keypad, digits swap with no animation.
