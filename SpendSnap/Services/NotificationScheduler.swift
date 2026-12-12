@@ -117,7 +117,7 @@ enum NotificationScheduler {
         for card in cards {
             guard let id = card.stableID else { continue } // filled by IdentityBackfill
             let spent = { (c: CardCycle) in
-                (card.expenses ?? []).filter { $0.method == .card && $0.date >= c.start && $0.date < c.end }
+                (card.expenses ?? []).filter { $0.payment == .card && $0.date >= c.start && $0.date < c.end }
                     .reduce(Decimal.zero) { $0 + $1.amount }
             }
             let last = cardLastStatement(statementDay: card.statementDay, dueDay: card.dueDay, reference: now, calendar: cal)

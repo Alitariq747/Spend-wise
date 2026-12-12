@@ -28,6 +28,6 @@ struct CardCycleExpenses<Content: View>: View {
     }
 
     var body: some View {
-        content(fetched.filter { $0.method == .card })
+        content(fetched.filter { $0.payment == .card })
     }
 }

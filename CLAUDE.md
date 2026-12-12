@@ -14,7 +14,7 @@ xcodebuild -project SpendSnap.xcodeproj -scheme SpendSnap -destination 'platform
 
 Swap the scheme for `SpendWiseWidgetsExtension` to build the widget target. `.derivedData/` is the repo-local, gitignored derived data path — always pass `-derivedDataPath .derivedData` so incremental builds reuse it.
 
-There is **no test target and no tests** in this project. Verification is: build succeeds, then run in the simulator. For any model change, also run the upgrade test (`docs/upgrade-test/run.sh old`, then `new`, then `clean`), which checks that a store from the live 2.3 build upgrades with every row intact.
+There is **no test target and no tests** in this project. Verification is: build succeeds, then run in the simulator. Check anything that deletes rows in a Release build (`-configuration Release`) too: the 12.0a crash never showed in Debug when deleting one expense. For any model change, also run the upgrade test (`docs/upgrade-test/run.sh old`, then `new`, then `clean`), which checks that a store from the live 2.3 build upgrades with every row intact.
 
 ## Working in steps
 
@@ -82,6 +82,7 @@ Consequences that shape the code:
   - Field names, types and raw values are permanent once the CloudKit schema is in Production. Additions are fine; renames, removals and type changes are not.
   - Check every model change with the upgrade test (`docs/upgrade-test/README.md`).
   - Then upload it to CloudKit's Development schema and check it, before the schema is deployed again (below).
+- **Read `Expense.payment`, write `Expense.method` (12.0a).** Reading `method` from a deleted, saved expense crashes the app: SwiftData decodes an enum from stored data that is gone, where plain values stay readable. Views do read deleted rows: a `List` redraws a row while it animates away, rebuilding it from its old data (so copying the values in the row's `init` doesn't help), and a sheet's `item` closure runs again as it closes. `payment` is Cash once the row is gone. `method` is the only property of any model stored as an enum; new ones are raw `String`s (below), which don't have the problem.
 - **CloudKit schema upload.** Development only learns a field when a record carrying it syncs, so empty optionals and models with no rows would be left out of a deploy to Production. A DEBUG-only launch argument uploads every model and field from `AppBootController.models` (`Services/CloudKitSchemaInit.swift`), using a throwaway store; it never opens the real store. The simulator must be signed into iCloud. Run it after any model change:
 
   ```bash
@@ -190,4 +191,4 @@ A card is added and edited in `CardForm(editing:onDelete:)` (`Views/CreditCard/C
 
 The v2.4 relaunch (rename, freemium, Siri, bills & cards, income and savings goals, Arabic and German, ASO) is planned in `docs/MASTER_PLAN.md`. Read it before product or App Store work, and keep its decision log and checklists current.
 
-The order of work is `docs/BUILD_ORDER.md`: 121 numbered steps in phases 0–12 and R, the redesign (D52; Phase 9 and steps 8.9 and 8.11 were dropped), plus Ahmad's non-code tasks and the slip order. Take the first unticked step unless Ahmad names another.
+The order of work is `docs/BUILD_ORDER.md`: 125 numbered steps in phases 0–12 and R, the redesign (D52; Phase 9 and steps 8.9 and 8.11 were dropped), plus Ahmad's non-code tasks and the slip order. Take the first unticked step unless Ahmad names another.

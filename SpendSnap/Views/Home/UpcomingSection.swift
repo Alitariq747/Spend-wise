@@ -59,7 +59,7 @@ extension ModelContext {
         let rows = (try? fetch(FetchDescriptor<Expense>(predicate: #Predicate {
             $0.card?.persistentModelID == cardID && $0.date >= start && $0.date < end
         }))) ?? []
-        return rows.filter { $0.method == .card }.reduce(Decimal.zero) { $0 + $1.amount }
+        return rows.filter { $0.payment == .card }.reduce(Decimal.zero) { $0 + $1.amount }
     }
 }
 

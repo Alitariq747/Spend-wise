@@ -178,7 +178,7 @@ struct CreditCardsProvider: TimelineProvider {
             let fetch = FetchDescriptor<Expense>(predicate: #Predicate {
                 $0.card?.persistentModelID == cardID && $0.date >= start && $0.date < end
             })
-            return ((try? context.fetch(fetch)) ?? []).filter { $0.method == .card }.reduce(0) { $0 + $1.amount }
+            return ((try? context.fetch(fetch)) ?? []).filter { $0.payment == .card }.reduce(0) { $0 + $1.amount }
         }
         let summaries = cards.map { card in
             let open = cardCycleAndDue(statementDay: card.statementDay, dueDay: card.dueDay, reference: now, calendar: cal)

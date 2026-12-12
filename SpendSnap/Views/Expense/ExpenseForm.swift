@@ -59,7 +59,7 @@ struct ExpenseForm: View {
         _amountText = State(initialValue: expense.map { AmountParser.editString($0.amount) } ?? "")
         _merchant = State(initialValue: expense?.merchant ?? "")
         _date = State(initialValue: date)
-        _method = State(initialValue: expense?.method ?? .cash)
+        _method = State(initialValue: expense?.payment ?? .cash)
         _card = State(initialValue: expense?.card)
         _category = State(initialValue: expense?.category)
     }
@@ -246,7 +246,7 @@ struct ExpenseForm: View {
     /// unsaved ones, so Home would go on showing an edit that never saved.
     private static func restorer(_ e: Expense) -> () -> Void {
         let (amount, date, key, merchant) = (e.amount, e.date, e.monthKey, e.merchant)
-        let (category, method, card) = (e.category, e.method, e.card)
+        let (category, method, card) = (e.category, e.payment, e.card)
         return {
             (e.amount, e.date, e.monthKey, e.merchant) = (amount, date, key, merchant)
             (e.category, e.method, e.card) = (category, method, card)

@@ -167,7 +167,7 @@ struct HistoryRow: View {
         var parts: [String]
         switch entry {
         case .expense(let expense):
-            parts = [expense.method == .cash ? String(localized: "Cash")
+            parts = [expense.payment == .cash ? String(localized: "Cash")
                 : expense.card?.name ?? String(localized: "Card")]
             if !expense.merchant.isEmpty {
                 parts.insert(expense.category?.name ?? String(localized: "Uncategorized"), at: 0)

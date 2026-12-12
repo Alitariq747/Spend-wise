@@ -243,7 +243,7 @@ struct CardForm: View {
         guard let card else { return }
         for expense in card.expenses ?? [] {
             expense.card = nil
-            if expense.method == .card { expense.method = .cash }
+            if expense.payment == .card { expense.method = .cash }
         }
         ctx.delete(card)
         do {

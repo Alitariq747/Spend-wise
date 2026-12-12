@@ -20,7 +20,7 @@ extension CreditCard {
             guard let latest = StatementPayment.latest(group.value), !latest.paidInFull, latest.amountPaid > 0,
                   let cycle = PayoffBalance.statement(forKey: group.key, statementDay: statementDay, dueDay: dueDay)
             else { return sum }
-            let total = (expenses ?? []).filter { $0.method == .card && $0.date >= cycle.start && $0.date < cycle.end }
+            let total = (expenses ?? []).filter { $0.payment == .card && $0.date >= cycle.start && $0.date < cycle.end }
                 .reduce(Decimal.zero) { $0 + $1.amount }
             return sum + PayoffBalance.rest(total: total, payments: group.value.map(\.statusPayment))
         }

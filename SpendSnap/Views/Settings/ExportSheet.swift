@@ -148,8 +148,8 @@ struct ExportSheet: View {
         let code = code
         let spent = ((try? ctx.fetch(expenses)) ?? []).map { e in
             CSVExport.Row(date: e.date, kind: .expense, amount: e.amount, currency: code, merchant: e.merchant,
-                          category: e.category?.name ?? "", method: e.method.rawValue,
-                          card: e.method == .card ? e.card?.name ?? "" : "")
+                          category: e.category?.name ?? "", method: e.payment.rawValue,
+                          card: e.payment == .card ? e.card?.name ?? "" : "")
         }
         let earned = ((try? ctx.fetch(income)) ?? []).map { i in
             CSVExport.Row(date: i.date, kind: .income, amount: i.amount, currency: code, merchant: i.note,

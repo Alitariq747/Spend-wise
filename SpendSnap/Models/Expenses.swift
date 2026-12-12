@@ -17,6 +17,7 @@ final class Expense {
         var date: Date = Date()
         var merchant: String = ""
      
+        /// Write this, but read `payment` (12.0a).
         var method: PaymentMethod = PaymentMethod.cash
         var monthKey: String = ""
         /// Rule id plus occurrence date for expenses a recurring rule made; `""` otherwise.
@@ -49,6 +50,10 @@ final class Expense {
 
             self.monthKey = MonthUtil.monthKey(date)
         }
-    
- 
+
+        /// How it was paid; Cash once the row is deleted and saved. Reading
+        /// `method` from a deleted row stops the app, as SwiftData decodes an
+        /// enum from stored data that is gone, and a List redraws a deleted
+        /// row while it animates away. The only model property stored as an enum.
+        var payment: PaymentMethod { modelContext == nil ? .cash : method }
 }
