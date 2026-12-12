@@ -38,6 +38,27 @@ enum HistoryEntry: Identifiable {
     }
 }
 
+/// The cards and categories History's rows name, read from live queries (12.0e).
+///
+/// Never read them through `expense.card` or `expense.category`: when a delete
+/// syncs in from another device, the link can still lead to a row that is gone,
+/// and reading any property of it stops the app. Only the link's id is read here.
+struct EntryLooks {
+    typealias Category = (name: String, symbol: String, tone: CategoryTone)
+    private let cards: [PersistentIdentifier: String]
+    private let categories: [PersistentIdentifier: Category]
+
+    init(_ cards: [CreditCard], _ categories: [CategoryEntity]) {
+        self.cards = Dictionary(cards.map { ($0.persistentModelID, $0.name) }) { a, _ in a }
+        self.categories = Dictionary(categories.map {
+            ($0.persistentModelID, ($0.name, $0.displaySymbol, $0.displayTone))
+        }) { a, _ in a }
+    }
+
+    func card(of e: Expense) -> String? { e.card.flatMap { cards[$0.persistentModelID] } }
+    func category(of e: Expense) -> Category? { e.category.flatMap { categories[$0.persistentModelID] } }
+}
+
 /// A section header in History: a day (or, in search results, a month) and
 /// its spending at the trailing end; none when it holds only income. Pinned while its rows scroll, so it carries
 /// the canvas behind it.
@@ -95,6 +116,7 @@ struct HistorySectionHeader: View {
 /// it. Income is marked as money in by a plus sign, in Juniper (Appendix D).
 struct HistoryRow: View {
     let entry: HistoryEntry
+    let looks: EntryLooks
     let code: String
     /// Search results span months, so their rows say which day.
     var showsDate = false
@@ -136,19 +158,18 @@ struct HistoryRow: View {
     @ViewBuilder private var symbol: some View {
         switch entry {
         case .expense(let expense):
-            if let category = expense.category {
-                CategorySymbol(category)
-            } else {
-                CategorySymbol(systemImage: CategoryLook.fallbackSymbol, tone: .stone)
-            }
+            let category = looks.category(of: expense)
+            CategorySymbol(systemImage: category?.symbol ?? CategoryLook.fallbackSymbol, tone: (category?.tone ?? .stone).pair)
         case .income(let income):
             CategorySymbol(systemImage: income.source.symbol, tone: .sage)
         }
     }
 
+    /// The merchant (saved trimmed), else the category's name.
     private var title: String {
         switch entry {
-        case .expense(let expense): expense.title
+        case .expense(let expense):
+            expense.merchant.isEmpty ? looks.category(of: expense)?.name ?? String(localized: "Uncategorized") : expense.merchant
         case .income(let income): income.title
         }
     }
@@ -168,9 +189,9 @@ struct HistoryRow: View {
         switch entry {
         case .expense(let expense):
             parts = [expense.payment == .cash ? String(localized: "Cash")
-                : expense.card?.name ?? String(localized: "Card")]
+                : looks.card(of: expense) ?? String(localized: "Card")]
             if !expense.merchant.isEmpty {
-                parts.insert(expense.category?.name ?? String(localized: "Uncategorized"), at: 0)
+                parts.insert(looks.category(of: expense)?.name ?? String(localized: "Uncategorized"), at: 0)
             }
         case .income(let income):
             parts = [String(localized: "Income")]
@@ -194,8 +215,11 @@ struct ExpenseDayList: View {
     let expenses: [Expense]
     let code: String
     let onOpen: (Expense) -> Void
+    @Query private var cards: [CreditCard]
+    @Query private var categories: [CategoryEntity]
 
     var body: some View {
+        let looks = EntryLooks(cards, categories)
         let cal = MonthUtil.gregorian
         let days = Dictionary(grouping: expenses) { cal.startOfDay(for: $0.date) }
             .sorted { $0.key > $1.key }
@@ -205,7 +229,7 @@ struct ExpenseDayList: View {
                 VStack(alignment: .leading, spacing: 0) {
                     HistorySectionHeader(day: day, total: list.reduce(Decimal.zero) { $0 + $1.amount }, code: code)
                     ForEach(list, id: \.persistentModelID) { expense in
-                        HistoryRow(entry: .expense(expense), code: code) { onOpen(expense) }
+                        HistoryRow(entry: .expense(expense), looks: looks, code: code) { onOpen(expense) }
                             .buttonStyle(.pressable)
                             .padding(.vertical, Space.s4)
                         if expense.persistentModelID != list.last?.persistentModelID {

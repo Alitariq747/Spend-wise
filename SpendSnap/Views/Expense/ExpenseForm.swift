@@ -258,8 +258,3 @@ struct ExpenseForm: View {
         return { (i.amount, i.date, i.monthKey, i.note, i.sourceRaw) = (amount, date, key, note, source) }
     }
 }
-
-extension Expense {
-    /// What a list shows: the merchant (saved trimmed), else the category's name.
-    var title: String { merchant.isEmpty ? category?.name ?? String(localized: "Uncategorized") : merchant }
-}

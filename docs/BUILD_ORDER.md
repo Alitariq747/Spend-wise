@@ -43,8 +43,8 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 10 Polish | 5 | Dec 4 | 5 |
 | **R The redesign (D52)** | 15 | Dec 13 | 0 |
 | 11 Languages and rename | 12 | Dec 14 | 10 |
-| 12 Release prep | 9 | Dec 14 | 2 |
-| **Total** | **126** | Freeze Dec 13, submit Dec 14 or 15 | **101** |
+| 12 Release prep | 9 | Dec 14 | 3 |
+| **Total** | **126** | Freeze Dec 13, submit Dec 14 or 15 | **102** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -1044,11 +1044,12 @@ R10–R15 are done when the screen matches its drawing in light and dark, reads 
   - `CreditCard.expenses` is `.cascade`, so a device that receives the card's delete before its expenses' moves to cash deletes them (20 lost in a simulation). Make it `.nullify`, as 6.6 did for categories. A delete rule isn't a CloudKit field, so no schema deploy. An expense left with `.card` and no card must still read properly.
   - *Done when:* deleting a card from a background context leaves every expense, and the upgrade test passes.
   - Built in 12.0b: `CreditCard.expenses` is `.nullify`, and the PDF statement says "Card" for a card expense whose card is gone, as History does (it was blank). Such an expense is fixed when the moves to cash arrive; one logged to the card on a device that was offline keeps "Card" until a payment is picked in its form. Checked: the upgrade test on a throwaway simulator (`SIM=…`), and a Release build with 24 expenses, 12 on the card: deleting the card in its form moves all 12 to cash, and deleting it from a background context (History, Bills & Cards or the card's sheet open) keeps all 24 with the total unchanged, where the old rule lost 12. A device still on 2.3 keeps the old rule and can still delete them.
-- [ ] **12.0e A synced card or category delete crashes History** · ~50 lines · before 12.0d
+- [x] **12.0e A synced card or category delete crashes History** · ~50 lines (48) · before 12.0d
   - Found in 12.0b: when another device's delete of a card or category lands while History is refetching, a row can read `card.name` or `category.symbolName` from an object whose row is gone, and SwiftData stops the app (an invalidated model, not 12.0a's enum). Rare today; 12.0d refetches exactly when a sync lands, which makes it likelier.
-  - The fix that held: the row takes the card's name from a live `@Query` of cards, matched by `persistentModelID`, never from `expense.card` (180 of 180 forced rounds). Checking `isDeleted` and `modelContext`, and prefetching the relationship, both still crashed. Categories need the same for their name, symbol and tone, untested so far. `HistorySearch` and the card and category sheets' `ExpenseDayList` read them the same way. Home, Insights and Bills & Cards survived the same loop.
+  - The fix that held: the row takes the card's name from a live `@Query` of cards, matched by `persistentModelID`, never from `expense.card` (180 of 180 forced rounds). Checking `isDeleted` and `modelContext`, and prefetching the relationship, both still crashed. Categories need the same for their name, symbol and tone. `HistorySearch` and the card and category sheets' `ExpenseDayList` read them the same way. Home, Insights and Bills & Cards survived the same loop.
   - To reproduce: in a scratch Release build, loop 60 rounds of a background context adding a card (or category), linking every expense to it and saving, a refetch, then a background delete while `WidgetRefresh.reloadAll()` runs every 8 ms. Unfixed, History lasts 0 to 48 rounds.
   - *Done when:* History, with and without search, lasts three launches of that loop for cards and for categories.
+  - Built in 12.0e: `EntryLooks` (`HistoryRows.swift`) holds each card's name and each category's name, symbol and tone from live queries; `HistoryRow` and History's search use it, matching on the link's id only, and `ExpenseDayList` builds its own, so the card and category sheets needed no edits. `Expense.title`, which read the link, is gone. If a delete lands mid-redraw the row says "Card" or "Uncategorized". Checked in a Release build, three launches of 60 rounds each: History and its search for cards and for categories, the category sheet for cards, the card sheet for categories, 18 launches without a crash, where the unfixed build crashed on History, its search and the category sheet. Bills (which still read their links) lasted 12 launches on Home and Bills & Cards, so they're unchanged. 12.0a's delete checks still pass, and History, its search and both sheets look the same as before, compared as pictures.
 - [ ] **12.0c The month rolls over** · ~40 lines
   - Home, History and Insights set `selectedMonth` once, so an app left open past midnight on the last day stays on the old month, and + then adds to it. On foreground, a screen that was on the current month moves to the new one; a past month the user chose stays.
   - *Done when:* with the date moved to the next month in the background, all three open on it and + starts on today, while a past month that was picked stays.

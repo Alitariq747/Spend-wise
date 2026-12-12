@@ -15,6 +15,9 @@ struct HistoryView: View {
     @Environment(\.addExpense) private var addExpense
     @Environment(\.dynamicTypeSize) private var typeSize
     @Query(sort: Settings.oldestFirst) private var settingsRow: [Settings]
+    /// What the rows and the search name an expense's card and category by (12.0e).
+    @Query private var cards: [CreditCard]
+    @Query private var categories: [CategoryEntity]
 
     private var currencyCode: String {
         settingsRow.first?.currencyCode ?? Settings.defaultCurrencyCode
@@ -45,15 +48,16 @@ struct HistoryView: View {
     private var showsResults: Bool { isSearching && !query.isEmpty }
 
     /// The matches from every month, by month, newest first.
-    private var resultMonths: [(month: Date, entries: [HistoryEntry])] {
-        let matches = entries(allExpenses, allIncome).filter(matches)
-        let grouped = Dictionary(grouping: matches, by: \.monthKey)
+    private func resultMonths(_ looks: EntryLooks) -> [(month: Date, entries: [HistoryEntry])] {
+        let found = entries(allExpenses, allIncome).filter { matches($0, looks) }
+        let grouped = Dictionary(grouping: found, by: \.monthKey)
         return grouped.keys.sorted(by: >).compactMap { key in
             MonthUtil.date(fromKey: key).map { ($0, grouped[key] ?? []) }
         }
     }
 
     var body: some View {
+        let looks = EntryLooks(cards, categories)
         List {
             if !showsResults {
                 // Stacked at accessibility sizes, as on Home.
@@ -70,7 +74,7 @@ struct HistoryView: View {
             }
 
             if showsResults {
-                let months = resultMonths
+                let months = resultMonths(looks)
                 if months.isEmpty {
                     ContentUnavailableView.search(text: query)
                         .listRowSeparator(.hidden)
@@ -78,7 +82,7 @@ struct HistoryView: View {
                 }
                 ForEach(months, id: \.month) { month in
                     section(HistorySectionHeader(month: month.month, total: total(month.entries), code: currencyCode),
-                            month.entries, showsDate: true)
+                            month.entries, looks, showsDate: true)
                 }
             } else {
                 if monthExpenses.isEmpty && monthIncome.isEmpty {
@@ -89,7 +93,7 @@ struct HistoryView: View {
                 }
                 ForEach(days, id: \.day) { day in
                     section(HistorySectionHeader(day: day.day, total: total(day.entries), code: currencyCode),
-                            day.entries, showsDate: false)
+                            day.entries, looks, showsDate: false)
                 }
             }
         }
@@ -143,10 +147,11 @@ struct HistoryView: View {
         .toolbar(isSearching ? .visible : .hidden, for: .navigationBar)
     }
 
-    private func section(_ header: HistorySectionHeader, _ entries: [HistoryEntry], showsDate: Bool) -> some View {
+    private func section(_ header: HistorySectionHeader, _ entries: [HistoryEntry], _ looks: EntryLooks,
+                         showsDate: Bool) -> some View {
         Section {
             ForEach(entries) { entry in
-                HistoryRow(entry: entry, code: currencyCode, showsDate: showsDate) { selectedEntry = entry }
+                HistoryRow(entry: entry, looks: looks, code: currencyCode, showsDate: showsDate) { selectedEntry = entry }
                     .listRowBackground(Color.canvas)
                     .listRowSeparatorTint(Color.hairline)
             }
@@ -169,10 +174,10 @@ struct HistoryView: View {
         (expenses.map(HistoryEntry.expense) + income.map(HistoryEntry.income)).sorted { $0.date > $1.date }
     }
 
-    private func matches(_ entry: HistoryEntry) -> Bool {
+    private func matches(_ entry: HistoryEntry, _ looks: EntryLooks) -> Bool {
         switch entry {
         case .expense(let e):
-            HistorySearch.matches(query, merchant: e.merchant, category: e.category?.name, amount: e.amount)
+            HistorySearch.matches(query, merchant: e.merchant, category: looks.category(of: e)?.name, amount: e.amount)
         case .income(let i):
             HistorySearch.matches(query, merchant: i.note, category: String(localized: i.source.name), amount: i.amount)
         }
