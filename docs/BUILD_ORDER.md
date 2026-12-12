@@ -898,7 +898,7 @@ Dropped on 2026-11-22, with its six steps (9.1–9.6), the camera permission and
 Before Phase 11's last steps and Phase 12. R1–R8 are Saturday's (Dec 12), R9–R15 Sunday's. The cut line is in the [slip order](#slip-order).
 
 What every step needs:
-- **The look** is MASTER_PLAN D52 and Appendix D. **The drawings** are the canvas linked there, and the SwiftUI they were made from, on Ahmad's Mac in `~/Library/Application Support/Claude/side-session-notes/`: `local_226369d2-d2b1-4300-a959-a0217d110789/` (`HANDOVER.md`, and `redesign-draft/src/`: `Road.swift` is Home, `Dial.swift` the Add screen) and `local_61bb3d5d-201a-4ef0-9c12-3e6308cb4bc6/` (`WHOLE-APP.md`, and `whole-app-draft/src/Screens.swift`: the other tabs). They are sketches with fixed sizes and made-up numbers: copy the look, not the code.
+- **The look** is MASTER_PLAN D52 and Appendix D. **The drawings** are the canvas linked there, and the SwiftUI they were made from in [redesign/](redesign/README.md): `Road.swift` is Home, `Dial.swift` the Add screen, `Screens.swift` the other tabs and Settings. They are sketches with fixed sizes and made-up numbers: copy the look, not the code.
 - **Every screen** keeps Dynamic Type (stacked at accessibility sizes), VoiceOver, right to left, Reduce Motion, Hide amounts, other currencies and dark mode working. New strings get their Arabic and German, and `catalog.py check` passes for both.
 - **No model changes,** so no CloudKit deploy.
 - **iOS 17 and 18 can't be checked here** (only the iOS 26.5 simulator is installed, and the tab bar isn't glass there): the black dial behind the tab bar is first seen on TestFlight.
