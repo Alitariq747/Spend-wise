@@ -62,6 +62,7 @@ struct CategoriesView: View {
             expenses = []
             chosenCategory = nil
         }
+        .onReceive(NotificationCenter.default.publisher(for: .spendWiseDataDidChange)) { _ in fetchExpenses() }
         .followsCategoryMerge($chosenCategory)
         .sheet(item: $chosenCategory, onDismiss: { fetchExpenses() }) { cat in
             CategoryDetailSheet(category: cat, spent: totals[cat] ?? 0,

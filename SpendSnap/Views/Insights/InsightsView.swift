@@ -65,6 +65,7 @@ struct InsightsView: View {
         // Any save too: bills logged on foreground (5.8) arrive while this screen shows.
         .onReceive(NotificationCenter.default.publisher(for: .spendWiseDidCloseAddExpense)
             .merge(with: NotificationCenter.default.publisher(for: .spendWiseDataDidChange))) { _ in
+            fetchBudget() // it can arrive by sync (12.0d)
             fetchExpenses()
             fetchIncome()
             earliestMonth = ctx.earliestDataMonth()

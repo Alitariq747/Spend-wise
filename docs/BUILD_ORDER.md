@@ -43,8 +43,8 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 10 Polish | 5 | Dec 4 | 5 |
 | **R The redesign (D52)** | 15 | Dec 13 | 0 |
 | 11 Languages and rename | 12 | Dec 14 | 10 |
-| 12 Release prep | 9 | Dec 14 | 4 |
-| **Total** | **126** | Freeze Dec 13, submit Dec 14 or 15 | **103** |
+| 12 Release prep | 9 | Dec 14 | 5 |
+| **Total** | **126** | Freeze Dec 13, submit Dec 14 or 15 | **104** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -584,6 +584,8 @@ The look is set by D38. MASTER_PLAN Appendix D holds every token value and the m
 - [ ] On TestFlight 1, the Left This Month Lock Screen widget shows Home's figure in both sizes, and with Allow Access When Locked → Lock Screen Widgets off, a locked phone shows no amounts until Face ID (8.8).
 - [ ] On TestFlight 1, following Settings → Back Tap & Action Button on a device: a double tap on the back of the phone runs Log Expense and logs an expense, and on an iPhone 15 Pro or later so does the Action Button, with each step's wording matching iOS (8.10).
 - [ ] On TestFlight 1, following Settings → Widgets on a device adds each Home Screen widget and the Left This Month Lock Screen widget, with each step's wording matching iOS 17, 18 and 26 (10.3).
+- [ ] On TestFlight 1, two devices on one iCloud account, both open: an expense added, edited and then deleted on one, and a new budget, show on the other's Home, History and Insights without touching it, and its Home Screen widget follows (12.0d). A card marked paid on one stops the due alert on the other.
+- [ ] On TestFlight 1, deleting a card with expenses on one device while the other is open on History, and again while it is offline: the other keeps every expense and doesn't close (12.0b, 12.0e).
 - [ ] On TestFlight 1, two devices on one iCloud account each add money to the same goal while one is in airplane mode: after both sync, the goal lists both entries and its total is their sum on both (7.4).
 
 ## Phase 6 — Free tier and first run
@@ -1055,9 +1057,10 @@ R10–R15 are done when the screen matches its drawing in light and dark, reads 
   - *Done when:* with the date moved to the next month in the background, all three open on it and + starts on today, while a past month that was picked stays.
   - Found while planning it: + opened the form on the month from before the tap, because the sheet was drawn from a `@State` the body never read. With Home on November it opened on today and saved to December; on 1 January Home's, History's and the widget's + all opened on 31 December, even once the screens had moved on.
   - Built in 12.0c: `.followsCurrentMonth` (`Views/Design/FollowsCurrentMonth.swift`) on Home, History and Insights, on return to the app and at midnight; Home holds still while a budget or category sheet or All categories is open, as the budget sheet saves to the month shown. `RootTabView` opens the form with `.sheet(item:)`, and a second + while it's open is ignored, as before. `MonthTitleMenu` redraws on return, so a past month gains its year after New Year. Checked in a Release build with the app's clock moved on by an injected library, old code beside new: an expense added from November now saves to 30 November, and ones added on 1 January from Home, History and the widget's link save to 1 January; all three screens open on January, a picked November stays, the next morning in the same month is unchanged, midnight with the app open moves Home, an open budget sheet keeps December until it closes, and a half-typed form survives the widget's +. The Control Center button uses the same function but wasn't pressed. A form left open over the month's end keeps its old month.
-- [ ] **12.0d Synced changes show without a relaunch** · ~60 lines
+- [x] **12.0d Synced changes show without a relaunch** · ~60 lines (42)
   - Screens that fetch by hand refetch only after a save on this device, so an expense arriving from iCloud doesn't change Home, History, Insights or the widgets until something else does.
   - *Done when:* an expense inserted from a background context shows on all three and reloads the widgets, with no endless refetch.
+  - Built in 12.0d: `Services/SyncRefresh.swift` calls `WidgetRefresh.reloadAll()` half a second after iCloud's last import event, so screens, widgets and card and bill alerts follow another device's changes. Home and Insights also refetch the budget, and `CategoriesView` refetches while it's open. Checked in a Release build: an expense added, one edited, one deleted and a budget saved from a background context show on Home, History, Insights, Categories and an open category sheet; 30 signals in 3 seconds make one refresh; Categories stays at 0% CPU after it; 12.0e's forced deletes with this refresh running, 8 launches of 60 rounds, don't crash; and with the real CloudKit setup on a simulator with no account, the app ignores iCloud's other events. A real import was never seen here, so it's on the TestFlight list. Not changed: saving an edit to an expense deleted meanwhile on another device drops the edit without a message.
 - [ ] **12.1 Privacy and review check**
   - Confirm "Data Not Collected" is still true and the privacy manifest and usage strings are current. Draft the App Review notes (MASTER_PLAN §11).
   - *Done when:* every "Store and review" box in MASTER_PLAN §11 is ticked, and the review notes are ready to paste.

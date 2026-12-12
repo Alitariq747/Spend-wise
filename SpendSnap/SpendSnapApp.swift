@@ -66,6 +66,7 @@ struct SpendSnapApp: App {
 
     init() {
         AmountPrivacy.connect() // 7.2a
+        SyncRefresh.start() // 12.0d
     }
 
     var body: some Scene {

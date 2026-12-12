@@ -7,8 +7,8 @@ import WidgetKit
 
 
 extension Notification.Name {
-    /// Posted after every save (through `WidgetRefresh.reloadAll()`), so card
-    /// alerts are rescheduled (5.4).
+    /// Posted after every save, and after a sync (12.0d), through
+    /// `WidgetRefresh.reloadAll()`: screens refetch, alerts are rescheduled (5.4).
     static let spendWiseDataDidChange = Notification.Name("spendWiseDataDidChange")
 }
 
