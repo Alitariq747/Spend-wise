@@ -43,8 +43,8 @@ Sizes are estimates of added or changed Swift lines. Deletions, String Catalog d
 | 10 Polish | 5 | Dec 4 | 5 |
 | **R The redesign (D52)** | 15 | Dec 13 | 0 |
 | 11 Languages and rename | 12 | Dec 14 | 10 |
-| 12 Release prep | 9 | Dec 14 | 3 |
-| **Total** | **126** | Freeze Dec 13, submit Dec 14 or 15 | **102** |
+| 12 Release prep | 9 | Dec 14 | 4 |
+| **Total** | **126** | Freeze Dec 13, submit Dec 14 or 15 | **103** |
 
 Phases run in order: Bills & Cards (the riskiest sync work) comes before the free tier, as MASTER_PLAN §7 decided. Phase 10 can run alongside 8 in a parallel session.
 
@@ -1050,9 +1050,11 @@ R10–R15 are done when the screen matches its drawing in light and dark, reads 
   - To reproduce: in a scratch Release build, loop 60 rounds of a background context adding a card (or category), linking every expense to it and saving, a refetch, then a background delete while `WidgetRefresh.reloadAll()` runs every 8 ms. Unfixed, History lasts 0 to 48 rounds.
   - *Done when:* History, with and without search, lasts three launches of that loop for cards and for categories.
   - Built in 12.0e: `EntryLooks` (`HistoryRows.swift`) holds each card's name and each category's name, symbol and tone from live queries; `HistoryRow` and History's search use it, matching on the link's id only, and `ExpenseDayList` builds its own, so the card and category sheets needed no edits. `Expense.title`, which read the link, is gone. If a delete lands mid-redraw the row says "Card" or "Uncategorized". Checked in a Release build, three launches of 60 rounds each: History and its search for cards and for categories, the category sheet for cards, the card sheet for categories, 18 launches without a crash, where the unfixed build crashed on History, its search and the category sheet. Bills (which still read their links) lasted 12 launches on Home and Bills & Cards, so they're unchanged. 12.0a's delete checks still pass, and History, its search and both sheets look the same as before, compared as pictures.
-- [ ] **12.0c The month rolls over** · ~40 lines
+- [x] **12.0c The month rolls over, and + opens on the month shown** · ~60 lines (60)
   - Home, History and Insights set `selectedMonth` once, so an app left open past midnight on the last day stays on the old month, and + then adds to it. On foreground, a screen that was on the current month moves to the new one; a past month the user chose stays.
   - *Done when:* with the date moved to the next month in the background, all three open on it and + starts on today, while a past month that was picked stays.
+  - Found while planning it: + opened the form on the month from before the tap, because the sheet was drawn from a `@State` the body never read. With Home on November it opened on today and saved to December; on 1 January Home's, History's and the widget's + all opened on 31 December, even once the screens had moved on.
+  - Built in 12.0c: `.followsCurrentMonth` (`Views/Design/FollowsCurrentMonth.swift`) on Home, History and Insights, on return to the app and at midnight; Home holds still while a budget or category sheet or All categories is open, as the budget sheet saves to the month shown. `RootTabView` opens the form with `.sheet(item:)`, and a second + while it's open is ignored, as before. `MonthTitleMenu` redraws on return, so a past month gains its year after New Year. Checked in a Release build with the app's clock moved on by an injected library, old code beside new: an expense added from November now saves to 30 November, and ones added on 1 January from Home, History and the widget's link save to 1 January; all three screens open on January, a picked November stays, the next morning in the same month is unchanged, midnight with the app open moves Home, an open budget sheet keeps December until it closes, and a half-typed form survives the widget's +. The Control Center button uses the same function but wasn't pressed. A form left open over the month's end keeps its old month.
 - [ ] **12.0d Synced changes show without a relaunch** · ~60 lines
   - Screens that fetch by hand refetch only after a save on this device, so an expense arriving from iCloud doesn't change Home, History, Insights or the widgets until something else does.
   - *Done when:* an expense inserted from a background context shows on all three and reloads the widgets, with no endless refetch.

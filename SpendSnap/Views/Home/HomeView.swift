@@ -154,6 +154,8 @@ struct HomeView: View {
                 fetchBudget()
             })
         }
+        .followsCurrentMonth($selectedMonth, holding: showAddBudget || showAddCategorySheet || showAllCategories
+                             || chosenCategory != nil)
         .followsCategoryMerge($chosenCategory)
         .sheet(item: $chosenCategory, content: { cat in
             let spent = categoryTotals[cat] ?? 0

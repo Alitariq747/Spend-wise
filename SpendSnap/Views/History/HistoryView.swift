@@ -120,6 +120,7 @@ struct HistoryView: View {
             if isSearching { fetchAll() } else { allExpenses = []; allIncome = []; searchText = "" }
         }
         .onChange(of: selectedMonth) { fetchMonth() }
+        .followsCurrentMonth($selectedMonth)
         .onAppear {
             fetchMonth()
             earliestMonth = ctx.earliestDataMonth()

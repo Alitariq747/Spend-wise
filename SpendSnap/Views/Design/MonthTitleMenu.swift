@@ -12,6 +12,7 @@ struct MonthTitleMenu: View {
     @Binding var month: Date
     /// The first month to offer, usually the earliest with data.
     let earliest: Date
+    @Environment(\.scenePhase) private var scenePhase // redrawn on return: the list and the title's year follow today
 
     var body: some View {
         Menu {

@@ -69,6 +69,7 @@ struct InsightsView: View {
             fetchIncome()
             earliestMonth = ctx.earliestDataMonth()
         }
+        .followsCurrentMonth($selectedMonth)
         .onChange(of: selectedMonth) {
             fetchBudget()
             fetchExpenses()

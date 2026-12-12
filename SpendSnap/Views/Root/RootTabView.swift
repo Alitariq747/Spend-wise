@@ -20,6 +20,13 @@ extension EnvironmentValues {
     @Entry var selectTab: (MainTab) -> Void = { _ in }
 }
 
+/// The month the expense form is open for. An item rather than a flag beside a
+/// month: the sheet was drawn with the month from before the tap (12.0c).
+private struct AddingMonth: Identifiable {
+    let month: Date
+    let id = UUID()
+}
+
 enum MainTab: Hashable {
     case home, history, cards, insights
 }
@@ -43,8 +50,7 @@ struct RootTabView: View {
     @AppStorage(CardAlertPlan.Lead.storageKey) private var cardAlertLead = CardAlertPlan.Lead.default
     @State private var selection: MainTab = .home
 
-    @State private var addMonth = Date()
-    @State private var showAddExpense = false
+    @State private var adding: AddingMonth?
     /// Expenses logged on this device when the form opened (6.11).
     @State private var loggedAtOpen = 0
 
@@ -108,11 +114,11 @@ struct RootTabView: View {
                   url.host == "addExpense" else { return }
             startAddExpense(in: Date())
         }
-        .sheet(isPresented: $showAddExpense, onDismiss: {
+        .sheet(item: $adding, onDismiss: {
             NotificationCenter.default.post(name: .spendWiseDidCloseAddExpense, object: nil)
             if ReviewPrompt.logged > loggedAtOpen { askForReviewIfDue() }
         }) {
-            ExpenseForm(month: addMonth)
+            ExpenseForm(month: $0.month)
         }
     }
 
@@ -120,12 +126,12 @@ struct RootTabView: View {
     /// once onboarding is done (6.4); a device that has synced that flag but not
     /// yet the categories makes Other here rather than stopping the user (10.3).
     private func startAddExpense(in month: Date) {
-        addMonth = month
+        guard adding == nil else { return } // the widget's + over a form being filled in keeps it
         loggedAtOpen = ReviewPrompt.logged
         if categories.isEmpty, (try? DefaultCategories.other(in: modelContext)) != nil {
             WidgetRefresh.reloadAll()
         }
-        showAddExpense = true
+        adding = AddingMonth(month: month)
     }
 
     /// After a new expense, once its sheet has gone (6.11): the 5th, or any
