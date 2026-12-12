@@ -144,7 +144,9 @@ struct StatementPDF: Sendable {
                 Text(verbatim: r.merchant).frame(maxWidth: .infinity, alignment: .leading)
                 Group {
                     Text(verbatim: r.category.isEmpty ? String(localized: "Uncategorized") : r.category).frame(width: 110, alignment: .leading)
-                    Text(verbatim: r.kind == .income ? "" : r.method == "card" ? r.card : String(localized: "Cash"))
+                    // "Card" when the card was deleted on another device, as in History (12.0b).
+                    Text(verbatim: r.kind == .income ? "" : r.method != "card" ? String(localized: "Cash")
+                         : r.card.isEmpty ? String(localized: "Card") : r.card)
                         .frame(width: 80, alignment: .leading)
                 }
                 .foregroundStyle(Color.inkSecondary)

@@ -237,8 +237,8 @@ struct CardForm: View {
         return { (c.name, c.cycleLimit, c.statementDay, c.dueDay, c.colorRaw) = (name, limit, statement, due, color) }
     }
 
-    /// Its expenses move to cash first: `CreditCard.expenses` cascades, so
-    /// any still linked would be deleted with it.
+    /// Its expenses move to cash first: the delete only clears their link, which
+    /// would leave them paid by a card that isn't there.
     private func delete() {
         guard let card else { return }
         for expense in card.expenses ?? [] {

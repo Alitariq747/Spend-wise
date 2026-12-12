@@ -115,7 +115,10 @@ final class CreditCard {
         self.colorRaw = color.rawValue
     }
     
-    @Relationship(deleteRule: .cascade , inverse: \Expense.card)
+    /// Nullify, not cascade (12.0b): deleting a card moves its expenses to cash
+    /// first, and a device that receives the delete before those moves would
+    /// otherwise delete the expenses and sync that everywhere. Not a CloudKit field.
+    @Relationship(deleteRule: .nullify, inverse: \Expense.card)
     var expenses: [Expense]? = []
 
     /// Deleting the card clears the link on its rules; the rules stay.
